@@ -19,13 +19,12 @@ import { navActions, navData } from "./navData";
 
 const drawerWidth = 256;
 
-const DrawerContainer = styled(Box)(({ theme }) => ({
+const DrawerContainer = styled("div")(({ theme }) => ({
   display: "flex",
   justifyContent: "space-between",
   flexDirection: "column",
   padding: theme.spacing(0, 1),
-  height: "90dvh",
-  maxHeight: "952px",
+  height: "calc(100% - 72px)",
 }));
 
 type Props = { children: React.ReactNode };
