@@ -1,6 +1,7 @@
 import {
   AppBar,
   Box,
+  Container,
   CssBaseline,
   Divider,
   Drawer,
@@ -172,7 +173,8 @@ export default function MainLayout({ children }: Props) {
         }}
       >
         <Toolbar />
-        {children}
+
+        <Container style={{ marginTop: "24px" }}>{children}</Container>
       </Box>
     </Box>
   );
