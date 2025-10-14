@@ -4,7 +4,7 @@ import RenderFallback from "../Components/RenderFallback";
 import MainLayout from "../Layouts/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
 
-const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
+const Dashboard = lazy(() => import("../Pages/Dashboard/DashboardLayout"));
 const MainRouter = () => {
   return useRoutes([
     {
