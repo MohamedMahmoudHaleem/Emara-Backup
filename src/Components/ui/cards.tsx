@@ -12,8 +12,6 @@ export default function Cards({ icon, title, count }: CardsProps) {
     flexDirection: "column",
     alignItems: "start",
     backgroundColor: "#F9FAFB",
-    height: 170,
-    cursor: "pointer",
     padding: "24px",
     borderRadius: 8,
     boxShadow: "0px 1px 3px rgba(0, 0, 0, 0.1)",
