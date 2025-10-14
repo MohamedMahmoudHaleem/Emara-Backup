@@ -16,6 +16,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import { navActions, navData } from "./navData";
+import NavItem from "./NavItem";
+import NavParentItem from "./NavParentItem";
 
 const drawerWidth = 256;
 
@@ -36,23 +38,9 @@ const drawer = (
     </Toolbar>
     <DrawerContainer>
       <List>
-        {navData.map(({ label, path, icon }, index) => (
-          <ListItem key={label + index} disablePadding>
-            <ListItemButton component={Link} to={path}>
-              {icon && (
-                <ListItemIcon sx={{ minWidth: "24px" }}>
-                  <img src={`/assets/images/icons/${icon}`} alt="" />
-                </ListItemIcon>
-              )}
-              <ListItemText
-                slotProps={{
-                  primary: { variant: "subtitle2", fontWeight: 600 },
-                }}
-                primary={label}
-              />
-            </ListItemButton>
-          </ListItem>
-        ))}
+        {navData.map((item) =>
+          item?.children ? <NavParentItem {...item} /> : <NavItem {...item} />
+        )}
       </List>
 
       <div>
