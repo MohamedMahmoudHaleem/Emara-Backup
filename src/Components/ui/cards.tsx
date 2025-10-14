@@ -4,9 +4,10 @@ type CardsProps = {
   icon?: string;
   title?: string;
   count?: number;
+  children?: React.ReactNode;
 };
 
-export default function Cards({ icon, title, count }: CardsProps) {
+export default function Cards({ icon, title, count, children }: CardsProps) {
   const CardContainer = styled(Box)(() => ({
     display: "flex",
     flexDirection: "column",
@@ -89,6 +90,7 @@ export default function Cards({ icon, title, count }: CardsProps) {
           )}
         </Box>
       </Box>
+      {children && children}
     </CardContainer>
   );
 }
