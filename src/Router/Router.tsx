@@ -1,0 +1,59 @@
+import { Suspense } from "react";
+import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
+import RenderFallback from "../Components/RenderFallback";
+import MainLayout from "../Layouts/MainLayout";
+import { NotFound } from "../Pages/NotFound/NotFound";
+
+const MainRouter = () => {
+  return useRoutes([
+    {
+      path: "/",
+      element: (
+        <Suspense fallback={<RenderFallback />}>
+          <MainLayout>
+            <Outlet />
+          </MainLayout>
+        </Suspense>
+      ),
+      children: [
+        {
+          index: true,
+          element: <Suspense fallback={<RenderFallback />}>Dashboard</Suspense>,
+        },
+      ],
+    },
+
+    // {
+    //   path: "login",
+    //   element: (
+    //     <ProtectedAuth>
+    //       <AuthLayout title="Sign in - Wakeb Assessments">
+    //         <Suspense fallback={<RenderFallback />}>
+    //           <SignIn />
+    //         </Suspense>
+    //       </AuthLayout>
+    //     </ProtectedAuth>
+    //   ),
+    // },
+    {
+      path: "404",
+      element: (
+        <Suspense fallback={<RenderFallback />}>
+          <NotFound />
+        </Suspense>
+      ),
+    },
+    {
+      path: "*",
+      element: <Navigate to="/404" replace />,
+    },
+  ]);
+};
+
+export default function Router() {
+  return (
+    <BrowserRouter>
+      <MainRouter />
+    </BrowserRouter>
+  );
+}
