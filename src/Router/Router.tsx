@@ -1,9 +1,10 @@
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import RenderFallback from "../Components/RenderFallback";
 import MainLayout from "../Layouts/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
 
+const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const MainRouter = () => {
   return useRoutes([
     {
@@ -18,7 +19,12 @@ const MainRouter = () => {
       children: [
         {
           index: true,
-          element: <Suspense fallback={<RenderFallback />}>Dashboard</Suspense>,
+          path: "dashboard",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Dashboard />
+            </Suspense>
+          ),
         },
       ],
     },
