@@ -1,0 +1,31 @@
+interface NavItem {
+  label: string;
+  path: string;
+  icon?: string;
+  children?: NavItem[];
+}
+
+export const navData: NavItem[] = [
+  { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
+  { label: "يومية الإمارة و المحافظات", path: "/", icon: "nav/building.svg" },
+  {
+    label: "الخدمات",
+    path: "/",
+    icon: "nav/doc.svg",
+    children: [
+      { label: "خدماتي", path: "/" },
+      { label: "الطلبات", path: "/" },
+      { label: "خدمات أخرى", path: "/" },
+    ],
+  },
+
+  { label: "الأعمال", path: "/", icon: "nav/suit-case.svg" },
+  { label: "التعاميم", path: "/", icon: "nav/mic.svg" },
+];
+
+export const navActions: NavItem[] = [
+  { label: "الإشعارات", path: "/", icon: "bell.svg" },
+  { label: "الإعدادات", path: "/", icon: "nav/settings.svg" },
+  { label: "الأسئلة الشائعة", path: "/", icon: "nav/question.svg" },
+  { label: "تسجيل الخروج", path: "/", icon: "nav/logout.svg" },
+];

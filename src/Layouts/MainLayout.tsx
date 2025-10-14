@@ -4,7 +4,6 @@ import {
   CssBaseline,
   Divider,
   Drawer,
-  IconButton,
   List,
   ListItem,
   ListItemButton,
@@ -12,13 +11,15 @@ import {
   ListItemText,
   styled,
   Toolbar,
-  Typography,
 } from "@mui/material";
 import React from "react";
+import { Link } from "react-router-dom";
+import Navbar from "./Navbar";
+import { navActions, navData } from "./navData";
 
 const drawerWidth = 256;
 
-const DrawerContainer = styled("div")(({ theme }) => ({
+const DrawerContainer = styled(Box)(({ theme }) => ({
   display: "flex",
   justifyContent: "space-between",
   flexDirection: "column",
@@ -36,28 +37,39 @@ const drawer = (
     </Toolbar>
     <DrawerContainer>
       <List>
-        {["Inbox", "Starred", "Send email", "Drafts"].map((text, index) => (
-          <ListItem key={text} disablePadding>
-            <ListItemButton>
-              <ListItemIcon>
-                {index % 2 === 0 ? "<InboxIcon />" : "<MailIcon />"}
-              </ListItemIcon>
-              <ListItemText primary={text} />
+        {navData.map(({ label, path, icon }, index) => (
+          <ListItem key={label + index} disablePadding>
+            <ListItemButton component={Link} to={path}>
+              {icon && (
+                <ListItemIcon sx={{ minWidth: "24px" }}>
+                  <img src={`/assets/images/icons/${icon}`} alt="" />
+                </ListItemIcon>
+              )}
+              <ListItemText
+                slotProps={{ primary: { variant: "subtitle2" } }}
+                primary={label}
+              />
             </ListItemButton>
           </ListItem>
         ))}
       </List>
 
       <div>
-        <Divider />
+        <Divider flexItem variant="middle" style={{ marginInline: "25px" }} />
+
         <List>
-          {["All mail", "Trash", "Spam"].map((text, index) => (
-            <ListItem key={text} disablePadding>
-              <ListItemButton>
-                <ListItemIcon>
-                  {index % 2 === 0 ? "<InboxIcon />" : "<MailIcon />"}
-                </ListItemIcon>
-                <ListItemText primary={text} />
+          {navActions.map(({ label, path, icon }, index) => (
+            <ListItem key={label + index} disablePadding>
+              <ListItemButton component={Link} to={path}>
+                {icon && (
+                  <ListItemIcon sx={{ minWidth: "24px" }}>
+                    <img src={`/assets/images/icons/${icon}`} alt="" />
+                  </ListItemIcon>
+                )}
+                <ListItemText
+                  slotProps={{ primary: { variant: "subtitle2" } }}
+                  primary={label}
+                />
               </ListItemButton>
             </ListItem>
           ))}
@@ -99,18 +111,7 @@ export default function MainLayout({ children }: Props) {
         }}
       >
         <Toolbar>
-          <IconButton
-            color="inherit"
-            aria-label="open drawer"
-            edge="start"
-            onClick={handleDrawerToggle}
-            sx={{ mr: 2, display: { sm: "none" } }}
-          >
-            MenuIcon
-          </IconButton>
-          <Typography variant="h6" noWrap component="div">
-            Responsive drawer
-          </Typography>
+          <Navbar handleDrawerToggle={handleDrawerToggle} />
         </Toolbar>
       </AppBar>
 
@@ -134,6 +135,9 @@ export default function MainLayout({ children }: Props) {
           slotProps={{
             root: {
               keepMounted: true,
+            },
+            transition: {
+              direction: "left",
             },
           }}
           anchor="right"
