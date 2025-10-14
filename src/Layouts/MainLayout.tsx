@@ -46,7 +46,9 @@ const drawer = (
                 </ListItemIcon>
               )}
               <ListItemText
-                slotProps={{ primary: { variant: "subtitle2" } }}
+                slotProps={{
+                  primary: { variant: "subtitle2", fontWeight: 600 },
+                }}
                 primary={label}
               />
             </ListItemButton>
@@ -67,7 +69,9 @@ const drawer = (
                   </ListItemIcon>
                 )}
                 <ListItemText
-                  slotProps={{ primary: { variant: "subtitle2" } }}
+                  slotProps={{
+                    primary: { variant: "subtitle2", fontWeight: 600 },
+                  }}
                   primary={label}
                 />
               </ListItemButton>
