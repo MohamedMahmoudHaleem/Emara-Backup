@@ -19,6 +19,7 @@ const theme = createTheme({
   typography: {
     allVariants: {
       fontFamily: `IBM Plex Sans Arabic`,
+      textAlign: "right",
     },
   },
   palette: {
@@ -39,6 +40,14 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: "4px",
+        },
+      },
+    },
+    MuiInputBase: {
+      defaultProps: { size: "small" },
+      styleOverrides: {
+        root: {
+          minHeight: "40px",
         },
       },
     },

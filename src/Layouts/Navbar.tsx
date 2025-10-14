@@ -1,0 +1,59 @@
+import {
+  IconButton,
+  InputAdornment,
+  OutlinedInput,
+  styled,
+} from "@mui/material";
+import AccountMenu from "./AccountMenu";
+
+type Props = { handleDrawerToggle: () => void };
+
+const NavbarContainer = styled("div")(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  padding: theme.spacing(2, 4),
+  width: "100%",
+}));
+
+const AccountContainer = styled("div")(() => ({
+  display: "flex",
+  alignItems: "center",
+}));
+
+export default function Navbar({ handleDrawerToggle }: Props) {
+  return (
+    <>
+      <IconButton
+        color="inherit"
+        aria-label="open drawer"
+        edge="start"
+        onClick={handleDrawerToggle}
+        sx={{ ml: 2, display: { sm: "none" } }}
+      >
+        <img width={24} src="/assets/images/icons/menu.svg" alt="" />
+      </IconButton>
+
+      <NavbarContainer>
+        <OutlinedInput
+          placeholder="بحث"
+          startAdornment={
+            <InputAdornment position="start">
+              <img src="/assets/images/icons/search.svg" alt="" />
+            </InputAdornment>
+          }
+        />
+
+        <AccountContainer>
+          <IconButton>
+            <img width={24} src="/assets/images/icons/mail.svg" alt="" />
+          </IconButton>
+          <IconButton style={{ margin: "0px 10px" }}>
+            <img width={24} src="/assets/images/icons/bell.svg" alt="" />
+          </IconButton>
+          <AccountMenu />
+        </AccountContainer>
+      </NavbarContainer>
+    </>
+  );
+}
