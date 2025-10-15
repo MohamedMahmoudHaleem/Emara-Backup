@@ -1,8 +1,10 @@
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import RenderFallback from "../Components/RenderFallback";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
+
+const News = lazy(() => import("../Pages/News/News"));
 
 const MainRouter = () => {
   return useRoutes([
@@ -19,6 +21,14 @@ const MainRouter = () => {
         {
           index: true,
           element: <Suspense fallback={<RenderFallback />}>Dashboard</Suspense>,
+        },
+        {
+          path: "news",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <News />
+            </Suspense>
+          ),
         },
       ],
     },
