@@ -4,12 +4,16 @@ declare module "@mui/material/styles" {
   interface Palette {
     border: {
       main: string;
+      secondary: string;
+      input: string;
     };
   }
 
   interface PaletteOptions {
     border?: {
       main: string;
+      secondary: string;
+      input: string;
     };
   }
 }
@@ -26,6 +30,10 @@ const theme = createTheme({
     primary: {
       main: "#1B8354",
       contrastText: "#fff",
+    },
+    border: {
+      secondary: "#D2D6DB",
+      input: "#9DA4AE",
     },
   } as PaletteOptions,
   components: {
