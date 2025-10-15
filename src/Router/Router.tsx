@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import RenderFallback from "../Components/RenderFallback";
-import MainLayout from "../Layouts/MainLayout";
+import MainLayout from "../Layouts/MainLayout/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
 
 const MainRouter = () => {
