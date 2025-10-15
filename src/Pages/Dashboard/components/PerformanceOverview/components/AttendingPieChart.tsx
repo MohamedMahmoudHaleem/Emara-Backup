@@ -47,10 +47,10 @@ function PieAnimation() {
 export default function AttendingPieChart({ title }: { title: string }) {
   return (
     <Box sx={{ width: "100%" }}>
-      <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 3, mt: 8 }}>
-        {title}
-      </Typography>
       <Cards>
+        <Typography variant="subtitle1" fontWeight={700}>
+          {title}
+        </Typography>
         <PieAnimation />
       </Cards>
     </Box>
