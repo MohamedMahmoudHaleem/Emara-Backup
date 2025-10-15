@@ -11,6 +11,7 @@ import {
   ListItemText,
   styled,
   Toolbar,
+  Typography,
 } from "@mui/material";
 import React from "react";
 import { Link } from "react-router-dom";
@@ -161,6 +162,10 @@ export default function MainLayout({ children }: Props) {
       >
         <Toolbar />
         {children}
+
+        <Typography sx={{ py: 2, mt: 2 }} fontWeight={700} variant="caption">
+          جميع الحقوق محفوظة © إمارة المنطقة الشرقية 2025
+        </Typography>
       </Box>
     </Box>
   );
