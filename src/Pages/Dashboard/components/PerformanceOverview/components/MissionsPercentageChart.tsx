@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Button, styled, Typography } from "@mui/material";
 import Cards from "../../../../../Components/ui/cards";
 
 // import { AreaChart } from "@mui/x-charts/AreaChart";
@@ -149,13 +149,48 @@ function TaskPercentageChart() {
     </Box>
   );
 }
+const ButtonStyled = styled(Button)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  fontWeight: 700,
+  direction: "rtl" as const,
+  gap: "8px",
+  padding: "8px 16px",
+  borderRadius: "8px",
+  borderColor: "#E0E0E0",
+  color: "#333",
+  textTransform: "none" as const,
+  "&:hover": {
+    borderColor: "#BDBDBD",
+    backgroundColor: "#F5F5F5",
+  },
+}));
 export default function MissionsPercentageChart({ title }: { title: string }) {
   return (
     <Box sx={{ width: "80%" }}>
       <Cards>
-        <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
-          {title}
-        </Typography>
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+            {title}
+          </Typography>
+          <ButtonStyled
+            variant="outlined"
+            endIcon={
+              <img src="/assets/images/icons/chevron-down.svg" alt="arrow" />
+            }
+            startIcon={<img src="/assets/images/icons/pin.svg" alt="" />}
+          >
+            شهري
+          </ButtonStyled>
+        </Box>
         <TaskPercentageChart />
       </Cards>
     </Box>
