@@ -6,9 +6,10 @@ import {
   ListItemIcon,
   ListItemText,
 } from "@mui/material";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { NavItem } from "./navData";
+import { SelectIndicator } from "./NavItem";
 
 export default function NavParentItem({ label, icon, children }: NavItem) {
   const pathname = useLocation().pathname;
@@ -18,29 +19,10 @@ export default function NavParentItem({ label, icon, children }: NavItem) {
     setOpen((prev) => !prev);
   };
 
-  const isSelected = useMemo(() => {
-    const isRoot = (href: string | undefined) =>
-      href === "/" && (pathname === "/en" || pathname === "/ar");
-
-    const matchesHref = (href: string | undefined) => {
-      if (!href) return false;
-      if (isRoot(href)) return true;
-
-      return (
-        pathname === `/en${href}` ||
-        pathname === `/ar${href}` ||
-        pathname.startsWith(`/en${href}/`) ||
-        pathname.startsWith(`/ar${href}/`)
-      );
-    };
-
-    return children?.some((child) => matchesHref(child.path));
-  }, [pathname, children]);
-
   return (
     <>
       <ListItem key={label} disablePadding>
-        <ListItemButton onClick={handleClick}>
+        <ListItemButton style={{ borderRadius: "4px" }} onClick={handleClick}>
           {icon && (
             <ListItemIcon sx={{ minWidth: "24px" }}>
               <img src={`/assets/images/icons/${icon}`} alt="" />
@@ -68,7 +50,17 @@ export default function NavParentItem({ label, icon, children }: NavItem) {
             const selected = path === pathname || pathname.includes(path || "");
 
             return (
-              <ListItemButton sx={{ pr: 4 }} component={Link} to={path}>
+              <ListItemButton
+                sx={{
+                  pr: 4,
+                  borderRadius: "4px",
+                  backgroundColor: selected ? "#F3F4F6" : "",
+                }}
+                component={Link}
+                to={path}
+              >
+                {selected && <SelectIndicator />}
+
                 <ListItemText
                   slotProps={{
                     primary: { variant: "subtitle2", fontWeight: 400 },
