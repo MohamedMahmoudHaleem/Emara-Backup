@@ -5,9 +5,16 @@ type CardsProps = {
   title?: string;
   count?: number;
   children?: React.ReactNode;
+  style?: React.CSSProperties;
 };
 
-export default function Cards({ icon, title, count, children }: CardsProps) {
+export default function Cards({
+  icon,
+  title,
+  count,
+  children,
+  style
+}: CardsProps) {
   const CardContainer = styled(Box)(() => ({
     display: "flex",
     flexDirection: "column",
@@ -23,6 +30,7 @@ export default function Cards({ icon, title, count, children }: CardsProps) {
       boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.15)",
       transform: "translateY(-2px)",
     },
+    ...style,
   }));
   return (
     <CardContainer>

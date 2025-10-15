@@ -6,6 +6,9 @@ import MissionsPercentageChart from "./components/MissionsPercentageChart";
 const ChartsContainer = styled("div")(() => ({
   display: "flex",
   gap: "16px",
+  alignItems: "center",
+  justifyContent: "center",
+  marginBottom: "32px",
 }));
 const StyleIcon = styled(Box)(() => ({
   display: "flex",
@@ -17,23 +20,7 @@ const StyleIcon = styled(Box)(() => ({
   gap: "6px",
   width: "fit-content",
 }));
-const ButtonStyled = styled(Button)(() => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  fontWeight: 700,
-  direction: "rtl" as const,
-  gap: "8px",
-  padding: "8px 16px",
-  borderRadius: "8px",
-  borderColor: "#E0E0E0",
-  color: "#333",
-  textTransform: "none" as const,
-  "&:hover": {
-    borderColor: "#BDBDBD",
-    backgroundColor: "#F5F5F5",
-  },
-}));
+
 export default function PerformanceOverview() {
   return (
     <>
@@ -61,7 +48,7 @@ export default function PerformanceOverview() {
           <Typography variant="subtitle1" fontWeight={700}>
             نظرة على الأداء
           </Typography>
-          <ButtonStyled variant="outlined">عرض الكل</ButtonStyled>
+          <Button variant="outlined">عرض الكل</Button>
         </Box>
       </Box>
       <ChartsContainer>

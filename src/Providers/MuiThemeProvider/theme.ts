@@ -4,6 +4,13 @@ declare module "@mui/material/styles" {
   interface Palette {
     border: {
       main: string;
+      hover: string;
+    };
+    textButton: {
+      main: string;
+    };
+    backgroundButton: {
+      hover: string;
     };
   }
 
@@ -27,6 +34,16 @@ const theme = createTheme({
       main: "#1B8354",
       contrastText: "#fff",
     },
+    border: {
+      main: "#E0E0E0",
+      hover: "#BDBDBD",
+    },
+    textButton: {
+      main: "#333333",
+    },
+    backgroundButton: {
+      hover: "#F5F5F5",
+    },
   } as PaletteOptions,
   components: {
     MuiCssBaseline: {
@@ -39,8 +56,27 @@ const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: "4px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontWeight: 700,
+          direction: "rtl",
+          gap: "8px",
+          padding: "8px 16px",
+          borderRadius: "8px",
+          textTransform: "none",
         },
+        outlined: ({ theme }) => ({
+          borderColor: theme.palette.border.main,
+          color: theme.palette.textButton.main,
+          "&:hover": {
+            borderColor: theme.palette.border.hover,
+            backgroundColor: theme.palette.backgroundButton.hover,
+          },
+        }),
+      },
+      defaultProps: {
+        size: "small",
       },
     },
     MuiInputBase: {

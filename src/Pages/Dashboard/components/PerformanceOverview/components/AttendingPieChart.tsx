@@ -1,4 +1,3 @@
-import styled from "@emotion/styled";
 import { Button } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -46,24 +45,6 @@ function PieAnimation() {
   );
 }
 
-const ButtonStyled = styled(Button)(() => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  fontWeight: 700,
-  direction: "rtl" as const,
-  gap: "8px",
-  padding: "8px 16px",
-  borderRadius: "8px",
-  borderColor: "#E0E0E0",
-  color: "#333",
-  textTransform: "none" as const,
-  "&:hover": {
-    borderColor: "#BDBDBD",
-    backgroundColor: "#F5F5F5",
-  },
-}));
-
 export default function AttendingPieChart({ title }: { title: string }) {
   return (
     <Box sx={{ width: "30%" }}>
@@ -80,7 +61,7 @@ export default function AttendingPieChart({ title }: { title: string }) {
             {title}
           </Typography>
 
-          <ButtonStyled
+          <Button
             variant="outlined"
             endIcon={
               <img src="/assets/images/icons/chevron-down.svg" alt="arrow" />
@@ -88,7 +69,7 @@ export default function AttendingPieChart({ title }: { title: string }) {
             startIcon={<img src="/assets/images/icons/pin.svg" alt="" />}
           >
             شهري
-          </ButtonStyled>
+          </Button>
         </Box>
         <PieAnimation />
       </Cards>
