@@ -22,7 +22,7 @@ function PieAnimation() {
       }}
     >
       <PieChart
-        height={250}
+        height={326}
         width={250}
         series={[
           {
@@ -46,7 +46,7 @@ function PieAnimation() {
 
 export default function AttendingPieChart({ title }: { title: string }) {
   return (
-    <Box sx={{ width: "100%" }}>
+    <Box sx={{ width: "30%" }}>
       <Cards>
         <Typography variant="subtitle1" fontWeight={700}>
           {title}
