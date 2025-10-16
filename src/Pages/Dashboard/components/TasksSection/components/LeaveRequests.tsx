@@ -50,7 +50,11 @@ export default function LeaveRequests() {
             }}
           >
             <img src="/assets/images/icons/calendar.svg" />
-            <Typography variant="h6" fontWeight={700} sx={{ color: "#384250" }}>
+            <Typography
+              variant="subtitle1"
+              fontWeight={800}
+              sx={{ color: "#384250" }}
+            >
               طلبات الإجازات
             </Typography>
           </Box>
@@ -64,6 +68,7 @@ export default function LeaveRequests() {
           >
             <Button
               variant="contained"
+              size="small"
               startIcon={
                 <img
                   src={"/assets/images/icons/plus.svg"}
@@ -83,8 +88,8 @@ export default function LeaveRequests() {
             <CustomCard key={index} style={{ backgroundColor: "#fff" }}>
               <Box sx={{ width: "100%" }}>
                 <Typography
-                  variant="h6"
-                  fontWeight={600}
+                  variant="subtitle1"
+                  fontWeight={700}
                   sx={{ mb: 1, direction: "rtl" }}
                 >
                   {request.type}

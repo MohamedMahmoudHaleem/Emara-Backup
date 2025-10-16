@@ -46,7 +46,11 @@ export default function NextMissions() {
             }}
           >
             <img src="/assets/images/icons/tasks.svg" />
-            <Typography variant="h6" fontWeight={700} sx={{ color: "#384250" }}>
+            <Typography
+              variant="subtitle1"
+              fontWeight={800}
+              sx={{ color: "#384250" }}
+            >
               المهام القادمة
             </Typography>
           </Box>
@@ -60,6 +64,7 @@ export default function NextMissions() {
           >
             <Button
               variant="contained"
+              size="small"
               startIcon={
                 <img
                   src={"/assets/images/icons/plus.svg"}
@@ -70,7 +75,9 @@ export default function NextMissions() {
             >
               إنشاء مهمة
             </Button>
-            <Button variant="outlined">عرض الكل</Button>
+            <Button variant="outlined" size="small">
+              عرض الكل
+            </Button>
           </Box>
         </Box>
 
@@ -79,8 +86,8 @@ export default function NextMissions() {
             <CustomCard key={index} style={{ backgroundColor: "#fff" }}>
               <Box sx={{ width: "100%" }}>
                 <Typography
-                  variant="h6"
-                  fontWeight={600}
+                  variant="subtitle1"
+                  fontWeight={700}
                   sx={{ mb: 1, direction: "rtl" }}
                 >
                   {request.type}
