@@ -1,4 +1,5 @@
 import { Box, Button, Typography } from "@mui/material";
+import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // Sample data array for the leave requests
@@ -46,8 +47,16 @@ export default function RecentMails() {
               gap: 1,
             }}
           >
-            <img src="/assets/images/icons/mail.svg" />
-            <Typography variant="subtitle1" fontWeight={800} sx={{ color: "#384250" }}>
+            <SvgColor
+              src="/assets/images/icons/mail.svg"
+              color="#1B8354"
+              width={18}
+            />
+            <Typography
+              variant="subtitle1"
+              fontWeight={800}
+              sx={{ color: "#384250" }}
+            >
               طلبات الإجازات
             </Typography>
           </Box>

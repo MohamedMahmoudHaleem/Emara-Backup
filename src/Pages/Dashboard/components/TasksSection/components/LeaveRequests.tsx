@@ -1,4 +1,5 @@
 import { Box, Button, Typography } from "@mui/material";
+import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // Sample data array for the leave requests
@@ -49,7 +50,11 @@ export default function LeaveRequests() {
               gap: 1,
             }}
           >
-            <img src="/assets/images/icons/calendar.svg" />
+            <SvgColor
+              src="/assets/images/icons/calendar.svg"
+              color="#1B8354"
+              width={18}
+            />
             <Typography
               variant="subtitle1"
               fontWeight={800}

@@ -2,6 +2,7 @@ import { Button } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { PieChart } from "@mui/x-charts/PieChart";
+import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 import CustomCard from "../../../../../Components/ui/CustomCard";
 
 const attendanceData = [
@@ -47,7 +48,7 @@ function PieAnimation() {
 
 export default function AttendingPieChart({ title }: { title: string }) {
   return (
-    <Box >
+    <Box>
       <CustomCard>
         <Box
           sx={{
@@ -63,9 +64,7 @@ export default function AttendingPieChart({ title }: { title: string }) {
 
           <Button
             variant="outlined"
-            endIcon={
-              <img src="/assets/images/icons/chevron-down.svg" alt="arrow" />
-            }
+            endIcon={<SvgColor src="/assets/images/icons/chevron-down.svg" />}
             startIcon={<img src="/assets/images/icons/pin.svg" alt="" />}
           >
             شهري

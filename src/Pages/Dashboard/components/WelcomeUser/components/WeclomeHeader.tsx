@@ -1,4 +1,5 @@
 import { Box, Divider, styled, Typography } from "@mui/material";
+import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 
 const ContainerBox = styled(Box)(() => ({
   display: "flex",
@@ -50,11 +51,7 @@ export default function WelcomeHeader() {
       <ContainerBox>
         {attendingDate.map((item, index) => (
           <AttendingBox key={index}>
-            <img
-              width={24}
-              src={`/assets/images/icons/${item.icon}`}
-              alt={item.day || item.time}
-            />
+            <SvgColor src={`/assets/images/icons/${item.icon}`} width={22} />
             {item?.text && (
               <Typography
                 fontWeight={700}
