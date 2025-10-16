@@ -2,7 +2,7 @@ import styled from "@emotion/styled";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { SvgColor } from "../../../../Components/SvgColor/SvgColor";
 import AttendingPieChart from "./components/AttendingPieChart";
-import MissionsPercentageChart from "./components/MissionsPercentageChart";
+import TasksPercentageChart from "./components/TasksPercentageChart";
 
 const StyleIcon = styled(Box)(() => ({
   display: "flex",
@@ -55,7 +55,7 @@ export default function PerformanceOverview() {
           <AttendingPieChart title="نسبة الحضور" />
         </Grid>
         <Grid size={{ xs: 12, lg: 8 }}>
-          <MissionsPercentageChart title="نسبة المهام" />
+          <TasksPercentageChart title="نسبة المهام" />
         </Grid>
       </Grid>
     </>

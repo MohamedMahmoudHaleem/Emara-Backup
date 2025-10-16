@@ -12,7 +12,7 @@ const attendanceData = [
 
 const valueFormatter = (item: { value: number }) => `${item.value}%`;
 
-function PieAnimation() {
+function Chart() {
   return (
     <Box
       sx={{
@@ -70,7 +70,7 @@ export default function AttendingPieChart({ title }: { title: string }) {
             شهري
           </Button>
         </Box>
-        <PieAnimation />
+        <Chart />
       </CustomCard>
     </Box>
   );

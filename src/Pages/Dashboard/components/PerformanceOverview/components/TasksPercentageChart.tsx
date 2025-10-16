@@ -4,7 +4,6 @@ import CustomCard from "../../../../../Components/ui/CustomCard";
 // import { AreaChart } from "@mui/x-charts/AreaChart";
 import { LineChart } from "@mui/x-charts";
 import { axisClasses } from "@mui/x-charts/ChartsAxis";
-import { useState } from "react";
 
 // Sample data mimicking the task percentages
 const chartData = [
@@ -55,7 +54,6 @@ const chartSeries = [
 ];
 
 function TaskPercentageChart() {
-  const [isHidden, setIsHidden] = useState(true);
   return (
     <Box
       sx={{
@@ -104,7 +102,7 @@ function TaskPercentageChart() {
       </Box>
 
       <LineChart
-        hideLegend={isHidden}
+        hideLegend={true}
         dataset={chartData}
         xAxis={[
           {
@@ -166,7 +164,7 @@ function TaskPercentageChart() {
 //     backgroundColor: "#F5F5F5",
 //   },
 // }));
-export default function MissionsPercentageChart({ title }: { title: string }) {
+export default function TasksPercentageChart({ title }: { title: string }) {
   return (
     <Box>
       <CustomCard>

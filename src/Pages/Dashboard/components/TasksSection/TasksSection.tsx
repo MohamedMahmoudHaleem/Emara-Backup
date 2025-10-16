@@ -1,6 +1,6 @@
 import { Grid } from "@mui/material";
 import LeaveRequests from "./components/LeaveRequests";
-import NextMissions from "./components/NextMissions";
+import NextTasks from "./components/NextTasks";
 
 export default function TasksSection() {
   return (
@@ -9,9 +9,8 @@ export default function TasksSection() {
         <LeaveRequests />
       </Grid>
       <Grid size={{ xs: 12, lg: 6 }}>
-        <NextMissions />
+        <NextTasks />
       </Grid>
     </Grid>
   );
 }
- 

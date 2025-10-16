@@ -2,7 +2,7 @@ import { Box, Button, Typography } from "@mui/material";
 import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // Sample data array for the leave requests
-const Missions = [
+const Tasks = [
   {
     type: "اعتماد مطالبات فريق العمل",
     date: "20-10-2025",
@@ -25,7 +25,7 @@ const Missions = [
     statusColor: "#1F2A37",
   },
 ];
-export default function NextMissions() {
+export default function NextTasks() {
   return (
     <CustomCard>
       <Box sx={{ p: 3, width: 1 }}>
@@ -82,7 +82,7 @@ export default function NextMissions() {
         </Box>
 
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          {Missions.map((request, index) => (
+          {Tasks.map((request, index) => (
             <CustomCard key={index} style={{ backgroundColor: "#fff" }}>
               <Box sx={{ width: "100%" }}>
                 <Typography
