@@ -1,5 +1,6 @@
 import styled from "@emotion/styled";
 import { Box, Button, Grid, Typography } from "@mui/material";
+import { SvgColor } from "../../../../Components/SvgColor/SvgColor";
 import AttendingPieChart from "./components/AttendingPieChart";
 import MissionsPercentageChart from "./components/MissionsPercentageChart";
 
@@ -28,7 +29,12 @@ export default function PerformanceOverview() {
         }}
       >
         <StyleIcon>
-          <img src="/assets/images/icons/preformance.svg" alt="performance" />
+          <SvgColor
+            src="/assets/images/icons/performance.svg"
+            width="18px"
+            color="#067647"
+          />
+          {/* <img src="/assets/images/icons/preformance.svg" alt="performance" /> */}
         </StyleIcon>
         <Box
           sx={{

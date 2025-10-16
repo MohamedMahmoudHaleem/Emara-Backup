@@ -14,7 +14,7 @@ export const SvgColor = forwardRef<HTMLSpanElement, SvgColorProps>(
         height: height ?? width,
         flexShrink: 0,
         display: "inline-flex",
-        backgroundColor: "currentColor", // Fixed from "bgcolor"
+        backgroundColor: other.color, // Fixed from "bgcolor"
         mask: `url(${src}) no-repeat center / contain`,
         WebkitMask: `url(${src}) no-repeat center / contain`,
       }}
