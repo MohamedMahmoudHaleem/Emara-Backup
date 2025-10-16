@@ -1,5 +1,5 @@
 import { Box, Button, Typography } from "@mui/material";
-import Cards from "../../../../../Components/ui/cards";
+import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // import { AreaChart } from "@mui/x-charts/AreaChart";
 import { LineChart } from "@mui/x-charts";
@@ -168,8 +168,8 @@ function TaskPercentageChart() {
 // }));
 export default function MissionsPercentageChart({ title }: { title: string }) {
   return (
-    <Box sx={{ width: "80%" }}>
-      <Cards>
+    <Box>
+      <CustomCard>
         <Box
           sx={{
             width: "100%",
@@ -192,7 +192,7 @@ export default function MissionsPercentageChart({ title }: { title: string }) {
           </Button>
         </Box>
         <TaskPercentageChart />
-      </Cards>
+      </CustomCard>
     </Box>
   );
 }

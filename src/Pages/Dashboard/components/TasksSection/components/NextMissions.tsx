@@ -1,5 +1,5 @@
 import { Box, Button, Typography } from "@mui/material";
-import Cards from "../../../../../Components/ui/cards";
+import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // Sample data array for the leave requests
 const Missions = [
@@ -27,12 +27,12 @@ const Missions = [
 ];
 export default function NextMissions() {
   return (
-    <Cards>
-      <Box sx={{ p: 3, direction: "rtl", flexGrow: 1 }}>
+    <CustomCard>
+      <Box sx={{ p: 3, width: 1 }}>
         <Box
           sx={{
             display: "flex",
-            // justifyContent: "space-between",
+            justifyContent: "space-between",
             gap: 6,
             alignItems: "center",
             mb: 3,
@@ -76,7 +76,7 @@ export default function NextMissions() {
 
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {Missions.map((request, index) => (
-            <Cards key={index} style={{ backgroundColor: "#fff" }}>
+            <CustomCard key={index} style={{ backgroundColor: "#fff" }}>
               <Box sx={{ width: "100%" }}>
                 <Typography
                   variant="h6"
@@ -128,10 +128,10 @@ export default function NextMissions() {
                   </Typography>
                 </Box>
               </Box>
-            </Cards>
+            </CustomCard>
           ))}
         </Box>
       </Box>
-    </Cards>
+    </CustomCard>
   );
 }

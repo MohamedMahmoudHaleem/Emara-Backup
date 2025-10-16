@@ -1,15 +1,8 @@
 import styled from "@emotion/styled";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Button, Grid, Typography } from "@mui/material";
 import AttendingPieChart from "./components/AttendingPieChart";
 import MissionsPercentageChart from "./components/MissionsPercentageChart";
 
-const ChartsContainer = styled("div")(() => ({
-  display: "flex",
-  gap: "16px",
-  alignItems: "center",
-  justifyContent: "center",
-  marginBottom: "32px",
-}));
 const StyleIcon = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
@@ -51,10 +44,14 @@ export default function PerformanceOverview() {
           <Button variant="outlined">عرض الكل</Button>
         </Box>
       </Box>
-      <ChartsContainer>
-        <AttendingPieChart title="نسبة الحضور" />
-        <MissionsPercentageChart title="نسبة المهام" />
-      </ChartsContainer>
+      <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
+        <Grid size={{ xs: 12, lg: 4 }}>
+          <AttendingPieChart title="نسبة الحضور" />
+        </Grid>
+        <Grid size={{ xs: 12, lg: 8 }}>
+          <MissionsPercentageChart title="نسبة المهام" />
+        </Grid>
+      </Grid>
     </>
   );
 }

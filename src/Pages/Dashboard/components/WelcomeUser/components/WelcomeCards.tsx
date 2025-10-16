@@ -1,5 +1,5 @@
 import { Grid } from "@mui/material";
-import Cards from "../../../../../Components/ui/cards";
+import CustomCard from "../../../../../Components/ui/CustomCard";
 
 const cardData = [
   {
@@ -28,12 +28,12 @@ const cardData = [
   },
 ];
 
-export default function WelcomeCards() {
+export default function WelcomeCustomCard() {
   return (
     <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
       {cardData.map((item) => (
-        <Grid size={{ xs: 12, sm: 6, md: 3 }} key={item.id}>
-          <Cards
+        <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
+          <CustomCard
             icon={`/assets/images/icons/${item.icon}`}
             title={item.text}
             count={item.counts}

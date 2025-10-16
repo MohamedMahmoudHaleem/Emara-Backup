@@ -2,7 +2,7 @@ import { Button } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { PieChart } from "@mui/x-charts/PieChart";
-import Cards from "../../../../../Components/ui/cards";
+import CustomCard from "../../../../../Components/ui/CustomCard";
 
 const attendanceData = [
   { id: 1, value: 30, label: "نسبة الإجازات", color: "#E5E7EB" },
@@ -47,8 +47,8 @@ function PieAnimation() {
 
 export default function AttendingPieChart({ title }: { title: string }) {
   return (
-    <Box sx={{ width: "30%" }}>
-      <Cards>
+    <Box >
+      <CustomCard>
         <Box
           sx={{
             width: "100%",
@@ -72,7 +72,7 @@ export default function AttendingPieChart({ title }: { title: string }) {
           </Button>
         </Box>
         <PieAnimation />
-      </Cards>
+      </CustomCard>
     </Box>
   );
 }

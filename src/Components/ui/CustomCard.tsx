@@ -1,6 +1,6 @@
 import { Box, styled, Typography } from "@mui/material";
 
-type CardsProps = {
+type CustomCardProps = {
   icon?: string;
   title?: string;
   count?: number;
@@ -8,13 +8,13 @@ type CardsProps = {
   style?: React.CSSProperties;
 };
 
-export default function Cards({
+export default function CustomCard({
   icon,
   title,
   count,
   children,
-  style
-}: CardsProps) {
+  style,
+}: CustomCardProps) {
   const CardContainer = styled(Box)(() => ({
     display: "flex",
     flexDirection: "column",
@@ -98,7 +98,7 @@ export default function Cards({
           )}
         </Box>
       </Box>
-      {children && children}
+      {children}
     </CardContainer>
   );
 }

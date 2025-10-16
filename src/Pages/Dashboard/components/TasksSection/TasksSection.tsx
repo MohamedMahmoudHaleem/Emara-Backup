@@ -1,24 +1,16 @@
-import styled from "@emotion/styled";
-import { Box } from "@mui/material";
+import { Grid } from "@mui/material";
 import LeaveRequests from "./components/LeaveRequests";
 import NextMissions from "./components/NextMissions";
 
 export default function TasksSection() {
-  const Container = styled(Box)(() => ({
-    width: "100%",
-    display: "flex",
-    gap: "16px",
-    alignItems: "center",
-    justifyContent: "center",
-    flexGrow: 1,
-  }));
-
   return (
-    <>
-      <Container>
+    <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
+      <Grid size={{ xs: 12, lg: 6 }}>
         <LeaveRequests />
+      </Grid>
+      <Grid size={{ xs: 12, lg: 6 }}>
         <NextMissions />
-      </Container>
-    </>
+      </Grid>
+    </Grid>
   );
 }
