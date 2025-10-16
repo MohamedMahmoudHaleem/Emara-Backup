@@ -11,7 +11,11 @@ import { Link, useLocation } from "react-router-dom";
 import type { NavItem } from "./navData";
 import { SelectIndicator } from "./NavItem";
 
-export default function NavParentItem({ label, icon, children }: NavItem) {
+export default function NavParentItem({
+  label,
+  icon,
+  children,
+}: Omit<NavItem, "path">) {
   const pathname = useLocation().pathname;
   const [open, setOpen] = useState(false);
 
@@ -46,8 +50,11 @@ export default function NavParentItem({ label, icon, children }: NavItem) {
       </ListItem>
       <Collapse in={open} timeout="auto" unmountOnExit>
         <List component="div" disablePadding>
-          {children?.map(({ label, path }) => {
+          {children?.map(({ label, path, children }) => {
             const selected = path === pathname || pathname.includes(path || "");
+
+            if (children)
+              return <NavParentItem label={label} children={children} />;
 
             return (
               <ListItemButton
