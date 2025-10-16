@@ -147,23 +147,7 @@ function TaskPercentageChart() {
     </Box>
   );
 }
-// const ButtonStyled = styled(Button)(() => ({
-//   display: "flex",
-//   alignItems: "center",
-//   justifyContent: "center",
-//   fontWeight: 700,
-//   direction: "rtl" as const,
-//   gap: "8px",
-//   padding: "8px 16px",
-//   borderRadius: "8px",
-//   borderColor: "#E0E0E0",
-//   color: "#333",
-//   textTransform: "none" as const,
-//   "&:hover": {
-//     borderColor: "#BDBDBD",
-//     backgroundColor: "#F5F5F5",
-//   },
-// }));
+
 export default function TasksPercentageChart({ title }: { title: string }) {
   return (
     <Box>
