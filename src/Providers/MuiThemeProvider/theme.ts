@@ -45,14 +45,9 @@ const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontWeight: 700,
           gap: "8px",
-          padding: "8px 16px",
-          borderRadius: "8px",
-          textTransform: "none",
+          padding: "6px 12px",
+          borderRadius: "4px",
         },
         outlined: {
           borderColor: "#E0E0E0",
