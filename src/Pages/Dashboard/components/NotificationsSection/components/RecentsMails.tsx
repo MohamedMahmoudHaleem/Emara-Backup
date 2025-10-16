@@ -32,12 +32,12 @@ export default function RecentMails() {
       <Box sx={{ p: 2, width: 1 }}>
         <Box
           sx={{
-            display: "flex",
-            gap: 6,
-            alignItems: "center",
-            mb: 3,
             width: 1,
+            display: "flex",
+            alignItems: "center",
             justifyContent: "space-between",
+            gap: 6,
+            mb: 3,
           }}
         >
           <Box
@@ -109,7 +109,6 @@ export default function RecentMails() {
                     alignItems: "center",
                     justifyContent: "right",
                     mt: 1.5,
-                    direction: "rtl",
                     backgroundColor: request.backgroundColor,
                     width: "fit-content",
                     borderRadius: 3,
