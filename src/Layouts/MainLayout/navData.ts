@@ -17,6 +17,7 @@ export const navData: NavItem[] = [
     path: "",
     icon: "nav/doc.svg",
     children: [
+      { label: "الملف التعريفي للموظف", path: "/employee-profile" },
       { label: "خدماتي", path: "/services" },
       { label: "الطلبات", path: "/requests" },
       { label: "خدمات أخرى", path: "/other" },

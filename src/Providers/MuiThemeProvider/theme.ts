@@ -24,7 +24,11 @@ const theme = createTheme({
     allVariants: {
       fontFamily: `IBM Plex Sans Arabic`,
       textAlign: "right",
+
     },
+    // body1:{
+    //   fontSize:"10px"
+    // }
   },
   palette: {
     primary: {
