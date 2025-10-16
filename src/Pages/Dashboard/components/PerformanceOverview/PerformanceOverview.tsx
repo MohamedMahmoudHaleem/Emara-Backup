@@ -34,7 +34,6 @@ export default function PerformanceOverview() {
             width="18px"
             color="#067647"
           />
-          {/* <img src="/assets/images/icons/preformance.svg" alt="performance" /> */}
         </StyleIcon>
         <Box
           sx={{
