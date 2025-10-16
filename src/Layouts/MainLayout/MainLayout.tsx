@@ -1,6 +1,7 @@
 import {
   AppBar,
   Box,
+  Container,
   CssBaseline,
   Divider,
   Drawer,
@@ -95,7 +96,7 @@ export default function MainLayout({ children }: Props) {
       <CssBaseline />
       <AppBar
         position="fixed"
-        color="transparent"
+        color="inherit"
         elevation={0}
         sx={{
           width: { sm: `calc(100% - ${drawerWidth}px)` },
@@ -161,11 +162,14 @@ export default function MainLayout({ children }: Props) {
         }}
       >
         <Toolbar />
-        {children}
 
-        <Typography sx={{ py: 2, mt: 2 }} fontWeight={700} variant="caption">
-          جميع الحقوق محفوظة © إمارة المنطقة الشرقية 2025
-        </Typography>
+        <Container style={{ marginTop: "24px" }}>
+          {children}
+
+          <Typography sx={{ py: 2, mt: 2 }} fontWeight={700} variant="caption">
+            جميع الحقوق محفوظة © إمارة المنطقة الشرقية 2025
+          </Typography>
+        </Container>
       </Box>
     </Box>
   );

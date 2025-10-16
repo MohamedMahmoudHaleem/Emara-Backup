@@ -3,7 +3,6 @@ import { createTheme, type PaletteOptions } from "@mui/material/styles";
 declare module "@mui/material/styles" {
   interface Palette {
     border: {
-      main: string;
       secondary: string;
       input: string;
     };
@@ -11,7 +10,6 @@ declare module "@mui/material/styles" {
 
   interface PaletteOptions {
     border?: {
-      main: string;
       secondary: string;
       input: string;
     };
@@ -47,7 +45,17 @@ const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
+          gap: "8px",
+          padding: "6px 12px",
           borderRadius: "4px",
+        },
+        outlined: {
+          borderColor: "#E0E0E0",
+          color: "#333333",
+          "&:hover": {
+            borderColor: "#BDBDBD",
+            backgroundColor: "#F5F5F5",
+          },
         },
       },
     },
