@@ -73,7 +73,6 @@ export default function LeaveRequests() {
           >
             <Button
               variant="contained"
-              size="small"
               startIcon={
                 <img
                   src={"/assets/images/icons/plus.svg"}

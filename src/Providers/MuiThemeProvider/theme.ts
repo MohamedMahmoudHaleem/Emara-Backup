@@ -58,9 +58,6 @@ const theme = createTheme({
           },
         },
       },
-      defaultProps: {
-        size: "small",
-      },
     },
     MuiInputBase: {
       defaultProps: { size: "small" },

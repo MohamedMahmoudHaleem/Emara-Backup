@@ -64,7 +64,6 @@ export default function NextTasks() {
           >
             <Button
               variant="contained"
-              size="small"
               startIcon={
                 <img
                   src={"/assets/images/icons/plus.svg"}
@@ -75,9 +74,7 @@ export default function NextTasks() {
             >
               إنشاء مهمة
             </Button>
-            <Button variant="outlined" size="small">
-              عرض الكل
-            </Button>
+            <Button variant="outlined">عرض الكل</Button>
           </Box>
         </Box>
 
