@@ -12,7 +12,7 @@ const NavbarContainer = styled("div")(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  padding: theme.spacing(2, 4),
+  padding: theme.spacing(0.5, 4),
   width: "100%",
 }));
 

@@ -1,4 +1,4 @@
-interface NavItem {
+export interface NavItem {
   label: string;
   path: string;
   icon?: string;
@@ -7,20 +7,28 @@ interface NavItem {
 
 export const navData: NavItem[] = [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
-  { label: "يومية الإمارة و المحافظات", path: "/", icon: "nav/building.svg" },
+  {
+    label: "يومية الإمارة و المحافظات",
+    path: "/news",
+    icon: "nav/building.svg",
+  },
   {
     label: "الخدمات",
-    path: "/",
+    path: "",
     icon: "nav/doc.svg",
     children: [
-      { label: "خدماتي", path: "/" },
-      { label: "الطلبات", path: "/" },
-      { label: "خدمات أخرى", path: "/" },
+      {
+        label: "خدماتي",
+        children: [{ label: "المهام", path: "/tasks" }],
+        path: "/",
+      },
+      { label: "الطلبات", path: "/requests" },
+      { label: "خدمات أخرى", path: "/other" },
     ],
   },
 
-  { label: "الأعمال", path: "/", icon: "nav/suit-case.svg" },
-  { label: "التعاميم", path: "/", icon: "nav/mic.svg" },
+  { label: "الأعمال", path: "/work", icon: "nav/suit-case.svg" },
+  { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];
 
 export const navActions: NavItem[] = [

@@ -3,20 +3,15 @@ import { createTheme, type PaletteOptions } from "@mui/material/styles";
 declare module "@mui/material/styles" {
   interface Palette {
     border: {
-      main: string;
-      hover: string;
-    };
-    textButton: {
-      main: string;
-    };
-    backgroundButton: {
-      hover: string;
+      secondary: string;
+      input: string;
     };
   }
 
   interface PaletteOptions {
     border?: {
-      main: string;
+      secondary: string;
+      input: string;
     };
   }
 }
@@ -35,14 +30,8 @@ const theme = createTheme({
       contrastText: "#fff",
     },
     border: {
-      main: "#E0E0E0",
-      hover: "#BDBDBD",
-    },
-    textButton: {
-      main: "#333333",
-    },
-    backgroundButton: {
-      hover: "#F5F5F5",
+      secondary: "#D2D6DB",
+      input: "#9DA4AE",
     },
   } as PaletteOptions,
   components: {
@@ -60,20 +49,19 @@ const theme = createTheme({
           alignItems: "center",
           justifyContent: "center",
           fontWeight: 700,
-          direction: "rtl",
           gap: "8px",
           padding: "8px 16px",
           borderRadius: "8px",
           textTransform: "none",
         },
-        outlined: ({ theme }) => ({
-          borderColor: theme.palette.border.main,
-          color: theme.palette.textButton.main,
+        outlined: {
+          borderColor: "#E0E0E0",
+          color: "#333333",
           "&:hover": {
-            borderColor: theme.palette.border.hover,
-            backgroundColor: theme.palette.backgroundButton.hover,
+            borderColor: "#BDBDBD",
+            backgroundColor: "#F5F5F5",
           },
-        }),
+        },
       },
       defaultProps: {
         size: "small",

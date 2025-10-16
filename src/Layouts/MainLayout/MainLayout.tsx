@@ -12,11 +12,14 @@ import {
   ListItemText,
   styled,
   Toolbar,
+  Typography,
 } from "@mui/material";
 import React from "react";
 import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import { navActions, navData } from "./navData";
+import NavItem from "./NavItem";
+import NavParentItem from "./NavParentItem";
 
 const drawerWidth = 256;
 
@@ -37,23 +40,9 @@ const drawer = (
     </Toolbar>
     <DrawerContainer>
       <List>
-        {navData.map(({ label, path, icon }, index) => (
-          <ListItem key={label + index} disablePadding>
-            <ListItemButton component={Link} to={path}>
-              {icon && (
-                <ListItemIcon sx={{ minWidth: "24px" }}>
-                  <img src={`/assets/images/icons/${icon}`} alt="" />
-                </ListItemIcon>
-              )}
-              <ListItemText
-                slotProps={{
-                  primary: { variant: "subtitle2", fontWeight: 600 },
-                }}
-                primary={label}
-              />
-            </ListItemButton>
-          </ListItem>
-        ))}
+        {navData.map((item) =>
+          item?.children ? <NavParentItem {...item} /> : <NavItem {...item} />
+        )}
       </List>
 
       <div>
@@ -107,7 +96,7 @@ export default function MainLayout({ children }: Props) {
       <CssBaseline />
       <AppBar
         position="fixed"
-        color="transparent"
+        color="inherit"
         elevation={0}
         sx={{
           width: { sm: `calc(100% - ${drawerWidth}px)` },
@@ -174,7 +163,13 @@ export default function MainLayout({ children }: Props) {
       >
         <Toolbar />
 
-        <Container style={{ marginTop: "24px" }}>{children}</Container>
+        <Container style={{ marginTop: "24px" }}>
+          {children}
+
+          <Typography sx={{ py: 2, mt: 2 }} fontWeight={700} variant="caption">
+            جميع الحقوق محفوظة © إمارة المنطقة الشرقية 2025
+          </Typography>
+        </Container>
       </Box>
     </Box>
   );
