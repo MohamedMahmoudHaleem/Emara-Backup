@@ -2,12 +2,16 @@ import {
   Badge,
   Box,
   Button,
+  FormControl,
   InputAdornment,
+  MenuItem,
   Popover,
+  Select,
   TextField,
   Typography,
 } from "@mui/material";
-import { useState } from "react";
+import React, { useState } from "react";
+import type { SelectChangeEvent } from "@mui/material/Select";
 
 type Props = {
   title?: string;
@@ -16,7 +20,9 @@ type Props = {
   setSearchText?: (value: string) => void;
   filters: React.ReactNode;
   isFiltered: boolean;
+  
   resetFilters?: () => void;
+  showExportAndDownload?: boolean;
 };
 
 export default function TableTopBar({
@@ -27,11 +33,13 @@ export default function TableTopBar({
   isFiltered,
   resetFilters,
   filters,
+  showExportAndDownload,
 }: Props) {
   const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
     null
   );
   const filterOpen = Boolean(filterAnchorEl);
+  const [residence, setResidence] = React.useState("");
 
   const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setFilterAnchorEl(event.currentTarget);
@@ -39,6 +47,9 @@ export default function TableTopBar({
 
   const handleFilterClose = () => {
     setFilterAnchorEl(null);
+  };
+  const handleChangeResidence = (event: SelectChangeEvent) => {
+    setResidence(event.target.value as string);
   };
   return (
     <Box
@@ -77,7 +88,7 @@ export default function TableTopBar({
           />
         )}
         {filters && (
-          <Box sx={{ alignSelf: "end" }}>
+          <Box sx={{ alignSelf: "end", display: "flex", gap: "10px" }}>
             {/* FilterList icon */}
             <Badge color="error" variant="dot" invisible={!isFiltered}>
               <Button
@@ -129,6 +140,41 @@ export default function TableTopBar({
                 {filters}
               </div>
             </Popover>
+{showExportAndDownload && (
+  <>
+    <FormControl fullWidth>
+      <Select
+        id="residence-select"
+        value={residence}
+        onChange={handleChangeResidence}
+        displayEmpty
+      >
+        <MenuItem value="">
+          <em
+            style={{
+              color: "#9e9e9e",
+              display: "flex",
+              alignItems: "center",
+              gap: ".5rem",
+            }}
+          >
+            <img src="/assets/images/icons/arrow-c.svg" alt="" />
+            تصدير كـ
+          </em>
+        </MenuItem>
+        <MenuItem value={10}> الخبر 1</MenuItem>
+        <MenuItem value={20}> الخبر 2</MenuItem>
+        <MenuItem value={30}> الخبر 3</MenuItem>
+      </Select>
+    </FormControl>
+
+    <Button sx={{ bgcolor: "#0D121C", color: "#fff", minWidth: "160px" }}>
+      <img src="/assets/images/icons/dowW.svg" alt="" />
+      تحميل كشف الراتب
+    </Button>
+  </>
+)}
+
           </Box>
         )}
       </Box>

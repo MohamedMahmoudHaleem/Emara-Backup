@@ -1,4 +1,12 @@
-import { Box, Grid, TextField, Typography } from "@mui/material";
+import {
+  Box,
+  Card,
+  Grid,
+  IconButton,
+  LinearProgress,
+  TextField,
+  Typography,
+} from "@mui/material";
 
 export default function FunctionalData() {
   return (
@@ -435,7 +443,7 @@ export default function FunctionalData() {
       </Box>
       {/* =============================================== */}
       <Box>
-        <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
+        <Box sx={{ mt: 2, mb: 0, display: "flex", gap: "1rem" }}>
           <Box
             sx={{
               bgcolor: "#F9FAFB",
@@ -463,10 +471,202 @@ export default function FunctionalData() {
                 mb: 1,
               }}
             >
-             الوثائق
+              الوثائق
             </Typography>
             <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
               الوثائق الخاصة بالموظف
+            </Typography>
+          </Box>
+        </Box>
+        {/* ------------------------------------------------------------------ */}
+        <Box>
+          <Grid container spacing={2}>
+            {[
+              { name: "الهوية الشخصية" },
+              { name: "شهادة الميلاد" },
+              { name: "السيرة الذاتية" },
+              { name: "برنت تأميني" },
+              { name: "للوهل الجامعي" },
+              { name: "فيش جنائي" },
+            ].map((doc, index) => (
+              <Grid key={index} size={{ xs: 12, sm: 6, md: 4 }}>
+                <Card
+                  sx={{
+                    bgcolor: "#F9FAFB",
+                    borderRadius: "8px",
+                    p: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    textAlign: "center",
+                    border: "1px solid #E5E7EB",
+                    "&:hover": {
+                      bgcolor: "#F3F4F6",
+                      boxShadow: "0 4px 8px rgba(0,0,0,0.05)",
+                    },
+                  }}
+                >
+                  <img
+                    src={"/assets/images/icons/Rectangle 6206.svg"}
+                    alt="PDF"
+                  />
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      width: "100%",
+                      mt: ".5rem",
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: ".2rem",
+                      }}
+                    >
+                      <img
+                        src={"/assets/images/icons/elements-black.svg"}
+                        alt="PDF"
+                        style={{ width: "16px", height: "16px" }}
+                      />
+                      <Typography
+                        component="h5"
+                        sx={{
+                          fontWeight: 600,
+                          fontSize: "16px",
+                          color: "#161616",
+                          m: 0,
+                        }}
+                      >
+                        {doc.name}.PDF
+                      </Typography>
+                    </Box>
+                    <Box sx={{ display: "flex", mt: 1 }}>
+                      <IconButton size="small" sx={{ color: "#384250" }}>
+                        <img
+                          src={"/assets/images/icons/eye.svg"}
+                          alt="PDF"
+                          style={{ width: "16px", height: "16px" }}
+                        />{" "}
+                      </IconButton>
+                      <IconButton size="small" sx={{ color: "#384250" }}>
+                        <img
+                          src={"/assets/images/icons/dow.svg"}
+                          alt="PDF"
+                          style={{ width: "16px", height: "16px" }}
+                        />{" "}
+                      </IconButton>
+                    </Box>
+                  </Box>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+      </Box>
+      {/* =============================================== */}
+      <Box>
+        <Box sx={{ mt: 8, mb: 0, display: "flex", gap: "1rem" }}>
+          <Box
+            sx={{
+              bgcolor: "#F9FAFB",
+              width: "40px",
+              height: "40px",
+              borderRadius: "100px",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <img
+              style={{ marginTop: ".3rem" }}
+              src={`/assets/images/icons/medal-06.svg`}
+              alt=""
+            />
+          </Box>
+          <Box>
+            <Typography
+              component="h4"
+              sx={{
+                fontWeight: 700,
+                fontSize: "18px",
+                color: "#161616",
+                mb: 1,
+              }}
+            >
+              الدرجة الوظيفية
+            </Typography>
+            <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
+              الدرجة الوظيفية الخاصة بالموظف
+            </Typography>
+          </Box>
+        </Box>
+        {/* ------------------------------------------------------------------ */}
+        <Box sx={{ bgcolor: "#F9FAFB", p: "24px", borderRadius: "16px" }}>
+          <Typography sx={{ color: "#161616", fontSize: "16px" }}>
+            الدرجة الحالية: السابعة
+          </Typography>
+          <Box sx={{ position: "relative", my: 1 }}>
+            <LinearProgress
+              variant="determinate"
+              value={75}
+              sx={{
+                height: 6,
+                borderRadius: "8px",
+                backgroundColor: "#E5E7EB",
+                "& .MuiLinearProgress-bar": {
+                  backgroundColor: "#1B8354",
+                  borderRadius: "8px",
+                },
+              }}
+            />
+            {/* <Typography
+      sx={{
+        position: "absolute",
+        top: "-24px",
+        left: 0,
+        color: "#16A34A",
+        fontSize: "14px",
+        fontWeight: 500,
+      }}
+    >
+      %75 مكتملة
+    </Typography> */}
+          </Box>
+
+          <Box sx={{ display: "flex", alignItems: "center", gap: ".3rem" }}>
+            <img
+              style={{ marginTop: ".3rem" }}
+              src={`/assets/images/icons/info-circle.svg`}
+              alt=""
+            />
+
+            <Typography sx={{ color: "#1F2A37", fontSize: "14px", m: 0 }}>
+              3 شهور متبقية للترقية للدرجة الأعلى
+            </Typography>
+          </Box>
+          <Typography
+            sx={{
+              color: "#1F2A37",
+              fontSize: "16px",
+              m: 0,
+              fontWeight: "700",
+              mt: 3,
+            }}
+          >
+            الترقية القادمة المتوقعة
+          </Typography>
+          <Box sx={{ display: "flex", alignItems: "center", gap: ".3rem" }}>
+            <img
+              style={{ marginTop: ".3rem" }}
+              src={`/assets/images/icons/calendar.svg`}
+              alt=""
+            />
+
+            <Typography sx={{ color: "#1F2A37", fontSize: "16px", mt: 1 }}>
+              1/01/2026
             </Typography>
           </Box>
         </Box>

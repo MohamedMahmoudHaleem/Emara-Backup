@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import React from "react";
 import PersonalData from "./Components/PersonalData";
 import FunctionalData from "./Components/FunctionalData";
+import Salaries from "./Components/Salaries";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -307,7 +308,7 @@ export default function EmployeeProfile() {
             <Tab label="تعريف الموظف" {...a11yProps(4)} />
           </Tabs>
         </Box>
-       
+
         <CustomTabPanel value={value} index={0}>
           <PersonalData />
         </CustomTabPanel>
@@ -315,12 +316,12 @@ export default function EmployeeProfile() {
           <FunctionalData />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={2}>
-          الرواتب
+          <Salaries />
         </CustomTabPanel>
-        <CustomTabPanel value={value} index={2}>
+        <CustomTabPanel value={value} index={3}>
           البدلات و المكافآت
         </CustomTabPanel>
-        <CustomTabPanel value={value} index={2}>
+        <CustomTabPanel value={value} index={4}>
           تعريف الموظف
         </CustomTabPanel>
       </Box>
