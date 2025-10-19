@@ -1,9 +1,10 @@
 import { Box, Grid, Tab, Tabs, Typography } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import { Link } from "react-router-dom";
 import React from "react";
-import PersonalData from "./Components/PersonalData";
+import { Link } from "react-router-dom";
+import BreadCrumbs from "../../Components/BreadCrumbs";
+import { SvgColor } from "../../Components/SvgColor/SvgColor";
 import FunctionalData from "./Components/FunctionalData";
+import PersonalData from "./Components/PersonalData";
 import Salaries from "./Components/Salaries";
 
 interface TabPanelProps {
@@ -72,7 +73,7 @@ export default function EmployeeProfile() {
           >
             <img
               style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/elements.svg`}
+              src={`/assets/images/icons/phone.svg`}
               alt=""
             />
             <Box>
@@ -193,10 +194,12 @@ export default function EmployeeProfile() {
                   pt: ".5rem",
                 }}
               >
-                <img
+                <SvgColor
+                  src="/assets/images/icons/calendar.svg"
+                  color="#1B8354"
+                  width={16}
+                  height={16}
                   style={{ marginTop: ".3rem" }}
-                  src={`/assets/images/icons/calendar-03.svg`}
-                  alt=""
                 />
                 <Box>
                   <Typography
@@ -227,7 +230,7 @@ export default function EmployeeProfile() {
               >
                 <img
                   style={{ marginTop: ".3rem" }}
-                  src={`/assets/images/icons/mail-01.svg`}
+                  src={`/assets/images/icons/mail-2.svg`}
                   alt=""
                 />
                 <Box>
@@ -260,7 +263,7 @@ export default function EmployeeProfile() {
                 <Box sx={{}}>
                   <img
                     style={{ marginTop: ".3rem" }}
-                    src={`/assets/images/icons/elements.svg`}
+                    src={`/assets/images/icons/phone.svg`}
                     alt=""
                   />
                 </Box>

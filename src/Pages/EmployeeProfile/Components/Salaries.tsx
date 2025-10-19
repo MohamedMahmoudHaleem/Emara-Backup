@@ -1,13 +1,28 @@
-import { Box, Grid, IconButton, Typography } from "@mui/material";
-import NewsModal from "../../News/NewsModal";
-import CustomTable from "../../../Components/CustomTable/CustomTable";
+import {
+  Box,
+  Button,
+  FormControl,
+  Grid,
+  IconButton,
+  MenuItem,
+  Select,
+  Typography,
+  type SelectChangeEvent,
+} from "@mui/material";
 import { useCallback, useState } from "react";
+import CustomTable from "../../../Components/CustomTable/CustomTable";
+import { SvgColor } from "../../../Components/SvgColor/SvgColor";
 import SalariesModal from "./SalariesModal";
 
 export default function Salaries() {
   const [newsOpen, setNewsOpen] = useState(false);
   const closeNews = useCallback(() => setNewsOpen(false), []);
   const openNews = useCallback(() => setNewsOpen(true), []);
+  const [residence, setResidence] = useState("");
+
+  const handleChangeResidence = (event: SelectChangeEvent) => {
+    setResidence(event.target.value as string);
+  };
 
   return (
     <>
@@ -39,7 +54,7 @@ export default function Salaries() {
           >
             <img
               style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/money-04.svg`}
+              src={`/assets/images/icons/money.svg`}
               alt=""
             />
           </Box>
@@ -142,7 +157,10 @@ export default function Salaries() {
                     gap: ".4rem",
                   }}
                 >
-                  <img src={"/assets/images/icons/dow-g.svg"} alt="PDF" />
+                  <SvgColor
+                    src="/assets/images/icons/download.svg"
+                    color="#1B8354"
+                  />
                   تحميل شهادة تعريف الراتب
                 </Typography>
               </Box>
@@ -150,12 +168,10 @@ export default function Salaries() {
           </Grid>
         </Box>
       </Box>
-      {/* ======================================================================================================= */}
-      <Box sx={{mt:5}}>
+
+      <Box sx={{ mt: 5 }}>
         <div>
           <SalariesModal open={newsOpen} onClose={closeNews} />
-
-        
 
           <CustomTable
             title="كشف الراتب"
@@ -183,7 +199,46 @@ export default function Salaries() {
             page={1}
             hasSearch
             filters={"filters"}
-            showExportAndDownload={true}
+            buttons={
+              <>
+                <FormControl fullWidth>
+                  <Select
+                    id="residence-select"
+                    value={residence}
+                    onChange={handleChangeResidence}
+                    displayEmpty
+                  >
+                    <MenuItem value="">
+                      <em
+                        style={{
+                          color: "#9e9e9e",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: ".5rem",
+                        }}
+                      >
+                        <img src="/assets/images/icons/arrow-c.svg" alt="" />
+                        تصدير كـ
+                      </em>
+                    </MenuItem>
+                    <MenuItem value={10}> الخبر 1</MenuItem>
+                    <MenuItem value={20}> الخبر 2</MenuItem>
+                    <MenuItem value={30}> الخبر 3</MenuItem>
+                  </Select>
+                </FormControl>
+
+                <Button
+                  sx={{ bgcolor: "#0D121C", color: "#fff", minWidth: "160px" }}
+                >
+                  <SvgColor
+                    src="/assets/images/icons/download.svg"
+                    color="#fff"
+                    width={15.5}
+                  />
+                  تحميل كشف الراتب
+                </Button>
+              </>
+            }
           />
         </div>
       </Box>

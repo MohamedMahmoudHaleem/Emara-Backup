@@ -7,6 +7,40 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { SvgColor } from "../../../Components/SvgColor/SvgColor";
+
+const jobs = [
+  {
+    id: 1,
+    title: "مدير القسم الإداري",
+    subtitle: "مدير قسم",
+    from: "1/08/2021",
+    to: "حتى الآن",
+    status: "الوظيفة الحالية",
+    color: "#085D3A",
+    bg: "#DCFCE7",
+  },
+  {
+    id: 2,
+    title: "قائد فريق القسم الإداري",
+    subtitle: "قائد فريق",
+    from: "28/10/2015",
+    to: "1/08/2021",
+    status: "الوظيفة السابقة",
+    color: "#1849A9",
+    bg: "#DBEAFE",
+  },
+  {
+    id: 3,
+    title: "موظف بالقسم الإداري",
+    subtitle: "موظف",
+    from: "30/05/2011",
+    to: "28/10/2015",
+    status: "الوظيفة السابقة",
+    color: "#1849A9",
+    bg: "#DBEAFE",
+  },
+];
 
 export default function FunctionalData() {
   return (
@@ -253,8 +287,8 @@ export default function FunctionalData() {
             }}
           >
             <img
-              style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/analytics-up.svg`}
+              style={{ marginTop: ".3rem", width: "20px" }}
+              src={`/assets/images/icons/performance.svg`}
               alt=""
             />
           </Box>
@@ -291,38 +325,7 @@ export default function FunctionalData() {
             },
           }}
         >
-          {[
-            {
-              id: 1,
-              title: "مدير القسم الإداري",
-              subtitle: "مدير قسم",
-              from: "1/08/2021",
-              to: "حتى الآن",
-              status: "الوظيفة الحالية",
-              color: "#085D3A",
-              bg: "#DCFCE7",
-            },
-            {
-              id: 2,
-              title: "قائد فريق القسم الإداري",
-              subtitle: "قائد فريق",
-              from: "28/10/2015",
-              to: "1/08/2021",
-              status: "الوظيفة السابقة",
-              color: "#1849A9",
-              bg: "#DBEAFE",
-            },
-            {
-              id: 3,
-              title: "موظف بالقسم الإداري",
-              subtitle: "موظف",
-              from: "30/05/2011",
-              to: "28/10/2015",
-              status: "الوظيفة السابقة",
-              color: "#1849A9",
-              bg: "#DBEAFE",
-            },
-          ].map((job, index) => (
+          {jobs.map((job) => (
             <Box
               key={job.id}
               sx={{
@@ -369,9 +372,11 @@ export default function FunctionalData() {
                       alignItems: "center",
                     }}
                   >
-                    <img
-                      src="/assets/images/icons/briefcase-01.svg"
-                      style={{ width: 16, height: 16 }}
+                    <SvgColor
+                      src="/assets/images/icons/nav/suit-case.svg"
+                      color="#1B8354"
+                      width={16}
+                      height={16}
                     />
                   </Box>
                   <Box>
@@ -404,7 +409,7 @@ export default function FunctionalData() {
                     }}
                   >
                     <img
-                      src="/assets/images/icons/calendar-04.svg"
+                      src="/assets/images/icons/calendar.svg"
                       style={{ width: 16, height: 16 }}
                     />
                     {job.from} - {job.to}
@@ -506,10 +511,7 @@ export default function FunctionalData() {
                     },
                   }}
                 >
-                  <img
-                    src={"/assets/images/icons/Rectangle 6206.svg"}
-                    alt="PDF"
-                  />
+                  <img src={"/assets/images/icons/doc-preview.svg"} alt="PDF" />
                   <Box
                     sx={{
                       display: "flex",
@@ -527,7 +529,7 @@ export default function FunctionalData() {
                       }}
                     >
                       <img
-                        src={"/assets/images/icons/elements-black.svg"}
+                        src={"/assets/images/icons/document.svg"}
                         alt="PDF"
                         style={{ width: "16px", height: "16px" }}
                       />
@@ -553,7 +555,7 @@ export default function FunctionalData() {
                       </IconButton>
                       <IconButton size="small" sx={{ color: "#384250" }}>
                         <img
-                          src={"/assets/images/icons/dow.svg"}
+                          src={"/assets/images/icons/download.svg"}
                           alt="PDF"
                           style={{ width: "16px", height: "16px" }}
                         />{" "}
@@ -582,7 +584,7 @@ export default function FunctionalData() {
           >
             <img
               style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/medal-06.svg`}
+              src={`/assets/images/icons/medal.svg`}
               alt=""
             />
           </Box>
@@ -622,18 +624,6 @@ export default function FunctionalData() {
                 },
               }}
             />
-            {/* <Typography
-      sx={{
-        position: "absolute",
-        top: "-24px",
-        left: 0,
-        color: "#16A34A",
-        fontSize: "14px",
-        fontWeight: 500,
-      }}
-    >
-      %75 مكتملة
-    </Typography> */}
           </Box>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: ".3rem" }}>

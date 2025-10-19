@@ -2,16 +2,12 @@ import {
   Badge,
   Box,
   Button,
-  FormControl,
   InputAdornment,
-  MenuItem,
   Popover,
-  Select,
   TextField,
   Typography,
 } from "@mui/material";
 import React, { useState } from "react";
-import type { SelectChangeEvent } from "@mui/material/Select";
 
 type Props = {
   title?: string;
@@ -20,9 +16,8 @@ type Props = {
   setSearchText?: (value: string) => void;
   filters: React.ReactNode;
   isFiltered: boolean;
-  
   resetFilters?: () => void;
-  showExportAndDownload?: boolean;
+  buttons?: React.ReactNode;
 };
 
 export default function TableTopBar({
@@ -33,13 +28,12 @@ export default function TableTopBar({
   isFiltered,
   resetFilters,
   filters,
-  showExportAndDownload,
+  buttons = null,
 }: Props) {
   const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
     null
   );
   const filterOpen = Boolean(filterAnchorEl);
-  const [residence, setResidence] = React.useState("");
 
   const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setFilterAnchorEl(event.currentTarget);
@@ -48,9 +42,7 @@ export default function TableTopBar({
   const handleFilterClose = () => {
     setFilterAnchorEl(null);
   };
-  const handleChangeResidence = (event: SelectChangeEvent) => {
-    setResidence(event.target.value as string);
-  };
+
   return (
     <Box
       position={"relative"}
@@ -77,12 +69,14 @@ export default function TableTopBar({
             placeholder={`بحث ...`}
             value={searchText}
             onChange={(e) => setSearchText?.(e.target.value)}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <img src="/assets/images/icons/search.svg" alt="" />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <img src="/assets/images/icons/search.svg" alt="" />
+                  </InputAdornment>
+                ),
+              },
             }}
             sx={{ width: 1, maxWidth: "320px" }}
           />
@@ -140,41 +134,8 @@ export default function TableTopBar({
                 {filters}
               </div>
             </Popover>
-{showExportAndDownload && (
-  <>
-    <FormControl fullWidth>
-      <Select
-        id="residence-select"
-        value={residence}
-        onChange={handleChangeResidence}
-        displayEmpty
-      >
-        <MenuItem value="">
-          <em
-            style={{
-              color: "#9e9e9e",
-              display: "flex",
-              alignItems: "center",
-              gap: ".5rem",
-            }}
-          >
-            <img src="/assets/images/icons/arrow-c.svg" alt="" />
-            تصدير كـ
-          </em>
-        </MenuItem>
-        <MenuItem value={10}> الخبر 1</MenuItem>
-        <MenuItem value={20}> الخبر 2</MenuItem>
-        <MenuItem value={30}> الخبر 3</MenuItem>
-      </Select>
-    </FormControl>
 
-    <Button sx={{ bgcolor: "#0D121C", color: "#fff", minWidth: "160px" }}>
-      <img src="/assets/images/icons/dowW.svg" alt="" />
-      تحميل كشف الراتب
-    </Button>
-  </>
-)}
-
+            {buttons}
           </Box>
         )}
       </Box>

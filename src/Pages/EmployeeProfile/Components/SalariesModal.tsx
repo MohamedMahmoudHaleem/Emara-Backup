@@ -9,7 +9,7 @@ export default function SalariesModal({ open, onClose }: Props) {
       open={open}
       onClose={onClose}
       title="عرض تفاصيل الراتب"
-      icon={<img src="/assets/images/icons/file-01.svg" alt="" />}
+      icon={<img src="/assets/images/icons/file.svg" alt="" />}
     >
       <Box sx={{ pt: "3rem", pb: "1rem" }}>
         <Grid container spacing={2}>
@@ -90,7 +90,7 @@ export default function SalariesModal({ open, onClose }: Props) {
           </Grid>
         </Grid>
         <Box sx={{ borderTop: "1px solid #D2D6DB" }} />
-        <Grid container spacing={2} sx={{pt:3}}>
+        <Grid container spacing={2} sx={{ pt: 3 }}>
           <Grid size={{ xs: 12, sm: 6, md: 6 }}>
             <Box>
               <Typography sx={{ fontSize: "14px", color: "#384250" }}>

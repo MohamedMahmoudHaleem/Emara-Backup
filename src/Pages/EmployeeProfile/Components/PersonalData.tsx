@@ -7,15 +7,16 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import React from "react";
 import type { SelectChangeEvent } from "@mui/material/Select";
+import { useState } from "react";
 // import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 // import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 // import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 // import arLocale from 'date-fns/locale/ar-SA';
+
 export default function PersonalData() {
-  const [nationality, setNationality] = React.useState("");
-  const [residence, setResidence] = React.useState("");
+  const [nationality, setNationality] = useState("");
+  const [residence, setResidence] = useState("");
 
   const handleChangeNationality = (event: SelectChangeEvent) => {
     setNationality(event.target.value as string);
@@ -27,13 +28,23 @@ export default function PersonalData() {
   return (
     <>
       <Box>
-        <Box sx={{ mt:2,mb: 2,display:"flex",gap:"1rem" }}>
-          <Box sx={{bgcolor:"#F9FAFB",width:"40px",height:"40px",borderRadius:"100px",display:"flex",justifyContent:"center",alignItems:"center"}}>
-             <img
-                  style={{ marginTop: ".3rem" }}
-                  src={`/assets/images/icons/user.svg`}
-                  alt=""
-                />
+        <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
+          <Box
+            sx={{
+              bgcolor: "#F9FAFB",
+              width: "40px",
+              height: "40px",
+              borderRadius: "100px",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <img
+              style={{ marginTop: ".3rem" }}
+              src={`/assets/images/icons/user.svg`}
+              alt=""
+            />
           </Box>
           <Box>
             <Typography
