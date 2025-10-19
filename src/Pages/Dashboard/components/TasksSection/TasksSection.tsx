@@ -1,5 +1,5 @@
 import { Grid } from "@mui/material";
-import CustomTasks from "../../CusotmComponents/customTasks";
+import CustomTasks from "../../CustomComponents/CustomTasks";
 import LeaveRequests from "./components/LeaveRequests";
 import NextTasks from "./components/NextTasks";
 
