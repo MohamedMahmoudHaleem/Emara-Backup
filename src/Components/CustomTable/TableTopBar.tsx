@@ -7,7 +7,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { useState } from "react";
+import React, { useState } from "react";
 
 type Props = {
   title?: string;
@@ -17,6 +17,7 @@ type Props = {
   filters: React.ReactNode;
   isFiltered: boolean;
   resetFilters?: () => void;
+  buttons?: React.ReactNode;
 };
 
 export default function TableTopBar({
@@ -27,6 +28,7 @@ export default function TableTopBar({
   isFiltered,
   resetFilters,
   filters,
+  buttons = null,
 }: Props) {
   const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
     null
@@ -40,6 +42,7 @@ export default function TableTopBar({
   const handleFilterClose = () => {
     setFilterAnchorEl(null);
   };
+
   return (
     <Box
       position={"relative"}
@@ -66,18 +69,20 @@ export default function TableTopBar({
             placeholder={`بحث ...`}
             value={searchText}
             onChange={(e) => setSearchText?.(e.target.value)}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <img src="/assets/images/icons/search.svg" alt="" />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <img src="/assets/images/icons/search.svg" alt="" />
+                  </InputAdornment>
+                ),
+              },
             }}
             sx={{ width: 1, maxWidth: "320px" }}
           />
         )}
         {filters && (
-          <Box sx={{ alignSelf: "end" }}>
+          <Box sx={{ alignSelf: "end", display: "flex", gap: "10px" }}>
             {/* FilterList icon */}
             <Badge color="error" variant="dot" invisible={!isFiltered}>
               <Button
@@ -129,6 +134,8 @@ export default function TableTopBar({
                 {filters}
               </div>
             </Popover>
+
+            {buttons}
           </Box>
         )}
       </Box>

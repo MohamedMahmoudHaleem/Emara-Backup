@@ -115,7 +115,7 @@ export default function RecentMails() {
                     p: 1,
                   }}
                 >
-                  <img src="/assets/images/icons/hr.svg" />
+                  <img src="/assets/images/icons/person.svg" />
                   <Typography
                     variant="caption"
                     sx={{
