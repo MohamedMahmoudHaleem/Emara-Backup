@@ -8,7 +8,11 @@ const MenuButton = styled("div")(() => ({
   alignItems: "center",
 }));
 
-const profile = { name: "خالد الشمري", image: undefined, position: "مدير" };
+const profile = {
+  name: "خالد الشمري",
+  image: "/assets/images/Image.svg",
+  position: "مدير",
+};
 
 export default function AccountMenu() {
   const navigate = useNavigate();
@@ -37,7 +41,12 @@ export default function AccountMenu() {
           <Avatar
             src={profile?.image || ""}
             alt={profile?.name}
-            style={{ width: 48, height: 48, marginLeft: 5 }}
+            style={{
+              width: 48,
+              height: 48,
+              marginLeft: 5,
+              border: "2px solid #E5E7EB",
+            }}
           >
             {profile?.name?.charAt(0)?.toUpperCase()}
           </Avatar>
