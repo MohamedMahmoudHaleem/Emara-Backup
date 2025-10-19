@@ -5,6 +5,7 @@ import MainLayout from "../Layouts/MainLayout/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
 
 const News = lazy(() => import("../Pages/News/News"));
+const Tasks = lazy(() => import("../Pages/Tasks/Tasks"));
 
 const MainRouter = () => {
   return useRoutes([
@@ -27,6 +28,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <News />
+            </Suspense>
+          ),
+        },
+        {
+          path: "tasks",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Tasks />
             </Suspense>
           ),
         },
