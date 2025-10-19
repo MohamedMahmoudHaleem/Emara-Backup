@@ -79,8 +79,6 @@ export default function EmployeeProfile() {
             <Box>
               <Typography
                 component="h1"
-                //   variant=""
-
                 sx={{
                   fontSize: "18px",
                   color: "#161616",
