@@ -6,12 +6,18 @@ declare module "@mui/material/styles" {
       secondary: string;
       input: string;
     };
+    bg: {
+      secondary: string;
+    };
   }
 
   interface PaletteOptions {
     border?: {
       secondary: string;
       input: string;
+    };
+    bg: {
+      secondary: string;
     };
   }
 }
@@ -32,6 +38,9 @@ const theme = createTheme({
     border: {
       secondary: "#D2D6DB",
       input: "#9DA4AE",
+    },
+    bg: {
+      secondary: "#F9FAFB",
     },
   } as PaletteOptions,
   components: {

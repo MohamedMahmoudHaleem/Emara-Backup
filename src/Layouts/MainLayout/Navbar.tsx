@@ -4,6 +4,7 @@ import {
   OutlinedInput,
   styled,
 } from "@mui/material";
+import { SvgColor } from "../../Components/SvgColor/SvgColor";
 import AccountMenu from "./AccountMenu";
 
 type Props = { handleDrawerToggle: () => void };
@@ -46,7 +47,11 @@ export default function Navbar({ handleDrawerToggle }: Props) {
 
         <AccountContainer>
           <IconButton>
-            <img width={24} src="/assets/images/icons/mail.svg" alt="" />
+            <SvgColor
+              width={24}
+              src="/assets/images/icons/mail.svg"
+              color="#000"
+            />
           </IconButton>
           <IconButton style={{ margin: "0px 10px" }}>
             <img width={24} src="/assets/images/icons/bell.svg" alt="" />

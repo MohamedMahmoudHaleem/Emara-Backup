@@ -53,6 +53,7 @@ type Props = {
     | undefined;
   sort?: ISort;
   setSort?: Dispatch<SetStateAction<ISort | undefined>>;
+  buttons?: React.ReactNode;
 };
 
 export default function CustomTable({
@@ -74,6 +75,7 @@ export default function CustomTable({
   handleClickRow,
   sort,
   setSort,
+  buttons,
 }: Props) {
   const emptyRows =
     page && perPage && page > 1 ? Math.max(0, page * perPage - rows.length) : 0;
@@ -96,6 +98,7 @@ export default function CustomTable({
         filters={filters}
         isFiltered={isFiltered}
         resetFilters={resetFilters}
+        buttons={buttons}
       />
       <TableContainer
         sx={{

@@ -6,7 +6,15 @@ import type { SvgColorProps } from "./types";
 
 export const SvgColor = forwardRef<HTMLSpanElement, SvgColorProps>(
   (
-    { src, width = 24, height, className, color = "currentColor", ...other },
+    {
+      src,
+      width = 24,
+      height,
+      className,
+      color = "currentColor",
+      style,
+      ...other
+    },
     ref
   ) => (
     <span
@@ -17,9 +25,10 @@ export const SvgColor = forwardRef<HTMLSpanElement, SvgColorProps>(
         height: height ?? width,
         flexShrink: 0,
         display: "inline-flex",
-        backgroundColor: color, // Fixed from "bgcolor"
+        backgroundColor: color,
         mask: `url(${src}) no-repeat center / contain`,
         WebkitMask: `url(${src}) no-repeat center / contain`,
+        ...style,
       }}
       {...other}
     />

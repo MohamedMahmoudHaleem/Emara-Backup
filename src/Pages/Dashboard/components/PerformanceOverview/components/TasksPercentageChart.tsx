@@ -2,8 +2,12 @@ import { Box, Button, Typography } from "@mui/material";
 import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // import { AreaChart } from "@mui/x-charts/AreaChart";
-import { LineChart } from "@mui/x-charts";
+import { areaElementClasses, LineChart, type LineSeries } from "@mui/x-charts";
 import { axisClasses } from "@mui/x-charts/ChartsAxis";
+
+interface Series extends LineSeries {
+  label: string;
+}
 
 // Sample data mimicking the task percentages
 const chartData = [
@@ -26,29 +30,29 @@ const seriesNames = {
 };
 
 // The keys for the data
-const chartSeries = [
+const chartSeries: Series[] = [
   {
     dataKey: "notExecuted",
     label: seriesNames.notExecuted,
     color: "#B8EACB",
-    // stack: 1,
-    area: false,
+    stack: "1",
+    area: true,
     showMark: false,
   },
   {
     dataKey: "inProgress",
     label: seriesNames.inProgress,
     color: "#1B8354",
-    // stack: 1,
-    area: false,
+    stack: "1",
+    area: true,
     showMark: false,
   },
   {
     dataKey: "executed",
     label: seriesNames.executed,
     color: "#074D31",
-    // stack: 1,
-    area: false,
+    stack: "1",
+    area: true,
     showMark: false,
   },
 ];
@@ -95,7 +99,7 @@ function TaskPercentageChart() {
                   ml: 0.5,
                 }}
               />
-              <Typography variant="caption">{series.label}</Typography>
+              <Typography variant="caption">{series?.label}</Typography>
             </Box>
           ))}
         </Box>
@@ -142,8 +146,19 @@ function TaskPercentageChart() {
           [`.${axisClasses.root} .MuiChartsAxis-line`]: {
             stroke: "none",
           },
+          [`& .${areaElementClasses.root}`]: {
+            fill: "url('#chart-gradient')",
+            filter: "none",
+          },
         }}
-      />
+      >
+        <defs>
+          <linearGradient id="chart-gradient" gradientTransform="rotate(90)">
+            <stop offset="5%" stopColor="#074D3121" />
+            <stop offset="95%" stopColor="#B8EACB22" />
+          </linearGradient>
+        </defs>
+      </LineChart>
     </Box>
   );
 }

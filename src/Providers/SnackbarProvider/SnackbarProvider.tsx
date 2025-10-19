@@ -1,0 +1,116 @@
+import { Box, IconButton, SnackbarContent, Typography } from "@mui/material";
+import { SnackbarProvider, useSnackbar } from "notistack";
+
+import { type SnackbarKey } from "notistack";
+import React from "react";
+
+type CustomSnackbarProps = {
+  id: SnackbarKey;
+  title?: string;
+  message: string;
+  variant: "success" | "error" | "warning" | "info";
+};
+
+export const CustomSnackbar = React.forwardRef<
+  HTMLDivElement,
+  CustomSnackbarProps
+>(function CustomSnackbar({ id, message, variant, title }, ref) {
+  const { closeSnackbar } = useSnackbar();
+
+  const variantStyle = {
+    success: {
+      bg: "#079455",
+      icon: <img src="/assets/images/icons/check.svg" alt="" />,
+      iconBg: "#ECFDF3",
+      titleColor: "#067647",
+    },
+    error: { bg: "#f44336", icon: "<Error />" },
+    warning: { bg: "#ff9800", icon: "<Warning />" },
+    info: { bg: "#2196f3", icon: "<Info />" },
+  }[variant] || { bg: "#333", icon: null };
+
+  return (
+    <SnackbarContent
+      ref={ref}
+      sx={{
+        backgroundColor: "#fff",
+        borderRadius: "8px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        width: 700,
+        "& .MuiSnackbarContent-action": { m: 0 },
+        height: 84,
+        position: "relative",
+        overflow: "hidden",
+      }}
+      message={
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box
+            sx={{
+              position: "absolute",
+              height: 1,
+              top: 0,
+              right: 0,
+              backgroundColor: variantStyle.bg,
+              width: "8px",
+            }}
+          />
+          <Box
+            sx={{
+              backgroundColor: variantStyle.iconBg,
+              width: 40,
+              height: 40,
+              borderRadius: "50%",
+              display: "grid",
+              placeItems: "center",
+              ml: 2,
+            }}
+          >
+            {variantStyle.icon}
+          </Box>
+
+          <Box>
+            <Typography color={variantStyle.titleColor} fontWeight={600}>
+              {title}
+            </Typography>
+
+            <Typography color="text.primary" variant="body2">
+              {message}
+            </Typography>
+          </Box>
+        </Box>
+      }
+      action={
+        <IconButton size="small" onClick={() => closeSnackbar(id)}>
+          <img width={"11.25px"} src="/assets/images/icons/close.svg" alt="" />
+        </IconButton>
+      }
+    />
+  );
+});
+
+const CustomSnackbarProvider = ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
+  return (
+    <SnackbarProvider
+      maxSnack={3}
+      anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      autoHideDuration={3000}
+      preventDuplicate
+      Components={{
+        success: CustomSnackbar,
+        // error: CustomSnackbar,
+        // warning: CustomSnackbar,
+        // info: CustomSnackbar,
+      }}
+    >
+      {children}
+    </SnackbarProvider>
+  );
+};
+
+export default CustomSnackbarProvider;
