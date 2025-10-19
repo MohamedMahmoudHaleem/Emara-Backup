@@ -18,6 +18,7 @@ const AttendingBox = styled(Box)(() => ({
   padding: "16px",
   gap: "8px",
   width: "fit-content",
+  border: "1px solid #E5E7EB",
 }));
 
 const attendingDate = [
