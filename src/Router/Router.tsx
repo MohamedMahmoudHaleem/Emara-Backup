@@ -9,6 +9,7 @@ const News = lazy(() => import("../Pages/News/News"));
 const EmployeeProfile = lazy(
   () => import("../Pages/EmployeeProfile/EmployeeProfile")
 );
+const Tasks = lazy(() => import("../Pages/Tasks/Tasks"));
 
 const MainRouter = () => {
   return useRoutes([
@@ -43,6 +44,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <EmployeeProfile />
+            </Suspense>
+          ),
+        },
+        {
+          path: "tasks",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Tasks />
             </Suspense>
           ),
         },
