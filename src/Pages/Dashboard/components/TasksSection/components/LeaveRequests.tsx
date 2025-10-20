@@ -1,5 +1,4 @@
-import { Box, Button, Typography } from "@mui/material";
-import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
+import { Box, Typography } from "@mui/material";
 import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // Sample data array for the leave requests
@@ -32,7 +31,7 @@ const leaveRequests = [
 export default function LeaveRequests() {
   return (
     <Box sx={{ p: 3, width: 1 }}>
-      <Box
+      {/* <Box
         sx={{
           display: "flex",
           gap: 6,
@@ -84,7 +83,7 @@ export default function LeaveRequests() {
           </Button>
           <Button variant="outlined">عرض الكل</Button>
         </Box>
-      </Box>
+      </Box> */}
 
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
         {leaveRequests.map((request, index) => (

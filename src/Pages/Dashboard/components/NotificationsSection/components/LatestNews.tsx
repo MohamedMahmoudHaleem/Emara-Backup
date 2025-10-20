@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // Sample data array for the leave requests
@@ -31,7 +31,7 @@ const News = [
 export default function LatestNews() {
   return (
     <Box sx={{ p: 3, width: 1 }}>
-      <Box
+      {/* <Box
         sx={{
           display: "flex",
           gap: 6,
@@ -67,7 +67,7 @@ export default function LatestNews() {
         >
           <Button variant="outlined">عرض الكل</Button>
         </Box>
-      </Box>
+      </Box> */}
 
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
         {News.map((request, index) => (

@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // Sample data array for the leave requests
@@ -28,7 +28,7 @@ const Tasks = [
 export default function NextTasks() {
   return (
     <Box sx={{ p: 3, width: 1 }}>
-      <Box
+      {/* <Box
         sx={{
           display: "flex",
           justifyContent: "space-between",
@@ -75,7 +75,7 @@ export default function NextTasks() {
           </Button>
           <Button variant="outlined">عرض الكل</Button>
         </Box>
-      </Box>
+      </Box> */}
 
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
         {Tasks.map((request, index) => (

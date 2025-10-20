@@ -1,5 +1,4 @@
-import { Box, Button, Typography } from "@mui/material";
-import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
+import { Box, Typography } from "@mui/material";
 import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // Sample data array for the leave requests
@@ -29,7 +28,7 @@ const Mails = [
 export default function RecentMails() {
   return (
     <Box sx={{ p: 2, width: 1 }}>
-      <Box
+      {/* <Box
         sx={{
           width: 1,
           display: "flex",
@@ -69,7 +68,7 @@ export default function RecentMails() {
         >
           <Button variant="outlined">عرض الكل</Button>
         </Box>
-      </Box>
+      </Box> */}
 
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
         {Mails.map((request, index) => (
