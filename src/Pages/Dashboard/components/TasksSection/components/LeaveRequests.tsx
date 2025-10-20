@@ -89,18 +89,11 @@ export default function LeaveRequests() {
         {leaveRequests.map((request, index) => (
           <CustomCard key={index} style={{ backgroundColor: "#fff" }}>
             <Box sx={{ width: "100%" }}>
-              <Typography
-                variant="subtitle1"
-                fontWeight={700}
-                sx={{ mb: 1, direction: "rtl" }}
-              >
+              <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
                 {request.type}
               </Typography>
 
-              <Typography
-                variant="body1"
-                sx={{ color: "grey.600", direction: "rtl" }}
-              >
+              <Typography variant="body1" sx={{ color: "text.secondary" }}>
                 {request.startDate} إلى {request.endDate}
               </Typography>
 
@@ -110,7 +103,6 @@ export default function LeaveRequests() {
                   alignItems: "center",
                   justifyContent: "right",
                   mt: 1.5,
-                  direction: "rtl",
                   backgroundColor: request.backgroundColor,
                   width: "fit-content",
                   borderRadius: 3,

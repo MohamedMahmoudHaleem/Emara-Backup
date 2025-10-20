@@ -97,7 +97,7 @@ export default function RecentMails() {
                 {request.type}
               </Typography>
 
-              <Typography variant="body2" sx={{ color: "grey.600" }}>
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {request.date}
               </Typography>
 

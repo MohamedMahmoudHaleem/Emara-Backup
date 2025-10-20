@@ -91,7 +91,7 @@ export default function NextTasks() {
 
               <Typography
                 variant="body1"
-                sx={{ color: "grey.600", direction: "rtl" }}
+                sx={{ color: "text.secondary", direction: "rtl" }}
               >
                 {request.date}
               </Typography>
@@ -102,7 +102,6 @@ export default function NextTasks() {
                   alignItems: "center",
                   justifyContent: "right",
                   mt: 1.5,
-                  direction: "rtl",
                   backgroundColor: request.backgroundColor,
                   width: "fit-content",
                   borderRadius: 3,

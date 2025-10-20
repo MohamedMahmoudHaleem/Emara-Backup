@@ -80,7 +80,7 @@ export default function LatestNews() {
                 {request.type}
               </Typography>
 
-              <Typography variant="body1" sx={{ color: "grey.600" }}>
+              <Typography variant="body1" sx={{ color: "text.secondary" }}>
                 {request.date}
               </Typography>
             </Box>
