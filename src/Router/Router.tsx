@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import RenderFallback from "../Components/RenderFallback";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
-import Maintenance from "../Pages/Maintenance/Maintenance";
 import { NotFound } from "../Pages/NotFound/NotFound";
 
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
@@ -11,7 +10,7 @@ const EmployeeProfile = lazy(
   () => import("../Pages/EmployeeProfile/EmployeeProfile")
 );
 const Tasks = lazy(() => import("../Pages/Tasks/Tasks"));
-const maintenance = lazy(() => import("../Pages/Maintenance/Maintenance"));
+const Maintenance = lazy(() => import("../Pages/Maintenance/Maintenance"));
 const MainRouter = () => {
   return useRoutes([
     {
