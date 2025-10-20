@@ -28,7 +28,7 @@ export default function Salaries() {
     <>
       <Box
         sx={{
-          bgcolor: "#F9FAFB",
+          bgcolor: "bg.secondary",
           p: "24px",
           borderRadius: "16px",
         }}

@@ -9,11 +9,11 @@ type TaskContainerProps = {
   secondaryButtonText?: string;
   secondaryButtonIcon?: string;
 };
-const CardStyle = styled(Card)(() => ({
+const CardStyle = styled(Card)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "start",
-  backgroundColor: "#F9FAFB",
+  backgroundColor: theme.palette.bg.secondary,
   padding: "24px",
   borderRadius: 8,
   transition: "all 0.3s ease-in-out",
@@ -36,7 +36,7 @@ export default function TaskContainer({
           // mb: 1,
           width: 1,
           justifyContent: "space-between",
-          p:3
+          p: 3,
         }}
       >
         <Box

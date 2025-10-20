@@ -49,7 +49,7 @@ export default function FunctionalData() {
         <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
           <Box
             sx={{
-              bgcolor: "#F9FAFB",
+              bgcolor: "bg.secondary",
               width: "40px",
               height: "40px",
               borderRadius: "100px",
@@ -277,7 +277,7 @@ export default function FunctionalData() {
         <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
           <Box
             sx={{
-              bgcolor: "#F9FAFB",
+              bgcolor: "bg.secondary",
               width: "40px",
               height: "40px",
               borderRadius: "100px",
@@ -329,7 +329,7 @@ export default function FunctionalData() {
             <Box
               key={job.id}
               sx={{
-                bgcolor: "#F9FAFB",
+                bgcolor: "bg.secondary",
                 borderRadius: "12px",
                 p: 2.5,
                 mb: 2.5,
@@ -451,7 +451,7 @@ export default function FunctionalData() {
         <Box sx={{ mt: 2, mb: 0, display: "flex", gap: "1rem" }}>
           <Box
             sx={{
-              bgcolor: "#F9FAFB",
+              bgcolor: "bg.secondary",
               width: "40px",
               height: "40px",
               borderRadius: "100px",
@@ -497,7 +497,7 @@ export default function FunctionalData() {
               <Grid key={index} size={{ xs: 12, sm: 6, md: 4 }}>
                 <Card
                   sx={{
-                    bgcolor: "#F9FAFB",
+                    bgcolor: "bg.secondary",
                     borderRadius: "8px",
                     p: 2,
                     display: "flex",
@@ -573,7 +573,7 @@ export default function FunctionalData() {
         <Box sx={{ mt: 8, mb: 0, display: "flex", gap: "1rem" }}>
           <Box
             sx={{
-              bgcolor: "#F9FAFB",
+              bgcolor: "bg.secondary",
               width: "40px",
               height: "40px",
               borderRadius: "100px",
@@ -606,7 +606,7 @@ export default function FunctionalData() {
           </Box>
         </Box>
         {/* ------------------------------------------------------------------ */}
-        <Box sx={{ bgcolor: "#F9FAFB", p: "24px", borderRadius: "16px" }}>
+        <Box sx={{ bgcolor: "bg.secondary", p: "24px", borderRadius: "16px" }}>
           <Typography sx={{ color: "#161616", fontSize: "16px" }}>
             الدرجة الحالية: السابعة
           </Typography>

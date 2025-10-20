@@ -9,11 +9,11 @@ const ContainerBox = styled(Box)(() => ({
   width: "fit-content",
 }));
 
-const AttendingBox = styled(Box)(() => ({
+const AttendingBox = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#F9FAFB",
+  backgroundColor: theme.palette.bg.secondary,
   borderRadius: 8,
   padding: "16px",
   gap: "8px",

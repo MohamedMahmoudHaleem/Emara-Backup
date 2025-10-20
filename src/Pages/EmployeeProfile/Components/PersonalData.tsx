@@ -31,7 +31,7 @@ export default function PersonalData() {
         <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
           <Box
             sx={{
-              bgcolor: "#F9FAFB",
+              bgcolor: "bg.secondary",
               width: "40px",
               height: "40px",
               borderRadius: "100px",
