@@ -61,7 +61,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
                   sx={{
                     width: "40px",
                     height: "40px",
-                    backgroundColor: "#F9FAFB",
+                    backgroundColor: "bg.secondary",
                     borderRadius: "50%",
                     display: "grid",
                     placeItems: "center",

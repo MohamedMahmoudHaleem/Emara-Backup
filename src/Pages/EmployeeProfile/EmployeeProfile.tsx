@@ -51,7 +51,7 @@ export default function EmployeeProfile() {
       />
       <Box
         sx={{
-          bgcolor: "#F9FAFB",
+          bgcolor: "bg.secondary",
           borderRadius: "16px",
           p: "24px",
           mt: "3rem",
