@@ -25,8 +25,7 @@ export default function NavItem({ label, icon, path }: NavItem) {
   return (
     <ListItem key={label} disablePadding>
       <ListItemButton
-        component={Link}
-        to={path}
+        {...(path ? { component: Link, to: path } : {})}
         sx={{ borderRadius: "4px", backgroundColor: selected ? "#F3F4F6" : "" }}
       >
         {selected && <SelectIndicator />}
