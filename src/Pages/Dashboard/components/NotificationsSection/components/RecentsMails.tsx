@@ -1,6 +1,6 @@
 import { Box, Button, Typography } from "@mui/material";
+import CustomCard from "../../../../../Components/CustomCard";
 import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
-import CustomCard from "../../../../../Components/ui/CustomCard";
 
 // Sample data array for the leave requests
 const Mails = [

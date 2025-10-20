@@ -1,5 +1,5 @@
 import { Box, Button, Typography } from "@mui/material";
-import CustomCard from "../../../../../Components/ui/CustomCard";
+import CustomCard from "../../../../../Components/CustomCard";
 
 // import { AreaChart } from "@mui/x-charts/AreaChart";
 import { areaElementClasses, LineChart, type LineSeries } from "@mui/x-charts";
