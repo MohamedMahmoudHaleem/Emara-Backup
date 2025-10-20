@@ -29,6 +29,9 @@ const theme = createTheme({
       fontFamily: `IBM Plex Sans Arabic`,
       textAlign: "right",
     },
+    h6: {
+      fontSize: "18px",
+    },
   },
   palette: {
     primary: {
