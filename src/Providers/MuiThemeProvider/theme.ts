@@ -42,6 +42,9 @@ const theme = createTheme({
     bg: {
       secondary: "#F9FAFB",
     },
+    text: {
+      primary: "#161616",
+    },
   } as PaletteOptions,
   components: {
     MuiCssBaseline: {
