@@ -79,6 +79,20 @@ const theme = createTheme({
         },
       },
     },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+            border: "1px solid #9DA4AE",
+            borderBottom: "2px solid #0D121C",
+          },
+          "&:hover .MuiOutlinedInput-notchedOutline": {
+            border: "1px solid #9DA4AE",
+            borderBottom: "2px solid #0D121C",
+          },
+        },
+      },
+    },
   },
 });
 
