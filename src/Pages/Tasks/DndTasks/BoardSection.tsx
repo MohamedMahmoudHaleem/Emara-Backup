@@ -15,9 +15,10 @@ type BoardSectionProps = {
   id: string;
   title: string;
   tasks: Task[];
+  openAddTask: () => void;
 };
 
-const BoardSection = ({ id, title, tasks }: BoardSectionProps) => {
+const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
   const { setNodeRef } = useDroppable({
     id,
   });
@@ -111,6 +112,7 @@ const BoardSection = ({ id, title, tasks }: BoardSectionProps) => {
           fontWeight: 500,
           minHeight: "40px",
         }}
+        onClick={openAddTask}
       >
         + إضافة مهمة
       </Button>
