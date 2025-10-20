@@ -1,10 +1,18 @@
 import { Grid } from "@mui/material";
-import CustomCard from "../../Components/ui/CustomCard";
+import { useState } from "react";
+import CustomCard from "../../Components/CustomCard";
+import CreateTaskModal from "./CreateTaskModal";
 import DndTasks from "./DndTasks/DndTasks";
 
 export default function Tasks() {
+  const [addTask, setAddTask] = useState(false);
+
+  const openAddTask = () => setAddTask(true);
+  const closeAddTask = () => setAddTask(false);
+
   return (
     <>
+      <CreateTaskModal open={addTask} onClose={closeAddTask} />
       <Grid container spacing={3} sx={{ pb: 4 }}>
         {Array.from({ length: 3 }).map((_, index) => (
           <Grid key={index} size={{ xs: 12, lg: 4 }}>
@@ -17,7 +25,7 @@ export default function Tasks() {
         ))}
       </Grid>
 
-      <DndTasks />
+      <DndTasks openAddTask={openAddTask} />
     </>
   );
 }

@@ -94,6 +94,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
               height: 1,
               maxHeight: "80vh",
               overflow: "auto",
+              pt: 3,
               ...boxSx,
             }}
           >

@@ -23,7 +23,7 @@ import { type BoardSections as BoardSectionsType } from "./types/tasks.types";
 import { findBoardSectionContainer, initializeBoard } from "./utils/board";
 import { getTaskById } from "./utils/tasks";
 
-const DndTasks = () => {
+const DndTasks = ({openAddTask}:{openAddTask:()=>void}) => {
   const tasks = INITIAL_TASKS;
   const initialBoardSections = initializeBoard(INITIAL_TASKS);
   const [boardSections, setBoardSections] =
@@ -154,6 +154,7 @@ const DndTasks = () => {
                 id={boardSectionKey}
                 title={boardSectionKey}
                 tasks={boardSections[boardSectionKey]}
+                openAddTask={openAddTask}
               />
             </Grid>
           ))}
