@@ -24,7 +24,7 @@ function Chart() {
       }}
     >
       <PieChart
-        height={326}
+        height={319}
         width={250}
         series={[
           {

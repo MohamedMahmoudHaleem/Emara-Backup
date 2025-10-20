@@ -43,6 +43,7 @@ export const CustomSnackbar = React.forwardRef<
         height: 84,
         position: "relative",
         overflow: "hidden",
+        border: "1px solid #D2D6DB",
       }}
       message={
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -82,7 +83,11 @@ export const CustomSnackbar = React.forwardRef<
         </Box>
       }
       action={
-        <IconButton size="small" onClick={() => closeSnackbar(id)}>
+        <IconButton
+          size="small"
+          onClick={() => closeSnackbar(id)}
+          style={{ marginBottom: 20 }}
+        >
           <img width={"11.25px"} src="/assets/images/icons/close.svg" alt="" />
         </IconButton>
       }

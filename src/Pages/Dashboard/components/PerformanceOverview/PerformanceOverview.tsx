@@ -1,14 +1,13 @@
-import styled from "@emotion/styled";
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Button, Grid, styled, Typography } from "@mui/material";
 import { SvgColor } from "../../../../Components/SvgColor/SvgColor";
 import AttendingPieChart from "./components/AttendingPieChart";
 import TasksPercentageChart from "./components/TasksPercentageChart";
 
-const StyleIcon = styled(Box)(() => ({
+const StyleIcon = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#F9FAFB",
+  backgroundColor: theme.palette.bg.secondary,
   borderRadius: 50,
   padding: "16px",
   gap: "6px",

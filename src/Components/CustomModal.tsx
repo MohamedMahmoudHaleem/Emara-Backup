@@ -61,7 +61,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
                   sx={{
                     width: "40px",
                     height: "40px",
-                    backgroundColor: "#F9FAFB",
+                    backgroundColor: "bg.secondary",
                     borderRadius: "50%",
                     display: "grid",
                     placeItems: "center",
@@ -94,6 +94,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
               height: 1,
               maxHeight: "80vh",
               overflow: "auto",
+              pt: 3,
               ...boxSx,
             }}
           >
