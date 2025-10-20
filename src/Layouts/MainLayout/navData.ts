@@ -26,7 +26,7 @@ export const navData: NavItem[] = [
       },
       {
         label: "الطلبات",
-        path: "/requests",
+        path: "",
         children: [
           { label: "بطاقة عمل", path: "/" },
           { label: "صيانه", path: "/maintenance" },
