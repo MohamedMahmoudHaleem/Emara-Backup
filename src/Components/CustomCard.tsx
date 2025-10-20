@@ -22,13 +22,13 @@ export default function CustomCard({
     backgroundColor: theme.palette.bg.secondary,
     padding: "24px",
     borderRadius: 8,
-    boxShadow: "0px 1px 3px rgba(0, 0, 0, 0.1)",
+    // boxShadow: "0px 1px 3px rgba(0, 0, 0, 0.1)",
     transition: "all 0.3s ease-in-out",
     boxSizing: "border-box",
-    "&:hover": {
-      boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.15)",
-      transform: "translateY(-2px)",
-    },
+    // "&:hover": {
+    //   boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.15)",
+    //   transform: "translateY(-2px)",
+    // },
     ...style,
   }));
   return (
