@@ -111,7 +111,7 @@ export default function CustomTable({
         <Table sx={{ width: 1 }} aria-labelledby="tableTitle">
           <TableHead
             sx={{
-              backgroundColor: "#F9FAFB",
+              backgroundColor: "bg.secondary",
             }}
           >
             <TableRow>

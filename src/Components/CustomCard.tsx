@@ -19,7 +19,7 @@ export default function CustomCard({
     display: "flex",
     flexDirection: "column",
     alignItems: "start",
-    backgroundColor: "#F9FAFB",
+    backgroundColor: "bg.secondary",
     padding: "24px",
     borderRadius: 8,
     boxShadow: "0px 1px 3px rgba(0, 0, 0, 0.1)",

@@ -8,7 +8,7 @@ const StyleIcon = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#F9FAFB",
+  backgroundColor: "bg.secondary",
   borderRadius: 50,
   padding: "16px",
   gap: "6px",

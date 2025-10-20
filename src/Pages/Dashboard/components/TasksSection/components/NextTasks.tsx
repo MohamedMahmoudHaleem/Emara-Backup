@@ -21,7 +21,7 @@ const Tasks = [
     type: "مراجعة تقرير الأداء الربع سنوي",
     date: "07-10-2025",
     status: "لم تبدأ بعد",
-    backgroundColor: "#F9FAFB",
+    backgroundColor: "bg.secondary",
     statusColor: "#1F2A37",
   },
 ];
