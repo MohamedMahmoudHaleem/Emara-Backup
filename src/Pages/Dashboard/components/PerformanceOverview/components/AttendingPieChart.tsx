@@ -2,8 +2,8 @@ import { Button } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { PieChart } from "@mui/x-charts/PieChart";
+import CustomCard from "../../../../../Components/CustomCard";
 import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
-import CustomCard from "../../../../../Components/ui/CustomCard";
 
 const attendanceData = [
   { id: 1, value: 30, label: "نسبة الإجازات", color: "#E5E7EB" },

@@ -42,6 +42,9 @@ const theme = createTheme({
     bg: {
       secondary: "#F9FAFB",
     },
+    text: {
+      primary: "#161616",
+    },
   } as PaletteOptions,
   components: {
     MuiCssBaseline: {
@@ -73,6 +76,20 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           minHeight: "40px",
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+            border: "1px solid #9DA4AE",
+            borderBottom: "2px solid #0D121C",
+          },
+          "&:hover .MuiOutlinedInput-notchedOutline": {
+            border: "1px solid #9DA4AE",
+            borderBottom: "2px solid #0D121C",
+          },
         },
       },
     },
