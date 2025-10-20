@@ -28,48 +28,6 @@ const Mails = [
 export default function RecentMails() {
   return (
     <Box sx={{ p: 2, width: 1 }}>
-      {/* <Box
-        sx={{
-          width: 1,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 6,
-          mb: 3,
-        }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-          }}
-        >
-          <SvgColor
-            src="/assets/images/icons/mail.svg"
-            color="#1B8354"
-            width={18}
-          />
-          <Typography
-            variant="subtitle1"
-            fontWeight={800}
-            sx={{ color: "#384250" }}
-          >
-            طلبات الإجازات
-          </Typography>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 2,
-          }}
-        >
-          <Button variant="outlined">عرض الكل</Button>
-        </Box>
-      </Box> */}
-
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
         {Mails.map((request, index) => (
           <CustomCard

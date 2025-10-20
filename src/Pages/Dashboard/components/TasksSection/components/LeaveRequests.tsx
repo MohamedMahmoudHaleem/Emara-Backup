@@ -31,60 +31,6 @@ const leaveRequests = [
 export default function LeaveRequests() {
   return (
     <Box sx={{ p: 3, width: 1 }}>
-      {/* <Box
-        sx={{
-          display: "flex",
-          gap: 6,
-          alignItems: "center",
-          mb: 3,
-          width: 1,
-          justifyContent: "space-between",
-        }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-          }}
-        >
-          <SvgColor
-            src="/assets/images/icons/calendar.svg"
-            color="#1B8354"
-            width={18}
-          />
-          <Typography
-            variant="subtitle1"
-            fontWeight={800}
-            sx={{ color: "#384250" }}
-          >
-            طلبات الإجازات
-          </Typography>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 2,
-          }}
-        >
-          <Button
-            variant="contained"
-            startIcon={
-              <img
-                src={"/assets/images/icons/plus.svg"}
-                alt="plus icon"
-                style={{ width: 18, height: 18 }}
-              />
-            }
-          >
-            طلب إجازة جديدة
-          </Button>
-          <Button variant="outlined">عرض الكل</Button>
-        </Box>
-      </Box> */}
-
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
         {leaveRequests.map((request, index) => (
           <CustomCard key={index} style={{ backgroundColor: "#fff" }}>
