@@ -1,4 +1,5 @@
 import {
+  Container,
   IconButton,
   InputAdornment,
   OutlinedInput,
@@ -13,7 +14,7 @@ const NavbarContainer = styled("div")(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  padding: theme.spacing(0.5, 4),
+  padding: theme.spacing(0.5, 0),
   width: "100%",
 }));
 
@@ -25,40 +26,42 @@ const AccountContainer = styled("div")(() => ({
 export default function Navbar({ handleDrawerToggle }: Props) {
   return (
     <>
-      <IconButton
-        color="inherit"
-        aria-label="open drawer"
-        edge="start"
-        onClick={handleDrawerToggle}
-        sx={{ ml: 2, display: { sm: "none" } }}
-      >
-        <img width={24} src="/assets/images/icons/menu.svg" alt="" />
-      </IconButton>
+      <Container>
+        <IconButton
+          color="inherit"
+          aria-label="open drawer"
+          edge="start"
+          onClick={handleDrawerToggle}
+          sx={{ ml: 2, display: { sm: "none" } }}
+        >
+          <img width={24} src="/assets/images/icons/menu.svg" alt="" />
+        </IconButton>
 
-      <NavbarContainer>
-        <OutlinedInput
-          placeholder="بحث"
-          startAdornment={
-            <InputAdornment position="start">
-              <img src="/assets/images/icons/search.svg" alt="" />
-            </InputAdornment>
-          }
-        />
+        <NavbarContainer>
+          <OutlinedInput
+            placeholder="بحث"
+            startAdornment={
+              <InputAdornment position="start">
+                <img src="/assets/images/icons/search.svg" alt="" />
+              </InputAdornment>
+            }
+          />
 
-        <AccountContainer>
-          <IconButton>
-            <SvgColor
-              width={24}
-              src="/assets/images/icons/mail.svg"
-              color="#000"
-            />
-          </IconButton>
-          <IconButton style={{ margin: "0px 10px" }}>
-            <img width={24} src="/assets/images/icons/bell.svg" alt="" />
-          </IconButton>
-          <AccountMenu />
-        </AccountContainer>
-      </NavbarContainer>
+          <AccountContainer>
+            <IconButton>
+              <SvgColor
+                width={24}
+                src="/assets/images/icons/mail.svg"
+                color="#000"
+              />
+            </IconButton>
+            <IconButton style={{ margin: "0px 10px" }}>
+              <img width={24} src="/assets/images/icons/bell.svg" alt="" />
+            </IconButton>
+            <AccountMenu />
+          </AccountContainer>
+        </NavbarContainer>
+      </Container>
     </>
   );
 }
