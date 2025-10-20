@@ -16,8 +16,6 @@ const CardStyle = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.bg.secondary,
   padding: "24px",
   borderRadius: 8,
-  boxShadow: "0px 1px 3px rgba(0, 0, 0, 0.1)",
-  border: "1px solid #E5E7EB",
   transition: "all 0.3s ease-in-out",
   boxSizing: "border-box",
 }));
