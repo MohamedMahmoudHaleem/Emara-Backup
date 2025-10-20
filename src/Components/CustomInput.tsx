@@ -12,8 +12,10 @@ export default function CustomInput({
 }: TextFieldProps<"outlined" | "standard" | "filled">) {
   return (
     <>
-      <InputLabel>
-        <Typography color="text.primary">{label}</Typography>
+      <InputLabel style={{ marginBottom: 8 }}>
+        <Typography variant="body2" color="text.primary">
+          {label}
+        </Typography>
       </InputLabel>
       <TextField variant={variant} {...props} />
     </>
