@@ -28,17 +28,17 @@ export const navData: NavItem[] = [
         label: "خدماتي",
         children: [{ label: "المهام", path: "/tasks" }],
       },
-      {
-        label: "الطلبات",
-        children: [
-          { label: "بطاقة عمل", path: "/" },
-          { label: "صيانه", path: "/maintenance" },
-        ],
-      },
       { label: "خدمات أخرى", path: "/other" },
     ],
   },
-
+  {
+    label: "الطلبات",
+    children: [
+      { label: "بطاقة عمل", path: "/work-card" },
+      { label: "صيانه", path: "/maintenance" },
+    ],
+  },
+  // { label: "الطلبات", path: "/requests", children: [{ label: "بطاقة عمل", path: "/work-card" }] },
   { label: "الأعمال", path: "/work", icon: "nav/suit-case.svg" },
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];
