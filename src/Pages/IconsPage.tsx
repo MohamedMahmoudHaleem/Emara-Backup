@@ -1,5 +1,5 @@
 import { Box, Grid } from "@mui/material";
-import useToaster from "../hooks/useSnackbar";
+import useToaster from "../utils/hooks/useSnackbar";
 
 export default function IconsPage() {
   const toaster = useToaster();
