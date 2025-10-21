@@ -1,0 +1,84 @@
+import { Box, Button, Typography } from "@mui/material";
+import CustomModal from "./CustomModal";
+
+interface DeleteDialogueProps {
+  open: boolean;
+  close: () => void;
+  title: string;
+  subtitle: string;
+  onDelete: () => void;
+  loading?: boolean;
+}
+
+const DeleteDialogue = ({
+  open,
+  close,
+  title,
+  subtitle,
+  onDelete,
+  loading,
+}: DeleteDialogueProps) => {
+  return (
+    <CustomModal
+      open={open}
+      onClose={close}
+      paperSx={{ minWidth: { xs: "90%", sm: "600px" } }}
+      sx={{ maxWidth: "600px" }}
+      boxSx={{ pt: 1 }}
+      closeBtnSx={{ backgroundColor: "transparent" }}
+      icon={
+        <Box
+          style={{
+            borderRadius: "50%",
+            backgroundColor: "#FEF3F2",
+            width: "40px",
+            height: "40px",
+            display: "grid",
+            placeItems: "center",
+          }}
+        >
+          <img src="/assets/images/icons/delete.svg" alt="Delete " />
+        </Box>
+      }
+    >
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+        }}
+      >
+        <Typography fontWeight={600} variant="h6" sx={{ my: 1.5 }}>
+          {title}
+        </Typography>
+        <Typography color="#667085" variant="body2">
+          {subtitle}
+        </Typography>
+      </Box>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          mt: 2,
+        }}
+      >
+        <Button
+          color="error"
+          variant="contained"
+          onClick={async () => {
+            await onDelete();
+            close();
+          }}
+          loading={loading}
+        >
+          حذف
+        </Button>
+        <Button color="inherit" onClick={close}>
+          إلغاء
+        </Button>
+      </Box>
+    </CustomModal>
+  );
+};
+
+export default DeleteDialogue;

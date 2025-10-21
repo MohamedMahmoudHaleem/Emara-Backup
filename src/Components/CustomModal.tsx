@@ -13,8 +13,9 @@ interface CustomModalProps {
   paperSx?: SxProps;
   boxSx?: SxProps;
   sx?: SxProps;
+  closeBtnSx?: SxProps;
   children: React.ReactNode;
-  title: string;
+  title?: string;
   icon?: React.ReactNode;
 }
 
@@ -34,6 +35,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
   children,
   title,
   icon,
+  closeBtnSx,
 }) => {
   return (
     <Modal
@@ -80,6 +82,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
                 minWidth: "32px",
                 height: "32px",
                 color: "#000",
+                ...closeBtnSx,
               }}
               onClick={onClose}
               size="small"
