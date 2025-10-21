@@ -51,7 +51,7 @@ const drawer = (
         <List>
           {navActions.map(({ label, path, icon }, index) => (
             <ListItem key={label + index} disablePadding>
-              <ListItemButton component={Link} to={path}>
+              <ListItemButton {...(path ? { component: Link, to: path } : {})}>
                 {icon && (
                   <ListItemIcon sx={{ minWidth: "24px" }}>
                     <img src={`/assets/images/icons/${icon}`} alt="" />

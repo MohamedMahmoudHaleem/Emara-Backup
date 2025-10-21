@@ -15,7 +15,7 @@ const AttendingBox = styled(Box)(({ theme }) => ({
   justifyContent: "center",
   backgroundColor: theme.palette.bg.secondary,
   borderRadius: 8,
-  padding: "16px",
+  padding: "4px 12px",
   gap: "8px",
   width: "fit-content",
   border: "1px solid #E5E7EB",

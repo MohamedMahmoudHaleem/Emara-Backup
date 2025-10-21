@@ -1,5 +1,6 @@
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { useState } from "react";
+import BreadCrumbs from "../../Components/BreadCrumbs";
 import CustomCard from "../../Components/CustomCard";
 import CreateTaskModal from "./CreateTaskModal";
 import DndTasks from "./DndTasks/DndTasks";
@@ -12,6 +13,14 @@ export default function Tasks() {
 
   return (
     <>
+      <BreadCrumbs
+        crumbs={[
+          { name: "الرئيسية", path: "/" },
+          { name: "الخدمات" },
+          { name: "خدماتي" },
+          { name: "المهام" },
+        ]}
+      />
       <CreateTaskModal open={addTask} onClose={closeAddTask} />
 
       <Box
@@ -19,6 +28,7 @@ export default function Tasks() {
           display: "flex",
           justifyContent: "space-between",
           marginBottom: "2.5rem",
+          marginTop: "2.5rem",
         }}
       >
         <Box>
@@ -33,6 +43,7 @@ export default function Tasks() {
           variant="contained"
           startIcon={<img src="/assets/images/icons/plus.svg" alt="" />}
           style={{ maxHeight: "40px" }}
+          onClick={openAddTask}
         >
           إنشاء مهمة
         </Button>

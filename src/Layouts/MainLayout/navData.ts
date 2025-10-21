@@ -1,10 +1,16 @@
-export interface NavItem {
-  label: string;
-  path: string;
-  icon?: string;
-  children?: NavItem[];
-}
-
+export type NavItem =
+  | {
+      label: string;
+      icon?: string;
+      path: string;
+      children?: never;
+    }
+  | {
+      label: string;
+      icon?: string;
+      children: NavItem[];
+      path?: never;
+    };
 export const navData: NavItem[] = [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
   {
@@ -14,28 +20,24 @@ export const navData: NavItem[] = [
   },
   {
     label: "الخدمات",
-    path: "",
     icon: "nav/doc.svg",
     children: [
       { label: "الملف التعريفي للموظف", path: "/employee-profile" },
-      { label: "خدماتي", path: "/services" },
       {
         label: "خدماتي",
         children: [{ label: "المهام", path: "/tasks" }],
-        path: "/",
-      },
-      {
-        label: "الطلبات",
-        path: "",
-        children: [
-          { label: "بطاقة عمل", path: "/" },
-          { label: "صيانه", path: "/maintenance" },
-        ],
       },
       { label: "خدمات أخرى", path: "/other" },
     ],
   },
-
+  {
+    label: "الطلبات",
+    children: [
+      { label: "بطاقة عمل", path: "/work-card" },
+      { label: "صيانه", path: "/maintenance" },
+    ],
+  },
+  // { label: "الطلبات", path: "/requests", children: [{ label: "بطاقة عمل", path: "/work-card" }] },
   { label: "الأعمال", path: "/work", icon: "nav/suit-case.svg" },
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];

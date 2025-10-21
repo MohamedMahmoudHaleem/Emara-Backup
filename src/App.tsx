@@ -1,6 +1,6 @@
 import "./App.css";
-import MuiThemeProvider from "./Providers/MuiThemeProvider/MuiThemeProvider";
-import CustomSnackbarProvider from "./Providers/SnackbarProvider/SnackbarProvider";
+import MuiThemeProvider from "./utils/Providers/MuiThemeProvider/MuiThemeProvider";
+import CustomSnackbarProvider from "./utils/Providers/SnackbarProvider/SnackbarProvider";
 import Router from "./Router/Router";
 
 function App() {
