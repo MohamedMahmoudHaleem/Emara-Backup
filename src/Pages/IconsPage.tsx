@@ -1,19 +1,20 @@
 import { Box, Grid } from "@mui/material";
-import useToaster from "../hooks/useSnackbar";
+import useToaster from "../utils/hooks/useSnackbar";
 
 export default function IconsPage() {
   const toaster = useToaster();
+
   // Get all SVG files from a directory
   const svgModules = import.meta.glob("/public/assets/images/**/*.svg", {
     eager: true,
     as: "url",
   });
-  console.log("🚀 ~ IconsPage ~ svgModules:", svgModules);
+
   // Map over them
   const svgFiles = Object.entries(svgModules).map(([path, url]) => ({
     name: path.split("/").pop()?.replace(".svg", ""),
     url: url as string,
-    path,
+    path: path?.split("/public")[1],
   }));
 
   return (
