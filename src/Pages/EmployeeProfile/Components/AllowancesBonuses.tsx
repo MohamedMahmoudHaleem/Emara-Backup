@@ -9,9 +9,9 @@ import {
   Typography,
   type SelectChangeEvent,
 } from "@mui/material";
+import { useCallback, useState } from "react";
 import CustomTable from "../../../Components/CustomTable/CustomTable";
 import { SvgColor } from "../../../Components/SvgColor/SvgColor";
-import { useCallback, useState } from "react";
 import AllowancesBonusesModal from "./AllowancesBonusesModal";
 import RewardCard from "./RewardCard";
 
@@ -150,7 +150,7 @@ export default function AllowancesBonuses() {
           >
             <img
               style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/Rewards.svg`}
+              src={`/assets/images/icons/rewards.svg`}
               alt=""
             />
           </Box>
