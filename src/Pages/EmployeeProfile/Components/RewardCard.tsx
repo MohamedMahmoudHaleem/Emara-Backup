@@ -40,11 +40,8 @@ const RewardCard: React.FC<RewardCardProps> = ({
             alignItems: "center",
           }}
         >
-          <img
-            style={{ marginTop: ".3rem" }}
-            src={`/assets/images/icons/Rewards.svg`}
-            alt=""
-          />
+                 <SvgColor  width={15.5} src="/assets/images/icons/rewards.svg" />
+
         </Box>
         {title}
       </Typography>
