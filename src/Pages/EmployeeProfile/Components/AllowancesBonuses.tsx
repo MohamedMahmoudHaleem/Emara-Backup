@@ -13,7 +13,31 @@ import CustomTable from "../../../Components/CustomTable/CustomTable";
 import { SvgColor } from "../../../Components/SvgColor/SvgColor";
 import { useCallback, useState } from "react";
 import AllowancesBonusesModal from "./AllowancesBonusesModal";
+import RewardCard from "./RewardCard";
 
+const rewardsData = [
+  {
+    title: "مكافأة المبادرة المتميزة",
+    date: "مارس، 2025",
+    type: "مكافأة تشجيعية",
+    amount: "30,000",
+    status: "مدفوعة",
+  },
+  {
+    title: "مكافأة اليوم الوطني",
+    date: "مارس، 2025",
+    type: "علاوة سنوية",
+    amount: "2,000",
+    status: "مدفوعة",
+  },
+  {
+    title: "حافز التميز في الأداء",
+    date: "مارس، 2025",
+    type: "حافز ربع سنوي",
+    amount: "8,000",
+    status: "مدفوعة",
+  },
+];
 export default function AllowancesBonuses() {
   const [residence, setResidence] = useState("");
   const [newsOpen, setNewsOpen] = useState(false);
@@ -22,6 +46,7 @@ export default function AllowancesBonuses() {
   const handleChangeResidence = (event: SelectChangeEvent) => {
     setResidence(event.target.value as string);
   };
+
   return (
     <>
       <Box sx={{ mt: 5 }}>
@@ -149,390 +174,11 @@ export default function AllowancesBonuses() {
         {/* --------------------------------- */}
         <Box>
           <Grid container spacing={2}>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box sx={{ bgcolor: "#F9FAFB", p: "20px",borderRadius:"16px" }}>
-                <Typography
-                  sx={{
-                    fontSize: "18px",
-                    color: "#1F2A37",
-                    fontWeight: "700",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".5rem",
-                  }}
-                >
-                  <Box
-                    sx={{
-                      bgcolor: "#fff",
-                      width: "32px",
-                      height: "32px",
-                      borderRadius: "100px",
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
-                    <img
-                      style={{ marginTop: ".3rem" }}
-                      src={`/assets/images/icons/Rewards.svg`}
-                      alt=""
-                    />
-                  </Box>
-                  مكافأة المبادرة المتميزة{" "}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "14px",
-                    color: "#1F2A37",
-                    fontWeight: "400",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".4rem",
-                    my: ".4rem",
-                    mr: "2.8rem",
-                  }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/calendar.svg"
-                    color="#000"
-                    width={15.5}
-                  />
-                  مارس، 2025
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "14px",
-                    color: "#1849A9",
-                    fontWeight: "500",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: ".4rem",
-                    my: ".4rem",
-                    bgcolor: "#EFF8FF",
-                    borderRadius: "999px",
-                    py: ".3rem",
-                    px: ".5rem",
-                    width: "auto",
-                    mr: "2.8rem",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      bgcolor: "#1849A9",
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "100px",
-                    }}
-                  ></Typography>
-                  مكافأة تشجيعية
-                </Typography>
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    mr: "2.8rem",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontSize: "24px",
-                      color: "#161616",
-                      fontWeight: "700",
-
-                      display: "flex",
-                      gap: ".2rem",
-                    }}
-                  >
-                    30,000
-                    <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: "14px",
-                      color: "#085D3A",
-                      fontWeight: "500",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: ".4rem",
-                      my: ".4rem",
-                      bgcolor: "#ECFDF3",
-                      borderRadius: "999px",
-                      py: ".3rem",
-                      px: ".5rem",
-                      width: "auto",
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        bgcolor: "#085D3A",
-                        width: "10px",
-                        height: "10px",
-                        borderRadius: "100px",
-                      }}
-                    ></Typography>
-                    مدفوعة
-                  </Typography>
-                </Box>
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box sx={{ bgcolor: "#F9FAFB", p: "20px",borderRadius:"16px" }}>
-                <Typography
-                  sx={{
-                    fontSize: "18px",
-                    color: "#1F2A37",
-                    fontWeight: "700",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".5rem",
-                  }}
-                >
-                  <Box
-                    sx={{
-                      bgcolor: "#fff",
-                      width: "32px",
-                      height: "32px",
-                      borderRadius: "100px",
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
-                    <img
-                      style={{ marginTop: ".3rem" }}
-                      src={`/assets/images/icons/Rewards.svg`}
-                      alt=""
-                    />
-                  </Box>
-              مكافأة اليوم الوطني
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "14px",
-                    color: "#1F2A37",
-                    fontWeight: "400",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".4rem",
-                    my: ".4rem",
-                    mr: "2.8rem",
-                  }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/calendar.svg"
-                    color="#000"
-                    width={15.5}
-                  />
-                  مارس، 2025
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "14px",
-                    color: "#1849A9",
-                    fontWeight: "500",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: ".4rem",
-                    my: ".4rem",
-                    bgcolor: "#EFF8FF",
-                    borderRadius: "999px",
-                    py: ".3rem",
-                    px: ".5rem",
-                    width: "auto",
-                    mr: "2.8rem",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      bgcolor: "#1849A9",
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "100px",
-                    }}
-                  ></Typography>
-                 علاوة سنوية
-                </Typography>
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    mr: "2.8rem",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontSize: "24px",
-                      color: "#161616",
-                      fontWeight: "700",
-
-                      display: "flex",
-                      gap: ".2rem",
-                    }}
-                  >
-                    2,000
-                    <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: "14px",
-                      color: "#085D3A",
-                      fontWeight: "500",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: ".4rem",
-                      my: ".4rem",
-                      bgcolor: "#ECFDF3",
-                      borderRadius: "999px",
-                      py: ".3rem",
-                      px: ".5rem",
-                      width: "auto",
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        bgcolor: "#085D3A",
-                        width: "10px",
-                        height: "10px",
-                        borderRadius: "100px",
-                      }}
-                    ></Typography>
-                    مدفوعة
-                  </Typography>
-                </Box>
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box sx={{ bgcolor: "#F9FAFB", p: "20px",borderRadius:"16px" }}>
-                <Typography
-                  sx={{
-                    fontSize: "18px",
-                    color: "#1F2A37",
-                    fontWeight: "700",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".5rem",
-                  }}
-                >
-                  <Box
-                    sx={{
-                      bgcolor: "#fff",
-                      width: "32px",
-                      height: "32px",
-                      borderRadius: "100px",
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
-                    <img
-                      style={{ marginTop: ".3rem" }}
-                      src={`/assets/images/icons/Rewards.svg`}
-                      alt=""
-                    />
-                  </Box>
-                حافز التميز في الأداء
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "14px",
-                    color: "#1F2A37",
-                    fontWeight: "400",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".4rem",
-                    my: ".4rem",
-                    mr: "2.8rem",
-                  }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/calendar.svg"
-                    color="#000"
-                    width={15.5}
-                  />
-                  مارس، 2025
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "14px",
-                    color: "#1849A9",
-                    fontWeight: "500",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: ".4rem",
-                    my: ".4rem",
-                    bgcolor: "#EFF8FF",
-                    borderRadius: "999px",
-                    py: ".3rem",
-                    px: ".5rem",
-                    width: "auto",
-                    mr: "2.8rem",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      bgcolor: "#1849A9",
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "100px",
-                    }}
-                  ></Typography>
-                 حافز ربع سنوي
-                </Typography>
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    mr: "2.8rem",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontSize: "24px",
-                      color: "#161616",
-                      fontWeight: "700",
-
-                      display: "flex",
-                      gap: ".2rem",
-                    }}
-                  >
-                    8,000
-                    <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: "14px",
-                      color: "#085D3A",
-                      fontWeight: "500",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: ".4rem",
-                      my: ".4rem",
-                      bgcolor: "#ECFDF3",
-                      borderRadius: "999px",
-                      py: ".3rem",
-                      px: ".5rem",
-                      width: "auto",
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        bgcolor: "#085D3A",
-                        width: "10px",
-                        height: "10px",
-                        borderRadius: "100px",
-                      }}
-                    ></Typography>
-                    مدفوعة
-                  </Typography>
-                </Box>
-              </Box>
-            </Grid>
+            {rewardsData.map((item, index) => (
+              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index}>
+                <RewardCard {...item} />
+              </Grid>
+            ))}
           </Grid>
         </Box>
       </Box>
