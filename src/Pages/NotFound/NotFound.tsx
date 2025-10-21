@@ -13,28 +13,32 @@ export function NotFound() {
       textAlign="center"
       px={2}
     >
-      <Typography variant="h4" gutterBottom>
-        Sorry, page not found!
-      </Typography>
-
-      <Typography color="text.secondary" maxWidth={480}>
-        Sorry, we couldn’t find the page you’re looking for. Perhaps you’ve
-        mistyped the URL? Be sure to check your spelling.
-      </Typography>
-
       <Box
         component="img"
-        src="/assets/illustrations/illustration-404.svg"
-        alt="404 Illustration"
+        src="/assets/images/illustrations/404.svg"
+        alt="404"
         sx={{
-          width: 320,
-          height: "auto",
-          my: { xs: 5, sm: 10 },
+          width: 458,
+          mb: 6,
         }}
       />
 
-      <Button component={RouterLink} to="/" size="large" variant="contained">
-        Go to home
+      <Typography mb={2} fontWeight={600} variant="h5" gutterBottom>
+        حدث خطأ
+      </Typography>
+
+      <Typography fontSize={"18px"}>
+        عذراً، لم نستطع إيجاد الصفحة التي تبحث عنها
+      </Typography>
+
+      <Button
+        component={RouterLink}
+        to="/"
+        size="large"
+        variant="contained"
+        sx={{ mt: 4 }}
+      >
+        الرجوع للرئيسية
       </Button>
     </Box>
   );
