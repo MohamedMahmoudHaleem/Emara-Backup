@@ -9,9 +9,9 @@ import {
   Typography,
   type SelectChangeEvent,
 } from "@mui/material";
+import { useCallback, useState } from "react";
 import CustomTable from "../../../Components/CustomTable/CustomTable";
 import { SvgColor } from "../../../Components/SvgColor/SvgColor";
-import { useCallback, useState } from "react";
 import AllowancesBonusesModal from "./AllowancesBonusesModal";
 
 export default function AllowancesBonuses() {
@@ -125,7 +125,7 @@ export default function AllowancesBonuses() {
           >
             <img
               style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/Rewards.svg`}
+              src={`/assets/images/icons/rewards.svg`}
               alt=""
             />
           </Box>
@@ -150,7 +150,7 @@ export default function AllowancesBonuses() {
         <Box>
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box sx={{ bgcolor: "#F9FAFB", p: "20px",borderRadius:"16px" }}>
+              <Box sx={{ bgcolor: "#F9FAFB", p: "20px", borderRadius: "16px" }}>
                 <Typography
                   sx={{
                     fontSize: "18px",
@@ -174,7 +174,7 @@ export default function AllowancesBonuses() {
                   >
                     <img
                       style={{ marginTop: ".3rem" }}
-                      src={`/assets/images/icons/Rewards.svg`}
+                      src={`/assets/images/icons/rewards.svg`}
                       alt=""
                     />
                   </Box>
@@ -278,7 +278,7 @@ export default function AllowancesBonuses() {
               </Box>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box sx={{ bgcolor: "#F9FAFB", p: "20px",borderRadius:"16px" }}>
+              <Box sx={{ bgcolor: "#F9FAFB", p: "20px", borderRadius: "16px" }}>
                 <Typography
                   sx={{
                     fontSize: "18px",
@@ -302,11 +302,11 @@ export default function AllowancesBonuses() {
                   >
                     <img
                       style={{ marginTop: ".3rem" }}
-                      src={`/assets/images/icons/Rewards.svg`}
+                      src={`/assets/images/icons/rewards.svg`}
                       alt=""
                     />
                   </Box>
-              مكافأة اليوم الوطني
+                  مكافأة اليوم الوطني
                 </Typography>
                 <Typography
                   sx={{
@@ -352,7 +352,7 @@ export default function AllowancesBonuses() {
                       borderRadius: "100px",
                     }}
                   ></Typography>
-                 علاوة سنوية
+                  علاوة سنوية
                 </Typography>
 
                 <Box
@@ -406,7 +406,7 @@ export default function AllowancesBonuses() {
               </Box>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box sx={{ bgcolor: "#F9FAFB", p: "20px",borderRadius:"16px" }}>
+              <Box sx={{ bgcolor: "#F9FAFB", p: "20px", borderRadius: "16px" }}>
                 <Typography
                   sx={{
                     fontSize: "18px",
@@ -430,11 +430,11 @@ export default function AllowancesBonuses() {
                   >
                     <img
                       style={{ marginTop: ".3rem" }}
-                      src={`/assets/images/icons/Rewards.svg`}
+                      src={`/assets/images/icons/rewards.svg`}
                       alt=""
                     />
                   </Box>
-                حافز التميز في الأداء
+                  حافز التميز في الأداء
                 </Typography>
                 <Typography
                   sx={{
@@ -480,7 +480,7 @@ export default function AllowancesBonuses() {
                       borderRadius: "100px",
                     }}
                   ></Typography>
-                 حافز ربع سنوي
+                  حافز ربع سنوي
                 </Typography>
 
                 <Box
