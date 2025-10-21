@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import RenderFallback from "../Components/RenderFallback";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
-import WorkCard from "../Pages/Requests/WorkCard";
+// import WorkCard from "../Pages/Requests/WorkCard";
 import IconsPage from "../Pages/IconsPage";
 
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
@@ -61,7 +61,7 @@ const MainRouter = () => {
           path: "work-card",
           element: (
             <Suspense fallback={<RenderFallback />}>
-              <WorkCard />
+              {/* <WorkCard /> */}
             </Suspense>
           ),
         },
