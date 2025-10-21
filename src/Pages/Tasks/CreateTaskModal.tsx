@@ -1,12 +1,15 @@
-import { Box, Button } from "@mui/material";
+import { Box, Button, Grid } from "@mui/material";
+import { useForm } from "react-hook-form";
 import CustomInput from "../../Components/CustomInput";
 import CustomModal from "../../Components/CustomModal";
-import useToaster from "../../hooks/useSnackbar";
+import FileInput from "../../Components/FileInput/FileInput";
+import useToaster from "../../utils/hooks/useSnackbar";
 
 type Props = { open: boolean; onClose: () => void };
 
 export default function CreateTaskModal({ open, onClose }: Props) {
   const toast = useToaster();
+  const { control } = useForm();
   return (
     <CustomModal
       open={open}
@@ -18,6 +21,32 @@ export default function CreateTaskModal({ open, onClose }: Props) {
       }
     >
       <CustomInput fullWidth label="اسم المهمة" placeholder="اسم المهمة" />
+      <Grid container sx={{ my: 2 }} spacing={2}>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <CustomInput
+            fullWidth
+            label="المسؤول عن المهمة"
+            placeholder="المسؤول عن المهمة"
+          />
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <CustomInput
+            fullWidth
+            label="تاريخ الإستحقاق"
+            placeholder="تاريخ الإستحقاق"
+          />
+        </Grid>
+      </Grid>
+
+      <CustomInput
+        fullWidth
+        label="وصف المهمة"
+        placeholder="وصف المهمة"
+        rows={4}
+        multiline
+      />
+
+      <FileInput id="file" control={control} />
 
       <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>
         <Button

@@ -18,6 +18,7 @@ const CardStyle = styled(Card)(({ theme }) => ({
   borderRadius: 8,
   transition: "all 0.3s ease-in-out",
   boxSizing: "border-box",
+  boxShadow: "none",
 }));
 export default function TaskContainer({
   children,
@@ -33,7 +34,6 @@ export default function TaskContainer({
           display: "flex",
           gap: 6,
           alignItems: "center",
-          // mb: 1,
           width: 1,
           justifyContent: "space-between",
           p: 3,
