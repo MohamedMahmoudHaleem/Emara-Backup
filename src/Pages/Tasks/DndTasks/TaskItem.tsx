@@ -7,6 +7,7 @@ import {
   LinearProgress,
 } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import SettingsButton from "../../../Components/SettingsButton";
 import { type Task } from "./types/tasks.types";
 
 type TaskItemProps = {
@@ -26,9 +27,25 @@ const TaskItem = ({ task }: TaskItemProps) => {
       elevation={0}
     >
       <CardContent sx={{ p: 2 }}>
-        <Typography fontWeight={700} variant="caption">
-          {task.title}
-        </Typography>
+        <Box
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+        >
+          <Box display="flex" alignItems="center">
+            <img
+              src="/assets/images/icons/task/drag-drop.svg"
+              style={{ width: "16px", height: "16px" }}
+              alt=""
+            />
+            <Typography mr={1} fontWeight={700} variant="caption">
+              {task.title}
+            </Typography>
+          </Box>
+          <SettingsButton
+            menuItems={[{ label: "تعديل المهمة" }, { label: "حذف المهمة" }]}
+          />
+        </Box>
         <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
           <img
             src="/assets/images/icons/calendar.svg"
