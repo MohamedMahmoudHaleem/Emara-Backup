@@ -1,26 +1,36 @@
 import { Box, Typography } from "@mui/material";
 import CustomCard from "../../../../../Components/CustomCard";
+import StatusChip, { type StatusType } from "../../../../../Components/StatusChip";
+
+
+interface Task {
+  type: string;
+  date: string;
+  status: StatusType;
+  backgroundColor: string;
+  statusColor: string;
+}
 
 // Sample data array for the leave requests
-const tasks = [
+const tasks: Task[] = [
   {
     type: "اعتماد مطالبات فريق العمل",
     date: "20-10-2025",
-    status: "تم التنفيذ",
+    status: "rejected",
     backgroundColor: "#ECFDF3",
     statusColor: "#2E7D32",
   },
   {
     type: "حضور أجتماع الأدارة",
     date: "18-10-2025",
-    status: "قيد التنفيذ",
+    status: "pending",
     backgroundColor: "#FFFAEB",
     statusColor: "#93370D",
   },
   {
     type: "مراجعة تقرير الأداء الربع سنوي",
     date: "07-10-2025",
-    status: "لم تبدأ بعد",
+    status: "completed",
     backgroundColor: "bg.secondary",
     statusColor: "#1F2A37",
   },
@@ -47,7 +57,7 @@ export default function NextTasks() {
                 {request.date}
               </Typography>
 
-              <Box
+              {/* <Box
                 sx={{
                   display: "flex",
                   alignItems: "center",
@@ -79,7 +89,9 @@ export default function NextTasks() {
                 >
                   {request.status}
                 </Typography>
-              </Box>
+              </Box> */}
+
+              <StatusChip status={request.status}/>
             </Box>
           </CustomCard>
         ))}

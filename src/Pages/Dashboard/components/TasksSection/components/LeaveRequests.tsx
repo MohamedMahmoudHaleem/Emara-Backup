@@ -1,13 +1,24 @@
 import { Box, Typography } from "@mui/material";
 import CustomCard from "../../../../../Components/CustomCard";
+import StatusChip, { type StatusType } from "../../../../../Components/StatusChip";
+
+
+interface LeaveRequest {
+  type: string;
+  startDate: string;
+  endDate: string;
+  status: StatusType;
+  backgroundColor: string;
+  statusColor: string;
+}
 
 // Sample data array for the leave requests
-const leaveRequests = [
+const leaveRequests: LeaveRequest[] = [
   {
     type: "إجازة سنوية",
     startDate: "20-10-2025",
     endDate: "25-10-2025",
-    status: "معتمدة",
+    status: "approved",
     backgroundColor: "#ECFDF3",
     statusColor: "#2E7D32",
   },
@@ -15,7 +26,7 @@ const leaveRequests = [
     type: "إجازة طارئة",
     startDate: "18-10-2025",
     endDate: "18-10-2025",
-    status: "قيد المراجعة",
+    status: "underReview",
     backgroundColor: "#FFFAEB",
     statusColor: "#93370D",
   },
@@ -23,7 +34,7 @@ const leaveRequests = [
     type: "إجازة مرضية",
     startDate: "07-10-2025",
     endDate: "10-10-2025",
-    status: "معتمدة",
+    status: "normal",
     backgroundColor: "#ECFDF3",
     statusColor: "#2E7D32",
   },
@@ -42,7 +53,7 @@ export default function LeaveRequests() {
               <Typography variant="body1" sx={{ color: "text.secondary" }}>
                 {request.startDate} إلى {request.endDate}
               </Typography>
-
+{/* 
               <Box
                 sx={{
                   display: "flex",
@@ -75,7 +86,8 @@ export default function LeaveRequests() {
                 >
                   {request.status}
                 </Typography>
-              </Box>
+              </Box> */}
+              <StatusChip status={request.status}/>
             </Box>
           </CustomCard>
         ))}
