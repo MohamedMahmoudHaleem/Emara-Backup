@@ -7,11 +7,13 @@ import {
   MenuItem,
   Select,
 } from "@mui/material";
+import { useCallback, useState } from "react";
 import BreadCrumbs from "../../Components/BreadCrumbs";
 import CustomCard from "../../Components/CustomCard";
 import CustomTable from "../../Components/CustomTable/CustomTable";
 import SectionTitle from "../../Components/SectionTitle";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
+import TextMessageModal from "./TextMessageModal";
 
 const workCardData = [
   {
@@ -46,9 +48,13 @@ const workCardData = [
   // },
 ];
 export default function TextMessages() {
+  const [messageOpen, setMessageOpen] = useState(false);
+  const openMessage = useCallback(() => setMessageOpen(true), []);
+  const closeMessage = useCallback(() => setMessageOpen(false), []);
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
+        <TextMessageModal open={messageOpen} onClose={closeMessage} />
         <BreadCrumbs
           crumbs={[
             { name: "الرئيسية", path: "/" },
@@ -96,7 +102,7 @@ export default function TextMessages() {
             key: "actions",
             label: "الإجراءات",
             renderValue: () => (
-              <IconButton onClick={() => {}}>
+              <IconButton onClick={openMessage}>
                 <img src="/assets/images/icons/eye.svg" alt="" />
               </IconButton>
             ),
