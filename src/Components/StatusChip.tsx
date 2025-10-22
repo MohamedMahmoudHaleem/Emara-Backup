@@ -1,0 +1,64 @@
+import { Box, Typography } from "@mui/material";
+
+export type StatusType = "underReview" | "completed" | "rejected" |"normal" | "pending" | "approved"; // Add all your statuses
+
+interface StatusData {
+  backgroundColor: string;
+  color: string;
+}
+
+const STATUS_DATA: Record<StatusType, StatusData> = {
+  underReview: { backgroundColor: "#FFF4E6", color: "#FF9800" },
+  pending: { backgroundColor: "#FFF4E6", color: "#FF9800" },
+  completed: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
+  approved: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
+  rejected: { backgroundColor: "#FFEBEE", color: "#F44336" },
+  normal: { backgroundColor: "#E3F2FD", color: "#1976D2" },
+};
+const STATUS_LOCALIZATION = {
+  underReview: "قيد المراجعة",
+  pending: "قيد التنفيذ",
+  completed: "مكتمل",
+  approved: "معتمد",
+  rejected: "مرفوض",
+  normal:"عاديه"
+  
+};
+
+export default function StatusChip({ status }: { status: StatusType }) {
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "right",
+        backgroundColor: STATUS_DATA[status]?.backgroundColor,
+        width: "fit-content",
+        borderRadius: 50,
+        px: 1,
+        py: 0.5,
+        gap: 0.5,
+      }}
+    >
+      <Box
+        sx={{
+          width: 10,
+          height: 10,
+          borderRadius: "50%",
+          bgcolor: STATUS_DATA[status]?.color,
+        }}
+      />
+
+      <Typography
+        variant="caption"
+        sx={{
+          color: STATUS_DATA[status]?.color,
+          fontWeight: 600,
+          fontSize: 14,
+        }}
+      >
+        {STATUS_LOCALIZATION[status]}
+      </Typography>
+    </Box>
+  );
+}

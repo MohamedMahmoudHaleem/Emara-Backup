@@ -63,6 +63,7 @@ const theme = createTheme({
           gap: "8px",
           padding: "6px 12px",
           borderRadius: "4px",
+          height: "40px",
         },
         outlined: {
           borderColor: "#E0E0E0",
@@ -72,6 +73,8 @@ const theme = createTheme({
             backgroundColor: "#F5F5F5",
           },
         },
+        endIcon: { margin: 0 },
+        startIcon: { margin: 0 },
       },
     },
     MuiInputBase: {
@@ -92,6 +95,39 @@ const theme = createTheme({
           "&:hover .MuiOutlinedInput-notchedOutline": {
             border: "1px solid #9DA4AE",
             borderBottom: "2px solid #0D121C",
+          },
+        },
+      },
+    },
+    MuiPagination: {
+      styleOverrides: {
+        root: {
+          "& .MuiPaginationItem-root": {
+            fontSize: "14px",
+            "&.Mui-selected": {
+              backgroundColor: "transparent",
+              color: "#333",
+              "&::after": {
+                content: '""',
+                position: "absolute",
+                bottom: "2px",
+                left: "50%",
+                transform: "translateX(-50%)",
+                width: "20px",
+                height: "3px",
+                backgroundColor: "#1B8354",
+                borderRadius: "2px",
+              },
+              "&:hover": {
+                backgroundColor: "#f5f5f5",
+              },
+            },
+            "&:hover": {
+              backgroundColor: "#f5f5f5",
+            },
+            "&.Mui-disabled": {
+              opacity: 0.3,
+            },
           },
         },
       },

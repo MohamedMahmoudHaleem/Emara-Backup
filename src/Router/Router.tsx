@@ -6,6 +6,7 @@ import { NotFound } from "../Pages/NotFound/NotFound";
 // import WorkCard from "../Pages/Requests/WorkCard";
 import IconsPage from "../Pages/IconsPage";
 import Vacations from "../Pages/Vacations/Vacations";
+import WorkCard from "../Pages/Requests/WorkCard";
 
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
@@ -67,10 +68,10 @@ const MainRouter = () => {
           ),
         },
         {
-          path: "work-card",
+          path: "working-card",
           element: (
             <Suspense fallback={<RenderFallback />}>
-              {/* <WorkCard /> */}
+              <WorkCard />
             </Suspense>
           ),
         },
