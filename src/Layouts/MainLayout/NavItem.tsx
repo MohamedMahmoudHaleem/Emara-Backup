@@ -19,14 +19,11 @@ export const SelectIndicator = styled("div")(() => ({
 
 export default function NavItem({ label, icon, path }: NavItem) {
   const pathname = useLocation().pathname;
-  const selected =
-    path === "/" ? path === pathname : pathname.includes(path || "");
-
+  const selected = new RegExp(`^${path}(\\/|$)`).test(pathname);
   return (
     <ListItem key={label} disablePadding>
       <ListItemButton
-        component={Link}
-        to={path}
+        {...(path ? { component: Link, to: path } : {})}
         sx={{ borderRadius: "4px", backgroundColor: selected ? "#F3F4F6" : "" }}
       >
         {selected && <SelectIndicator />}

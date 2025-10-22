@@ -1,7 +1,6 @@
 "use client";
 import {
   Box,
-  Pagination,
   Skeleton,
   Table,
   TableBody,
@@ -13,6 +12,7 @@ import {
 } from "@mui/material";
 import { type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 import TableTopBar from "./TableTopBar";
+import CustomPagination from "./CustomPagination";
 
 interface IColumn {
   key: string;
@@ -35,8 +35,10 @@ type Props = {
   isLoading?: boolean;
   hasPagination?: boolean;
   totalPagesCount?: number;
+  totalItems?: number;
   handlePageChange?:
     | ((event: ChangeEvent<unknown>, page: number) => void)
+    | ((page: number) => void)
     | undefined;
 
   title?: string;
@@ -64,6 +66,7 @@ export default function CustomTable({
   isLoading = false,
   hasPagination,
   totalPagesCount = 0,
+  totalItems = 0,
   handlePageChange,
   title,
   hasSearch = false,
@@ -197,15 +200,23 @@ export default function CustomTable({
         </Table>
       </TableContainer>
       {hasPagination && totalPagesCount > 1 && (
-        <Box sx={{ justifyContent: "center", display: "flex", my: 1 }}>
-          <Pagination
-            page={page}
-            disabled={isLoading}
-            color="primary"
-            onChange={handlePageChange}
-            count={totalPagesCount}
-          />
-        </Box>
+        <CustomPagination
+          page={page || 1}
+          totalPages={totalPagesCount}
+          totalItems={totalItems || rows.length}
+          itemsPerPage={perPage || 10}
+          onPageChange={(newPage) => {
+            if (handlePageChange) {
+              // Handle both function signatures
+              if (handlePageChange.length === 1) {
+                (handlePageChange as (page: number) => void)(newPage);
+              } else {
+                (handlePageChange as (event: ChangeEvent<unknown>, page: number) => void)({} as ChangeEvent<unknown>, newPage);
+              }
+            }
+          }}
+          isLoading={isLoading}
+        />
       )}
     </Box>
   );

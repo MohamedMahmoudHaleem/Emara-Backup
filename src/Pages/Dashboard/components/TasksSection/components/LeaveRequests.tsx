@@ -1,13 +1,25 @@
 import { Box, Typography } from "@mui/material";
 import CustomCard from "../../../../../Components/CustomCard";
+import StatusChip, {
+  type StatusType,
+} from "../../../../../Components/StatusChip";
+
+interface LeaveRequest {
+  type: string;
+  startDate: string;
+  endDate: string;
+  status: StatusType;
+  backgroundColor: string;
+  statusColor: string;
+}
 
 // Sample data array for the leave requests
-const leaveRequests = [
+const leaveRequests: LeaveRequest[] = [
   {
     type: "إجازة سنوية",
     startDate: "20-10-2025",
     endDate: "25-10-2025",
-    status: "معتمدة",
+    status: "approved",
     backgroundColor: "#ECFDF3",
     statusColor: "#2E7D32",
   },
@@ -15,7 +27,7 @@ const leaveRequests = [
     type: "إجازة طارئة",
     startDate: "18-10-2025",
     endDate: "18-10-2025",
-    status: "قيد المراجعة",
+    status: "underReview",
     backgroundColor: "#FFFAEB",
     statusColor: "#93370D",
   },
@@ -23,7 +35,7 @@ const leaveRequests = [
     type: "إجازة مرضية",
     startDate: "07-10-2025",
     endDate: "10-10-2025",
-    status: "معتمدة",
+    status: "normal",
     backgroundColor: "#ECFDF3",
     statusColor: "#2E7D32",
   },
@@ -43,39 +55,7 @@ export default function LeaveRequests() {
                 {request.startDate} إلى {request.endDate}
               </Typography>
 
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "right",
-                  mt: 1.5,
-                  backgroundColor: request.backgroundColor,
-                  width: "fit-content",
-                  borderRadius: 3,
-                  p: 1,
-                }}
-              >
-                <Box
-                  sx={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: "50%",
-                    bgcolor: request.statusColor,
-                  }}
-                />
-
-                <Typography
-                  variant="caption"
-                  sx={{
-                    color: request.statusColor,
-                    fontWeight: 600,
-                    fontSize: 14,
-                    mr: 0.5,
-                  }}
-                >
-                  {request.status}
-                </Typography>
-              </Box>
+              <StatusChip status={request.status} />
             </Box>
           </CustomCard>
         ))}
