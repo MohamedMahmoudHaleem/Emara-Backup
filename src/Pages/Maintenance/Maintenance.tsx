@@ -48,7 +48,7 @@ export default function Maintenance() {
         />
       </Box>
       <SectionTitle
-        title="بطاقة عمل"
+        title="طلبات الصيانة"
         description="إصدار أو تجديد أو إستبدال بطاقة العمل الخاصة بك"
         button={
           <Button
