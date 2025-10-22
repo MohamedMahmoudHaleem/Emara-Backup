@@ -16,7 +16,7 @@ interface StatusData {
 const STATUS_DATA: Record<StatusType, StatusData> = {
   underReview: { backgroundColor: "#FFFAEB", color: "#93370D" },
   pending: { backgroundColor: "#FFF4E6", color: "#FF9800" },
-  completed: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
+  completed: { backgroundColor: "#ECFDF3", color: "#085D3A" },
   approved: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
   rejected: { backgroundColor: "#FFEBEE", color: "#F44336" },
   normal: { backgroundColor: "#E3F2FD", color: "#1976D2" },
