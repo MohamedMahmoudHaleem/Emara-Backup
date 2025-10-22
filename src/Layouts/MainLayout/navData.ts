@@ -29,11 +29,13 @@ export const navData: NavItem[] = [
       },
       {
         label: "خدمات أخرى",
+
         children: [
           {
             label: "لقاء وكيل الإمارة",
             path: "/emirateRepresentativeMeeting",
           },
+          { label: "مشاركة ملفات الإمارة", path: "/files" },
         ],
       },
     ],

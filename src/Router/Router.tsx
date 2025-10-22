@@ -1,14 +1,14 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import RenderFallback from "../Components/RenderFallback";
-import MainLayout from "../Layouts/MainLayout/MainLayout";
-import { NotFound } from "../Pages/NotFound/NotFound";
-// import WorkCard from "../Pages/Requests/WorkCard";
 import AuthLayout from "../Layouts/AuthLayout";
+import MainLayout from "../Layouts/MainLayout/MainLayout";
 import IconsPage from "../Pages/IconsPage";
+import { NotFound } from "../Pages/NotFound/NotFound";
 import WorkCard from "../Pages/Requests/WorkCard";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
+const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
 const EmployeeProfile = lazy(
@@ -124,6 +124,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <IconsPage />
+            </Suspense>
+          ),
+        },
+        {
+          path: "files",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <ShareFiles />
             </Suspense>
           ),
         },
