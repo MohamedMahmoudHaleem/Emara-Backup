@@ -17,6 +17,7 @@ interface CustomModalProps {
   children: React.ReactNode;
   title?: string;
   icon?: React.ReactNode;
+  underTitleContent?: React.ReactNode;
 }
 
 const modalStyle: SxProps = {
@@ -36,6 +37,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
   title,
   icon,
   closeBtnSx,
+  underTitleContent,
 }) => {
   return (
     <Modal
@@ -57,7 +59,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
       >
         <Paper sx={{ ...modalStyle, ...paperSx }}>
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
+            <Box sx={{ display: "flex", gap: 2, alignItems: underTitleContent ?"flex-start" : "center" }}>
               {icon && (
                 <Box
                   sx={{
@@ -73,8 +75,14 @@ const CustomModal: React.FC<CustomModalProps> = ({
                   {icon}
                 </Box>
               )}
-              <Typography variant="h6">{title}</Typography>
+              <Box>
+                <Typography variant="h6" fontWeight={700}>
+                  {title}
+                </Typography>
+                <Box mt={1}>{underTitleContent}</Box>
+              </Box>
             </Box>
+
             <Button
               sx={{
                 borderRadius: "4px",
