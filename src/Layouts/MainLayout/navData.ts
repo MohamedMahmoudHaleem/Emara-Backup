@@ -50,7 +50,10 @@ export const navData: NavItem[] = [
   {
     label: "الأعمال",
     icon: "nav/suit-case.svg",
-    children: [{ label: "تسهيل الموارد", path: "/facilitating-resources" }],
+    children: [
+      { label: "تسهيل الموارد", path: "/facilitating-resources" },
+      { label: "الرسائل النصية", path: "/text-messages" },
+    ],
   },
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];

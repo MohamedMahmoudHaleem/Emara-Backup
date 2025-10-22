@@ -26,6 +26,7 @@ const EmirateRepresentativeMeeting = lazy(
 const FacilitatingResources = lazy(
   () => import("../Pages/FacilitatingResources/FacilitatingResources")
 );
+const TextMessages = lazy(() => import("../Pages/TextMessages/TextMessages"));
 const MainRouter = () => {
   return useRoutes([
     {
@@ -83,6 +84,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <EmirateRepresentativeMeeting />
+            </Suspense>
+          ),
+        },
+        {
+          path: "text-messages",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <TextMessages />
             </Suspense>
           ),
         },
