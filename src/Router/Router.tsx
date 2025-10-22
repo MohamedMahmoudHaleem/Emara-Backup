@@ -4,9 +4,11 @@ import RenderFallback from "../Components/RenderFallback";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
 // import WorkCard from "../Pages/Requests/WorkCard";
+import AuthLayout from "../Layouts/AuthLayout";
 import IconsPage from "../Pages/IconsPage";
 import WorkCard from "../Pages/Requests/WorkCard";
 
+const Login = lazy(() => import("../Pages/Login/Login"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
 const EmployeeProfile = lazy(
@@ -74,21 +76,21 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-        ],
+      ],
     },
 
-    // {
-    //   path: "login",
-    //   element: (
-    //     <ProtectedAuth>
-    //       <AuthLayout title="Sign in - Wakeb Assessments">
-    //         <Suspense fallback={<RenderFallback />}>
-    //           <SignIn />
-    //         </Suspense>
-    //       </AuthLayout>
-    //     </ProtectedAuth>
-    //   ),
-    // },
+    {
+      path: "login",
+      element: (
+        //<ProtectedAuth>
+        <AuthLayout>
+          <Suspense fallback={<RenderFallback />}>
+            <Login />
+          </Suspense>
+        </AuthLayout>
+        //</ProtectedAuth>
+      ),
+    },
     {
       path: "404",
       element: (
