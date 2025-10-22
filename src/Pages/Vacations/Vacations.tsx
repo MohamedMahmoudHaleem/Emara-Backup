@@ -1,4 +1,14 @@
-import { Box, Grid, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  FormControl,
+  Grid,
+  IconButton,
+  MenuItem,
+  Select,
+  Typography,
+  type SelectChangeEvent,
+} from "@mui/material";
 import BreadCrumbs from "../../Components/BreadCrumbs";
 import { Link } from "react-router-dom";
 import VacationsCard from "./VacationsCard";
@@ -8,6 +18,9 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
+import SalariesModal from "../EmployeeProfile/Components/SalariesModal";
+import CustomTable from "../../Components/CustomTable/CustomTable";
+import { useCallback, useState } from "react";
 
 const rewardsData = [
   {
@@ -57,6 +70,14 @@ const leaves = [
 ];
 
 export default function Vacations() {
+  const [newsOpen, setNewsOpen] = useState(false);
+  const closeNews = useCallback(() => setNewsOpen(false), []);
+  const openNews = useCallback(() => setNewsOpen(true), []);
+  const [residence, setResidence] = useState("");
+
+  const handleChangeResidence = (event: SelectChangeEvent) => {
+    setResidence(event.target.value as string);
+  };
   return (
     <>
       <BreadCrumbs
@@ -278,6 +299,89 @@ export default function Vacations() {
         </Grid>
       </Box>
       {/* --------------------------------------- */}
+
+      <Box sx={{ mt: 5 }}>
+        <div>
+          <SalariesModal open={newsOpen} onClose={closeNews} />
+
+          <CustomTable
+            title="كشف الإجازات"
+            columns={[
+              { key: "requestNumber", label: "رقم الطلب" },
+              { key: "requestDate", label: "تاريخ الطلب" },
+              { key: "leaveType", label: "نوع الإجازة" },
+              { key: "leaveDuration", label: "مدة الإجازة" },
+              { key: "startDate", label: "تاريخ بداية الإجازة" },
+              { key: "endDate", label: "تاريخ إنتهاء الإجازة" },
+              { key: "status", label: "حالة الطلب" },
+
+              {
+                key: "actions",
+                label: "الإجراءات",
+                renderValue: () => (
+                  <IconButton onClick={openNews}>
+                    <img src="/assets/images/icons/eye.svg" alt="" />
+                  </IconButton>
+                ),
+              },
+            ]}
+            rows={Array.from({ length: 10 }).map(() => ({
+              requestNumber: "4444",
+              requestDate: "10 أكتوبر، 2025",
+              leaveType: "سنوية",
+              leaveDuration: "5",
+              startDate: "11 أكتوبر، 2025",
+              endDate: "16 أكتوبر، 2025",
+              status: "قيد المراجعة",
+            }))}
+            hasPagination={true}
+            totalPagesCount={2}
+            page={1}
+            hasSearch
+            filters={"filters"}
+            buttons={
+              <>
+                <FormControl fullWidth>
+                  <Select
+                    id="residence-select"
+                    value={residence}
+                    onChange={handleChangeResidence}
+                    displayEmpty
+                  >
+                    <MenuItem value="">
+                      <em
+                        style={{
+                          color: "#9e9e9e",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: ".5rem",
+                        }}
+                      >
+                        <img src="/assets/images/icons/arrow-c.svg" alt="" />
+                        تصدير كـ
+                      </em>
+                    </MenuItem>
+                    <MenuItem value={10}> الخبر 1</MenuItem>
+                    <MenuItem value={20}> الخبر 2</MenuItem>
+                    <MenuItem value={30}> الخبر 3</MenuItem>
+                  </Select>
+                </FormControl>
+
+                <Button
+                  sx={{ bgcolor: "#0D121C", color: "#fff", minWidth: "170px" }}
+                >
+                  <SvgColor
+                    src="/assets/images/icons/download.svg"
+                    color="#fff"
+                    width={15.5}
+                  />
+                  تحميل كشف الإجازات
+                </Button>
+              </>
+            }
+          />
+        </div>
+      </Box>
     </>
   );
 }
