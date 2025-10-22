@@ -47,7 +47,11 @@ export const navData: NavItem[] = [
     ],
   },
   // { label: "الطلبات", path: "/requests", children: [{ label: "بطاقة عمل", path: "/work-card" }] },
-  { label: "الأعمال", path: "/work", icon: "nav/suit-case.svg" },
+  {
+    label: "الأعمال",
+    icon: "nav/suit-case.svg",
+    children: [{ label: "تسهيل الموارد", path: "/facilitating-resources" }],
+  },
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];
 

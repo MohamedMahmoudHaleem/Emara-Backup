@@ -23,6 +23,9 @@ const EmirateRepresentativeMeeting = lazy(
   () =>
     import("../Pages/EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
 );
+const FacilitatingResources = lazy(
+  () => import("../Pages/FacilitatingResources/FacilitatingResources")
+);
 const MainRouter = () => {
   return useRoutes([
     {
@@ -96,6 +99,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <WorkCard />
+            </Suspense>
+          ),
+        },
+        {
+          path: "facilitating-resources",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <FacilitatingResources />
             </Suspense>
           ),
         },
