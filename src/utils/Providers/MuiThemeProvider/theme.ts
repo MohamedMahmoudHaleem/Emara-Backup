@@ -63,6 +63,7 @@ const theme = createTheme({
           gap: "8px",
           padding: "6px 12px",
           borderRadius: "4px",
+          height: "40px",
         },
         outlined: {
           borderColor: "#E0E0E0",

@@ -1,5 +1,4 @@
-import { Grid, IconButton } from "@mui/material";
-import CustomButton from "../../Components/CustomButton";
+import { Button, Grid, IconButton } from "@mui/material";
 import CustomCard from "../../Components/CustomCard";
 import CustomTable from "../../Components/CustomTable/CustomTable";
 import SectionTitle from "../../Components/SectionTitle";
@@ -30,16 +29,16 @@ export default function WorkCard() {
     <div>
       <SectionTitle
         title="بطاقة عمل"
-        descreption="إصدار أو تجديد أو إستبدال بطاقة العمل الخاصة بك"
+        description="إصدار أو تجديد أو إستبدال بطاقة العمل الخاصة بك"
         button={
-          <CustomButton
-            variant="primary"
+          <Button
+            variant="contained"
             startIcon={
               <SvgColor width={20} src="/assets/images/icons/plus.svg" />
             }
           >
             طلب بطاقة عمل جديد
-          </CustomButton>
+          </Button>
         }
       />
       <Grid container spacing={3}>

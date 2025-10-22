@@ -35,7 +35,11 @@ export default function AccountMenu() {
         aria-expanded={open ? "true" : undefined}
         onClick={handleClick}
         color="inherit"
-        style={{ display: "flex", alignItems: "flex-start" }}
+        style={{
+          display: "flex",
+          alignItems: "flex-start",
+          height: "fit-content",
+        }}
       >
         <MenuButton>
           <Avatar
