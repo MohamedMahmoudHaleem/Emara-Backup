@@ -1,13 +1,13 @@
 import { Box, Grid, Typography } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import { Link } from "react-router-dom";
-import VacationsCard from "./VacationsCard";
-import dayjs from "dayjs";
-import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { ar } from "date-fns/locale/ar";
+import { Link } from "react-router-dom";
+import BreadCrumbs from "../../Components/BreadCrumbs";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
+import VacationsCard from "./VacationsCard";
 
 const rewardsData = [
   {
@@ -146,10 +146,13 @@ export default function Vacations() {
         <Grid container spacing={2} sx={{ my: "2rem" }}>
           <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Box sx={{ width: "100%" }}>
-              <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <LocalizationProvider
+                dateAdapter={AdapterDateFns}
+                adapterLocale={ar}
+              >
                 <DemoContainer components={["DateCalendar", "DateCalendar"]}>
                   <DemoItem>
-                    <DateCalendar defaultValue={dayjs("2022-04-17")} />
+                    <DateCalendar defaultValue={new Date("2022-04-17")} />
                   </DemoItem>
                 </DemoContainer>
               </LocalizationProvider>
