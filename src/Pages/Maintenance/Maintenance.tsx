@@ -100,7 +100,7 @@ export default function Maintenance() {
           employeeTitle: "مدير قسم",
           maintenanceType: "الجهاز الشخصي",
           importance: <StatusChip status="normal" />,
-          status: "قيد المراجعة",
+          status: <StatusChip status="underReview" />,
         }))}
         hasPagination
         totalPagesCount={2}
