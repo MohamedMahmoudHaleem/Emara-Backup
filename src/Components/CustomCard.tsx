@@ -1,4 +1,5 @@
 import { Box, styled, Typography } from "@mui/material";
+import SettingsButton from "./SettingsButton";
 
 type CustomCardProps = {
   icon?: string;
@@ -6,6 +7,7 @@ type CustomCardProps = {
   count?: number;
   children?: React.ReactNode;
   style?: React.CSSProperties;
+  settings?: boolean;
 };
 
 export default function CustomCard({
@@ -14,6 +16,7 @@ export default function CustomCard({
   count,
   children,
   style,
+  settings,
 }: CustomCardProps) {
   const CardContainer = styled(Box)(({ theme }) => ({
     display: "flex",
@@ -28,32 +31,42 @@ export default function CustomCard({
   }));
   return (
     <CardContainer>
-      {icon && (
-        <Box
-          sx={{
-            width: 32,
-            height: 32,
-            borderRadius: 4,
-            backgroundColor: "white",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            marginRight: 1,
-            marginBottom: 3,
-            boxSizing: "content-box",
-          }}
-        >
-          <img
-            src={icon}
-            alt={title || "card icon"}
-            style={{
-              width: 22,
-              height: 22,
-              objectFit: "contain",
+      <Box
+        sx={{
+          width: 1,
+          marginRight: 1,
+          marginBottom: 3,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        {icon && (
+          <Box
+            sx={{
+              width: 32,
+              height: 32,
+              borderRadius: 4,
+              backgroundColor: "white",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              boxSizing: "content-box",
             }}
-          />
-        </Box>
-      )}
+          >
+            <img
+              src={icon}
+              alt={title || "card icon"}
+              style={{
+                width: 22,
+                height: 22,
+                objectFit: "contain",
+              }}
+            />
+          </Box>
+        )}
+        {settings && <SettingsButton menuItems={[{ label: "Edit" }]} />}
+      </Box>
       <Box
         sx={{
           display: "flex",
