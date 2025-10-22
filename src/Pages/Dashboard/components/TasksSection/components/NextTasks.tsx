@@ -57,41 +57,7 @@ export default function NextTasks() {
                 {request.date}
               </Typography>
 
-              {/* <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "right",
-                  mt: 1.5,
-                  backgroundColor: request.backgroundColor,
-                  width: "fit-content",
-                  borderRadius: 3,
-                  p: 1,
-                }}
-              >
-                <Box
-                  sx={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: "50%",
-                    bgcolor: request.statusColor,
-                  }}
-                />
-
-                <Typography
-                  variant="caption"
-                  sx={{
-                    color: request.statusColor,
-                    fontWeight: 600,
-                    fontSize: 14,
-                    mr: 0.5,
-                  }}
-                >
-                  {request.status}
-                </Typography>
-              </Box> */}
-
-              <StatusChip status={request.status}/>
+              <StatusChip status={request.status} />
             </Box>
           </CustomCard>
         ))}
