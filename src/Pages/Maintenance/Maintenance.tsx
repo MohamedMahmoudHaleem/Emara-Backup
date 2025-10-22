@@ -68,6 +68,7 @@ export default function Maintenance() {
               count={item.count}
               title={item.title}
               icon={item.icon}
+              settings
             />
           </Grid>
         ))}

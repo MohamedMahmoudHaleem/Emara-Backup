@@ -68,6 +68,7 @@ export default function TechnicalSupport() {
               count={item.count}
               title={item.title}
               icon={item.icon}
+              settings
             />
           </Grid>
         ))}
