@@ -19,9 +19,7 @@ export const SelectIndicator = styled("div")(() => ({
 
 export default function NavItem({ label, icon, path }: NavItem) {
   const pathname = useLocation().pathname;
-  const selected =
-    path === "/" ? path === pathname : pathname.includes(path || "");
-
+  const selected = new RegExp(`^${path}(\\/|$)`).test(pathname);
   return (
     <ListItem key={label} disablePadding>
       <ListItemButton
