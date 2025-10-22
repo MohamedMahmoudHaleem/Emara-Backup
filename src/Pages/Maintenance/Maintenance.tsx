@@ -87,9 +87,29 @@ export default function Maintenance() {
             key: "actions",
             label: "الإجراءات",
             renderValue: () => (
-              <IconButton onClick={() => {}}>
-                <img src="/assets/images/icons/eye.svg" alt="" />
-              </IconButton>
+              <>
+                <IconButton onClick={() => {}}>
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/eye.svg"
+                    color="black"
+                  />
+                </IconButton>
+                <IconButton onClick={() => {}}>
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/edit.svg"
+                    color="black"
+                  />
+                </IconButton>
+                <IconButton onClick={() => {}}>
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/delete.svg"
+                    color="black"
+                  />
+                </IconButton>
+              </>
             ),
           },
         ]}
