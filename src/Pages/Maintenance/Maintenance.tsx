@@ -57,7 +57,7 @@ export default function Maintenance() {
               <SvgColor width={20} src="/assets/images/icons/plus.svg" />
             }
           >
-            طلب بطاقة عمل جديد
+            طلب دعم فني جديد
           </Button>
         }
       />
