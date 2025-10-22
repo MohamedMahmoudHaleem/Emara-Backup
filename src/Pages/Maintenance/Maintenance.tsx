@@ -43,7 +43,7 @@ export default function Maintenance() {
             { name: "الرئيسية", path: "/" },
             { name: "الخدمات" },
             { name: "الطلبات" },
-            { name: "صيانة", path: "/maintenance" },
+            { name: "صيانة" },
           ]}
         />
       </Box>
