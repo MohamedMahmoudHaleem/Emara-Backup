@@ -40,7 +40,7 @@ const workCardData = [
     count: 20,
   },
 ];
-export default function EmirateRepresentativeMeeting() {
+export default function FacilitatingResources() {
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
