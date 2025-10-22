@@ -16,6 +16,9 @@ const EmployeeProfile = lazy(
 );
 const Tasks = lazy(() => import("../Pages/Tasks/Tasks"));
 const Maintenance = lazy(() => import("../Pages/Maintenance/Maintenance"));
+const TechnicalSupport = lazy(
+  () => import("../Pages/TechnicalSupport/TechnicalSupport")
+);
 const MainRouter = () => {
   return useRoutes([
     {
@@ -57,6 +60,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <Maintenance />
+            </Suspense>
+          ),
+        },
+        {
+          path: "technical-support",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <TechnicalSupport />
             </Suspense>
           ),
         },
