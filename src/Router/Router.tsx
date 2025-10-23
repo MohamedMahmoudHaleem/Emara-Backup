@@ -4,6 +4,7 @@ import RenderFallback from "../Components/RenderFallback";
 import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
 import IconsPage from "../Pages/IconsPage";
+import Vacations from "../Pages/Vacations/Vacations";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import WorkCard from "../Pages/Requests/WorkCard";
 
@@ -62,6 +63,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <EmployeeProfile />
+            </Suspense>
+          ),
+        },
+         {
+          path: "vacations",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Vacations />
             </Suspense>
           ),
         },
