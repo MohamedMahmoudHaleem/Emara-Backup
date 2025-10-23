@@ -19,7 +19,7 @@ interface IColumn {
   hidden?: boolean;
   renderValue?: (row: Record<string, unknown>) => React.ReactNode;
   sortable?: boolean;
-  width?: number
+  nowrap?: boolean
 }
 
 export interface ISort {
@@ -125,7 +125,6 @@ export default function CustomTable({
                       columns?.length - 1 !== index ? "1px solid" : "",
                     borderColor: "main",
                     textAlign: "right",
-                    minWidth:`${column.width}px`
                   }}
                 >
                   {column?.sortable ? (
@@ -176,6 +175,7 @@ export default function CustomTable({
                               rows?.length - 1 !== index
                                 ? ""
                                 : "none !important",
+                                whiteSpace: column.nowrap ? "nowrap" : "wrap"
                           }}
                         >
                           {column?.renderValue?.(row) ||

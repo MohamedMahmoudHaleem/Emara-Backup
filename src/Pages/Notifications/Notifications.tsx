@@ -54,7 +54,7 @@ export default function Notifications() {
               </Typography>
             ),
           },
-          { key: "date", label: "التاريخ" },
+          { key: "date", label: "التاريخ" , nowrap:true},
 
           {
             key: "actions",
