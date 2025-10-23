@@ -163,12 +163,23 @@ export default function MainLayout({ children }: Props) {
       >
         <Toolbar />
 
-        <Container style={{ marginTop: "24px" }}>
+        <Container
+          style={{
+            marginTop: "24px",
+            position: "relative",
+            paddingBottom: "34px",
+            minHeight: "calc(100dvh - 150px)",
+          }}
+        >
           {children}
 
           <Typography
             component="p"
-            sx={{ my: 2 }}
+            sx={{
+              position: "absolute",
+              bottom: 0,
+              backgroundColor: "#fff",
+            }}
             fontWeight={700}
             variant="caption"
           >
