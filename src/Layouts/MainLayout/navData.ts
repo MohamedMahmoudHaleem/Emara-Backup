@@ -22,6 +22,8 @@ export const navData: NavItem[] = [
     label: "الخدمات",
     icon: "nav/doc.svg",
     children: [
+      { label: "الملف التعريفي للموظف", path: "/employee-profile" },
+      { label: "الإجازات", path: "/vacations" },
       {
         label: "خدماتي",
         children: [
@@ -49,6 +51,7 @@ export const navData: NavItem[] = [
       },
     ],
   },
+  
   {
     label: "الأعمال",
     icon: "nav/suit-case.svg",
