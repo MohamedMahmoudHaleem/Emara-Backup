@@ -2,9 +2,7 @@ import {
   Box,
   Button,
   FormControl,
-
   Grid,
-
   IconButton,
   MenuItem,
   Select,
@@ -18,13 +16,22 @@ import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { ar } from "date-fns/locale/ar";
-import { Link } from "react-router-dom";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import SalariesModal from "../EmployeeProfile/Components/SalariesModal";
 import CustomTable from "../../Components/CustomTable/CustomTable";
 import { useCallback, useState } from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers";
+import { SvgColor } from "./../../Components/SvgColor/SvgColor";
+import StatusChip, { type StatusType } from "../../Components/StatusChip";
+import LeaveDetailsModal from "./LeaveDetailsModal";
+import AddNewVacationModal from "./AddNewVacationModal";
 
+interface Task {
+  status: StatusType;
+  title: string;
+  date: string;
+  color: string;
+  bg: string;
+  border: string;
+}
 const rewardsData = [
   {
     title: "إجازة سنوية",
@@ -45,11 +52,11 @@ const rewardsData = [
     totalBalance: "6",
   },
 ];
-const leaves = [
+const leaves: Task[] = [
   {
     title: "إجازة سنوية",
     date: "12 : 14 أكتوبر، 2025",
-    status: "معتمدة",
+    status: "approved",
     color: "#085D3A",
     bg: "#ECFDF3",
     border: "#ABEFC6",
@@ -57,7 +64,7 @@ const leaves = [
   {
     title: "إجازة طارئة",
     date: "12 : 14 أكتوبر، 2025",
-    status: "قيد المراجعة",
+    status: "underReview",
     color: "#93370D",
     bg: "#FFFAEB",
     border: "#93370d72",
@@ -65,7 +72,7 @@ const leaves = [
   {
     title: "إجازة سنوية",
     date: "20 : 25 أغسطس، 2025",
-    status: "مرفوضة",
+    status: "rejected",
     color: "#912018",
     bg: "#FEF3F2",
     border: "#91201872",
@@ -76,6 +83,10 @@ export default function Vacations() {
   const [newsOpen, setNewsOpen] = useState(false);
   const closeNews = useCallback(() => setNewsOpen(false), []);
   const openNews = useCallback(() => setNewsOpen(true), []);
+
+  const [newVacation, setAddNewVacation] = useState(false);
+  const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
+  const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
   const [residence, setResidence] = useState("");
 
   const handleChangeResidence = (event: SelectChangeEvent) => {
@@ -118,7 +129,8 @@ export default function Vacations() {
             تقديم ومتابعة طلبات الإجازات ورصيد الإجازات المتاح
           </Typography>
         </Box>
-        <Link
+
+        <IconButton
           style={{
             background: "#1B8354",
             color: "#fff",
@@ -130,7 +142,7 @@ export default function Vacations() {
             borderRadius: "4px",
             padding: "10px 16px",
           }}
-          to="/"
+          onClick={openAddNewVacation}
         >
           <img
             style={{ marginTop: ".3rem" }}
@@ -139,8 +151,10 @@ export default function Vacations() {
             width={16}
           />{" "}
           طلب إجازة جديدة
-        </Link>
+        </IconButton>
       </Box>
+      <AddNewVacationModal open={newVacation} onClose={closeAddNewVacation} />
+
       {/* --------------------------------------- */}
       <Box>
         <Grid container spacing={2}>
@@ -187,41 +201,78 @@ export default function Vacations() {
               sx={{
                 display: "flex",
                 alignItems: "center",
-                gap: "10px",
-                mt: "1.5rem",
+                justifyContent: "space-between",
               }}
             >
-              <Typography
-                component="h1"
+              <Box
                 sx={{
-                  fontSize: "16px",
-                  color: "#161616",
-                  fontWeight: "600",
-                  p: "0",
-                  m: "0",
-                }}
-              >
-                الإجازات المجدولة{" "}
-              </Typography>
-              <Typography
-                component="h1"
-                sx={{
-                  fontSize: "16px",
-                  color: "#1F2A37",
-                  fontWeight: "500",
-                  p: "0",
-                  m: "0",
-                  width: "32px",
-                  height: "32px",
-                  border: "solid #E5E7EB 1px",
-                  borderRadius: "4px",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
+                  gap: "10px",
+                  mt: "1.5rem",
                 }}
               >
-                4
-              </Typography>
+                <Typography
+                  component="h1"
+                  sx={{
+                    fontSize: "16px",
+                    color: "#161616",
+                    fontWeight: "600",
+                    p: "0",
+                    m: "0",
+                  }}
+                >
+                  الإجازات المجدولة{" "}
+                </Typography>
+                <Typography
+                  component="h1"
+                  sx={{
+                    fontSize: "16px",
+                    color: "#1F2A37",
+                    fontWeight: "500",
+                    p: "0",
+                    m: "0",
+                    width: "32px",
+                    height: "32px",
+                    border: "solid #E5E7EB 1px",
+                    borderRadius: "4px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  4
+                </Typography>
+              </Box>
+              <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
+                <Box
+                  sx={{
+                    width: "32px",
+                    height: "32px",
+                    border: "solid 1px #D2D6DB",
+                    borderRadius: "4px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <SvgColor src="/assets/images/icons/arrow.svg" width={12} />
+                </Box>
+                <Box
+                  sx={{
+                    transform: "rotate(180deg)",
+                    width: "32px",
+                    height: "32px",
+                    border: "solid 1px #D2D6DB",
+                    borderRadius: "4px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <SvgColor src="/assets/images/icons/arrow.svg" width={12} />
+                </Box>
+              </Box>
             </Box>
             <Grid container spacing={2} sx={{ mt: "1rem" }}>
               {leaves.map((leave, index) => (
@@ -270,7 +321,7 @@ export default function Vacations() {
                           {leave.date}
                         </Typography>
                       </Box>
-                      <Typography
+                      {/* <Typography
                         sx={{
                           border: `${leave.border} solid 1px`,
                           bgcolor: leave.bg,
@@ -295,7 +346,9 @@ export default function Vacations() {
                           }}
                         ></Typography>
                         {leave.status}
-                      </Typography>
+                      </Typography> */}
+
+                      <StatusChip status={leave.status} />
                     </Box>
                   </Box>
                 </Grid>
@@ -308,7 +361,7 @@ export default function Vacations() {
 
       <Box sx={{ mt: 5 }}>
         <div>
-          <SalariesModal open={newsOpen} onClose={closeNews} />
+          <LeaveDetailsModal open={newsOpen} onClose={closeNews} />
 
           <CustomTable
             title="كشف الإجازات"
@@ -325,9 +378,29 @@ export default function Vacations() {
                 key: "actions",
                 label: "الإجراءات",
                 renderValue: () => (
-                  <IconButton onClick={openNews}>
-                    <img src="/assets/images/icons/eye.svg" alt="" />
-                  </IconButton>
+                  <>
+                    <IconButton onClick={openNews}>
+                      <img
+                        src="/assets/images/icons/eye.svg"
+                        width={16}
+                        alt=""
+                      />
+                    </IconButton>
+                    <IconButton>
+                      <SvgColor
+                        color="#000"
+                        width={16}
+                        src="/assets/images/icons/pen.svg"
+                      />
+                    </IconButton>
+                    <IconButton>
+                      <img
+                        src="/assets/images/icons/delete.svg"
+                        width={16}
+                        alt=""
+                      />
+                    </IconButton>
+                  </>
                 ),
               },
             ]}
