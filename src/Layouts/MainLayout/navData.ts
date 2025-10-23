@@ -22,10 +22,20 @@ export const navData: NavItem[] = [
     label: "الخدمات",
     icon: "nav/doc.svg",
     children: [
-      { label: "الملف التعريفي للموظف", path: "/employee-profile" },
       {
         label: "خدماتي",
-        children: [{ label: "المهام", path: "/tasks" }],
+        children: [
+          { label: "الملف التعريفي للموظف", path: "/employee-profile" },
+          { label: "المهام", path: "/tasks" },
+        ],
+      },
+      {
+        label: "الطلبات",
+        children: [
+          { label: "بطاقة عمل", path: "/working-card" },
+          { label: "صيانه", path: "/maintenance" },
+          { label: "دعم فني", path: "/technical-support" },
+        ],
       },
       {
         label: "خدمات أخرى",
@@ -40,14 +50,7 @@ export const navData: NavItem[] = [
       },
     ],
   },
-  {
-    label: "الطلبات",
-    children: [
-      { label: "بطاقة عمل", path: "/working-card" },
-      { label: "صيانه", path: "/maintenance" },
-      { label: "دعم فني", path: "/technical-support" },
-    ],
-  },
+
   // { label: "الطلبات", path: "/requests", children: [{ label: "بطاقة عمل", path: "/work-card" }] },
   {
     label: "الأعمال",
