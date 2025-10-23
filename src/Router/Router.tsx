@@ -7,6 +7,7 @@ import IconsPage from "../Pages/IconsPage";
 import Vacations from "../Pages/Vacations/Vacations";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import WorkCard from "../Pages/Requests/WorkCard";
+import Notifications from "../Pages/Notifications/Notifications";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const Chat = lazy(() => import("../Pages/Chat/Chat"));
@@ -143,6 +144,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <ShareFiles />
+            </Suspense>
+          ),
+        },
+        {
+          path: "notifications",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Notifications />
             </Suspense>
           ),
         },
