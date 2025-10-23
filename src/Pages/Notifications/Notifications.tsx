@@ -1,4 +1,4 @@
-import { Box, IconButton } from "@mui/material";
+import { Box, IconButton, Typography } from "@mui/material";
 import { useState } from "react";
 import CustomTable from "../../Components/CustomTable/CustomTable";
 import DeleteDialogue from "../../Components/DeleteDialogue";
@@ -40,25 +40,21 @@ export default function Notifications() {
           {
             key: "notification",
             label: "الإشعار",
-            renderValue: (row) => {
-              console.log(row);
-              const notification = row.notification as string;
-              return (
-                <p
-                  style={{
-                    display: "-webkit-box",
-                    WebkitLineClamp: 1,
-                    WebkitBoxOrient: "vertical",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                  }}
-                >
-                  {notification}
-                </p>
-              );
-            },
+            renderValue: (row) => (
+              <Typography
+                style={{
+                  display: "-webkit-box",
+                  WebkitLineClamp: 1,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {row.notification as string}
+              </Typography>
+            ),
           },
-          { key: "date", label: "التاريخ", width: 150 },
+          { key: "date", label: "التاريخ" },
 
           {
             key: "actions",
