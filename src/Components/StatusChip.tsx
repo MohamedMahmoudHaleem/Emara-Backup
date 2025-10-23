@@ -1,6 +1,13 @@
 import { Box, Typography } from "@mui/material";
 
-export type StatusType = "underReview" | "completed" | "rejected" |"normal" | "pending" | "approved"; // Add all your statuses
+export type StatusType =
+  | "urgent"
+  | "underReview"
+  | "completed"
+  | "rejected"
+  | "normal"
+  | "pending"
+  | "approved"; // Add all your statuses
 
 interface StatusData {
   backgroundColor: string;
@@ -8,21 +15,22 @@ interface StatusData {
 }
 
 const STATUS_DATA: Record<StatusType, StatusData> = {
-  underReview: { backgroundColor: "#FFF4E6", color: "#FF9800" },
+  urgent: { backgroundColor: "#EFF8FF", color: "#1849A9" },
+  underReview: { backgroundColor: "#FFFAEB", color: "#93370D" },
   pending: { backgroundColor: "#FFF4E6", color: "#FF9800" },
-  completed: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
+  completed: { backgroundColor: "#ECFDF3", color: "#085D3A" },
   approved: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
   rejected: { backgroundColor: "#FFEBEE", color: "#F44336" },
   normal: { backgroundColor: "#E3F2FD", color: "#1976D2" },
 };
 const STATUS_LOCALIZATION = {
+  urgent: "عاجلة",
   underReview: "قيد المراجعة",
   pending: "قيد التنفيذ",
   completed: "مكتمل",
   approved: "معتمد",
   rejected: "مرفوض",
-  normal:"عاديه"
-  
+  normal: "عاديه",
 };
 
 export default function StatusChip({ status }: { status: StatusType }) {

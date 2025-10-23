@@ -48,7 +48,7 @@ export default function Maintenance() {
         />
       </Box>
       <SectionTitle
-        title="بطاقة عمل"
+        title="طلبات الصيانة"
         description="إصدار أو تجديد أو إستبدال بطاقة العمل الخاصة بك"
         button={
           <Button
@@ -57,7 +57,7 @@ export default function Maintenance() {
               <SvgColor width={20} src="/assets/images/icons/plus.svg" />
             }
           >
-            طلب بطاقة عمل جديد
+            طلب دعم فني جديد
           </Button>
         }
       />
@@ -68,6 +68,7 @@ export default function Maintenance() {
               count={item.count}
               title={item.title}
               icon={item.icon}
+              settings
             />
           </Grid>
         ))}
@@ -86,9 +87,29 @@ export default function Maintenance() {
             key: "actions",
             label: "الإجراءات",
             renderValue: () => (
-              <IconButton onClick={() => {}}>
-                <img src="/assets/images/icons/eye.svg" alt="" />
-              </IconButton>
+              <>
+                <IconButton onClick={() => {}}>
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/eye.svg"
+                    color="black"
+                  />
+                </IconButton>
+                <IconButton onClick={() => {}}>
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/edit.svg"
+                    color="black"
+                  />
+                </IconButton>
+                <IconButton onClick={() => {}}>
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/delete.svg"
+                    color="black"
+                  />
+                </IconButton>
+              </>
             ),
           },
         ]}
@@ -99,7 +120,7 @@ export default function Maintenance() {
           employeeTitle: "مدير قسم",
           maintenanceType: "الجهاز الشخصي",
           importance: <StatusChip status="normal" />,
-          status: "قيد المراجعة",
+          status: <StatusChip status="underReview" />,
         }))}
         hasPagination
         totalPagesCount={2}

@@ -29,7 +29,14 @@ export const navData: NavItem[] = [
       },
       {
         label: "خدمات أخرى",
-        children: [{ label: "مشاركة ملفات الإمارة", path: "/files" }],
+
+        children: [
+          {
+            label: "لقاء وكيل الإمارة",
+            path: "/emirateRepresentativeMeeting",
+          },
+          { label: "مشاركة ملفات الإمارة", path: "/files" },
+        ],
       },
     ],
   },
@@ -38,10 +45,18 @@ export const navData: NavItem[] = [
     children: [
       { label: "بطاقة عمل", path: "/working-card" },
       { label: "صيانه", path: "/maintenance" },
+      { label: "دعم فني", path: "/technical-support" },
     ],
   },
   // { label: "الطلبات", path: "/requests", children: [{ label: "بطاقة عمل", path: "/work-card" }] },
-  { label: "الأعمال", path: "/work", icon: "nav/suit-case.svg" },
+  {
+    label: "الأعمال",
+    icon: "nav/suit-case.svg",
+    children: [
+      { label: "تسهيل الموارد", path: "/facilitating-resources" },
+      { label: "الرسائل النصية", path: "/text-messages" },
+    ],
+  },
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];
 
