@@ -39,7 +39,6 @@ export const navData: NavItem[] = [
       },
       {
         label: "خدمات أخرى",
-
         children: [
           {
             label: "لقاء وكيل الإمارة",
@@ -50,8 +49,6 @@ export const navData: NavItem[] = [
       },
     ],
   },
-
-  // { label: "الطلبات", path: "/requests", children: [{ label: "بطاقة عمل", path: "/work-card" }] },
   {
     label: "الأعمال",
     icon: "nav/suit-case.svg",
