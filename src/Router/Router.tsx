@@ -8,8 +8,10 @@ import Vacations from "../Pages/Vacations/Vacations";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import WorkCard from "../Pages/Requests/WorkCard";
 import MediaCoverage from "../Pages/MediaCoverage/MediaCoverage";
+import Notifications from "../Pages/Notifications/Notifications";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
+const Chat = lazy(() => import("../Pages/Chat/Chat"));
 const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
@@ -29,6 +31,7 @@ const FacilitatingResources = lazy(
   () => import("../Pages/FacilitatingResources/FacilitatingResources")
 );
 const TextMessages = lazy(() => import("../Pages/TextMessages/TextMessages"));
+
 const MainRouter = () => {
   return useRoutes([
     {
@@ -155,6 +158,22 @@ const MainRouter = () => {
           ),
         },
         
+        {
+          path: "notifications",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Notifications />
+            </Suspense>
+          ),
+        },
+        {
+          path: "chat",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Chat />
+            </Suspense>
+          ),
+        },
       ],
     },
 

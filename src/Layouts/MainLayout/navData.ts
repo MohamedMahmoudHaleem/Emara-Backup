@@ -64,7 +64,7 @@ export const navData: NavItem[] = [
 ];
 
 export const navActions: NavItem[] = [
-  { label: "الإشعارات", path: "/", icon: "bell.svg" },
+  { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
   { label: "الإعدادات", path: "/", icon: "nav/settings.svg" },
   { label: "الأسئلة الشائعة", path: "/", icon: "nav/question.svg" },
   { label: "تسجيل الخروج", path: "/", icon: "nav/logout.svg" },

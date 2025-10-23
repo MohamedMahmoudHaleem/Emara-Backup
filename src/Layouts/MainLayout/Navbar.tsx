@@ -1,4 +1,5 @@
 import {
+  Box,
   Container,
   IconButton,
   InputAdornment,
@@ -27,25 +28,28 @@ export default function Navbar({ handleDrawerToggle }: Props) {
   return (
     <>
       <Container>
-        <IconButton
-          color="inherit"
-          aria-label="open drawer"
-          edge="start"
-          onClick={handleDrawerToggle}
-          sx={{ ml: 2, display: { sm: "none" } }}
-        >
-          <img width={24} src="/assets/images/icons/menu.svg" alt="" />
-        </IconButton>
-
         <NavbarContainer>
-          <OutlinedInput
-            placeholder="بحث"
-            startAdornment={
-              <InputAdornment position="start">
-                <img src="/assets/images/icons/search.svg" alt="" />
-              </InputAdornment>
-            }
-          />
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <IconButton
+              color="inherit"
+              aria-label="open drawer"
+              edge="start"
+              onClick={handleDrawerToggle}
+              sx={{ ml: 1, display: { md: "none" } }}
+              size="small"
+            >
+              <img width={22} src="/assets/images/icons/menu.svg" alt="" />
+            </IconButton>
+
+            <OutlinedInput
+              placeholder="بحث"
+              startAdornment={
+                <InputAdornment position="start">
+                  <img src="/assets/images/icons/search.svg" alt="" />
+                </InputAdornment>
+              }
+            />
+          </Box>
 
           <AccountContainer>
             <IconButton>
