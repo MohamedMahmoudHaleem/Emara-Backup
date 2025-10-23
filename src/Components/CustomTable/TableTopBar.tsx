@@ -11,11 +11,11 @@ import React, { useState } from "react";
 
 type Props = {
   title?: string;
-  hasSearch: boolean;
-  searchText: string;
+  hasSearch?: boolean;
+  searchText?: string;
   setSearchText?: (value: string) => void;
-  filters: React.ReactNode;
-  isFiltered: boolean;
+  filters?: React.ReactNode;
+  isFiltered?: boolean;
   resetFilters?: () => void;
   buttons?: React.ReactNode;
 };

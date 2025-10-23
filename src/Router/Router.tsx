@@ -1,20 +1,33 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import RenderFallback from "../Components/RenderFallback";
+import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
-import { NotFound } from "../Pages/NotFound/NotFound";
-// import WorkCard from "../Pages/Requests/WorkCard";
 import IconsPage from "../Pages/IconsPage";
 import Vacations from "../Pages/Vacations/Vacations";
+import { NotFound } from "../Pages/NotFound/NotFound";
 import WorkCard from "../Pages/Requests/WorkCard";
 
+const Login = lazy(() => import("../Pages/Login/Login"));
+const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
 const EmployeeProfile = lazy(
   () => import("../Pages/EmployeeProfile/EmployeeProfile")
 );
 const Tasks = lazy(() => import("../Pages/Tasks/Tasks"));
-
+const Maintenance = lazy(() => import("../Pages/Maintenance/Maintenance"));
+const TechnicalSupport = lazy(
+  () => import("../Pages/TechnicalSupport/TechnicalSupport")
+);
+const EmirateRepresentativeMeeting = lazy(
+  () =>
+    import("../Pages/EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
+);
+const FacilitatingResources = lazy(
+  () => import("../Pages/FacilitatingResources/FacilitatingResources")
+);
+const TextMessages = lazy(() => import("../Pages/TextMessages/TextMessages"));
 const MainRouter = () => {
   return useRoutes([
     {
@@ -60,6 +73,38 @@ const MainRouter = () => {
           ),
         },
         {
+          path: "maintenance",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Maintenance />
+            </Suspense>
+          ),
+        },
+        {
+          path: "technical-support",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <TechnicalSupport />
+            </Suspense>
+          ),
+        },
+        {
+          path: "emirateRepresentativeMeeting",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <EmirateRepresentativeMeeting />
+            </Suspense>
+          ),
+        },
+        {
+          path: "text-messages",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <TextMessages />
+            </Suspense>
+          ),
+        },
+        {
           path: "tasks",
           element: (
             <Suspense fallback={<RenderFallback />}>
@@ -76,6 +121,14 @@ const MainRouter = () => {
           ),
         },
         {
+          path: "facilitating-resources",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <FacilitatingResources />
+            </Suspense>
+          ),
+        },
+        {
           path: "icons",
           element: (
             <Suspense fallback={<RenderFallback />}>
@@ -83,21 +136,29 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-        ],
+        {
+          path: "files",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <ShareFiles />
+            </Suspense>
+          ),
+        },
+      ],
     },
 
-    // {
-    //   path: "login",
-    //   element: (
-    //     <ProtectedAuth>
-    //       <AuthLayout title="Sign in - Wakeb Assessments">
-    //         <Suspense fallback={<RenderFallback />}>
-    //           <SignIn />
-    //         </Suspense>
-    //       </AuthLayout>
-    //     </ProtectedAuth>
-    //   ),
-    // },
+    {
+      path: "login",
+      element: (
+        //<ProtectedAuth>
+        <AuthLayout>
+          <Suspense fallback={<RenderFallback />}>
+            <Login />
+          </Suspense>
+        </AuthLayout>
+        //</ProtectedAuth>
+      ),
+    },
     {
       path: "404",
       element: (
