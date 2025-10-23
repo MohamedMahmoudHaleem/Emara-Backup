@@ -196,7 +196,7 @@ const DndTasks = ({ openAddTask }: { openAddTask: () => void }) => {
           <Badge color="error" variant="dot" invisible={true}>
             <Button
               sx={{
-                borderColor: "border.secondary",
+                borderColor: "main",
                 width: "40px",
                 height: "40px",
                 minWidth: "unset",

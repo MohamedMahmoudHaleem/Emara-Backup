@@ -87,7 +87,7 @@ export default function TableTopBar({
             <Badge color="error" variant="dot" invisible={!isFiltered}>
               <Button
                 sx={{
-                  borderColor: "border.secondary",
+                  borderColor: "main",
                   width: "40px",
                   height: "40px",
                   minWidth: "unset",

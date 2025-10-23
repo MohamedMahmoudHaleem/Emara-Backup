@@ -39,8 +39,9 @@ const theme = createTheme({
       contrastText: "#fff",
     },
     border: {
-      secondary: "#D2D6DB",
+      main: "#D2D6DB",
       input: "#9DA4AE",
+      secondary: "#E5E7EB",
     },
     bg: {
       secondary: "#F9FAFB",
@@ -64,6 +65,7 @@ const theme = createTheme({
           padding: "6px 12px",
           borderRadius: "4px",
           height: "40px",
+          boxShadow: "none",
         },
         outlined: {
           borderColor: "#E0E0E0",

@@ -1,4 +1,3 @@
-"use client";
 import {
   Box,
   Skeleton,
@@ -11,8 +10,8 @@ import {
   TableSortLabel,
 } from "@mui/material";
 import { type ChangeEvent, type Dispatch, type SetStateAction } from "react";
-import TableTopBar from "./TableTopBar";
 import CustomPagination from "./CustomPagination";
+import TableTopBar from "./TableTopBar";
 
 interface IColumn {
   key: string;
@@ -107,7 +106,7 @@ export default function CustomTable({
       <TableContainer
         sx={{
           border: "1px solid",
-          borderColor: "border.secondary",
+          borderColor: "main",
           borderRadius: "22px",
           mt: 2,
         }}
@@ -124,7 +123,7 @@ export default function CustomTable({
                     display: column?.hidden ? "none" : "",
                     borderLeft:
                       columns?.length - 1 !== index ? "1px solid" : "",
-                    borderColor: "border.secondary",
+                    borderColor: "main",
                     textAlign: "right",
                     minWidth:`${column.width}px`
                   }}
@@ -213,7 +212,12 @@ export default function CustomTable({
               if (handlePageChange.length === 1) {
                 (handlePageChange as (page: number) => void)(newPage);
               } else {
-                (handlePageChange as (event: ChangeEvent<unknown>, page: number) => void)({} as ChangeEvent<unknown>, newPage);
+                (
+                  handlePageChange as (
+                    event: ChangeEvent<unknown>,
+                    page: number
+                  ) => void
+                )({} as ChangeEvent<unknown>, newPage);
               }
             }
           }}
