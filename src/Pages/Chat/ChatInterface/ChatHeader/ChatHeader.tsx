@@ -1,5 +1,6 @@
-import { Avatar, Box, Typography } from "@mui/material";
+import { Avatar, Box, IconButton, Typography } from "@mui/material";
 import SettingsButton from "../../../../Components/SettingsButton";
+import { useChat } from "../../context/ChatContext";
 
 const makeAvatarAlt = (text: string) => {
   if (text?.includes(" ")) {
@@ -9,6 +10,7 @@ const makeAvatarAlt = (text: string) => {
 };
 
 export default function ChatHeader() {
+  const { setDrawerOpen } = useChat();
   return (
     <>
       <Box
@@ -30,19 +32,22 @@ export default function ChatHeader() {
       >
         {/* User Info */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          {/* {!staticChat && !drawerOpen && (
-            <IconButton
-              onClick={() => setDrawerOpen((prev: boolean) => !prev)}
-              // size="small"
-              sx={{
-                display: "flex",
-                backgroundColor: "#0000000a",
-              }}
-            >
-              <ArrowForwardIosIcon />
-              {`>`}
-            </IconButton>
-          )} */}
+          <IconButton
+            onClick={() => setDrawerOpen((prev: boolean) => !prev)}
+            size="small"
+            sx={{
+              backgroundColor: "bg.secondary",
+              width: "40px",
+              height: "40px",
+              display: { xs: "block", lg: "none" },
+            }}
+          >
+            <img
+              style={{ width: "20px" }}
+              src="/assets/images/icons/menu.svg"
+              alt=""
+            />
+          </IconButton>
 
           <Avatar
             sx={{

@@ -5,7 +5,7 @@ import { useChat } from "./context/ChatContext";
 
 export default function ChatDrawer() {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
 
   const { drawerOpen, setDrawerOpen } = useChat();
   const [drawerContainer, setDrawerContainer] = useState<HTMLElement | null>(
@@ -22,21 +22,29 @@ export default function ChatDrawer() {
         <Drawer
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
-          PaperProps={{ sx: { position: "absolute", pt: 1 } }}
-          slotProps={{ backdrop: { sx: { position: "absolute" } } }}
+          slotProps={{
+            root: {
+              keepMounted: true,
+            },
+            transition: {
+              direction: "left",
+            },
+            backdrop: { sx: { position: "absolute" } },
+            paper: { sx: { position: "absolute", pt: 3 } },
+          }}
           ModalProps={{
             container: drawerContainer,
             sx: { position: "absolute" },
           }}
           variant="temporary"
           keepMounted
+          anchor="right"
         >
           <IconButton
             sx={{
               position: "absolute",
-              top: 0,
-              right: 0,
-              p: 0,
+              top: 5,
+              right: 10,
             }}
             onClick={() => setDrawerOpen(false)}
             size="small"

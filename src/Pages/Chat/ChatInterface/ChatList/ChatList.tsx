@@ -14,7 +14,7 @@ import ChatItem from "./ChatItem";
 
 export default function ChatList() {
   const virtuoso = useRef<any>(null);
-  const { setDrawerOpen, currentChat } = useChat();
+  const { currentChat } = useChat();
 
   return (
     <Box
@@ -29,13 +29,6 @@ export default function ChatList() {
       }}
     >
       <Box px={2}>
-        {/* <IconButton
-          onClick={() => setDrawerOpen((prev: boolean) => !prev)}
-          size="small"
-        >
-          {`<`}
-        </IconButton> */}
-
         <OutlinedInput
           placeholder="بحث في المحادثات"
           startAdornment={

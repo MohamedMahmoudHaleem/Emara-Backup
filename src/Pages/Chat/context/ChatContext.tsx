@@ -33,7 +33,7 @@ interface ChatContextType {
 const ChatContext = createContext<ChatContextType>({
   animateTitle: null,
   setAnimateTitle: () => {},
-  drawerOpen: true,
+  drawerOpen: false,
   setDrawerOpen: () => {},
   setCurrentChat: () => {},
   streamData: [],
@@ -55,7 +55,7 @@ export const ChatProvider = ({
 }: ChatProviderProps) => {
   const controllerRef = useRef<AbortController | null>(null);
   const [animateTitle, setAnimateTitle] = useState<number | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState<boolean>(true);
+  const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [currentChat, setCurrentChat] = useState<IChat>();
 
   const [streamData, setStreamData] = useState<IMessage[]>([]);

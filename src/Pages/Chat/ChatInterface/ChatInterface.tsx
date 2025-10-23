@@ -1,4 +1,4 @@
-import { Box, Grid } from "@mui/material";
+import { Box } from "@mui/material";
 import type { THeight } from "../Chat";
 import ChatHeader from "./ChatHeader/ChatHeader";
 import ChatInput from "./ChatInput";
@@ -6,20 +6,17 @@ import MessagesList from "./MessagesList/MessagesList";
 
 export default function ChatInterface({ chatHeight }: { chatHeight: THeight }) {
   return (
-    <>
-      <Grid container sx={{ height: chatHeight }} spacing={2}>
-        <Grid size={{ xs: 12 }} sx={{ height: 1 }}>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              height: 1,
-              position: "relative",
-            }}
-          >
-            <ChatHeader />
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        height: chatHeight,
+        position: "relative",
+      }}
+    >
+      <ChatHeader />
 
-            {/* {!isPending &&
+      {/* {!isPending &&
               ((!messages?.pages?.length && !streamData?.length) ||
                 !chatId) && (
                 <Box
@@ -60,16 +57,11 @@ export default function ChatInterface({ chatHeight }: { chatHeight: THeight }) {
                 </Box>
               )} */}
 
-            <>
-              <Box display="flex" flexDirection="column" sx={{ flexGrow: 1 }}>
-                <MessagesList messages={[]} />
-              </Box>
+      <Box display="flex" flexDirection="column" sx={{ flexGrow: 1 }}>
+        <MessagesList messages={[]} />
+      </Box>
 
-              <ChatInput />
-            </>
-          </Box>
-        </Grid>
-      </Grid>
-    </>
+      <ChatInput />
+    </Box>
   );
 }
