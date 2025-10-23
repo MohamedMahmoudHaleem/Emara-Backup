@@ -39,7 +39,8 @@ export default function ChatHeader() {
               backgroundColor: "bg.secondary",
               width: "40px",
               height: "40px",
-              display: { xs: "block", lg: "none" },
+              display: { xs: "grid", lg: "none" },
+              placeItems: "center",
             }}
           >
             <img
