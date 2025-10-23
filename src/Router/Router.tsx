@@ -7,6 +7,7 @@ import IconsPage from "../Pages/IconsPage";
 import Vacations from "../Pages/Vacations/Vacations";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import WorkCard from "../Pages/Requests/WorkCard";
+import MediaCoverage from "../Pages/MediaCoverage/MediaCoverage";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
@@ -96,6 +97,7 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
+        
         {
           path: "text-messages",
           element: (
@@ -144,6 +146,15 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
+          {
+          path: "mediaCoverage",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <MediaCoverage />
+            </Suspense>
+          ),
+        },
+        
       ],
     },
 
