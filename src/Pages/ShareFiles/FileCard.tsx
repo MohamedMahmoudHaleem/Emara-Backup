@@ -35,7 +35,13 @@ export default function FileCard() {
         </Box>
 
         <SettingsButton
-          menuItems={[{ label: "تعديل المهمة" }, { label: "حذف المهمة" }]}
+          menuItems={[
+            {
+              label: "حذف الملف",
+              icon: "/assets/images/icons/delete.svg",
+              color: "#B54708",
+            },
+          ]}
         />
       </Box>
 

@@ -1,8 +1,20 @@
-import { IconButton, Menu, MenuItem, type SxProps } from "@mui/material";
+import {
+  IconButton,
+  Menu,
+  MenuItem,
+  type SxProps,
+  Typography,
+} from "@mui/material";
 import { useState } from "react";
+import { SvgColor } from "./SvgColor/SvgColor";
 
 type Props = {
-  menuItems: { label: string; onClick?: () => void }[];
+  menuItems: {
+    label: string;
+    onClick?: () => void;
+    icon?: string;
+    color?: string;
+  }[];
   btnSx?: SxProps;
 };
 
@@ -35,6 +47,14 @@ export default function SettingsButton({ menuItems, btnSx }: Props) {
           root: {
             "aria-labelledby": "applications-button",
           },
+          paper: {
+            sx: {
+              border: "1px solid #D2D6DB",
+              borderRadius: "8px",
+              boxShadow: "0px 24px 48px -12px #1018282E",
+              minWidth: "170px",
+            },
+          },
         }}
         anchorOrigin={{
           vertical: "bottom",
@@ -45,9 +65,12 @@ export default function SettingsButton({ menuItems, btnSx }: Props) {
           horizontal: "left",
         }}
       >
-        {menuItems?.map((item) => (
-          <MenuItem onClick={() => handleClose(item?.onClick)()}>
-            {item.label}
+        {menuItems?.map(({ label, onClick, icon, color }) => (
+          <MenuItem onClick={() => handleClose(onClick)()} key={label}>
+            {icon && <SvgColor src={icon} color={color} width={24} />}
+            <Typography mr="8px" color={color}>
+              {label}
+            </Typography>
           </MenuItem>
         ))}
       </Menu>
