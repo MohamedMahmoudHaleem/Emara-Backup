@@ -111,7 +111,7 @@ const ControllerRenderer = ({
       sx={{
         my: 2,
         border: "1px dashed",
-        borderColor: "main",
+        borderColor: "border.main",
         borderRadius: "4px",
         ...sx,
       }}

@@ -105,7 +105,7 @@ export default function CustomTable({
       <TableContainer
         sx={{
           border: "1px solid",
-          borderColor: "main",
+          borderColor: "border.main",
           borderRadius: "22px",
           mt: 2,
         }}
@@ -122,7 +122,7 @@ export default function CustomTable({
                     display: column?.hidden ? "none" : "",
                     borderLeft:
                       columns?.length - 1 !== index ? "1px solid" : "",
-                    borderColor: "main",
+                    borderColor: "border.main",
                     textAlign: "right",
                   }}
                 >
