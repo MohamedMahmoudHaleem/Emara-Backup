@@ -15,14 +15,14 @@ import { useState } from "react";
 // import arLocale from 'date-fns/locale/ar-SA';
 
 export default function PersonalData() {
-  const [nationality, setNationality] = useState("");
   const [residence, setResidence] = useState("");
+  const handleChangeResidence = (event: SelectChangeEvent) => {
+    setResidence(event.target.value as string);
+  };
+  const [nationality, setNationality] = useState("");
 
   const handleChangeNationality = (event: SelectChangeEvent) => {
     setNationality(event.target.value as string);
-  };
-  const handleChangeResidence = (event: SelectChangeEvent) => {
-    setResidence(event.target.value as string);
   };
 
   return (

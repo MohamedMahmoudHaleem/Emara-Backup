@@ -2,14 +2,12 @@ import { Avatar, Box, styled, Typography } from "@mui/material";
 import SettingsButton from "../../Components/SettingsButton";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
 
-const AttendingBox = styled(Box)(({ theme }) => ({
+const AttendingBox = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
-  justifyContent: "center",
-  backgroundColor: theme.palette.bg.secondary,
-  borderRadius: 8,
-  padding: "4px 12px",
-  gap: "8px",
+  borderRadius: 4,
+  padding: "0px 8px",
+  gap: "5px",
   width: "fit-content",
   border: "1px solid #E5E7EB",
 }));
@@ -37,7 +35,13 @@ export default function FileCard() {
         </Box>
 
         <SettingsButton
-          menuItems={[{ label: "تعديل المهمة" }, { label: "حذف المهمة" }]}
+          menuItems={[
+            {
+              label: "حذف الملف",
+              icon: "/assets/images/icons/delete.svg",
+              color: "#B54708",
+            },
+          ]}
         />
       </Box>
 
@@ -71,7 +75,7 @@ export default function FileCard() {
       </Box>
 
       <AttendingBox>
-        <SvgColor src={`/assets/images/icons/calendar.svg`} width={22} />
+        <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
         <Typography fontWeight={500} variant="caption">
           10 أكتوبر، 2025
         </Typography>

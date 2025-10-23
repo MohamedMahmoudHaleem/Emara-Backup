@@ -4,6 +4,7 @@ import RenderFallback from "../Components/RenderFallback";
 import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
 import IconsPage from "../Pages/IconsPage";
+import Vacations from "../Pages/Vacations/Vacations";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import WorkCard from "../Pages/Requests/WorkCard";
 
@@ -16,6 +17,17 @@ const EmployeeProfile = lazy(
 );
 const Tasks = lazy(() => import("../Pages/Tasks/Tasks"));
 const Maintenance = lazy(() => import("../Pages/Maintenance/Maintenance"));
+const TechnicalSupport = lazy(
+  () => import("../Pages/TechnicalSupport/TechnicalSupport")
+);
+const EmirateRepresentativeMeeting = lazy(
+  () =>
+    import("../Pages/EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
+);
+const FacilitatingResources = lazy(
+  () => import("../Pages/FacilitatingResources/FacilitatingResources")
+);
+const TextMessages = lazy(() => import("../Pages/TextMessages/TextMessages"));
 const MainRouter = () => {
   return useRoutes([
     {
@@ -52,11 +64,43 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
+         {
+          path: "vacations",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Vacations />
+            </Suspense>
+          ),
+        },
         {
           path: "maintenance",
           element: (
             <Suspense fallback={<RenderFallback />}>
               <Maintenance />
+            </Suspense>
+          ),
+        },
+        {
+          path: "technical-support",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <TechnicalSupport />
+            </Suspense>
+          ),
+        },
+        {
+          path: "emirateRepresentativeMeeting",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <EmirateRepresentativeMeeting />
+            </Suspense>
+          ),
+        },
+        {
+          path: "text-messages",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <TextMessages />
             </Suspense>
           ),
         },
@@ -73,6 +117,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <WorkCard />
+            </Suspense>
+          ),
+        },
+        {
+          path: "facilitating-resources",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <FacilitatingResources />
             </Suspense>
           ),
         },

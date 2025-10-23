@@ -59,8 +59,16 @@ const TaskItem = ({ task }: TaskItemProps) => {
             </Box>
             <SettingsButton
               menuItems={[
-                { label: "تعديل المهمة" },
-                { label: "حذف المهمة", onClick: openDelete },
+                {
+                  label: "تعديل المهمة",
+                  icon: "/assets/images/icons/edit.svg",
+                },
+                {
+                  label: "حذف المهمة",
+                  icon: "/assets/images/icons/delete.svg",
+                  color: "#B54708",
+                  onClick: openDelete,
+                },
               ]}
             />
           </Box>
