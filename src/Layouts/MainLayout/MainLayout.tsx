@@ -166,7 +166,12 @@ export default function MainLayout({ children }: Props) {
         <Container style={{ marginTop: "24px" }}>
           {children}
 
-          <Typography sx={{ py: 2, mt: 2 }} fontWeight={700} variant="caption">
+          <Typography
+            component="p"
+            sx={{ my: 2 }}
+            fontWeight={700}
+            variant="caption"
+          >
             جميع الحقوق محفوظة © إمارة المنطقة الشرقية 2025
           </Typography>
         </Container>
