@@ -22,12 +22,11 @@ export const navData: NavItem[] = [
     label: "الخدمات",
     icon: "nav/doc.svg",
     children: [
-      { label: "الملف التعريفي للموظف", path: "/employee-profile" },
-      { label: "الإجازات", path: "/vacations" },
       {
         label: "خدماتي",
         children: [
           { label: "الملف التعريفي للموظف", path: "/employee-profile" },
+          { label: "الإجازات", path: "/vacations" },
           { label: "المهام", path: "/tasks" },
         ],
       },
@@ -46,6 +45,7 @@ export const navData: NavItem[] = [
             label: "لقاء وكيل الإمارة",
             path: "/emirateRepresentativeMeeting",
           },
+          { label: " التغطية الإعلامية", path: "/mediaCoverage" },
           { label: "مشاركة ملفات الإمارة", path: "/files" },
         ],
       },

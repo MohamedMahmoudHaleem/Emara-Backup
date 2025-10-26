@@ -1,13 +1,15 @@
 import { Box, styled, Typography } from "@mui/material";
 import SettingsButton from "./SettingsButton";
+import { SvgColor } from "./SvgColor/SvgColor";
 
 type CustomCardProps = {
   icon?: string;
   title?: string;
-  count?: number;
+  count?: number | string;
   children?: React.ReactNode;
   style?: React.CSSProperties;
   settings?: boolean;
+  iconColor?: string;
 };
 
 export default function CustomCard({
@@ -17,6 +19,7 @@ export default function CustomCard({
   children,
   style,
   settings,
+  iconColor,
 }: CustomCardProps) {
   const CardContainer = styled(Box)(({ theme }) => ({
     display: "flex",
@@ -54,15 +57,7 @@ export default function CustomCard({
               boxSizing: "content-box",
             }}
           >
-            <img
-              src={icon}
-              alt={title || "card icon"}
-              style={{
-                width: 22,
-                height: 22,
-                objectFit: "contain",
-              }}
-            />
+            <SvgColor color={iconColor} width={22} src={icon} />
           </Box>
         )}
         {settings && <SettingsButton menuItems={[{ label: "Edit" }]} />}

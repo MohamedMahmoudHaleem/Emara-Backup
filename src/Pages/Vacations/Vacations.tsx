@@ -10,7 +10,7 @@ import {
   type SelectChangeEvent,
 } from "@mui/material";
 import BreadCrumbs from "../../Components/BreadCrumbs";
-import VacationsCard from "./VacationsCard";
+import VacationsCard from "./Components/VacationsCard";
 
 import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -21,8 +21,8 @@ import { useCallback, useState } from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { SvgColor } from "./../../Components/SvgColor/SvgColor";
 import StatusChip, { type StatusType } from "../../Components/StatusChip";
-import LeaveDetailsModal from "./LeaveDetailsModal";
-import AddNewVacationModal from "./AddNewVacationModal";
+import LeaveDetailsModal from "./Components/LeaveDetailsModal";
+import AddNewVacationModal from "./Components/AddNewVacationModal";
 
 interface Task {
   status: StatusType;
