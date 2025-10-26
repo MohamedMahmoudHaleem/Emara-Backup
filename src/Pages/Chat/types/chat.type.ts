@@ -1,29 +1,24 @@
 export interface IChat {
   id: number;
   title: string | null;
-  name: string;
+  name?: string;
   created_at: string;
   deleted?: boolean;
-  color: string;
-  icon: string;
-  desc: string;
-  categories: any[];
+  color?: string;
+  icon?: string;
+  desc?: string;
+  categories?: any[];
   latest_output_message: {
-    created_at: string;
-    service: string;
-    content: any;
+    created_at?: string;
+    content?: any;
     files?: any[];
-    status: string;
-    id: number;
+    status?: string;
+    id?: number;
   };
-  messages: IMessage[];
+  messages?: IMessage[];
   input_messages?: {
     files: any[];
   }[];
-  role: {
-    role: any;
-  };
-  user_id: number;
 }
 
 export interface IMessage {

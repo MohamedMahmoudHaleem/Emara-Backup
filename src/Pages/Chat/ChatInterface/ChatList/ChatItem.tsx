@@ -1,166 +1,137 @@
 import {
+  Avatar,
   Box,
-  IconButton,
   ListItem,
   ListItemButton,
   Typography,
 } from "@mui/material";
-import { useCallback, useState } from "react";
-import DeleteDialogue from "../../../../Components/DeleteDialogue";
 import { formatTimeAgo } from "../../../../utils/helpers/convertDate";
-import { useChat } from "../../context/ChatContext";
-import StreamingMessage from "../MessagesList/StreamingMessage";
-import EditChat from "./EditChat";
+import type { IChat } from "../../types/chat.type";
 
 type Props = {
-  chat: any;
+  chat: IChat;
   selected: boolean;
+  isLastItem: boolean;
 };
 
-export default function ChatItem({ chat, selected }: Props) {
-  const { animateTitle, setAnimateTitle, setStreamData } = useChat();
-  const [isEditing, setIsEditing] = useState(false);
-  const [deleteOpen, setDeleteOpen] = useState<boolean>(false);
-
-  const openDelete = useCallback(() => setDeleteOpen(true), []);
-  const closeDelete = useCallback(() => setDeleteOpen(false), []);
-
+export default function ChatItem({ chat, selected, isLastItem }: Props) {
   return (
-    <>
-      <DeleteDialogue
-        open={!!deleteOpen}
-        close={closeDelete}
-        onDelete={() => {}}
-        title={"Delete_Chat"}
-        subtitle={"You_will_delete_chat"}
-      />
-
-      <ListItem
-        disablePadding
-        onClick={() => {
-          if (!isEditing) {
-            // setCurrentChat(chat);
-            setStreamData([]);
-          }
-        }}
-        sx={{
-          "& .MuiListItemSecondaryAction-root": {
-            opacity: 0,
-            zIndex: 2,
-          },
-          "&:hover": {
-            "& .MuiListItemSecondaryAction-root": { opacity: 1 },
-            color: "primary.main",
-          },
-          borderBottom: "1px solid",
-          borderColor: "border.secondary",
-          py: 1,
-          position: "relative",
-          "&:before": {
-            content: `""`,
-            backgroundImage: (theme) =>
-              `linear-gradient(180deg, ${theme.palette.primary.main}A3 0%, #FFFFFF 100%)`,
-            width: "3px",
-            height: "50px",
-            position: "absolute",
-            left: 0,
-            visibility: selected ? "visible" : "hidden",
-            zIndex: 2,
-          },
-        }}
-        secondaryAction={
-          !isEditing && (
+    <ListItem disablePadding sx={{ py: 0 }}>
+      <ListItemButton sx={{ px: 2, py: 0 }}>
+        <Box
+          sx={{
+            width: 1,
+            ...(!isLastItem
+              ? { borderBottom: "1px solid", borderColor: "border.secondary" }
+              : {}),
+            px: 2,
+            py: 2,
+          }}
+        >
+          {selected && (
+            <Box display="flex" justifyContent="flex-end">
+              <Box
+                width={24}
+                height={24}
+                sx={{ display: "grid", placeItems: "center" }}
+              >
+                <Box
+                  sx={{
+                    backgroundColor: "#1B8354",
+                    width: 12,
+                    height: 12,
+                    borderRadius: "50%",
+                  }}
+                />
+              </Box>
+            </Box>
+          )}
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "flex-end",
+              width: 1,
+              justifyContent: "space-between",
+            }}
+          >
             <Box
               sx={{
-                transitionProperty: "all",
-                transitionTimingFunction: "cubic-bezier(.4,0,.2,1)",
-                transitionDuration: ".15s",
-                backgroundImage:
-                  "radial-gradient(closest-side, rgb(255, 255, 255) 50%, rgba(0, 0, 0, 0))",
-                py: 1,
-                pl: 2,
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 1,
               }}
             >
-              <IconButton
-                size="small"
-                sx={{
-                  "&:hover": { scale: 1.1 },
-                  border: "1px solid",
-                  borderColor: "border.secondary",
-                  color: "text.primary",
-                }}
-                disableRipple
-                // disabled={isDeleting}
-                onClick={(e) => {
-                  e?.stopPropagation();
-                  e?.preventDefault();
-                  setIsEditing(true);
+              <Avatar
+                src={chat?.icon || ""}
+                alt={chat?.title || ""}
+                style={{
+                  width: 36,
+                  height: 36,
+                  border: "2px solid #E5E7EB",
+                  boxSizing: "border-box",
                 }}
               >
-                {/* <GoPencil size={18} /> */}
-                edit
-              </IconButton>
-              <IconButton
-                size="small"
-                disableRipple
-                // loading={isDeleting}
-                onClick={(e) => {
-                  e?.stopPropagation();
-                  e?.preventDefault();
-                  openDelete();
-                }}
-                sx={{
-                  backgroundColor: "error.main",
-                  color: "#fff",
-                  "&:hover": { scale: 1.1 },
-                  ml: 0.5,
-                }}
-              >
-                {/* <CloseRoundedIcon sx={{ fontSize: "18px" }} /> */}x
-              </IconButton>
+                {chat?.title?.charAt(0)?.toUpperCase()}
+              </Avatar>
+              <Box>
+                <Typography component="p" fontWeight={700} variant="caption">
+                  {chat?.title || chat?.name}
+                </Typography>
+                <Typography
+                  component="p"
+                  variant="caption"
+                  color="text.secondary"
+                >
+                  المدير المباشر
+                </Typography>
+                <Typography
+                  component="p"
+                  variant="caption"
+                  sx={{
+                    WebkitLineClamp: 1,
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    display: "-webkit-box",
+                    WebkitBoxOrient: "vertical",
+                    wordBreak: "break-word",
+                    whiteSpace: "pre-line",
+                    width: 1,
+                  }}
+                >
+                  {chat?.latest_output_message?.content}
+                </Typography>
+              </Box>
             </Box>
-          )
-        }
-      >
-        <ListItemButton
-          sx={{ "&:hover": { backgroundColor: "white" }, py: 0 }}
-          disableRipple={isEditing}
-        >
-          <Box sx={{ display: "flex", alignItems: "flex-start", width: 1 }}>
-            <Box sx={{ mt: 0.5 }}>message </Box>
-            <Box sx={{ pl: 2, width: 1 }}>
-              <Typography variant="body2" sx={{ my: 0, fontSize: "12px" }}>
-                {isEditing ? (
-                  <EditChat
-                    id={chat?.id}
-                    setIsEditing={setIsEditing}
-                    title={chat?.title || chat?.name}
-                  />
-                ) : animateTitle === chat?.id && chat?.title ? (
-                  <StreamingMessage
-                    message={chat?.title}
-                    onComplete={() => setAnimateTitle(null)}
-                  />
-                ) : (
-                  <>{chat?.title || chat?.name}</>
-                )}
-              </Typography>
-              <Typography
-                variant="caption"
-                sx={{
-                  opacity: 0.5,
-                  display: "flex",
-                  justifyContent: "flex-end",
-                }}
-              >
+
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Typography variant="caption" sx={{ opacity: 0.5, p: 0, m: 0 }}>
                 {formatTimeAgo(
                   chat?.latest_output_message?.created_at || chat?.created_at
                 )}
               </Typography>
+
+              {selected && (
+                <Box
+                  sx={{
+                    minWidth: 22,
+                    minHeight: 20,
+                    display: "grid",
+                    placeItems: "center",
+                    border: "1px solid",
+                    borderColor: "border.secondary",
+                    backgroundColor: "bg.secondary",
+                    borderRadius: "4px",
+                  }}
+                >
+                  <Typography fontWeight={600} fontSize="10px">
+                    5
+                  </Typography>
+                </Box>
+              )}
             </Box>
           </Box>
-        </ListItemButton>
-      </ListItem>
-    </>
+        </Box>
+      </ListItemButton>
+    </ListItem>
   );
 }

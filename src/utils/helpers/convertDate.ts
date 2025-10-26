@@ -28,15 +28,30 @@ export function formatTimeAgo(dateString: string | Date): string {
     second: 1,
   };
 
+  const arabicUnits: { [key: string]: string[] } = {
+    year: ["سنة", "سنتين", "سنوات"],
+    month: ["شهر", "شهرين", "أشهر"],
+    day: ["يوم", "يومين", "أيام"],
+    hour: ["ساعة", "ساعتين", "ساعات"],
+    minute: ["دقيقة", "دقيقتين", "دقائق"],
+    second: ["ثانية", "ثانيتين", "ثوانٍ"],
+  };
+
   for (const [key, value] of Object.entries(intervals)) {
     const count = Math.floor(diffInSeconds / value);
     if (count > 0) {
-      return `${count} ${key}${count > 1 ? "s" : ""} ago`;
+      let unit;
+      if (count === 1) unit = arabicUnits[key][0];
+      else if (count === 2) unit = arabicUnits[key][1];
+      else unit = arabicUnits[key][2];
+
+      return `منذ ${count > 2 ? count + " " : ""}${unit}`;
     }
   }
 
-  return "Just now";
+  return "الآن";
 }
+
 
 export function getFormattedDateTime(dateString: string): string {
   const now = new Date(dateString);
