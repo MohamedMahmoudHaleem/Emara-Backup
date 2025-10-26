@@ -10,7 +10,7 @@ export default function Notifications() {
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const toast = useToaster();
 
-  const handleDeleteRequest = (id: string) => {
+  const handleDeleteRequest = () => {
     setOpenDeleteModal(true);
   };
 
@@ -54,17 +54,14 @@ export default function Notifications() {
               </Typography>
             ),
           },
-          { key: "date", label: "التاريخ" , nowrap:true},
+          { key: "date", label: "التاريخ", nowrap: true },
 
           {
             key: "actions",
             label: "الإجراءات",
             renderValue: () => (
               <Box sx={{ display: "flex", gap: 1 }}>
-                <IconButton
-                  onClick={() => handleDeleteRequest("1")}
-                  size="small"
-                >
+                <IconButton onClick={() => handleDeleteRequest()} size="small">
                   <SvgColor
                     src="/assets/images/icons/delete.svg"
                     color="#000"

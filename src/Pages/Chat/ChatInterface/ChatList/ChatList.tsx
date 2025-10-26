@@ -106,7 +106,7 @@ export default function ChatList() {
             // data={chats ? chats?.pages : []}
             // endReached={hasNextPage ? () => fetchNextPage() : undefined}
             initialTopMostItemIndex={0}
-            itemContent={(index, chat) => {
+            itemContent={(_, chat) => {
               const selected = currentChat?.id === chat?.id;
 
               return <ChatItem key={chat.id} selected={selected} chat={chat} />;

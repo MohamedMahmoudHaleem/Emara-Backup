@@ -1,13 +1,13 @@
-import { Button, Grid, IconButton, Box } from "@mui/material";
+import { Box, Button, Grid, IconButton } from "@mui/material";
+import { useState } from "react";
 import CustomCard from "../../Components/CustomCard";
 import CustomTable from "../../Components/CustomTable/CustomTable";
-import SectionTitle from "../../Components/SectionTitle";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import { useState } from "react";
-import WorkCardRequestModal from "./WorkCardRequestModal";
 import DeleteDialogue from "../../Components/DeleteDialogue";
-import useToaster from "../../utils/hooks/useSnackbar";
+import SectionTitle from "../../Components/SectionTitle";
 import StatusChip, { type StatusType } from "../../Components/StatusChip";
+import { SvgColor } from "../../Components/SvgColor/SvgColor";
+import useToaster from "../../utils/hooks/useSnackbar";
+import WorkCardRequestModal from "./WorkCardRequestModal";
 
 type WorkCardData = {
   id?: string;
@@ -28,7 +28,7 @@ export default function WorkCard() {
   const [editData, setEditData] = useState<WorkCardData | null>(null);
   const [isEditMode, setIsEditMode] = useState(false);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
-  const [deleteItemId, setDeleteItemId] = useState<string | null>(null);
+
   const toast = useToaster();
 
   const handleCreateRequest = () => {
@@ -49,8 +49,7 @@ export default function WorkCard() {
     setIsEditMode(false);
   };
 
-  const handleDeleteRequest = (id: string) => {
-    setDeleteItemId(id);
+  const handleDeleteRequest = () => {
     setOpenDeleteModal(true);
   };
 
@@ -61,12 +60,10 @@ export default function WorkCard() {
       msg: "تم حذف طلب بطاقة العمل.",
     });
     setOpenDeleteModal(false);
-    setDeleteItemId(null);
   };
 
   const handleCloseDeleteModal = () => {
     setOpenDeleteModal(false);
-    setDeleteItemId(null);
   };
 
   const workCardData = [
@@ -185,7 +182,7 @@ export default function WorkCard() {
                   <img src="/assets/images/icons/eye.svg" alt="تعديل" />
                 </IconButton>
                 <IconButton
-                  onClick={() => handleDeleteRequest("1")}
+                  onClick={() => handleDeleteRequest()}
                   size="small"
                   sx={{ color: "#F04438" }}
                 >

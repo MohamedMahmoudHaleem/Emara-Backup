@@ -10,7 +10,7 @@ import { useState } from "react";
 
 export default function ChatInput({ boxSx }: { boxSx?: SxProps }) {
   const [prompt, setPrompt] = useState("");
-  const [isPending, setIsPending] = useState(false);
+  const isPending = false;
 
   return (
     <Box
