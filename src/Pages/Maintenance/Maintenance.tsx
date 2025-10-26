@@ -1,15 +1,8 @@
-import {
-  Box,
-  Button,
-  FormControl,
-  Grid,
-  IconButton,
-  MenuItem,
-  Select,
-} from "@mui/material";
+import { Box, Button, Grid, IconButton } from "@mui/material";
 import BreadCrumbs from "../../Components/BreadCrumbs";
 import CustomCard from "../../Components/CustomCard";
 import CustomTable from "../../Components/CustomTable/CustomTable";
+import ExportAsButton from "../../Components/ExportAsButton";
 import SectionTitle from "../../Components/SectionTitle";
 import StatusChip from "../../Components/StatusChip";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
@@ -129,44 +122,7 @@ export default function Maintenance() {
         hasSearch
         buttons={
           <>
-            <FormControl fullWidth>
-              <Select
-                sx={{
-                  minWidth: "fit-content",
-                  backgroundColor: "#F3F4F6",
-                  fontWeight: 900,
-                }}
-                id="residence-select"
-                // value={residence}
-                // onChange={handleChangeResidence}
-                displayEmpty
-              >
-                <MenuItem value="">
-                  <em
-                    style={{
-                      color: "black",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: ".5rem",
-                    }}
-                  >
-                    <SvgColor
-                      src="/assets/images/icons/arrow-c.svg"
-                      color="black"
-                    />
-                    تصدير كـ
-                    <SvgColor
-                      src="/assets/images/icons/chevron-down.svg"
-                      color="black"
-                    />
-                  </em>
-                </MenuItem>
-                <MenuItem value={10}> الخبر 1</MenuItem>
-                <MenuItem value={20}> الخبر 2</MenuItem>
-                <MenuItem value={30}> الخبر 3</MenuItem>
-              </Select>
-            </FormControl>
-
+            <ExportAsButton />
             <Button
               sx={{
                 bgcolor: "#0D121C",
