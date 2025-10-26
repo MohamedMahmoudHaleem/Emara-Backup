@@ -4,7 +4,6 @@ import CustomCard from "../../Components/CustomCard";
 import SectionTitle from "../../Components/SectionTitle";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
 
-import React, { useState } from "react";
 import CustomTable from "../../Components/CustomTable/CustomTable";
 import ExportAsButton from "../../Components/ExportAsButton";
 import StatusChip from "../../Components/StatusChip";
@@ -37,20 +36,6 @@ const workCardData = [
 ];
 
 export default function MediaCoverage() {
-  const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
-    null
-  );
-
-  const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setFilterAnchorEl(event.currentTarget);
-  };
-
-  const handleFilterClose = () => {
-    setFilterAnchorEl(null);
-  };
-
-  const filterOpen = Boolean(filterAnchorEl);
-
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
