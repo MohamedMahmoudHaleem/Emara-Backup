@@ -3,6 +3,7 @@ import { useState } from "react";
 import CustomCard from "../../Components/CustomCard";
 import CustomTable from "../../Components/CustomTable/CustomTable";
 import DeleteDialogue from "../../Components/DeleteDialogue";
+import ExportAsButton from "../../Components/ExportAsButton";
 import SectionTitle from "../../Components/SectionTitle";
 import StatusChip, { type StatusType } from "../../Components/StatusChip";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
@@ -240,31 +241,7 @@ export default function WorkCard() {
         filters={"filters"}
         buttons={
           <>
-            {/* <FormControl fullWidth>
-              <Select
-                id="residence-select"
-                value={residence}
-                onChange={handleChangeResidence}
-                displayEmpty
-              >
-                <MenuItem value="">
-                  <em
-                    style={{
-                      color: "#9e9e9e",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: ".5rem",
-                    }}
-                  >
-                    <img src="/assets/images/icons/arrow-c.svg" alt="" />
-                    تصدير كـ
-                  </em>
-                </MenuItem>
-                <MenuItem value={10}> الخبر 1</MenuItem>
-                <MenuItem value={20}> الخبر 2</MenuItem>
-                <MenuItem value={30}> الخبر 3</MenuItem>
-              </Select>
-            </FormControl> */}
+            <ExportAsButton />
 
             <Button
               sx={{ bgcolor: "#0D121C", color: "#fff", minWidth: "160px" }}
