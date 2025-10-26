@@ -30,9 +30,7 @@ export default function MainChat({
           <ChatDrawer />
           <Grid
             size={{ xs: 0, lg: 4 }}
-            sx={{
-              display: { xs: "none", lg: "grid" },
-            }}
+            sx={{ display: { xs: "none", lg: "grid" } }}
           >
             <ChatList />
           </Grid>

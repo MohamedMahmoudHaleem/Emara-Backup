@@ -60,7 +60,6 @@ export default function TableTopBar({
           {title}
         </Typography>
       )}
-      {/* Search Input */}
 
       <Box display="flex" gap={2}>
         {hasSearch && (
@@ -82,8 +81,7 @@ export default function TableTopBar({
           />
         )}
         {filters && (
-          <Box sx={{ alignSelf: "end", display: "flex", gap: "10px" }}>
-            {/* FilterList icon */}
+          <Box sx={{ display: "flex", gap: 1 }}>
             <Badge color="error" variant="dot" invisible={!isFiltered}>
               <Button
                 sx={{
@@ -99,7 +97,6 @@ export default function TableTopBar({
               </Button>
             </Badge>
 
-            {/* filter menu */}
             <Popover
               open={filterOpen}
               anchorEl={filterAnchorEl}
@@ -108,10 +105,12 @@ export default function TableTopBar({
                 vertical: "bottom",
                 horizontal: "left",
               }}
-              PaperProps={{
-                elevation: 1,
-                sx: {
-                  borderRadius: "0.75rem",
+              slotProps={{
+                paper: {
+                  elevation: 1,
+                  sx: {
+                    borderRadius: "0.75rem",
+                  },
                 },
               }}
             >
@@ -134,10 +133,9 @@ export default function TableTopBar({
                 {filters}
               </div>
             </Popover>
-
-            {buttons}
           </Box>
         )}
+        {buttons}
       </Box>
     </Box>
   );
