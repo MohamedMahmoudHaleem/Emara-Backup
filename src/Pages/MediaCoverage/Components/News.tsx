@@ -1,6 +1,6 @@
 import { Box, Grid, Typography } from "@mui/material";
-import { SvgColor } from "../../../Components/SvgColor/SvgColor";
 import SettingsButton from "../../../Components/SettingsButton";
+import { SvgColor } from "../../../Components/SvgColor/SvgColor";
 const workCardData = [
   {
     id: 1,
@@ -109,14 +109,6 @@ export default function News() {
                     boxSizing: "content-box",
                   }}
                 >
-                  {/* <img
-                    alt={title || "card icon"}
-                    style={{
-                    width: 22,
-                    height: 22,
-                    objectFit: "contain",
-                    }}
-                    /> */}
                   <SvgColor
                     color="#067647"
                     width={22}
@@ -144,7 +136,11 @@ export default function News() {
                 </Typography>
               </Box>
               <Box>
-                <Typography sx={{color: "#1F2A37", fontSize: "14px", fontWeight: "400"}}>10 أكتوبر، 2025</Typography>
+                <Typography
+                  sx={{ color: "#1F2A37", fontSize: "14px", fontWeight: "400" }}
+                >
+                  10 أكتوبر، 2025
+                </Typography>
               </Box>
             </Box>
           </Grid>

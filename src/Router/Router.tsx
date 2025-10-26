@@ -4,11 +4,11 @@ import RenderFallback from "../Components/RenderFallback";
 import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
 import IconsPage from "../Pages/IconsPage";
-import Vacations from "../Pages/Vacations/Vacations";
-import { NotFound } from "../Pages/NotFound/NotFound";
-import WorkCard from "../Pages/Requests/WorkCard";
 import MediaCoverage from "../Pages/MediaCoverage/MediaCoverage";
+import { NotFound } from "../Pages/NotFound/NotFound";
 import Notifications from "../Pages/Notifications/Notifications";
+import WorkCard from "../Pages/Requests/WorkCard";
+import Vacations from "../Pages/Vacations/Vacations";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const Chat = lazy(() => import("../Pages/Chat/Chat"));
@@ -68,7 +68,7 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-         {
+        {
           path: "vacations",
           element: (
             <Suspense fallback={<RenderFallback />}>
@@ -100,7 +100,6 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-        
         {
           path: "text-messages",
           element: (
@@ -149,7 +148,7 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-          {
+        {
           path: "mediaCoverage",
           element: (
             <Suspense fallback={<RenderFallback />}>
@@ -157,7 +156,6 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-        
         {
           path: "notifications",
           element: (

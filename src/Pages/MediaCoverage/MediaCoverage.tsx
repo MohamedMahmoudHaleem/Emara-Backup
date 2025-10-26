@@ -11,16 +11,16 @@ import {
   Typography,
 } from "@mui/material";
 import BreadCrumbs from "../../Components/BreadCrumbs";
+import CustomCard from "../../Components/CustomCard";
 import SectionTitle from "../../Components/SectionTitle";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import CustomCard from "../../Components/CustomCard";
 
 import React, { useState } from "react";
-import Videos from "./Components/Videos";
-import Photos from "./Components/Photos";
 import Events from "./Components/Events";
-import PressReleases from "./Components/PressReleases";
 import News from "./Components/News";
+import Photos from "./Components/Photos";
+import PressReleases from "./Components/PressReleases";
+import Videos from "./Components/Videos";
 
 const workCardData = [
   {
@@ -76,14 +76,14 @@ function a11yProps(index: number) {
     "aria-controls": `simple-tabpanel-${index}`,
   };
 }
+
 export default function MediaCoverage() {
-    const [value, setValue] = React.useState(0);
-  
-    const handleChange = (_: React.SyntheticEvent, newValue: number) => {
-      setValue(newValue);
-    };
-  
-  // 🟢 Popover (الفلتر)
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (_: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
   const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
     null
   );
@@ -100,7 +100,6 @@ export default function MediaCoverage() {
 
   return (
     <Box>
-      {/* ✅ المسار */}
       <Box sx={{ mb: 4 }}>
         <BreadCrumbs
           crumbs={[
@@ -112,7 +111,6 @@ export default function MediaCoverage() {
         />
       </Box>
 
-      {/* ✅ العنوان */}
       <SectionTitle
         title="التغطية الإعلامية"
         description="لمتابعة آخر الأخبار والفعاليات والتقارير الإعلامية"
@@ -141,7 +139,6 @@ export default function MediaCoverage() {
         ))}
       </Grid>
 
-      {/* ✅ البحث والفلترة */}
       <Box
         sx={{
           display: "flex",
@@ -157,21 +154,21 @@ export default function MediaCoverage() {
         </Typography>
 
         <Box display="flex" gap={2}>
-          {/* 🔍 حقل البحث */}
           <TextField
             size="small"
             placeholder="بحث ..."
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <img src="/assets/images/icons/search.svg" alt="search" />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <img src="/assets/images/icons/search.svg" alt="search" />
+                  </InputAdornment>
+                ),
+              },
             }}
             sx={{ width: 1, maxWidth: 320 }}
           />
 
-          {/* 🧩 زر الفلترة */}
           <Box sx={{ display: "flex", gap: "10px" }}>
             <Badge color="error" variant="dot">
               <Button
@@ -188,7 +185,6 @@ export default function MediaCoverage() {
               </Button>
             </Badge>
 
-            {/* 🧾 قائمة الفلترة */}
             <Popover
               open={filterOpen}
               anchorEl={filterAnchorEl}
@@ -197,9 +193,11 @@ export default function MediaCoverage() {
                 vertical: "bottom",
                 horizontal: "left",
               }}
-              PaperProps={{
-                elevation: 1,
-                sx: { borderRadius: "0.75rem", p: 2, minWidth: 220 },
+              slotProps={{
+                paper: {
+                  elevation: 1,
+                  sx: { borderRadius: "0.75rem", p: 2, minWidth: 220 },
+                },
               }}
             >
               <Box
@@ -214,7 +212,6 @@ export default function MediaCoverage() {
                 </Button>
               </Box>
 
-              {/* عناصر الفلتر (placeholder مؤقت) */}
               <Typography variant="body2" color="text.secondary">
                 لا توجد فلاتر حالياً.
               </Typography>
@@ -223,45 +220,45 @@ export default function MediaCoverage() {
         </Box>
       </Box>
       <Box>
-            <Box sx={{ width: "100%", mt: "2rem" }}>
-        <Box sx={{ borderBottom: 1, borderColor: "divider", width: "100%" }}>
-          <Tabs
-            value={value}
-            onChange={handleChange}
-            aria-label="basic tabs example"
-            sx={{
-              width: "100%",
-              display: "flex",
-              justifyContent: "space-between",
-              "& .MuiTabs-flexContainer": {
+        <Box sx={{ width: "100%", mt: "2rem" }}>
+          <Box sx={{ borderBottom: 1, borderColor: "divider", width: "100%" }}>
+            <Tabs
+              value={value}
+              onChange={handleChange}
+              aria-label="basic tabs example"
+              sx={{
+                width: "100%",
+                display: "flex",
                 justifyContent: "space-between",
-              },
-            }}
-          >
-            <Tab label="الأخبار" {...a11yProps(0)} />
-            <Tab label="البيانات الصحفية" {...a11yProps(1)} />
-            <Tab label="الفعاليات" {...a11yProps(2)} />
-            <Tab label="الصور" {...a11yProps(3)} />
-            <Tab label="الفيديوهات" {...a11yProps(4)} />
-          </Tabs>
-        </Box>
+                "& .MuiTabs-flexContainer": {
+                  justifyContent: "space-between",
+                },
+              }}
+            >
+              <Tab label="الأخبار" {...a11yProps(0)} />
+              <Tab label="البيانات الصحفية" {...a11yProps(1)} />
+              <Tab label="الفعاليات" {...a11yProps(2)} />
+              <Tab label="الصور" {...a11yProps(3)} />
+              <Tab label="الفيديوهات" {...a11yProps(4)} />
+            </Tabs>
+          </Box>
 
-        <CustomTabPanel value={value} index={0}>
-         <News />
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={1}>
-         <PressReleases />
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={2}>
-        <Events />
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={3}>
-          <Photos />
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={4}>
-       <Videos />
-        </CustomTabPanel>
-      </Box>
+          <CustomTabPanel value={value} index={0}>
+            <News />
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={1}>
+            <PressReleases />
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={2}>
+            <Events />
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={3}>
+            <Photos />
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={4}>
+            <Videos />
+          </CustomTabPanel>
+        </Box>
       </Box>
     </Box>
   );
