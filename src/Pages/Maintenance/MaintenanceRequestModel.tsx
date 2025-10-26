@@ -16,7 +16,6 @@ import { SvgColor } from "../../Components/SvgColor";
 import useToaster from "../../utils/hooks/useSnackbar";
 
 type FormValues = {
-  id?: string;
   employeeName: string;
   employeeNumber: string;
   requestNumber?: string;
@@ -61,7 +60,6 @@ export default function MaintenanceRequestModel({
   const toast = useToaster();
   const { control, handleSubmit, reset } = useForm<FormValues>({
     defaultValues: {
-      id: "",
       employeeName: "",
       employeeNumber: "",
       jobTitle: "",
