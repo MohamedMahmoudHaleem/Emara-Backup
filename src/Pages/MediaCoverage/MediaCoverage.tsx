@@ -1,26 +1,13 @@
-import {
-  Badge,
-  Box,
-  Button,
-  Grid,
-  InputAdornment,
-  Popover,
-  Tab,
-  Tabs,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Grid, IconButton } from "@mui/material";
 import BreadCrumbs from "../../Components/BreadCrumbs";
 import CustomCard from "../../Components/CustomCard";
 import SectionTitle from "../../Components/SectionTitle";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
 
 import React, { useState } from "react";
-import Events from "./Components/Events";
-import News from "./Components/News";
-import Photos from "./Components/Photos";
-import PressReleases from "./Components/PressReleases";
-import Videos from "./Components/Videos";
+import CustomTable from "../../Components/CustomTable/CustomTable";
+import ExportAsButton from "../../Components/ExportAsButton";
+import StatusChip from "../../Components/StatusChip";
 
 const workCardData = [
   {
@@ -48,42 +35,8 @@ const workCardData = [
     count: "1.5M",
   },
 ];
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-
-function CustomTabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
-    </div>
-  );
-}
-
-function a11yProps(index: number) {
-  return {
-    id: `simple-tab-${index}`,
-    "aria-controls": `simple-tabpanel-${index}`,
-  };
-}
 
 export default function MediaCoverage() {
-  const [value, setValue] = React.useState(0);
-
-  const handleChange = (_: React.SyntheticEvent, newValue: number) => {
-    setValue(newValue);
-  };
-
   const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
     null
   );
@@ -148,117 +101,80 @@ export default function MediaCoverage() {
           p: "0.5rem",
           width: "100%",
         }}
-      >
-        <Typography fontSize={18} fontWeight={700}>
-          التغطية الإعلامية
-        </Typography>
-
-        <Box display="flex" gap={2}>
-          <TextField
-            size="small"
-            placeholder="بحث ..."
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <img src="/assets/images/icons/search.svg" alt="search" />
-                  </InputAdornment>
-                ),
-              },
-            }}
-            sx={{ width: 1, maxWidth: 320 }}
-          />
-
-          <Box sx={{ display: "flex", gap: "10px" }}>
-            <Badge color="error" variant="dot">
+      ></Box>
+      <Box>
+        <CustomTable
+          title="كشف التغطيات الإعلامية"
+          columns={[
+            { key: "orderNum", label: "رقم الطلب" },
+            { key: "orderDate", label: "تاريخ الطلب" },
+            { key: "mediaCoverageDate", label: "تاريخ التغطية الإعلامية" },
+            { key: "mediaCoverageTime", label: "وقت التغطية الإعلامية" },
+            { key: "numOfPeople", label: "عدد الأشخاص" },
+            { key: "status", label: "حالة الطلب" },
+            {
+              key: "actions",
+              label: "الإجراءات",
+              renderValue: () => (
+                <>
+                  <IconButton onClick={() => {}}>
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/eye.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                  <IconButton onClick={() => {}}>
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/edit.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                  <IconButton onClick={() => {}}>
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/delete.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                </>
+              ),
+            },
+          ]}
+          rows={Array.from({ length: 10 }).map(() => ({
+            orderNum: "1333",
+            orderDate: "10 أكتوبر 2025",
+            mediaCoverageDate: "28 نوفمبر، 2025",
+            mediaCoverageTime: "9:00 AM",
+            numOfPeople: "400",
+            status: <StatusChip status="normal" />,
+          }))}
+          hasPagination
+          totalPagesCount={2}
+          page={1}
+          filters={"filters"}
+          hasSearch
+          buttons={
+            <>
+              <ExportAsButton />
               <Button
                 sx={{
-                  borderColor: "border.secondary",
-                  width: 40,
-                  height: 40,
-                  minWidth: "unset",
+                  bgcolor: "#0D121C",
+                  color: "#fff",
+                  minWidth: "fit-content",
                 }}
-                variant="outlined"
-                onClick={handleFilterClick}
               >
-                <img src="/assets/images/icons/table/filter.svg" alt="filter" />
+                <SvgColor
+                  src="/assets/images/icons/download.svg"
+                  color="#fff"
+                  width={15.5}
+                />
+                تحميل كشف التغطيات
               </Button>
-            </Badge>
-
-            <Popover
-              open={filterOpen}
-              anchorEl={filterAnchorEl}
-              onClose={handleFilterClose}
-              anchorOrigin={{
-                vertical: "bottom",
-                horizontal: "left",
-              }}
-              slotProps={{
-                paper: {
-                  elevation: 1,
-                  sx: { borderRadius: "0.75rem", p: 2, minWidth: 220 },
-                },
-              }}
-            >
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
-                mb={1}
-              >
-                <Typography fontWeight={600}>الفلاتر</Typography>
-                <Button size="small" onClick={handleFilterClose}>
-                  إعادة تعيين
-                </Button>
-              </Box>
-
-              <Typography variant="body2" color="text.secondary">
-                لا توجد فلاتر حالياً.
-              </Typography>
-            </Popover>
-          </Box>
-        </Box>
-      </Box>
-      <Box>
-        <Box sx={{ width: "100%", mt: "2rem" }}>
-          <Box sx={{ borderBottom: 1, borderColor: "divider", width: "100%" }}>
-            <Tabs
-              value={value}
-              onChange={handleChange}
-              aria-label="basic tabs example"
-              sx={{
-                width: "100%",
-                display: "flex",
-                justifyContent: "space-between",
-                "& .MuiTabs-flexContainer": {
-                  justifyContent: "space-between",
-                },
-              }}
-            >
-              <Tab label="الأخبار" {...a11yProps(0)} />
-              <Tab label="البيانات الصحفية" {...a11yProps(1)} />
-              <Tab label="الفعاليات" {...a11yProps(2)} />
-              <Tab label="الصور" {...a11yProps(3)} />
-              <Tab label="الفيديوهات" {...a11yProps(4)} />
-            </Tabs>
-          </Box>
-
-          <CustomTabPanel value={value} index={0}>
-            <News />
-          </CustomTabPanel>
-          <CustomTabPanel value={value} index={1}>
-            <PressReleases />
-          </CustomTabPanel>
-          <CustomTabPanel value={value} index={2}>
-            <Events />
-          </CustomTabPanel>
-          <CustomTabPanel value={value} index={3}>
-            <Photos />
-          </CustomTabPanel>
-          <CustomTabPanel value={value} index={4}>
-            <Videos />
-          </CustomTabPanel>
-        </Box>
+            </>
+          }
+        />
       </Box>
     </Box>
   );
