@@ -140,7 +140,6 @@ export const ChatProvider = ({
         setStreamData,
         staticChat,
         stop,
-        role: staticChat?.role?.role || currentChat?.role?.role,
         token,
       }}
     >
