@@ -7,7 +7,7 @@ import SectionTitle from "../../Components/SectionTitle";
 import StatusChip from "../../Components/StatusChip";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
 
-const workCardData = [
+const EmirateRepresentativeMeetingData = [
   {
     id: 1,
     title: "إجمالي الطلبات",
@@ -84,7 +84,7 @@ export default function EmirateRepresentativeMeeting() {
         </Box>
       </Box>
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {workCardData.map((item) => (
+        {EmirateRepresentativeMeetingData.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
             <CustomCard
               count={item.count}
