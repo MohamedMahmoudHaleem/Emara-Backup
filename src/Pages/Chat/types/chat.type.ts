@@ -25,7 +25,7 @@ export interface IMessage {
   id: number;
   content: string;
   role: string;
-  status: string;
-  files: any[];
+  status?: string;
+  files?: any[];
   input_role?: string;
 }
