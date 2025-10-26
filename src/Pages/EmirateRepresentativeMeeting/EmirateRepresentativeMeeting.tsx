@@ -2,10 +2,10 @@ import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
 import BreadCrumbs from "../../Components/BreadCrumbs";
 import CustomCard from "../../Components/CustomCard";
 import CustomTable from "../../Components/CustomTable/CustomTable";
+import ExportAsButton from "../../Components/ExportAsButton";
 import SectionTitle from "../../Components/SectionTitle";
 import StatusChip from "../../Components/StatusChip";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import ExportAsButton from "../../Components/ExportAsButton";
 
 const workCardData = [
   {
@@ -75,7 +75,7 @@ export default function EmirateRepresentativeMeeting() {
           </Box>
           <Box>
             <Typography fontWeight={700} fontSize={18} mb={1}>
-              يوم الشعب لهذا الشهر | 10 أكتوبر، 2025
+              10 أكتوبر، 2025
             </Typography>
             <Typography fontSize={14}>
               يُمكنك حجز موعد للمقابلة في هذا اليوم
