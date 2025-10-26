@@ -19,7 +19,7 @@ export default function CustomCard({
   children,
   style,
   settings,
-  iconColor,
+  iconColor = "#067647",
 }: CustomCardProps) {
   const CardContainer = styled(Box)(({ theme }) => ({
     display: "flex",

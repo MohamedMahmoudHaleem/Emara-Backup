@@ -134,7 +134,6 @@ export default function MediaCoverage() {
               title={item.title}
               icon={item.icon}
               settings
-              iconColor="#067647"
             />
           </Grid>
         ))}
