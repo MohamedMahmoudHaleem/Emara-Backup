@@ -4,13 +4,16 @@ export type NavItem =
       icon?: string;
       path: string;
       children?: never;
+      onClick?: never;
     }
   | {
       label: string;
       icon?: string;
       children: NavItem[];
       path?: never;
+      onClick?: never;
     };
+
 export const navData: NavItem[] = [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
   {
@@ -47,11 +50,12 @@ export const navData: NavItem[] = [
           },
           { label: " التغطية الإعلامية", path: "/mediaCoverage" },
           { label: "مشاركة ملفات الإمارة", path: "/files" },
+          { label: "الملاحظات", path: "/notes" },
         ],
       },
     ],
   },
-  
+
   {
     label: "الأعمال",
     icon: "nav/suit-case.svg",
@@ -63,9 +67,23 @@ export const navData: NavItem[] = [
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];
 
-export const navActions: NavItem[] = [
+export type NavAction =
+  | NavItem
+  | {
+      label: string;
+      icon?: string;
+      onClick: (func: () => void) => () => void;
+      children?: never;
+      path?: never;
+    };
+
+export const navActions: NavAction[] = [
   { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
   { label: "الإعدادات", path: "/", icon: "nav/settings.svg" },
-  { label: "الأسئلة الشائعة", path: "/", icon: "nav/question.svg" },
-  { label: "تسجيل الخروج", path: "/", icon: "nav/logout.svg" },
+  { label: "الأسئلة الشائعة", path: "/faq", icon: "nav/question.svg" },
+  {
+    label: "تسجيل الخروج",
+    icon: "nav/logout.svg",
+    onClick: (openLogout) => () => openLogout(),
+  },
 ];

@@ -33,7 +33,13 @@ const STATUS_LOCALIZATION = {
   normal: "عاديه",
 };
 
-export default function StatusChip({ status }: { status: StatusType }) {
+export default function StatusChip({
+  status,
+  text,
+}: {
+  status: StatusType;
+  text?: string;
+}) {
   return (
     <Box
       sx={{
@@ -65,7 +71,7 @@ export default function StatusChip({ status }: { status: StatusType }) {
           fontSize: 14,
         }}
       >
-        {STATUS_LOCALIZATION[status]}
+        {text || STATUS_LOCALIZATION[status]}
       </Typography>
     </Box>
   );

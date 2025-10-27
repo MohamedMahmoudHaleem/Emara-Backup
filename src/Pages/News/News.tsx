@@ -1,13 +1,28 @@
 import { IconButton } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import BreadCrumbs from "../../Components/BreadCrumbs";
 import CustomTable from "../../Components/CustomTable/CustomTable";
+import { getNewsService } from "../../services/news";
 import NewsModal from "./NewsModal";
 
 export default function News() {
-  const [newsOpen, setNewsOpen] = useState(false);
-  const openNews = useCallback(() => setNewsOpen(true), []);
-  const closeNews = useCallback(() => setNewsOpen(false), []);
+  const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
+  const openNews = useCallback(
+    (row: Record<string, unknown>) => setNewsOpen(row),
+    []
+  );
+  const closeNews = useCallback(() => setNewsOpen(undefined), []);
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getNewsService({
+        page: currentPage,
+      }),
+    queryKey: ["get-news", currentPage],
+  });
 
   return (
     <div>
@@ -21,29 +36,27 @@ export default function News() {
       />
 
       <CustomTable
+        isLoading={isLoading}
         title="يومية الإمارة و المحافظات"
         columns={[
-          { key: "name", label: "اسم الخبر" },
-          { key: "desc", label: "محتوى الخبر" },
-          { key: "date", label: "تاريخ النشر" },
+          { key: "title", label: "اسم الخبر" },
+          { key: "content", label: "محتوى الخبر" },
+          { key: "published_at.human", label: "تاريخ النشر", nowrap: true },
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: () => (
-              <IconButton onClick={openNews}>
+            renderValue: (row) => (
+              <IconButton onClick={() => openNews(row)}>
                 <img src="/assets/images/icons/eye.svg" alt="" />
               </IconButton>
             ),
           },
         ]}
-        rows={Array.from({ length: 10 }).map(() => ({
-          name: "نائب أمير المنطقة الشرقية يتلقي مدير شرطة المنطقة الشرقية",
-          desc: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى",
-          date: "03 أكتوبر، 2025",
-        }))}
-        hasPagination={true}
-        totalPagesCount={2}
-        page={1}
+        rows={data || []}
+        hasPagination
+        totalPagesCount={1}
+        handlePageChange={setCurrentPage}
+        page={currentPage}
         hasSearch
         filters={"filters"}
       />
