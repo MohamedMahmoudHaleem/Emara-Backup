@@ -4,13 +4,14 @@ import CustomTabs from "../../Components/CusotmTabs";
 import CustomCard from "../../Components/CustomCard";
 import SectionTitle from "../../Components/SectionTitle";
 import { SvgColor } from "../../Components/SvgColor";
-import Complains from "./components/Complain";
-import Inquiries from "./components/Inquiries";
+import Complains from "./components/Complain/Complain";
+import Inquiries from "./components/Inquiries/Inquiries";
+import Suggestions from "./components/Suggestions/Suggestions";
 
 const myTabs = [
   { label: "الشكاوي", content: <Complains /> },
   { label: "الإقتراحات و المبادرات", content: <Inquiries /> },
-  { label: "الإستفسارات", content: "الاستفسارات القادمة من الموظف" },
+  { label: "الإستفسارات", content: <Suggestions /> },
 ];
 const employeeVoiceData = [
   {

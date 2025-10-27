@@ -1,28 +1,28 @@
 import { Box, Button, IconButton } from "@mui/material";
 import { useState } from "react";
-import CustomTable from "../../../Components/CustomTable/CustomTable";
-import DeleteDialogue from "../../../Components/DeleteDialogue";
-import ExportAsButton from "../../../Components/ExportAsButton";
-import SectionTitle from "../../../Components/SectionTitle";
-import StatusChip from "../../../Components/StatusChip";
-import { SvgColor } from "../../../Components/SvgColor";
-import useToaster from "../../../utils/hooks/useSnackbar";
+import CustomTable from "../../../../Components/CustomTable/CustomTable";
+import DeleteDialogue from "../../../../Components/DeleteDialogue";
+import ExportAsButton from "../../../../Components/ExportAsButton";
+import SectionTitle from "../../../../Components/SectionTitle";
+import StatusChip from "../../../../Components/StatusChip";
+import { SvgColor } from "../../../../Components/SvgColor";
+import useToaster from "../../../../utils/hooks/useSnackbar";
 
-// type InquiriesRequestData = {
+// type SuggestionsRequestData = {
 //   id: string;
 //   title: string;
 //   description: string;
 //   status: string;
 //   date: string;
 // };
-// type InquiriesData = {
+// type SuggestionsData = {
 //   id?: number;
 //   orderNum?: string;
 //   orderDate?: string;
-//   inquiriesType?: string;
+//   suggestionsType?: string;
 //   status?: string;
 // };
-export default function Inquiries() {
+export default function Suggestions() {
   // const [openRequestModal, setOpenRequestModal] = useState(false);
   // const [editData, setEditData] = useState<ComplainRequestData | null>(null);
   // const [isEditMode, setIsEditMode] = useState(false);
@@ -55,7 +55,7 @@ export default function Inquiries() {
     // Static delete functionality - no integration yet
     toast.success({
       title: "تم الحذف بنجاح",
-      msg: "تم حذف طلب بطاقة العمل.",
+      msg: "تم حذف طلب الأستفسار بنجاح.",
     });
     setOpenDeleteModal(false);
   };
@@ -66,8 +66,8 @@ export default function Inquiries() {
   return (
     <Box>
       <SectionTitle
-        title="تقديم اقتراح أو مبادرة"
-        description="يُمكنك مشاركة أفكارك ومبادراتك لتطوير بيئة العمل"
+        title="تقديم استفسار"
+        description="يُمكنك طرح أسئلتك واستفساراتك المتعلقة بالعمل"
         button={
           <Button
             variant="contained"
@@ -76,16 +76,16 @@ export default function Inquiries() {
             }
             onClick={() => {}}
           >
-            طلب اقتراح جديد
+            طلب استفسار جديد
           </Button>
         }
       />
       <CustomTable
-        title="طلبات الإقتراحات"
+        title="طلبات الإستفسارات"
         columns={[
           { key: "orderNum", label: "رقم الطلب" },
           { key: "orderDate", label: "تاريخ الطلب" },
-          { key: "inquiriesType", label: "نوع الاقتراح" },
+          { key: "suggestionsType", label: "نوع الاستفسار " },
           { key: "status", label: "حالة الطلب" },
           {
             key: "actions",
@@ -135,10 +135,10 @@ export default function Inquiries() {
         rows={Array.from({ length: 10 }).map(() => ({
           orderNum: "1333",
           orderDate: "10 أكتوبر 2025",
-          inquiriesType: "الموارد البشرية",
-          attachments: null,
+          suggestionType: "الشؤون المالية",
           importance: <StatusChip status="urgent" />,
           status: <StatusChip status="underReview" />,
+          attachments: null,
         }))}
         hasPagination
         totalPagesCount={2}
@@ -160,12 +160,12 @@ export default function Inquiries() {
                 color="#fff"
                 width={15.5}
               />
-              تحميل كشف طلبات الإقتراحات
+              تحميل كشف طلبات الإستفسارات
             </Button>
             <DeleteDialogue
               open={openDeleteModal}
               close={handleCloseDeleteModal}
-              title="حذف طلب المقترح"
+              title="حذف طلب الاستفسار"
               subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
               onDelete={handleConfirmDelete}
             />

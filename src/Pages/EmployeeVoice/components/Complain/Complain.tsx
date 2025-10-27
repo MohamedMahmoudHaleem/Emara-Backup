@@ -1,12 +1,12 @@
 import { Box, Button, IconButton } from "@mui/material";
 import { useState } from "react";
-import CustomTable from "../../../Components/CustomTable/CustomTable";
-import DeleteDialogue from "../../../Components/DeleteDialogue";
-import ExportAsButton from "../../../Components/ExportAsButton";
-import SectionTitle from "../../../Components/SectionTitle";
-import StatusChip from "../../../Components/StatusChip";
-import { SvgColor } from "../../../Components/SvgColor";
-import useToaster from "../../../utils/hooks/useSnackbar";
+import CustomTable from "../../../../Components/CustomTable/CustomTable";
+import DeleteDialogue from "../../../../Components/DeleteDialogue";
+import ExportAsButton from "../../../../Components/ExportAsButton";
+import SectionTitle from "../../../../Components/SectionTitle";
+import StatusChip from "../../../../Components/StatusChip";
+import { SvgColor } from "../../../../Components/SvgColor";
+import useToaster from "../../../../utils/hooks/useSnackbar";
 
 // type ComplainRequestData = {
 //   id: string;
