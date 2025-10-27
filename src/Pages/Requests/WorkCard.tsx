@@ -244,7 +244,11 @@ export default function WorkCard() {
             <ExportAsButton />
 
             <Button
-              sx={{ bgcolor: "#0D121C", color: "#fff", minWidth: "160px" }}
+              sx={{
+                bgcolor: "#0D121C",
+                color: "#fff",
+                minWidth: "fit-content",
+              }}
             >
               <SvgColor
                 src="/assets/images/icons/download.svg"

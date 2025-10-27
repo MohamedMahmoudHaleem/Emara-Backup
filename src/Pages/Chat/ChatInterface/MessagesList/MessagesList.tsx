@@ -10,8 +10,23 @@ const MessagesList: React.FC<{
     status: string;
     files: [];
   }[];
-}> = ({ messages }) => {
+}> = () => {
   const { streamData } = useChat();
+  const messages = [
+    {
+      id: 1,
+      content: "السلام عليكم، هل يمكنك مراجعة هذا الملف؟",
+      role: "user",
+      status: "success",
+    },
+    {
+      id: 2,
+      content:
+        "السلام عليكم، بكل تأكيد سوف اطلع على املف المُرسل، شكرًا جزيلًا",
+      role: "assistant",
+      status: "success",
+    },
+  ];
 
   return (
     <>
@@ -28,13 +43,14 @@ const MessagesList: React.FC<{
         //   }
         // }}
         // startReached={hasNextPage ? () => fetchNextPage() : undefined}
-        initialTopMostItemIndex={
-          (messages?.length ?? 1) + (streamData?.length ?? 1) - 1
-        }
+        initialTopMostItemIndex={(messages?.length ?? 1) - 1}
         followOutput={"auto"}
         itemContent={(index, msg) => {
           const isUser = msg?.role === "user";
-          const avatar = "/assets/images/avatar/avatar-25.webp";
+          const avatar = "/assets/images/Image.svg";
+          console.log("====================================");
+          console.log({ index, msg });
+          console.log("====================================");
 
           return (
             <Message
@@ -43,7 +59,7 @@ const MessagesList: React.FC<{
               avatarSrc={avatar}
               isUser={isUser}
               status={msg?.status}
-              files={msg?.files}
+              // files={msg?.files}
               animate={
                 !!(
                   index >= (messages?.length + streamData?.length || 0) - 1 &&
