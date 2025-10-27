@@ -9,6 +9,9 @@ import { NotFound } from "../Pages/NotFound/NotFound";
 import Notifications from "../Pages/Notifications/Notifications";
 import WorkCard from "../Pages/Requests/WorkCard";
 import Vacations from "../Pages/Vacations/Vacations";
+import CalendarMeetings from "../Pages/CalendarMeetings/CalendarMeetings";
+import EmirateModels from "../Pages/EmirateModels/EmirateModels";
+import GreetingCards from "../Pages/GreetingCards/GreetingCards";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const Chat = lazy(() => import("../Pages/Chat/Chat"));
@@ -153,6 +156,30 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <MediaCoverage />
+            </Suspense>
+          ),
+        },
+         {
+          path: "calendarMeetings",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <CalendarMeetings />
+            </Suspense>
+          ),
+        },
+         {
+          path: "emirateModels",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <EmirateModels />
+            </Suspense>
+          ),
+        },
+         {
+          path: "greetingCards",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <GreetingCards />
             </Suspense>
           ),
         },

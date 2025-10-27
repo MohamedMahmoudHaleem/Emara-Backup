@@ -6,6 +6,8 @@ export type StatusType =
   | "completed"
   | "rejected"
   | "normal"
+  | "presence"
+  | "coming"
   | "pending"
   | "approved"; // Add all your statuses
 
@@ -22,6 +24,8 @@ const STATUS_DATA: Record<StatusType, StatusData> = {
   approved: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
   rejected: { backgroundColor: "#FFEBEE", color: "#F44336" },
   normal: { backgroundColor: "#E3F2FD", color: "#1976D2" },
+  presence: { backgroundColor: "#EFF8FF", color: "#1849A9" },
+  coming: { backgroundColor: "#FFFAEB", color: "#93370D" },
 };
 const STATUS_LOCALIZATION = {
   urgent: "عاجلة",
@@ -31,6 +35,9 @@ const STATUS_LOCALIZATION = {
   approved: "معتمد",
   rejected: "مرفوض",
   normal: "عاديه",
+  presence: "حضورى",
+  coming: "قادم",
+  
 };
 
 export default function StatusChip({ status }: { status: StatusType }) {
