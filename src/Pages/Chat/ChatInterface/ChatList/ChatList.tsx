@@ -9,12 +9,10 @@ import {
 
 import { useRef } from "react";
 import { Virtuoso } from "react-virtuoso";
-import { useChat } from "../../context/ChatContext";
 import ChatItem from "./ChatItem";
 
 export default function ChatList() {
   const virtuoso = useRef<any>(null);
-  const { currentChat } = useChat();
 
   return (
     <Box
@@ -100,16 +98,105 @@ export default function ChatList() {
             <Typography sx={{ mt: 1 }}>No Chats</Typography>
           </Box>
         </Box> */}
-        <List disablePadding sx={{ height: 1 }}>
+        <List disablePadding sx={{ height: 1, pt: 1, pb: 4 }}>
           <Virtuoso
             ref={virtuoso}
-            // data={chats ? chats?.pages : []}
+            data={[
+              {
+                id: 1,
+                title: "ياسر سعد الدوسري",
+                created_at: "",
+                latest_output_message: {
+                  content: "تم تحديث سياسة طلب الإجازات، يرُرجى الإ...",
+                },
+                icon: "/assets/images/Image.svg",
+              },
+              {
+                id: 2,
+                title: "ياسر سعد الدوسري",
+                created_at: "",
+                latest_output_message: {
+                  content: "تم تحديث سياسة طلب الإجازات، يرُرجى الإ...",
+                },
+                icon: "/assets/images/Image.svg",
+              },
+              {
+                id: 3,
+                title: "ياسر سعد الدوسري",
+                created_at: "",
+                latest_output_message: {
+                  content: "تم تحديث سياسة طلب الإجازات، يرُرجى الإ...",
+                },
+                icon: "/assets/images/Image.svg",
+              },
+              {
+                id: 4,
+                title: "ياسر سعد الدوسري",
+                created_at: "",
+                latest_output_message: {
+                  content: "تم تحديث سياسة طلب الإجازات، يرُرجى الإ...",
+                },
+                icon: "/assets/images/Image.svg",
+              },
+              {
+                id: 5,
+                title: "ياسر سعد الدوسري",
+                created_at: "",
+                latest_output_message: {
+                  content: "تم تحديث سياسة طلب الإجازات، يرُرجى الإ...",
+                },
+                icon: "/assets/images/Image.svg",
+              },
+              {
+                id: 6,
+                title: "ياسر سعد الدوسري",
+                created_at: "",
+                latest_output_message: {
+                  content: "تم تحديث سياسة طلب الإجازات، يرُرجى الإ...",
+                },
+                icon: "/assets/images/Image.svg",
+              },
+              {
+                id: 7,
+                title: "ياسر سعد الدوسري",
+                created_at: "",
+                latest_output_message: {
+                  content: "تم تحديث سياسة طلب الإجازات، يرُرجى الإ...",
+                },
+                icon: "/assets/images/Image.svg",
+              },
+              {
+                id: 8,
+                title: "ياسر سعد الدوسري",
+                created_at: "",
+                latest_output_message: {
+                  content: "تم تحديث سياسة طلب الإجازات، يرُرجى الإ...",
+                },
+                icon: "/assets/images/Image.svg",
+              },
+              {
+                id: 9,
+                title: "ياسر سعد الدوسري",
+                created_at: "",
+                latest_output_message: {
+                  content: "تم تحديث سياسة طلب الإجازات، يرُرجى الإ...",
+                },
+                icon: "/assets/images/Image.svg",
+              },
+            ]}
             // endReached={hasNextPage ? () => fetchNextPage() : undefined}
             initialTopMostItemIndex={0}
-            itemContent={(_, chat) => {
-              const selected = currentChat?.id === chat?.id;
+            itemContent={(i, chat) => {
+              const selected = 1 === chat?.id;
 
-              return <ChatItem key={chat.id} selected={selected} chat={chat} />;
+              return (
+                <ChatItem
+                  key={chat.id}
+                  selected={selected}
+                  chat={chat}
+                  isLastItem={i === 9 - 1}
+                />
+              );
             }}
             style={{ height: "100%" }}
           />

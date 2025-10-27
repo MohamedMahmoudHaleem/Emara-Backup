@@ -157,7 +157,7 @@ export default function MainLayout({ children }: Props) {
         component="main"
         sx={{
           flexGrow: 1,
-          p: 3,
+          py: 3,
           width: { md: `calc(100% - ${drawerWidth}px)` },
         }}
       >
@@ -165,9 +165,8 @@ export default function MainLayout({ children }: Props) {
 
         <Container
           style={{
-            marginTop: "24px",
             position: "relative",
-            paddingBottom: "34px",
+            paddingBottom: "48px",
             minHeight: "calc(100dvh - 150px)",
           }}
         >

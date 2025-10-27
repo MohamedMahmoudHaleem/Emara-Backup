@@ -1,5 +1,7 @@
 import { Grid } from "@mui/material";
 import Box from "@mui/material/Box";
+import BreadCrumbs from "../../Components/BreadCrumbs";
+import SectionTitle from "../../Components/SectionTitle";
 import ChatDrawer from "./ChatDrawer";
 import ChatInterface from "./ChatInterface/ChatInterface";
 import ChatList from "./ChatInterface/ChatList/ChatList";
@@ -14,6 +16,16 @@ export default function MainChat({
 }: Props) {
   return (
     <ChatProvider>
+      <BreadCrumbs
+        crumbs={[{ name: "الرئيسية", path: "/" }, { name: "المحادثات" }]}
+      />
+
+      <SectionTitle
+        title="المحادثات"
+        description="تواصل مع زملائك والأقسام المختلفة"
+        sx={{ my: 5 }}
+      />
+
       <Box>
         <Grid
           id="drawer-container"
@@ -30,9 +42,7 @@ export default function MainChat({
           <ChatDrawer />
           <Grid
             size={{ xs: 0, lg: 4 }}
-            sx={{
-              display: { xs: "none", lg: "grid" },
-            }}
+            sx={{ display: { xs: "none", lg: "grid" } }}
           >
             <ChatList />
           </Grid>
