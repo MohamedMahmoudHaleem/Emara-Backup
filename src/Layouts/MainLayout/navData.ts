@@ -12,13 +12,6 @@ export type NavItem =
       children: NavItem[];
       path?: never;
       onClick?: never;
-    }
-  | {
-      label: string;
-      icon?: string;
-      onClick: (func: () => void) => () => void;
-      children?: never;
-      path?: never;
     };
 
 export const navData: NavItem[] = [
@@ -73,7 +66,17 @@ export const navData: NavItem[] = [
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];
 
-export const navActions: NavItem[] = [
+export type NavAction =
+  | NavItem
+  | {
+      label: string;
+      icon?: string;
+      onClick: (func: () => void) => () => void;
+      children?: never;
+      path?: never;
+    };
+
+export const navActions: NavAction[] = [
   { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
   { label: "الإعدادات", path: "/", icon: "nav/settings.svg" },
   { label: "الأسئلة الشائعة", path: "/faq", icon: "nav/question.svg" },
