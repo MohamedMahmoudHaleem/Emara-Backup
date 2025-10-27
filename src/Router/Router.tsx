@@ -36,6 +36,10 @@ const TextMessages = lazy(() => import("../Pages/TextMessages/TextMessages"));
 const EmployeeVoice = lazy(
   () => import("../Pages/EmployeeVoice/EmployeeVoice")
 );
+const TelephoneDirectory = lazy(
+  () => import("../Pages/TelephoneDirectory/TelephoneDirectory")
+); // import TelephoneDirectory
+
 const MainRouter = () => {
   return useRoutes([
     {
@@ -141,6 +145,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <EmployeeVoice />
+            </Suspense>
+          ),
+        },
+        {
+          path: "telephone-directory",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <TelephoneDirectory />
             </Suspense>
           ),
         },
