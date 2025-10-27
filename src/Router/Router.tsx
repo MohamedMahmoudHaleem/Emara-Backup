@@ -33,7 +33,9 @@ const FacilitatingResources = lazy(
   () => import("../Pages/FacilitatingResources/FacilitatingResources")
 );
 const TextMessages = lazy(() => import("../Pages/TextMessages/TextMessages"));
-
+const EmployeeVoice = lazy(
+  () => import("../Pages/EmployeeVoice/EmployeeVoice")
+);
 const MainRouter = () => {
   return useRoutes([
     {
@@ -131,6 +133,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <FacilitatingResources />
+            </Suspense>
+          ),
+        },
+        {
+          path: "employee-voice",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <EmployeeVoice />
             </Suspense>
           ),
         },
