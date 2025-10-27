@@ -26,7 +26,7 @@ interface ChatContextType {
   ) => void;
   staticChat?: IChat;
   stop: () => void;
-  role?: any;
+  role?: string;
   token?: string;
 }
 
