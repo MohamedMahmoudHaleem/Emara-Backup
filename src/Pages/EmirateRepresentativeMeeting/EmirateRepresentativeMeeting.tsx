@@ -2,12 +2,12 @@ import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
 import BreadCrumbs from "../../Components/BreadCrumbs";
 import CustomCard from "../../Components/CustomCard";
 import CustomTable from "../../Components/CustomTable/CustomTable";
+import ExportAsButton from "../../Components/ExportAsButton";
 import SectionTitle from "../../Components/SectionTitle";
 import StatusChip from "../../Components/StatusChip";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import ExportAsButton from "../../Components/ExportAsButton";
 
-const workCardData = [
+const EmirateRepresentativeMeetingData = [
   {
     id: 1,
     title: "إجمالي الطلبات",
@@ -75,7 +75,7 @@ export default function EmirateRepresentativeMeeting() {
           </Box>
           <Box>
             <Typography fontWeight={700} fontSize={18} mb={1}>
-              يوم الشعب لهذا الشهر | 10 أكتوبر، 2025
+              10 أكتوبر، 2025
             </Typography>
             <Typography fontSize={14}>
               يُمكنك حجز موعد للمقابلة في هذا اليوم
@@ -84,7 +84,7 @@ export default function EmirateRepresentativeMeeting() {
         </Box>
       </Box>
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {workCardData.map((item) => (
+        {EmirateRepresentativeMeetingData.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
             <CustomCard
               count={item.count}
