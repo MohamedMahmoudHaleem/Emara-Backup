@@ -4,13 +4,23 @@ export type NavItem =
       icon?: string;
       path: string;
       children?: never;
+      onClick?: never;
     }
   | {
       label: string;
       icon?: string;
       children: NavItem[];
       path?: never;
+      onClick?: never;
+    }
+  | {
+      label: string;
+      icon?: string;
+      onClick: (func: () => void) => () => void;
+      children?: never;
+      path?: never;
     };
+
 export const navData: NavItem[] = [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
   {
@@ -51,7 +61,7 @@ export const navData: NavItem[] = [
       },
     ],
   },
-  
+
   {
     label: "الأعمال",
     icon: "nav/suit-case.svg",
@@ -67,5 +77,9 @@ export const navActions: NavItem[] = [
   { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
   { label: "الإعدادات", path: "/", icon: "nav/settings.svg" },
   { label: "الأسئلة الشائعة", path: "/faq", icon: "nav/question.svg" },
-  { label: "تسجيل الخروج", path: "/", icon: "nav/logout.svg" },
+  {
+    label: "تسجيل الخروج",
+    icon: "nav/logout.svg",
+    onClick: (openLogout) => () => openLogout(),
+  },
 ];

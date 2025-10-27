@@ -8,6 +8,8 @@ interface DeleteDialogueProps {
   subtitle: string;
   onDelete: () => void;
   loading?: boolean;
+  icon?: React.ReactNode;
+  btnText?: string;
 }
 
 const DeleteDialogue = ({
@@ -17,6 +19,8 @@ const DeleteDialogue = ({
   subtitle,
   onDelete,
   loading,
+  icon,
+  btnText = "حذف",
 }: DeleteDialogueProps) => {
   return (
     <CustomModal
@@ -37,7 +41,9 @@ const DeleteDialogue = ({
             placeItems: "center",
           }}
         >
-          <img src="/assets/images/icons/delete.svg" alt="Delete " />
+          {icon ?? (
+            <img src={"/assets/images/icons/delete.svg"} alt="Delete " />
+          )}
         </Box>
       }
     >
@@ -71,7 +77,7 @@ const DeleteDialogue = ({
           }}
           loading={loading}
         >
-          حذف
+          {btnText}
         </Button>
         <Button color="inherit" onClick={close}>
           إلغاء
