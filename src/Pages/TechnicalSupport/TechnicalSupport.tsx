@@ -46,7 +46,6 @@ type TechnicalSupportData = {
   phoneNumber: string;
   maintenanceType: string;
   description: string;
-
   attachments?: File | null;
 };
 interface TechnicalSupportRequestData {
