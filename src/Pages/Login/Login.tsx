@@ -7,16 +7,78 @@ import {
   InputAdornment,
   Typography,
 } from "@mui/material";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useState } from "react";
+import { useForm, type FieldValues } from "react-hook-form";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import * as yup from "yup";
+import { yupResolver } from "../../../node_modules/@hookform/resolvers/yup/src/yup";
 import CustomInput from "../../Components/CustomInput";
+import { loginService } from "../../services/auth";
+import useToaster from "../../utils/hooks/useSnackbar";
+
+const schema = yup
+  .object({
+    email: yup
+      .string()
+      .trim()
+      .email("errors:please_enter_a_valid_email_address")
+      .required("errors:email_is_required"),
+    password: yup
+      .string()
+      .trim()
+      .min(8, "errors:password_must_be_at_least_8_characters")
+      .required("errors:password_is_required"),
+  })
+  .required();
 
 export default function Login() {
+  const location = useLocation();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const toast = useToaster();
+
   const [showPassword, setShowPassword] = useState(false);
+
+  const {
+    handleSubmit,
+    register,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(schema),
+  });
+
+  const { mutate: login, isPending } = useMutation({
+    mutationFn: loginService,
+    onSuccess: (response) => {
+      if (!response?.access_token) {
+        throw new Error("No token received");
+      }
+
+      localStorage.setItem("token", response.access_token);
+
+      if (location.state.redirectUrl) navigate(location.state.redirectUrl);
+      queryClient.invalidateQueries({ queryKey: ["showProfile"] });
+    },
+    onError: (error) => {
+      toast.error({ msg: "errors:login_failed" });
+      console.error("Error logging in", error);
+    },
+  });
+
+  const handleLogin = useCallback(
+    ({ email, password }: FieldValues) => {
+      login({ email, password });
+    },
+    [login]
+  );
 
   return (
     <Box sx={{ maxWidth: "443px", width: 1 }}>
-      <form style={{ width: "100%", height: "100%" }}>
+      <form
+        onSubmit={handleSubmit(handleLogin)}
+        style={{ width: "100%", height: "100%" }}
+      >
         <Box display={"flex"} alignItems={"center"} gap={3} sx={{ mb: 5 }}>
           <img src="/assets/images/icons/login.svg" alt="" />
 
@@ -32,17 +94,23 @@ export default function Login() {
         </Box>
 
         <CustomInput
+          {...register("email")}
           label={"البريد الإلكتروني "}
           fullWidth
           placeholder={"البريد الإلكتروني"}
           sx={{ mb: 3 }}
+          error={!!errors.email}
+          helperText={errors.email?.message}
         />
 
         <CustomInput
+          {...register("password")}
           fullWidth
           label={"كلمة المرور"}
           placeholder={"كلمة المرور"}
           type={showPassword ? "text" : "password"}
+          error={!!errors.password}
+          helperText={errors.password?.message}
           slotProps={{
             input: {
               endAdornment: (
@@ -90,7 +158,13 @@ export default function Login() {
           </Typography>
         </Box>
 
-        <Button fullWidth variant="contained" type="submit" sx={{ py: 1 }}>
+        <Button
+          loading={isPending}
+          fullWidth
+          variant="contained"
+          type="submit"
+          sx={{ py: 1 }}
+        >
           تسجيل الدخول
         </Button>
       </form>

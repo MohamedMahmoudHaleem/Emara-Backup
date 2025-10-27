@@ -1,8 +1,8 @@
 import { Avatar, Box, Typography } from "@mui/material";
 import { Fragment } from "react";
+import Markdown from "../../../../../Components/MarkDown/Markdown";
 import StreamingMessage from "../StreamingMessage";
 import TypingDots from "../TypingDots";
-import MessageIcons from "./MessageIcons";
 
 function hasMoreArabicThanEnglish(text: string) {
   if (text) {
@@ -39,41 +39,37 @@ const Message: React.FC<MessageProps> = ({
       display="flex"
       gap={1}
       maxWidth="100%"
-      flexDirection={isUser ? "row-reverse" : "row"}
+      flexDirection={isUser ? "row" : "row-reverse"}
       p={2}
     >
-      {isUser && (
-        <Avatar
-          src={avatarSrc}
-          alt={isUser ? "User" : "AI Assistant"}
-          sx={{ width: 40, height: 40 }}
-        />
-      )}
+      <Avatar
+        src={avatarSrc}
+        alt={isUser ? "User" : "AI Assistant"}
+        sx={{
+          width: 32,
+          height: 32,
+          border: "2px solid #E5E7EB",
+          boxSizing: "content-box",
+        }}
+      />
       <Box>
-        {isUser && (
-          <Typography
-            textAlign="right"
-            color="primary.dark"
-            fontWeight={500}
-            sx={{ mb: 0.5 }}
-          >
-            Me
-          </Typography>
-        )}
+        <Typography
+          textAlign={isUser ? "right" : "left"}
+          fontWeight={700}
+          sx={{ mb: 0.5 }}
+          variant="caption"
+          component="p"
+        >
+          ياسر سعد الدوسري
+        </Typography>
         <Box
           sx={{
             maxWidth: "800px",
-            borderRadius: isUser ? "20px 4px 20px 20px" : "20px",
-            bgcolor: isUser ? "primary.light" : "rgb(241, 241, 243)",
-            backgroundColor: "background.secondary",
+            borderRadius: "8px",
+            backgroundColor: isUser ? "primary.main" : "#F3F4F6",
+            color: isUser ? "#ffffff" : "#1F2A37",
             p: 1,
             px: 1.5,
-            position: "relative",
-            "&:hover": {
-              "& .MuiIconButton-root": {
-                opacity: 1,
-              },
-            },
           }}
         >
           {files?.map((file: any) => (
@@ -104,7 +100,12 @@ const Message: React.FC<MessageProps> = ({
                 dir={hasMoreArabicThanEnglish(message) ? "rtl" : "ltr"}
               >
                 {{
-                  success: message === "..." ? <TypingDots /> : `${message}`,
+                  success:
+                    message === "..." ? (
+                      <TypingDots />
+                    ) : (
+                      <Markdown value={message} />
+                    ),
                   stopped: <Typography fontWeight={600}>stopped</Typography>,
                   pending: !message && <TypingDots />,
                   running: !message && <TypingDots />,
@@ -115,9 +116,24 @@ const Message: React.FC<MessageProps> = ({
                   ),
                 }[status] || message}
               </Typography>
-              <MessageIcons isUser={isUser} content={message} />
             </>
           )}
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 0.5,
+            mt: 1,
+            justifyContent: isUser ? "flex-start" : "flex-end",
+          }}
+          // textAlign={isUser ? "right" : "left"}
+        >
+          <img src="/assets/images/icons/chat/double-tick.svg" alt="" />
+          <Typography variant="caption" color="text.secondary">
+            12:00PM
+          </Typography>
         </Box>
       </Box>
     </Box>

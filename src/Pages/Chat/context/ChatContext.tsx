@@ -26,7 +26,7 @@ interface ChatContextType {
   ) => void;
   staticChat?: IChat;
   stop: () => void;
-  role?: any;
+  role?: string;
   token?: string;
 }
 
@@ -140,7 +140,6 @@ export const ChatProvider = ({
         setStreamData,
         staticChat,
         stop,
-        role: staticChat?.role?.role || currentChat?.role?.role,
         token,
       }}
     >

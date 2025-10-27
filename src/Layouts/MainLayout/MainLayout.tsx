@@ -14,8 +14,10 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import DeleteDialogue from "../../Components/DeleteDialogue";
+import { SvgColor } from "../../Components/SvgColor";
 import Navbar from "./Navbar";
 import { navActions, navData } from "./navData";
 import NavItem from "./NavItem";
@@ -33,44 +35,64 @@ const DrawerContainer = styled("div")(({ theme }) => ({
 
 type Props = { children: React.ReactNode };
 
-const drawer = (
-  <div style={{ height: "100dvh" }}>
-    <Toolbar>
-      <img src="/assets/images/logo/logo.svg" alt="" />
-    </Toolbar>
-    <DrawerContainer>
-      <List>
-        {navData.map((item) =>
-          item?.children ? <NavParentItem {...item} /> : <NavItem {...item} />
-        )}
-      </List>
+const DrawerContent = () => {
+  const [logoutOpen, setOpenLogout] = useState(false);
+  const openLogout = () => setOpenLogout(true);
+  const closeLogout = () => setOpenLogout(false);
 
-      <div>
-        <Divider flexItem variant="middle" style={{ marginInline: "25px" }} />
-
+  return (
+    <div style={{ height: "100dvh" }}>
+      <DeleteDialogue
+        title="تسجيل الخروج"
+        subtitle="هل أنت متأكد من رغبتك في تسجيل الخروج من الحساب؟ يُمكنك تسجيل الدخول مرة أخرى في أي وقت"
+        open={logoutOpen}
+        close={closeLogout}
+        onDelete={closeLogout}
+        icon={
+          <SvgColor width={20} src="/assets/images/icons/nav/logout.svg" color="#B42318" />
+        }
+        btnText="تسجيل الخروج"
+      />
+      <Toolbar>
+        <img src="/assets/images/logo/logo.svg" alt="" />
+      </Toolbar>
+      <DrawerContainer>
         <List>
-          {navActions.map(({ label, path, icon }, index) => (
-            <ListItem key={label + index} disablePadding>
-              <ListItemButton {...(path ? { component: Link, to: path } : {})}>
-                {icon && (
-                  <ListItemIcon sx={{ minWidth: "24px" }}>
-                    <img src={`/assets/images/icons/${icon}`} alt="" />
-                  </ListItemIcon>
-                )}
-                <ListItemText
-                  slotProps={{
-                    primary: { variant: "subtitle2", fontWeight: 600 },
-                  }}
-                  primary={label}
-                />
-              </ListItemButton>
-            </ListItem>
-          ))}
+          {navData.map((item) =>
+            item?.children ? <NavParentItem {...item} /> : <NavItem {...item} />
+          )}
         </List>
-      </div>
-    </DrawerContainer>
-  </div>
-);
+
+        <div>
+          <Divider flexItem variant="middle" style={{ marginInline: "25px" }} />
+
+          <List>
+            {navActions.map(({ label, path, icon, onClick }, index) => (
+              <ListItem key={label + index} disablePadding>
+                <ListItemButton
+                  {...(onClick ? { onClick: onClick(openLogout) } : {})}
+                  {...(path ? { component: Link, to: path } : {})}
+                >
+                  {icon && (
+                    <ListItemIcon sx={{ minWidth: "24px" }}>
+                      <img src={`/assets/images/icons/${icon}`} alt="" />
+                    </ListItemIcon>
+                  )}
+                  <ListItemText
+                    slotProps={{
+                      primary: { variant: "subtitle2", fontWeight: 600 },
+                    }}
+                    primary={label}
+                  />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
+        </div>
+      </DrawerContainer>
+    </div>
+  );
+};
 
 export default function MainLayout({ children }: Props) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -135,7 +157,7 @@ export default function MainLayout({ children }: Props) {
           }}
           anchor="right"
         >
-          {drawer}
+          <DrawerContent />
         </Drawer>
         <Drawer
           variant="permanent"
@@ -150,14 +172,14 @@ export default function MainLayout({ children }: Props) {
           }}
           open
         >
-          {drawer}
+          <DrawerContent />
         </Drawer>
       </Box>
       <Box
         component="main"
         sx={{
           flexGrow: 1,
-          p: 3,
+          py: 3,
           width: { md: `calc(100% - ${drawerWidth}px)` },
         }}
       >
@@ -165,9 +187,8 @@ export default function MainLayout({ children }: Props) {
 
         <Container
           style={{
-            marginTop: "24px",
             position: "relative",
-            paddingBottom: "34px",
+            paddingBottom: "48px",
             minHeight: "calc(100dvh - 150px)",
           }}
         >

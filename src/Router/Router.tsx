@@ -11,10 +11,13 @@ import WorkCard from "../Pages/Requests/WorkCard";
 import Vacations from "../Pages/Vacations/Vacations";
 import CalendarMeetings from "../Pages/CalendarMeetings/CalendarMeetings";
 import EmirateModels from "../Pages/EmirateModels/EmirateModels";
+import ProtectedRoute from "./ProtectedRoute";
 import GreetingCards from "../Pages/GreetingCards/GreetingCards";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const Chat = lazy(() => import("../Pages/Chat/Chat"));
+const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
+const Notes = lazy(() => import("../Pages/Notes/Notes"));
 const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
@@ -40,11 +43,13 @@ const MainRouter = () => {
     {
       path: "/",
       element: (
-        <Suspense fallback={<RenderFallback />}>
-          <MainLayout>
-            <Outlet />
-          </MainLayout>
-        </Suspense>
+        <ProtectedRoute>
+          <Suspense fallback={<RenderFallback />}>
+            <MainLayout>
+              <Outlet />
+            </MainLayout>
+          </Suspense>
+        </ProtectedRoute>
       ),
       children: [
         {
@@ -196,6 +201,22 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <Chat />
+            </Suspense>
+          ),
+        },
+        {
+          path: "notes",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Notes />
+            </Suspense>
+          ),
+        },
+        {
+          path: "faq",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <FAQ />
             </Suspense>
           ),
         },

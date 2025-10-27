@@ -1,15 +1,22 @@
-import { Breadcrumbs, Link, styled, Typography } from "@mui/material";
+import {
+  Breadcrumbs,
+  Link,
+  styled,
+  Typography,
+  type SxProps,
+} from "@mui/material";
 import { SvgColor } from "./SvgColor/SvgColor";
 
-type Props = { crumbs: { name: string; path?: string }[] };
+type Props = { crumbs: { name: string; path?: string }[]; sx?: SxProps };
 
 const Crumb = styled(Link)(({ theme }) => ({
   color: theme.palette.text.primary,
 }));
 
-export default function BreadCrumbs({ crumbs }: Props) {
+export default function BreadCrumbs({ crumbs, sx }: Props) {
   return (
     <Breadcrumbs
+      sx={sx}
       separator={
         <div style={{ transform: "rotate(90deg)" }}>
           <SvgColor

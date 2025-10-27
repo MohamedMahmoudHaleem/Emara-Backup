@@ -1,20 +1,17 @@
-import {
-  Box,
-  Button,
-  FormControl,
-  Grid,
-  IconButton,
-  MenuItem,
-  Select,
-} from "@mui/material";
+import { Box, Button, Grid, IconButton } from "@mui/material";
+import { useState } from "react";
 import BreadCrumbs from "../../Components/BreadCrumbs";
 import CustomCard from "../../Components/CustomCard";
 import CustomTable from "../../Components/CustomTable/CustomTable";
+import DeleteDialogue from "../../Components/DeleteDialogue";
+import ExportAsButton from "../../Components/ExportAsButton";
 import SectionTitle from "../../Components/SectionTitle";
 import StatusChip from "../../Components/StatusChip";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
+import useToaster from "../../utils/hooks/useSnackbar";
+import TechnicalSupportRequestModel from "./TechnicalSupportRequestModel";
 
-const workCardData = [
+const technicalSupportData = [
   {
     id: 1,
     title: "إجمالي الطلبات",
@@ -34,7 +31,77 @@ const workCardData = [
     count: 99,
   },
 ];
+type TechnicalSupportData = {
+  id: string;
+  title?: string;
+  status: string;
+  requestNumber: string;
+  requestDate: string;
+  employeeName: string;
+  jobTitle: string;
+  employeeNumber: string;
+  hiringDate: string;
+  address: string;
+  priority: string;
+  phoneNumber: string;
+  maintenanceType: string;
+  description: string;
+  attachments?: File | null;
+};
+interface TechnicalSupportRequestData {
+  employeeName?: string;
+  employeeNumber?: string;
+  jobTitle?: string;
+  hiringDate?: string;
+  address?: string;
+  phoneNumber?: string;
+  maintenanceType?: string;
+  priority?: string;
+  description?: string;
+}
 export default function TechnicalSupport() {
+  const [openRequestModal, setOpenRequestModal] = useState(false);
+  const [editData, setEditData] = useState<TechnicalSupportRequestData | null>(
+    null
+  );
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [openDeleteModal, setOpenDeleteModal] = useState(false);
+  const toast = useToaster();
+
+  const handleCreateRequest = () => {
+    setEditData(null);
+    setIsEditMode(false);
+    setOpenRequestModal(true);
+  };
+
+  const handleEditRequest = (data: TechnicalSupportData) => {
+    setEditData(data);
+    setIsEditMode(true);
+    setOpenRequestModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setOpenRequestModal(false);
+    setEditData(null);
+    setIsEditMode(false);
+  };
+
+  const handleDeleteRequest = () => {
+    setOpenDeleteModal(true);
+  };
+
+  const handleConfirmDelete = () => {
+    // Static delete functionality - no integration yet
+    toast.success({
+      title: "تم الحذف بنجاح",
+      msg: "تم حذف طلب بطاقة العمل.",
+    });
+    setOpenDeleteModal(false);
+  };
+
+  const handleCloseDeleteModal = () => {
+    setOpenDeleteModal(false);
+  };
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -56,13 +123,14 @@ export default function TechnicalSupport() {
             startIcon={
               <SvgColor width={20} src="/assets/images/icons/plus.svg" />
             }
+            onClick={handleCreateRequest}
           >
             طلب دعم فني جديد
           </Button>
         }
       />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {workCardData.map((item) => (
+        {technicalSupportData.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
             <CustomCard
               count={item.count}
@@ -95,18 +163,42 @@ export default function TechnicalSupport() {
                     color="black"
                   />
                 </IconButton>
-                <IconButton onClick={() => {}}>
+                <IconButton
+                  onClick={() => {
+                    handleEditRequest({
+                      id: "1",
+                      requestNumber: "#4444",
+                      requestDate: "10 أكتوبر،2025",
+                      status: "قيد المراجعة",
+                      employeeName: "خالد الشمري",
+                      jobTitle: "مدير قسم",
+                      employeeNumber: "EPD-2011-1245",
+                      hiringDate: "1/08/2011",
+                      address: "الطابق الثالث - غرفة 404 - مبنى إمارة المنطقة",
+                      phoneNumber: "0123456789",
+                      maintenanceType: "أخري",
+                      priority: "عادية",
+                      description:
+                        "تم استبدال بطاقة العمل الخاصة بك. يجب تجديد بطاقة العمل الخاصة بك",
+                      attachments: null,
+                    });
+                  }}
+                >
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/edit.svg"
                     color="black"
                   />
                 </IconButton>
-                <IconButton onClick={() => {}}>
+                <IconButton
+                  onClick={() => {
+                    handleDeleteRequest();
+                  }}
+                >
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/delete.svg"
-                    color="black"
+                    color="#F04438"
                   />
                 </IconButton>
               </>
@@ -118,7 +210,7 @@ export default function TechnicalSupport() {
           orderDate: "10 أكتوبر 2025",
           employeeNum: "EPD-2011-1245",
           employeeTitle: "مدير قسم",
-          maintenanceType: "الجهاز الشخصي",
+          maintenanceType: "أجهزة",
           importance: <StatusChip status="normal" />,
           status: <StatusChip status="underReview" />,
         }))}
@@ -129,43 +221,7 @@ export default function TechnicalSupport() {
         hasSearch
         buttons={
           <>
-            <FormControl fullWidth>
-              <Select
-                sx={{
-                  minWidth: "fit-content",
-                  backgroundColor: "#F3F4F6",
-                  fontWeight: 900,
-                }}
-                id="residence-select"
-                // value={residence}
-                // onChange={handleChangeResidence}
-                displayEmpty
-              >
-                <MenuItem value="">
-                  <em
-                    style={{
-                      color: "black",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: ".5rem",
-                    }}
-                  >
-                    <SvgColor
-                      src="/assets/images/icons/arrow-c.svg"
-                      color="black"
-                    />
-                    تصدير كـ
-                    <SvgColor
-                      src="/assets/images/icons/chevron-down.svg"
-                      color="black"
-                    />
-                  </em>
-                </MenuItem>
-                <MenuItem value={10}> الخبر 1</MenuItem>
-                <MenuItem value={20}> الخبر 2</MenuItem>
-                <MenuItem value={30}> الخبر 3</MenuItem>
-              </Select>
-            </FormControl>
+            <ExportAsButton />
 
             <Button
               sx={{
@@ -183,6 +239,19 @@ export default function TechnicalSupport() {
             </Button>
           </>
         }
+      />
+      <TechnicalSupportRequestModel
+        open={openRequestModal}
+        onClose={handleCloseModal}
+        data={editData}
+        isEdit={isEditMode}
+      />
+      <DeleteDialogue
+        open={openDeleteModal}
+        close={handleCloseDeleteModal}
+        title="حذف طلب الدعم الفني"
+        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={handleConfirmDelete}
       />
     </Box>
   );
