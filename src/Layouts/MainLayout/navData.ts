@@ -52,7 +52,7 @@ export const navData: NavItem[] = [
           { label: "مشاركة ملفات الإمارة", path: "/files" },
           { label: "الملاحظات", path: "/notes" },
           { label: "صوت الموظف", path: "/employee-voice" },
-          { label: "دليل الهاتف", path: "/phone-book" },
+          { label: "دليل الهاتف", path: "/telephone-directory" },
           { label: "تطبيق  WebEx", path: "/webEx" },
         ],
       },
