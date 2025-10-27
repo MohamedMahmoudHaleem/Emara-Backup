@@ -54,7 +54,7 @@ export default function News() {
         ]}
         rows={data || []}
         hasPagination
-        totalPagesCount={2}
+        totalPagesCount={1}
         handlePageChange={setCurrentPage}
         page={currentPage}
         hasSearch
