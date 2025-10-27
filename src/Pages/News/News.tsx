@@ -1,4 +1,4 @@
-import { IconButton } from "@mui/material";
+import { IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import BreadCrumbs from "../../Components/BreadCrumbs";
@@ -39,8 +39,27 @@ export default function News() {
         isLoading={isLoading}
         title="يومية الإمارة و المحافظات"
         columns={[
-          { key: "title", label: "اسم الخبر" },
-          { key: "content", label: "محتوى الخبر" },
+          { key: "title", label: "اسم الخبر", nowrap: true },
+          {
+            key: "content",
+            label: "محتوى الخبر",
+            renderValue: (row) => (
+              <Typography
+                variant="body2"
+                sx={{
+                  WebkitLineClamp: 1,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
+                  wordBreak: "break-word",
+                  whiteSpace: "pre-line",
+                }}
+              >
+                {`${row?.content}`}
+              </Typography>
+            ),
+          },
           { key: "published_at.human", label: "تاريخ النشر", nowrap: true },
           {
             key: "actions",
