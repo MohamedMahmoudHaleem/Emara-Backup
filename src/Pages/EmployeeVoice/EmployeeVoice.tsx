@@ -5,10 +5,11 @@ import CustomCard from "../../Components/CustomCard";
 import SectionTitle from "../../Components/SectionTitle";
 import { SvgColor } from "../../Components/SvgColor";
 import Complains from "./components/Complain";
+import Inquiries from "./components/Inquiries";
 
 const myTabs = [
   { label: "الشكاوي", content: <Complains /> },
-  { label: "الإقتراحات و المبادرات", content: "تقديم اقتراح أو مبادرة " },
+  { label: "الإقتراحات و المبادرات", content: <Inquiries /> },
   { label: "الإستفسارات", content: "الاستفسارات القادمة من الموظف" },
 ];
 const employeeVoiceData = [
