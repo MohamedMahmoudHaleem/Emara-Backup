@@ -50,6 +50,7 @@ export const navData: NavItem[] = [
           },
           { label: " التغطية الإعلامية", path: "/mediaCoverage" },
           { label: "مشاركة ملفات الإمارة", path: "/files" },
+          { label: "الملاحظات", path: "/notes" },
         ],
       },
     ],

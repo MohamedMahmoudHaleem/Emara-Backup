@@ -13,6 +13,7 @@ import Vacations from "../Pages/Vacations/Vacations";
 const Login = lazy(() => import("../Pages/Login/Login"));
 const Chat = lazy(() => import("../Pages/Chat/Chat"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
+const Notes = lazy(() => import("../Pages/Notes/Notes"));
 const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
@@ -170,6 +171,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <Chat />
+            </Suspense>
+          ),
+        },
+        {
+          path: "notes",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Notes />
             </Suspense>
           ),
         },
