@@ -1,5 +1,6 @@
 import { Avatar, Box, Typography } from "@mui/material";
 import { Fragment } from "react";
+import Markdown from "../../../../../Components/MarkDown/Markdown";
 import StreamingMessage from "../StreamingMessage";
 import TypingDots from "../TypingDots";
 
@@ -99,7 +100,12 @@ const Message: React.FC<MessageProps> = ({
                 dir={hasMoreArabicThanEnglish(message) ? "rtl" : "ltr"}
               >
                 {{
-                  success: message === "..." ? <TypingDots /> : `${message}`,
+                  success:
+                    message === "..." ? (
+                      <TypingDots />
+                    ) : (
+                      <Markdown value={message} />
+                    ),
                   stopped: <Typography fontWeight={600}>stopped</Typography>,
                   pending: !message && <TypingDots />,
                   running: !message && <TypingDots />,

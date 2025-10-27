@@ -4,12 +4,16 @@ import {
   type TextFieldProps,
   Typography,
 } from "@mui/material";
+import { forwardRef, type Ref } from "react";
 
-export default function CustomInput({
-  label,
-  variant = "outlined",
-  ...props
-}: TextFieldProps<"outlined" | "standard" | "filled">) {
+export default forwardRef(function CustomInput(
+  {
+    label,
+    variant = "outlined",
+    ...props
+  }: TextFieldProps<"outlined" | "standard" | "filled">,
+  ref: Ref<HTMLInputElement> | undefined
+) {
   return (
     <>
       <InputLabel style={{ marginBottom: 8 }}>
@@ -17,7 +21,7 @@ export default function CustomInput({
           {label}
         </Typography>
       </InputLabel>
-      <TextField variant={variant} {...props} />
+      <TextField ref={ref} variant={variant} {...props}  />
     </>
   );
-}
+});
