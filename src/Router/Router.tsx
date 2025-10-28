@@ -41,6 +41,7 @@ const TelephoneDirectory = lazy(
   () => import("../Pages/TelephoneDirectory/TelephoneDirectory")
 );
 const Archive = lazy(() => import("../Pages/Archive/Archive"));
+const WebExApp = lazy(() => import("../Pages/WebExApp/WebExApp"));
 const MainRouter = () => {
   return useRoutes([
     {
@@ -164,6 +165,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <Archive />
+            </Suspense>
+          ),
+        },
+        {
+          path: "WebExApp",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <WebExApp />
             </Suspense>
           ),
         },
