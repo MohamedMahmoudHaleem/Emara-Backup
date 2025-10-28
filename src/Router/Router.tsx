@@ -39,8 +39,8 @@ const EmployeeVoice = lazy(
 );
 const TelephoneDirectory = lazy(
   () => import("../Pages/TelephoneDirectory/TelephoneDirectory")
-); // import TelephoneDirectory
-
+);
+const Archive = lazy(() => import("../Pages/Archive/Archive"));
 const MainRouter = () => {
   return useRoutes([
     {
@@ -156,6 +156,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <TelephoneDirectory />
+            </Suspense>
+          ),
+        },
+        {
+          path: "archive",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Archive />
             </Suspense>
           ),
         },
