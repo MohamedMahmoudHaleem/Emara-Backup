@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Grid, IconButton, Typography } from "@mui/material";
 import CustomModal from "../../Components/CustomModal";
 import { SvgColor } from "../../Components/SvgColor/SvgColor";
 
@@ -6,15 +6,16 @@ type Props = { open: boolean; onClose: () => void };
 
 const employeeData = [
   {
-    employeeName: "خالد الشمري",
-    employeeTitle: "موظف",
-    employeeDepartment: "الموارد البشرية",
-    employeeId: "EPD-2011-1245",
-    employeePhone: "Kh.Alshamari@gmail.com",
-    employeeEmail: "+9665921475699",
-    ExtNumber: "4136",
+    "اسم الموظف": "خالد الشمري",
+    الوظيفة: "موظف",
+    القسم: "الموارد البشرية",
+    "كود الموظف": "EPD-2011-1245",
+    "رقم الهاتف": "Kh.Alshamari@gmail.com",
+    "البريد الالكتروني": "+9665921475699",
+    "رقم الهاتف المحمول": "4136",
   },
 ];
+
 export default function TelephoneDirectoryModal({ open, onClose }: Props) {
   return (
     <CustomModal
@@ -23,29 +24,50 @@ export default function TelephoneDirectoryModal({ open, onClose }: Props) {
       title="عرض تفاصيل دليل الموظف"
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647" />}
     >
-      {employeeData.map((item) => (
-        <Box sx={{ p: 2 }}>
-          <Typography>
-            اسم الموظف: <span>{item.employeeName}</span>
-          </Typography>
-          <Typography>
-            الوظيفة: <span>{item.employeeTitle}</span>
-          </Typography>
-          <Typography>
-            القسم: <span>{item.employeeDepartment}</span>
-          </Typography>
-          <Typography>
-            كود الموظف: <span>{item.employeeId}</span>
-          </Typography>
-          <Typography>
-            رقم الهاتف: <span> {item.employeePhone}</span>
-          </Typography>
-          <Typography>
-            البريد الالكتروني: <span>{item.employeeEmail}</span>
-          </Typography>
-          <Typography>
-            رقم الهاتف المحمول: <span>{item.ExtNumber}</span>
-          </Typography>
+      {employeeData.map((employee, index) => (
+        <Box key={index} sx={{ p: 3 }}>
+          <Grid container spacing={3}>
+            {Object.entries(employee).map(([key, value]) => (
+              <Grid size={{ xs: 12, md: 6 }} key={key}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: "#666",
+                    fontSize: "0.875rem",
+                    mb: 0.5,
+                    textAlign: "right",
+                  }}
+                >
+                  {key}
+                </Typography>
+                <Typography
+                  variant="h6"
+                  sx={{
+                    fontWeight: 700,
+                    fontSize: "1.25rem",
+                    color: "#000",
+                    textAlign: "right",
+                  }}
+                >
+                  {value || "-"}
+                  {(value.includes("@") || value.match(/^\+?\d+$/)) && (
+                    <IconButton
+                      sx={{
+                        backgroundColor: "#F3F4F6",
+                        borderRadius: "8px",
+                        m: 1,
+                      }}
+                    >
+                      <SvgColor
+                        width={18}
+                        src="/assets/images/icons/copy.svg"
+                      />
+                    </IconButton>
+                  )}
+                </Typography>
+              </Grid>
+            ))}
+          </Grid>
         </Box>
       ))}
     </CustomModal>
