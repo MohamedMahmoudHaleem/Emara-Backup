@@ -2,7 +2,6 @@ import {
   Autocomplete,
   Box,
   Button,
-  Checkbox,
   FormControl,
   Grid,
   MenuItem,
@@ -10,10 +9,9 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import CustomModal from "../../../Components/CustomModal";
-import React, { useState } from "react";
 import type { SelectChangeEvent } from "@mui/material/Select";
-import StatusChip from "../../../Components/StatusChip";
+import { useState } from "react";
+import CustomModal from "../../../Components/CustomModal";
 
 type Props = { open: boolean; onClose: () => void };
 
@@ -26,14 +24,9 @@ const top100Films = [
 
 export default function NewSocialAddition({ open, onClose }: Props) {
   const [leaveType, setLeaveType] = useState("");
-  const [receiveSalary, setReceiveSalary] = useState(false);
 
   const handleChangeLeaveType = (event: SelectChangeEvent) => {
     setLeaveType(event.target.value as string);
-  };
-
-  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setReceiveSalary(event.target.checked);
   };
 
   return (
@@ -187,16 +180,16 @@ export default function NewSocialAddition({ open, onClose }: Props) {
           </Typography>
           <FormControl fullWidth>
             <Autocomplete
-                       multiple
-                       id="tags-outlined"
-                       options={top100Films}
-                       getOptionLabel={(option) => option.title}
-                       defaultValue={[top100Films[0]]}
-                       filterSelectedOptions
-                       renderInput={(params) => (
-                         <TextField {...params} placeholder="Favorites" />
-                       )}
-                     />
+              multiple
+              id="tags-outlined"
+              options={top100Films}
+              getOptionLabel={(option) => option.title}
+              defaultValue={[top100Films[0]]}
+              filterSelectedOptions
+              renderInput={(params) => (
+                <TextField {...params} placeholder="Favorites" />
+              )}
+            />
           </FormControl>
         </Grid>
 
@@ -224,7 +217,7 @@ export default function NewSocialAddition({ open, onClose }: Props) {
               </MenuItem>
               <MenuItem value="annual"> 30 دقيقة</MenuItem>
               <MenuItem value="summer"> 50 دقيقة</MenuItem>
-              <MenuItem value="winter">  60 دقيقة</MenuItem>
+              <MenuItem value="winter"> 60 دقيقة</MenuItem>
             </Select>
           </FormControl>
         </Grid>
@@ -241,7 +234,7 @@ export default function NewSocialAddition({ open, onClose }: Props) {
               color: "#161616",
             }}
           >
-         وصف الاجتماع
+            وصف الاجتماع
           </Typography>
           <TextField
             fullWidth
