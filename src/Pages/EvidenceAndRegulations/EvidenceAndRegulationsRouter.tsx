@@ -7,12 +7,12 @@ const Evidence = lazy(() => import("./Evidence/Evidence"));
 const EvidenceAndRegulationsRouter = () => {
   return useRoutes([
     {
+      path: "evidence",
       element: (
         <Suspense fallback={<RenderFallback />}>
           <Evidence />
         </Suspense>
       ),
-      index: true,
     },
     {
       path: "*",

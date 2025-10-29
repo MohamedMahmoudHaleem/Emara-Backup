@@ -77,7 +77,7 @@ export const navData: NavItem[] = [
     icon: "document.svg",
     path: "/evidence-regulations",
     children: [
-      { label: "الادلة الارشادية", path: "/" },
+      { label: "الادلة الارشادية", path: "/evidence" },
       // { label: "القرارات", path: "" },
       // { label: "التعاميم", path: "" },
       // { label: "السياسات", path: "" },
