@@ -1,7 +1,7 @@
+import CustomInput from "@Components/CustomInput";
 import { IconButton } from "@mui/material";
 import { type Dispatch, type SetStateAction } from "react";
 import { useForm } from "react-hook-form";
-import CustomInput from "../../../../Components/CustomInput";
 // import * as yup from "yup";
 
 type Props = {

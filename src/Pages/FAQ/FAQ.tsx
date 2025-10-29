@@ -1,3 +1,7 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomCard from "@Components/CustomCard";
+import TableTopBar from "@Components/CustomTable/TableTopBar";
+import SectionTitle from "@Components/SectionTitle";
 import {
   Accordion,
   AccordionDetails,
@@ -6,10 +10,6 @@ import {
   Grid,
   Typography,
 } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomCard from "../../Components/CustomCard";
-import TableTopBar from "../../Components/CustomTable/TableTopBar";
-import SectionTitle from "../../Components/SectionTitle";
 
 const workCardData = [
   {

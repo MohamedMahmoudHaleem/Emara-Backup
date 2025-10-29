@@ -1,4 +1,4 @@
-import { getRequest } from "../utils/connection/network";
+import { getRequest } from "@utils/connection/network";
 
 const newsApi = "news-articles";
 

@@ -1,5 +1,5 @@
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, styled, Typography } from "@mui/material";
-import { SvgColor } from "../../../../Components/SvgColor/SvgColor";
 import AttendingPieChart from "./components/AttendingPieChart";
 import TasksPercentageChart from "./components/TasksPercentageChart";
 

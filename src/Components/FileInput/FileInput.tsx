@@ -6,10 +6,10 @@ import {
   type SxProps,
   Typography,
 } from "@mui/material";
+import { formatFileSize } from "@utils/helpers/formatFileSize";
 import { useEffect } from "react";
 import { type Accept, useDropzone } from "react-dropzone";
 import { type Control, Controller } from "react-hook-form";
-import { formatFileSize } from "../../utils/helpers/formatFileSize";
 
 type FileInputProps = {
   control: Control<any>;

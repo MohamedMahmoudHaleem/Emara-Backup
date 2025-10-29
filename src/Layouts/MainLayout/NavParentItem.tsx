@@ -15,7 +15,8 @@ export default function NavParentItem({
   label,
   icon,
   children,
-}: Omit<NavItem, "path">) {
+  path: parentPath,
+}: NavItem) {
   const pathname = useLocation().pathname;
   const [open, setOpen] = useState(false);
 
@@ -55,7 +56,12 @@ export default function NavParentItem({
 
             if (children)
               return (
-                <NavParentItem key={label} label={label} children={children} />
+                <NavParentItem
+                  key={label}
+                  label={label}
+                  children={children}
+                  path={parentPath ? parentPath + path : path}
+                />
               );
 
             return (
@@ -67,7 +73,7 @@ export default function NavParentItem({
                   backgroundColor: selected ? "#F3F4F6" : "",
                 }}
                 component={Link}
-                to={path}
+                to={parentPath ? parentPath + path : path}
               >
                 {selected && <SelectIndicator />}
 

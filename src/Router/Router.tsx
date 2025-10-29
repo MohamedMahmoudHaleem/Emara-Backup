@@ -1,6 +1,6 @@
+import RenderFallback from "@/Components/RenderFallback";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
-import RenderFallback from "../Components/RenderFallback";
 import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
 import IconsPage from "../Pages/IconsPage";
@@ -11,53 +11,37 @@ import ProtectedRoute from "./ProtectedRoute";
 const Login = lazy(() => import("../Pages/Login/Login"));
 const Chat = lazy(() => import("../Pages/Chat/Chat"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
-const Notes = lazy(() => import("../Pages/Notes/Notes"));
-const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
-const Evidence = lazy(() => import("../Pages/Evidence/Evidence"));
+const Notes = lazy(() => import("../Pages/Services/OtherServices/Notes/Notes"));
+const ShareFiles = lazy(
+  () => import("../Pages/Services/OtherServices/ShareFiles/ShareFiles")
+);
+const EvidenceAndRegulationsRouter = lazy(
+  () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter")
+);
+const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
-const EmployeeProfile = lazy(
-  () => import("../Pages/EmployeeProfile/EmployeeProfile")
-);
-const Tasks = lazy(() => import("../Pages/Tasks/Tasks"));
-const Maintenance = lazy(() => import("../Pages/Maintenance/Maintenance"));
-const TechnicalSupport = lazy(
-  () => import("../Pages/TechnicalSupport/TechnicalSupport")
-);
-const EmirateRepresentativeMeeting = lazy(
-  () =>
-    import("../Pages/EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
-);
-const FacilitatingResources = lazy(
-  () => import("../Pages/FacilitatingResources/FacilitatingResources")
-);
-const TextMessages = lazy(() => import("../Pages/TextMessages/TextMessages"));
+const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
 const EmployeeVoice = lazy(
-  () => import("../Pages/EmployeeVoice/EmployeeVoice")
+  () => import("../Pages/Services/OtherServices/EmployeeVoice/EmployeeVoice")
 );
 const TelephoneDirectory = lazy(
-  () => import("../Pages/TelephoneDirectory/TelephoneDirectory")
+  () =>
+    import(
+      "../Pages/Services/OtherServices/TelephoneDirectory/TelephoneDirectory"
+    )
 );
-const Archive = lazy(() => import("../Pages/Archive/Archive"));
-const WebExApp = lazy(() => import("../Pages/WebExApp/WebExApp"));
-const CalendarMeetings = lazy(
-  () => import("../Pages/CalendarMeetings/CalendarMeetings")
-);
-const EmirateModels = lazy(
-  () => import("../Pages/EmirateModels/EmirateModels")
-);
-const GreetingCards = lazy(
-  () => import("../Pages/GreetingCards/GreetingCards")
-);
-const MediaCoverage = lazy(
-  () => import("../Pages/MediaCoverage/MediaCoverage")
+const WebExApp = lazy(
+  () => import("../Pages/Services/OtherServices/WebExApp/WebExApp")
 );
 const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
 );
-const WorkCard = lazy(() => import("../Pages/Requests/WorkCard"));
-const Vacations = lazy(() => import("../Pages/Vacations/Vacations"));
+const RequestsRouter = lazy(
+  () => import("../Pages/Services/Requests/RequestsRouter")
+);
 const Offers = lazy(() => import("../Pages/Offers/Offers"));
+
 const MainRouter = () => {
   return useRoutes([
     {
@@ -89,74 +73,18 @@ const MainRouter = () => {
           ),
         },
         {
-          path: "employee-profile",
+          path: "services/*",
           element: (
             <Suspense fallback={<RenderFallback />}>
-              <EmployeeProfile />
+              <ServicesRouter />
             </Suspense>
           ),
         },
         {
-          path: "vacations",
+          path: "requests/*",
           element: (
             <Suspense fallback={<RenderFallback />}>
-              <Vacations />
-            </Suspense>
-          ),
-        },
-        {
-          path: "maintenance",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Maintenance />
-            </Suspense>
-          ),
-        },
-        {
-          path: "technical-support",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <TechnicalSupport />
-            </Suspense>
-          ),
-        },
-        {
-          path: "emirateRepresentativeMeeting",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <EmirateRepresentativeMeeting />
-            </Suspense>
-          ),
-        },
-        {
-          path: "text-messages",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <TextMessages />
-            </Suspense>
-          ),
-        },
-        {
-          path: "tasks",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Tasks />
-            </Suspense>
-          ),
-        },
-        {
-          path: "working-card",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <WorkCard />
-            </Suspense>
-          ),
-        },
-        {
-          path: "facilitating-resources",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <FacilitatingResources />
+              <RequestsRouter />
             </Suspense>
           ),
         },
@@ -173,14 +101,6 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <TelephoneDirectory />
-            </Suspense>
-          ),
-        },
-        {
-          path: "archive",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Archive />
             </Suspense>
           ),
         },
@@ -217,42 +137,18 @@ const MainRouter = () => {
           ),
         },
         {
-          path: "mediaCoverage",
+          path: "evidence-regulations/*",
           element: (
             <Suspense fallback={<RenderFallback />}>
-              <MediaCoverage />
+              <EvidenceAndRegulationsRouter />
             </Suspense>
           ),
         },
         {
-          path: "calendarMeetings",
+          path: "business/*",
           element: (
             <Suspense fallback={<RenderFallback />}>
-              <CalendarMeetings />
-            </Suspense>
-          ),
-        },
-        {
-          path: "emirateModels",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <EmirateModels />
-            </Suspense>
-          ),
-        },
-        {
-          path: "greetingCards",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <GreetingCards />
-            </Suspense>
-          ),
-        },
-        {
-          path: "evidence",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Evidence />
+              <BusinessRouter />
             </Suspense>
           ),
         },

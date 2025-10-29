@@ -1,7 +1,7 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import SectionTitle from "@Components/SectionTitle";
 import { Grid } from "@mui/material";
 import Box from "@mui/material/Box";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import SectionTitle from "../../Components/SectionTitle";
 import ChatDrawer from "./ChatDrawer";
 import ChatInterface from "./ChatInterface/ChatInterface";
 import ChatList from "./ChatInterface/ChatList/ChatList";

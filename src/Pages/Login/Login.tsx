@@ -1,3 +1,4 @@
+import CustomInput from "@Components/CustomInput";
 import {
   Box,
   Button,
@@ -7,15 +8,14 @@ import {
   InputAdornment,
   Typography,
 } from "@mui/material";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { loginService } from "@services/auth";
+import { useMutation } from "@tanstack/react-query";
+import useToaster from "@utils/hooks/useSnackbar";
 import { useCallback, useState } from "react";
 import { useForm, type FieldValues } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { yupResolver } from "../../../node_modules/@hookform/resolvers/yup/src/yup";
-import CustomInput from "../../Components/CustomInput";
-import { loginService } from "../../services/auth";
-import useToaster from "../../utils/hooks/useSnackbar";
 
 const schema = yup
   .object({
@@ -34,7 +34,6 @@ const schema = yup
 
 export default function Login() {
   const location = useLocation();
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const toast = useToaster();
 
@@ -57,8 +56,8 @@ export default function Login() {
 
       localStorage.setItem("token", response.access_token);
 
-      if (location.state.redirectUrl) navigate(location.state.redirectUrl);
-      queryClient.invalidateQueries({ queryKey: ["showProfile"] });
+      navigate(location?.state?.redirectUrl || "/");
+      // queryClient.invalidateQueries({ queryKey: ["showProfile"] });
     },
     onError: (error) => {
       toast.error({ msg: "errors:login_failed" });

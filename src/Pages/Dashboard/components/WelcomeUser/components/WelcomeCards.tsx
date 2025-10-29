@@ -1,5 +1,5 @@
+import CustomCard from "@Components/CustomCard";
 import { Grid } from "@mui/material";
-import CustomCard from "../../../../../Components/CustomCard";
 
 const cardData = [
   {

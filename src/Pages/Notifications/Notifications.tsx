@@ -1,10 +1,10 @@
+import CustomTable from "@Components/CustomTable/CustomTable";
+import DeleteDialogue from "@Components/DeleteDialogue";
+import SectionTitle from "@Components/SectionTitle";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, IconButton, Typography } from "@mui/material";
+import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
-import CustomTable from "../../Components/CustomTable/CustomTable";
-import DeleteDialogue from "../../Components/DeleteDialogue";
-import SectionTitle from "../../Components/SectionTitle";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import useToaster from "../../utils/hooks/useSnackbar";
 
 export default function Notifications() {
   const [openDeleteModal, setOpenDeleteModal] = useState(false);

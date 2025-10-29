@@ -1,5 +1,5 @@
+import CustomCard from "@Components/CustomCard";
 import { Box, Typography } from "@mui/material";
-import CustomCard from "../../../../../Components/CustomCard";
 
 // Sample data array for the leave requests
 const News = [

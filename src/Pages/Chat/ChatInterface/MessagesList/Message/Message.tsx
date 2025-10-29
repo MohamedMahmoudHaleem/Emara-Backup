@@ -1,6 +1,6 @@
+import Markdown from "@Components/MarkDown/Markdown";
 import { Avatar, Box, Typography } from "@mui/material";
 import { Fragment } from "react";
-import Markdown from "../../../../../Components/MarkDown/Markdown";
 import StreamingMessage from "../StreamingMessage";
 import TypingDots from "../TypingDots";
 

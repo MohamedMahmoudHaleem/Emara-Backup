@@ -1,0 +1,281 @@
+import CustomModal from "@Components/CustomModal";
+import {
+  Box,
+  Button,
+  FormControl,
+  Grid,
+  MenuItem,
+  Select,
+  TextField,
+  Typography,
+} from "@mui/material";
+import type { SelectChangeEvent } from "@mui/material/Select";
+import { useState } from "react";
+
+type Props = { open: boolean; onClose: () => void };
+
+export default function NewSocialAddition({ open, onClose }: Props) {
+  const [leaveType, setLeaveType] = useState("");
+
+  const handleChangeLeaveType = (event: SelectChangeEvent) => {
+    setLeaveType(event.target.value as string);
+  };
+
+  return (
+    <CustomModal
+      open={open}
+      onClose={onClose}
+      title="اضافة اجتماع  جديد"
+      icon={<img src="/assets/images/icons/file.svg" alt="" />}
+    >
+      <Grid container spacing={3} sx={{ py: "1rem" }}>
+        <Grid size={{ md: 12, lg: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            عنوان الاجتماع
+          </Typography>
+          <TextField
+            fullWidth
+            placeholder="اجتماع متابعة المشاريع"
+            variant="outlined"
+          />
+        </Grid>
+        <Grid size={{ md: 12, lg: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            طريقة عقد الاجتماع{" "}
+          </Typography>
+          <FormControl fullWidth>
+            <Select
+              value={leaveType}
+              onChange={handleChangeLeaveType}
+              displayEmpty
+            >
+              <MenuItem value="">
+                <em style={{ color: "#9e9e9e" }}>اختر طريقة عقد الاجتماع</em>
+              </MenuItem>
+              <MenuItem value="annual">حضوري</MenuItem>
+              <MenuItem value="summer">حضوري</MenuItem>
+              <MenuItem value="winter">حضوري</MenuItem>
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid size={{ md: 12, lg: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            تاريخ الاجتماع
+          </Typography>
+          <TextField fullWidth placeholder="16/10/2025" variant="outlined" />
+        </Grid>
+
+        {/* مدة الإجازة */}
+        <Grid size={{ md: 12, lg: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            وقت الاجتماع
+          </Typography>
+          <TextField fullWidth placeholder="11:00AM" variant="outlined" />
+        </Grid>
+
+        <Grid size={{ md: 12, lg: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            مدة الإجتماع{" "}
+          </Typography>
+          <FormControl fullWidth>
+            <Select
+              value={leaveType}
+              onChange={handleChangeLeaveType}
+              displayEmpty
+            >
+              <MenuItem value="">
+                <em style={{ color: "#9e9e9e" }}>اختر مدة الإجتماع </em>
+              </MenuItem>
+              <MenuItem value="annual">30 دقيقة</MenuItem>
+              <MenuItem value="summer">40 دقيقة</MenuItem>
+              <MenuItem value="winter">50 دقيقة</MenuItem>
+            </Select>
+          </FormControl>
+        </Grid>
+
+        <Grid size={{ md: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            مكان الاجتماع
+          </Typography>
+          <TextField
+            fullWidth
+            placeholder="قاعة الاجتماعات - غرفة B-12"
+            variant="outlined"
+          />
+        </Grid>
+        <Grid size={{ md: 12, lg: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            المشاركون{" "}
+          </Typography>
+          <FormControl fullWidth>
+            <Select
+              value={leaveType}
+              onChange={handleChangeLeaveType}
+              displayEmpty
+            >
+              <MenuItem value="">
+                <em style={{ color: "#9e9e9e" }}>اختر المشاركون </em>
+              </MenuItem>
+              <MenuItem value="annual">سعد الدوسري</MenuItem>
+              <MenuItem value="summer">عامر الراشد</MenuItem>
+              <MenuItem value="winter"> خديجة القحطاني</MenuItem>
+            </Select>
+          </FormControl>
+        </Grid>
+
+        <Grid size={{ md: 12, lg: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            تذكير بالاجتماع{" "}
+          </Typography>
+          <FormControl fullWidth>
+            <Select
+              value={leaveType}
+              onChange={handleChangeLeaveType}
+              displayEmpty
+            >
+              <MenuItem value="">
+                <em style={{ color: "#9e9e9e" }}>اختر تذكير بالاجتماع </em>
+              </MenuItem>
+              <MenuItem value="annual"> 30 دقيقة</MenuItem>
+              <MenuItem value="summer"> 50 دقيقة</MenuItem>
+              <MenuItem value="winter"> 60 دقيقة</MenuItem>
+            </Select>
+          </FormControl>
+        </Grid>
+
+        {/* سبب الإجازة */}
+        <Grid size={{ md: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            وصف الاجتماع
+          </Typography>
+          <TextField
+            fullWidth
+            placeholder=" وصف الاجتماع "
+            multiline
+            rows={3}
+            variant="outlined"
+          />
+        </Grid>
+
+        <Grid size={{ md: 12 }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              gap: "1rem",
+              mt: "1rem",
+            }}
+          >
+            <Button
+              variant="contained"
+              sx={{
+                minWidth: "150px",
+                bgcolor: "#007F4E",
+                "&:hover": { bgcolor: "#00673F" },
+                textTransform: "none",
+                width: "100%",
+              }}
+            >
+              إرسال
+            </Button>
+            <Button
+              variant="outlined"
+              onClick={onClose}
+              sx={{
+                minWidth: "150px",
+                borderColor: "#D0D5DD",
+                color: "#000",
+                fontWeight: 500,
+                textTransform: "none",
+                width: "100%",
+              }}
+            >
+              إغلاق
+            </Button>
+          </Box>
+        </Grid>
+      </Grid>
+    </CustomModal>
+  );
+}

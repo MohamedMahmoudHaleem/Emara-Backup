@@ -1,3 +1,4 @@
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import {
   Box,
   Container,
@@ -6,7 +7,6 @@ import {
   OutlinedInput,
   styled,
 } from "@mui/material";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
 import AccountMenu from "./AccountMenu";
 
 type Props = { handleDrawerToggle: () => void };

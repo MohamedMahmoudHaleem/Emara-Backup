@@ -1,9 +1,9 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomTable from "@Components/CustomTable/CustomTable";
 import { IconButton, Typography } from "@mui/material";
+import { getNewsService } from "@services/news";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomTable from "../../Components/CustomTable/CustomTable";
-import { getNewsService } from "../../services/news";
 import NewsModal from "./NewsModal";
 
 export default function News() {

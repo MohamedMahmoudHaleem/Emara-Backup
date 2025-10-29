@@ -10,7 +10,7 @@ export type NavItem =
       label: string;
       icon?: string;
       children: NavItem[];
-      path?: never;
+      path?: string;
       onClick?: never;
     };
 
@@ -24,9 +24,11 @@ export const navData: NavItem[] = [
   {
     label: "الخدمات",
     icon: "nav/doc.svg",
+    path: "/services",
     children: [
       {
         label: "خدماتي",
+        path: "/my-services",
         children: [
           { label: "الملف التعريفي للموظف", path: "/employee-profile" },
           { label: "الإجازات", path: "/vacations" },
@@ -35,29 +37,32 @@ export const navData: NavItem[] = [
       },
       {
         label: "الطلبات",
+        path: "/requests",
         children: [
-          { label: "بطاقة عمل", path: "/working-card" },
+          { label: "بطاقة عمل", path: "/work-card" },
           { label: "صيانه", path: "/maintenance" },
           { label: "دعم فني", path: "/technical-support" },
         ],
       },
       {
         label: "خدمات أخرى",
+        path: "/other-services",
         children: [
           {
             label: "لقاء وكيل الإمارة",
-            path: "/emirateRepresentativeMeeting",
+            path: "/representative-meeting",
           },
-          { label: " التغطية الإعلامية", path: "/mediaCoverage" },
-          { label: "التقويم و الإجتماعات", path: "/calendarMeetings" },
-          { label: "نماذج الإمارة", path: "/emirateModels" },
-          { label: "بطاقات التهنئة", path: "/greetingCards" },
+          { label: "التغطية الإعلامية", path: "/media-coverage" },
+          { label: "التقويم و الإجتماعات", path: "/calendar-meetings" },
+          { label: "نماذج الإمارة", path: "/emirate-models" },
+          { label: "بطاقات التهنئة", path: "/greeting-cards" },
           { label: "مشاركة ملفات الإمارة", path: "/files" },
           { label: "الملاحظات", path: "/notes" },
           { label: "صوت الموظف", path: "/employee-voice" },
           { label: "دليل الهاتف", path: "/telephone-directory" },
           { label: "تطبيق  WebEx", path: "/webExApp" },
-          { label: "العروض", path: "/offers"},
+          { label: "العروض", path: "/offers" },
+          { label: "تطبيق  WebEx", path: "/webex" },
         ],
       },
     ],
@@ -66,15 +71,17 @@ export const navData: NavItem[] = [
   {
     label: "الأعمال",
     icon: "nav/suit-case.svg",
-    children: [
-      { label: "تسهيل الموارد", path: "/facilitating-resources" },
-      { label: "الرسائل النصية", path: "/text-messages" },
-      { label: "الأرشفة", path: "/archive" },
-    ],
+    path: "/business",
+    // children: [
+    //   { label: "تسهيل الموارد", path: "/facilitating-resources" },
+    //   { label: "الرسائل النصية", path: "/text-messages" },
+    //   { label: "الأرشفة", path: "/archive" },
+    // ],
   },
   {
     label: "الأدلة و اللوائح",
     icon: "document.svg",
+    path: "/evidence-regulations",
     children: [
       { label: "الادلة الارشادية", path: "/evidence" },
       // { label: "القرارات", path: "" },
