@@ -37,7 +37,14 @@ const FacilitatingResources = lazy(
   () => import("../Pages/FacilitatingResources/FacilitatingResources")
 );
 const TextMessages = lazy(() => import("../Pages/TextMessages/TextMessages"));
-
+const EmployeeVoice = lazy(
+  () => import("../Pages/EmployeeVoice/EmployeeVoice")
+);
+const TelephoneDirectory = lazy(
+  () => import("../Pages/TelephoneDirectory/TelephoneDirectory")
+);
+const Archive = lazy(() => import("../Pages/Archive/Archive"));
+const WebExApp = lazy(() => import("../Pages/WebExApp/WebExApp"));
 const MainRouter = () => {
   return useRoutes([
     {
@@ -137,6 +144,38 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <FacilitatingResources />
+            </Suspense>
+          ),
+        },
+        {
+          path: "employee-voice",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <EmployeeVoice />
+            </Suspense>
+          ),
+        },
+        {
+          path: "telephone-directory",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <TelephoneDirectory />
+            </Suspense>
+          ),
+        },
+        {
+          path: "archive",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Archive />
+            </Suspense>
+          ),
+        },
+        {
+          path: "WebExApp",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <WebExApp />
             </Suspense>
           ),
         },

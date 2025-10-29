@@ -54,6 +54,9 @@ export const navData: NavItem[] = [
           { label: "بطاقات التهنئة", path: "/greetingCards" },
           { label: "مشاركة ملفات الإمارة", path: "/files" },
           { label: "الملاحظات", path: "/notes" },
+          { label: "صوت الموظف", path: "/employee-voice" },
+          { label: "دليل الهاتف", path: "/telephone-directory" },
+          { label: "تطبيق  WebEx", path: "/webExApp" },
         ],
       },
     ],
@@ -65,6 +68,7 @@ export const navData: NavItem[] = [
     children: [
       { label: "تسهيل الموارد", path: "/facilitating-resources" },
       { label: "الرسائل النصية", path: "/text-messages" },
+      { label: "الأرشفة", path: "/archive" },
     ],
   },
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
