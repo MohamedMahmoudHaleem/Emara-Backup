@@ -3,16 +3,17 @@ import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import RenderFallback from "../Components/RenderFallback";
 import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
+import CalendarMeetings from "../Pages/CalendarMeetings/CalendarMeetings";
+import EmirateModels from "../Pages/EmirateModels/EmirateModels";
+import GreetingCards from "../Pages/GreetingCards/GreetingCards";
 import IconsPage from "../Pages/IconsPage";
 import MediaCoverage from "../Pages/MediaCoverage/MediaCoverage";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import Notifications from "../Pages/Notifications/Notifications";
 import WorkCard from "../Pages/Requests/WorkCard";
 import Vacations from "../Pages/Vacations/Vacations";
-import CalendarMeetings from "../Pages/CalendarMeetings/CalendarMeetings";
-import EmirateModels from "../Pages/EmirateModels/EmirateModels";
+import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
-import GreetingCards from "../Pages/GreetingCards/GreetingCards";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const Chat = lazy(() => import("../Pages/Chat/Chat"));
@@ -203,7 +204,7 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-         {
+        {
           path: "calendarMeetings",
           element: (
             <Suspense fallback={<RenderFallback />}>
@@ -211,7 +212,7 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-         {
+        {
           path: "emirateModels",
           element: (
             <Suspense fallback={<RenderFallback />}>
@@ -219,7 +220,7 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-         {
+        {
           path: "greetingCards",
           element: (
             <Suspense fallback={<RenderFallback />}>
@@ -265,13 +266,13 @@ const MainRouter = () => {
     {
       path: "login",
       element: (
-        //<ProtectedAuth>
-        <AuthLayout>
-          <Suspense fallback={<RenderFallback />}>
-            <Login />
-          </Suspense>
-        </AuthLayout>
-        //</ProtectedAuth>
+        <ProtectedAuth>
+          <AuthLayout>
+            <Suspense fallback={<RenderFallback />}>
+              <Login />
+            </Suspense>
+          </AuthLayout>
+        </ProtectedAuth>
       ),
     },
     {
