@@ -1,3 +1,5 @@
+import CustomTable from "@Components/CustomTable/CustomTable";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import {
   Box,
   Button,
@@ -10,8 +12,6 @@ import {
   type SelectChangeEvent,
 } from "@mui/material";
 import { useCallback, useState } from "react";
-import CustomTable from "../../../../../Components/CustomTable/CustomTable";
-import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 import AllowancesBonusesModal from "./AllowancesBonusesModal";
 import RewardCard from "./RewardCard";
 

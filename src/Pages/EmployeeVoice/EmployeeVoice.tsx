@@ -1,9 +1,9 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomTabs from "@Components/CusotmTabs";
+import CustomCard from "@Components/CustomCard";
+import SectionTitle from "@Components/SectionTitle";
+import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomTabs from "../../Components/CusotmTabs";
-import CustomCard from "../../Components/CustomCard";
-import SectionTitle from "../../Components/SectionTitle";
-import { SvgColor } from "../../Components/SvgColor";
 import Complains from "./components/Complain/Complain";
 import Inquiries from "./components/Inquiries/Inquiries";
 import Suggestions from "./components/Suggestions/Suggestions";

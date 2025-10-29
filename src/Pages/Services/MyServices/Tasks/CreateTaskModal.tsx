@@ -1,9 +1,9 @@
+import CustomInput from "@Components/CustomInput";
+import CustomModal from "@Components/CustomModal";
+import FileInput from "@Components/FileInput/FileInput";
 import { Box, Button, Grid } from "@mui/material";
+import useToaster from "@utils/hooks/useSnackbar";
 import { useForm } from "react-hook-form";
-import CustomInput from "../../../../Components/CustomInput";
-import CustomModal from "../../../../Components/CustomModal";
-import FileInput from "../../../../Components/FileInput/FileInput";
-import useToaster from "../../../../utils/hooks/useSnackbar";
 
 type Props = { open: boolean; onClose: () => void };
 

@@ -1,12 +1,12 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomCard from "@Components/CustomCard";
+import SectionTitle from "@Components/SectionTitle";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomCard from "../../Components/CustomCard";
-import SectionTitle from "../../Components/SectionTitle";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
 
-import CustomTable from "../../Components/CustomTable/CustomTable";
-import ExportAsButton from "../../Components/ExportAsButton";
-import StatusChip from "../../Components/StatusChip";
+import CustomTable from "@Components/CustomTable/CustomTable";
+import ExportAsButton from "@Components/ExportAsButton";
+import StatusChip from "@Components/StatusChip";
 
 const workCardData = [
   {

@@ -1,5 +1,5 @@
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Typography } from "@mui/material";
-import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 
 interface RewardCardProps {
   title: string;
@@ -17,7 +17,14 @@ const RewardCard: React.FC<RewardCardProps> = ({
   status,
 }) => {
   return (
-    <Box sx={{ bgcolor: "#F9FAFB", p: "20px", borderRadius: "16px", width: "100%" }}>
+    <Box
+      sx={{
+        bgcolor: "#F9FAFB",
+        p: "20px",
+        borderRadius: "16px",
+        width: "100%",
+      }}
+    >
       {/* العنوان */}
       <Typography
         sx={{
@@ -40,8 +47,7 @@ const RewardCard: React.FC<RewardCardProps> = ({
             alignItems: "center",
           }}
         >
-                 <SvgColor  width={15.5} src="/assets/images/icons/rewards.svg" />
-
+          <SvgColor width={15.5} src="/assets/images/icons/rewards.svg" />
         </Box>
         {title}
       </Typography>
@@ -59,7 +65,11 @@ const RewardCard: React.FC<RewardCardProps> = ({
           mr: "2.8rem",
         }}
       >
-        <SvgColor src="/assets/images/icons/calendar.svg" color="#000" width={15.5} />
+        <SvgColor
+          src="/assets/images/icons/calendar.svg"
+          color="#000"
+          width={15.5}
+        />
         {date}
       </Typography>
 

@@ -1,6 +1,6 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
 import { Box, Tab, Tabs } from "@mui/material";
 import React from "react";
-import BreadCrumbs from "../../../../Components/BreadCrumbs";
 import AllowancesBonuses from "./Components/AllowancesBonuses";
 import DefinitionEmployee from "./Components/DefinitionEmployee";
 import EmployeeProfileData from "./Components/EmployeeProfileData";

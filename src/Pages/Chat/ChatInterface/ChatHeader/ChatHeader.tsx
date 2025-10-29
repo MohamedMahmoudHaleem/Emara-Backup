@@ -1,5 +1,5 @@
+import SettingsButton from "@Components/SettingsButton";
 import { Avatar, Box, IconButton, Typography } from "@mui/material";
-import SettingsButton from "../../../../Components/SettingsButton";
 import { useChat } from "../../context/ChatContext";
 
 const makeAvatarAlt = (text: string) => {

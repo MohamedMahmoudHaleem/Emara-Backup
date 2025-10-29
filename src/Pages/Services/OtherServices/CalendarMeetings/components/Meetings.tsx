@@ -1,3 +1,6 @@
+import SettingsButton from "@Components/SettingsButton";
+import StatusChip, { StatusType } from "@Components/StatusChip";
+import { SvgColor } from "@Components/SvgColor";
 import {
   Badge,
   Box,
@@ -9,9 +12,6 @@ import {
   Typography,
 } from "@mui/material";
 import { useState } from "react";
-import SettingsButton from "../../../Components/SettingsButton";
-import StatusChip, { StatusType } from "../../../Components/StatusChip";
-import { SvgColor } from "../../../Components/SvgColor";
 
 type MeetingCard = {
   id: number;
@@ -21,29 +21,29 @@ type MeetingCard = {
   dec: string;
   count: number | string;
   date: string;
-  Mostused: string;
-  PDF: string;
+  hour: string;
+  minutes: string;
 };
 
 const MeetingsCardData: MeetingCard[] = [
   {
     id: 1,
-    title: "نموذج إجازة طارئة",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
     dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
     count: 600,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
   },
   {
     id: 2,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -53,9 +53,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 3,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -65,9 +65,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 4,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -77,9 +77,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 1,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -89,9 +89,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 2,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -101,9 +101,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 3,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -113,9 +113,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 4,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -125,9 +125,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 1,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -137,9 +137,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 2,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -149,9 +149,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 3,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -161,9 +161,9 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 4,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
+    title: "اجتماع متابعة المشاريع",
     status: "presence",
     coming: "coming",
 
@@ -171,22 +171,20 @@ const MeetingsCardData: MeetingCard[] = [
     count: "1.5M",
   },
 ];
+export default function Meetings() {
+  const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
+    null
+  );
 
-export default function Models() {
-      const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
-        null
-      );
-    
-      const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-        setFilterAnchorEl(event.currentTarget);
-      };
-    
-      const handleFilterClose = () => {
-        setFilterAnchorEl(null);
-      };
-    
-      const filterOpen = Boolean(filterAnchorEl);
-    
+  const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setFilterAnchorEl(event.currentTarget);
+  };
+
+  const handleFilterClose = () => {
+    setFilterAnchorEl(null);
+  };
+
+  const filterOpen = Boolean(filterAnchorEl);
   return (
     <Box>
       <Box
@@ -201,7 +199,7 @@ export default function Models() {
         }}
       >
         <Typography fontSize={18} fontWeight={700}>
-          النماذج
+          الاجتماعات
         </Typography>
 
         <Box display="flex" gap={2}>
@@ -337,6 +335,7 @@ export default function Models() {
                 </Typography>
               </Box>
               <Box sx={{ display: "flex", gap: ".5rem" }}>
+                <StatusChip status={item.coming} />
                 <StatusChip status={item.status} />
               </Box>
 
@@ -379,9 +378,9 @@ export default function Models() {
                   <SvgColor
                     color="#000"
                     width={12}
-                    src="/assets/images/icons/Astar.svg"
+                    src="/assets/images/icons/timing.svg"
                   />
-                  {item.Mostused}
+                  {item.hour}
                 </Typography>
                 <Typography
                   sx={{
@@ -400,24 +399,11 @@ export default function Models() {
                   <SvgColor
                     color="#000"
                     width={12}
-                    src="/assets/images/icons/document.svg"
+                    src="/assets/images/icons/bell.svg"
                   />
-                  {item.PDF}
+                  {item.minutes}
                 </Typography>
               </Box>
-
-              <Button
-                style={{ width: "max-content" }}
-                variant="contained"
-                startIcon={
-                  <SvgColor
-                    width={20}
-                    src="/assets/images/icons/download.svg"
-                  />
-                }
-              >
-                تحميل النموذج
-              </Button>
             </Box>
           </Grid>
         ))}

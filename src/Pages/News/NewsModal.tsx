@@ -1,7 +1,7 @@
+import CustomModal from "@Components/CustomModal";
+import Markdown from "@Components/MarkDown/Markdown";
+import { SvgColor } from "@Components/SvgColor";
 import { Box, Typography } from "@mui/material";
-import CustomModal from "../../Components/CustomModal";
-import Markdown from "../../Components/MarkDown/Markdown";
-import { SvgColor } from "../../Components/SvgColor";
 
 type Props = { open?: any; onClose: () => void };
 

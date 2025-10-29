@@ -1,3 +1,5 @@
+import DeleteDialogue from "@Components/DeleteDialogue";
+import { SvgColor } from "@Components/SvgColor";
 import {
   AppBar,
   Box,
@@ -16,8 +18,6 @@ import {
 } from "@mui/material";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import DeleteDialogue from "../../Components/DeleteDialogue";
-import { SvgColor } from "../../Components/SvgColor";
 import Navbar from "./Navbar";
 import { navActions, navData } from "./navData";
 import NavItem from "./NavItem";

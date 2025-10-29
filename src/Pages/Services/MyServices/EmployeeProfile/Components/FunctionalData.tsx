@@ -1,3 +1,4 @@
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import {
   Box,
   Card,
@@ -7,7 +8,6 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 
 const jobs = [
   {

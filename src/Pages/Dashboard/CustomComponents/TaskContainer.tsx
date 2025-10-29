@@ -1,5 +1,5 @@
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Card, styled, Typography } from "@mui/material";
-import { SvgColor } from "../../../Components/SvgColor/SvgColor";
 
 type TaskContainerProps = {
   children?: React.ReactNode;

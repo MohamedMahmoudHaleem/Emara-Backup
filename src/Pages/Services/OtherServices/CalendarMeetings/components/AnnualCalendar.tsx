@@ -1,55 +1,69 @@
-import { Box, Button, Grid, Typography } from "@mui/material";
+import StatusChip, { StatusType } from "@Components/StatusChip";
+import { SvgColor } from "@Components/SvgColor";
+import { Box, Grid, Typography } from "@mui/material";
 import { DateCalendar, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { ar } from "date-fns/locale";
-import { StatusType } from "../../../Components/StatusChip";
-import { SvgColor } from "../../../Components/SvgColor";
+
 interface Task {
   status: StatusType;
   title: string;
   date: string;
-  months: string;
+  hour: string;
   color: string;
   bg: string;
   border: string;
-  suitable: string;
+  minutes: string;
 }
 const leaves: Task[] = [
   {
-    title: "شهر رمضان المُبارك",
+    title: "إجازة سنوية",
     date: " 14 أكتوبر، 2025",
-    months: "ثلاثة أشهر مُتبقية",
-    suitable: "مناسبة دينية",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
     status: "approved",
     color: "#085D3A",
     bg: "#ECFDF3",
     border: "#ABEFC6",
   },
   {
-    title: "يوم التأسيس",
+    title: "إجازة طارئة",
     date: " 14 أكتوبر، 2025",
-    months: "ثلاثة أشهر مُتبقية",
-    suitable: "مناسبة دينية",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
     status: "underReview",
     color: "#93370D",
     bg: "#FFFAEB",
     border: "#93370d72",
   },
   {
-    title: "شهر رمضان المُبارك",
+    title: "إجازة سنوية",
     date: " 25 أغسطس، 2025",
-    months: "ثلاثة أشهر مُتبقية",
-    suitable: "مناسبة دينية",
+    hour: "11:00AM",
+    minutes: "30 دقيقة تذكير ",
     status: "rejected",
     color: "#912018",
     bg: "#FEF3F2",
     border: "#91201872",
   },
 ];
-export default function UpcomingEvents() {
+export default function AnnualCalendar() {
   return (
     <Box sx={{ my: 5 }}>
+      <Typography
+        component="h1"
+        sx={{
+          fontSize: "18px",
+          color: "#161616",
+          fontWeight: "700",
+          p: "0",
+          m: "0",
+        }}
+      >
+        التقويم السنوي
+      </Typography>
+
       <Grid container spacing={2} sx={{ my: "2rem" }}>
         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
           <Box sx={{ width: "100%" }}>
@@ -91,7 +105,7 @@ export default function UpcomingEvents() {
                   m: "0",
                 }}
               >
-                المناسبات القادمة
+                الاجتماعات القادمة
               </Typography>
               <Typography
                 component="h1"
@@ -113,37 +127,6 @@ export default function UpcomingEvents() {
                 2
               </Typography>
             </Box>
-            {/* <Box
-                  sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}
-                >
-                  <Box
-                    sx={{
-                      width: "32px",
-                      height: "32px",
-                      border: "solid 1px #D2D6DB",
-                      borderRadius: "4px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <SvgColor src="/assets/images/icons/arrow.svg" width={12} />
-                  </Box>
-                  <Box
-                    sx={{
-                      transform: "rotate(180deg)",
-                      width: "32px",
-                      height: "32px",
-                      border: "solid 1px #D2D6DB",
-                      borderRadius: "4px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <SvgColor src="/assets/images/icons/arrow.svg" width={12} />
-                  </Box>
-                </Box> */}
           </Box>
           <Grid container spacing={2} sx={{ mt: "1rem" }}>
             {leaves.map((leave, index) => (
@@ -163,13 +146,7 @@ export default function UpcomingEvents() {
                       justifyContent: "space-between",
                     }}
                   >
-                    <Box
-                      sx={{
-                        display: "flex",
-                        gap: "1rem",
-                        alignItems: "center",
-                      }}
-                    >
+                    <Box>
                       <Typography
                         sx={{
                           fontSize: "18px",
@@ -179,13 +156,7 @@ export default function UpcomingEvents() {
                       >
                         {leave.title}
                       </Typography>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          gap: ".3rem",
-                          alignItems: "center",
-                        }}
-                      >
+                      <Box sx={{ display: "flex", gap: ".3rem" }}>
                         <Typography
                           sx={{
                             fontSize: "12px",
@@ -210,7 +181,7 @@ export default function UpcomingEvents() {
                         <Typography
                           sx={{
                             fontSize: "12px",
-                            color: "#80519F",
+                            color: "#1F2A37",
                             fontWeight: "400",
                             display: "flex",
                             alignItems: "center",
@@ -221,12 +192,17 @@ export default function UpcomingEvents() {
                             p: "2px 4px",
                           }}
                         >
-                          {leave.months}
+                          <SvgColor
+                            color="#000"
+                            width={12}
+                            src="/assets/images/icons/timing.svg"
+                          />
+                          {leave.hour}
                         </Typography>
                         <Typography
                           sx={{
                             fontSize: "12px",
-                            color: "#1849A9",
+                            color: "#1F2A37",
                             fontWeight: "400",
                             display: "flex",
                             alignItems: "center",
@@ -237,23 +213,17 @@ export default function UpcomingEvents() {
                             p: "2px 4px",
                           }}
                         >
-                          {leave.suitable}
+                          <SvgColor
+                            color="#000"
+                            width={12}
+                            src="/assets/images/icons/bell.svg"
+                          />
+                          {leave.minutes}
                         </Typography>
                       </Box>
                     </Box>
-                    <Button
-                      sx={{ bgcolor: "#000" }}
-                      variant="contained"
-                      startIcon={
-                        <SvgColor
-                          width={20}
-                          src="/assets/images/icons/chat/send.svg"
-                        />
-                      }
-                    >
-                      إرسال تهنئة
-                    </Button>
-                    {/* <StatusChip status={leave.status} /> */}
+
+                    <StatusChip status={leave.status} />
                   </Box>
                 </Box>
               </Grid>

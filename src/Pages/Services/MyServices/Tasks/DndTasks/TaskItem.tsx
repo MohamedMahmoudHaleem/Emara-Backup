@@ -1,3 +1,5 @@
+import DeleteDialogue from "@Components/DeleteDialogue";
+import SettingsButton from "@Components/SettingsButton";
 import {
   Avatar,
   Box,
@@ -8,8 +10,6 @@ import {
 } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useCallback, useState } from "react";
-import DeleteDialogue from "../../../../../Components/DeleteDialogue";
-import SettingsButton from "../../../../../Components/SettingsButton";
 import { type Task } from "./types/tasks.types";
 
 type TaskItemProps = {

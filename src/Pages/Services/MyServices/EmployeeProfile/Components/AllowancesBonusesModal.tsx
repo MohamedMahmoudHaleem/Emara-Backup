@@ -1,5 +1,5 @@
+import CustomModal from "@Components/CustomModal";
 import { Box, Grid, Typography } from "@mui/material";
-import CustomModal from "../../../../../Components/CustomModal";
 
 type Props = { open: boolean; onClose: () => void };
 
@@ -74,42 +74,40 @@ export default function AllowancesBonusesModal({ open, onClose }: Props) {
               </Typography>
             </Box>
           </Grid>
-             <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 6 }}>
             <Box>
               <Typography sx={{ fontSize: "14px", color: "#384250" }}>
                 الإستقطاع للراتب
               </Typography>
-              
-                 <Typography
+
+              <Typography
+                sx={{
+                  fontSize: "14px",
+                  color: "#085D3A",
+                  fontWeight: "500",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: ".4rem",
+                  my: ".4rem",
+                  bgcolor: "#ECFDF3",
+                  borderRadius: "999px",
+                  py: ".3rem",
+                  px: "1rem",
+                }}
+              >
+                <Typography
                   sx={{
-                    fontSize: "14px",
-                    color: "#085D3A",
-                    fontWeight: "500",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: ".4rem",
-                    my: ".4rem",
-                    bgcolor: "#ECFDF3",
-                    borderRadius: "999px",
-                    py: ".3rem",
-                    px: "1rem",
-               
+                    bgcolor: "#085D3A",
+                    width: "10px",
+                    height: "10px",
+                    borderRadius: "100px",
                   }}
-                >
-                  <Typography
-                    sx={{
-                      bgcolor: "#085D3A",
-                      width: "10px",
-                      height: "10px",
-                      borderRadius: "100px",
-                    }}
-                  ></Typography>
-                 نشط
-                </Typography>
+                ></Typography>
+                نشط
+              </Typography>
             </Box>
           </Grid>
         </Grid>
-       
       </Box>
     </CustomModal>
   );

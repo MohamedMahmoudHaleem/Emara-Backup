@@ -1,7 +1,7 @@
+import SettingsButton from "@Components/SettingsButton";
+import StatusChip from "@Components/StatusChip";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, styled, Typography } from "@mui/material";
-import SettingsButton from "../../Components/SettingsButton";
-import StatusChip from "../../Components/StatusChip";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",

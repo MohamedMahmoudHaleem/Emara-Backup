@@ -1,8 +1,8 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomCard from "@Components/CustomCard";
+import SectionTitle from "@Components/SectionTitle";
+import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomCard from "../../Components/CustomCard";
-import SectionTitle from "../../Components/SectionTitle";
-import { SvgColor } from "../../Components/SvgColor";
 
 import { useCallback, useState } from "react";
 import Cards from "./components/Cards";

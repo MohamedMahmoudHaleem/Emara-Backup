@@ -1,4 +1,4 @@
-import { postRequest } from "../utils/connection/network";
+import { postRequest } from "@utils/connection/network";
 
 const loginAPI = "login";
 

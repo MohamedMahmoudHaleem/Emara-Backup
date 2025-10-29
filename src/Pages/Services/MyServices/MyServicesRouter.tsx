@@ -1,6 +1,6 @@
+import RenderFallback from "@Components/RenderFallback";
 import { lazy, Suspense } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
-import RenderFallback from "../../../Components/RenderFallback";
 
 const EmployeeProfile = lazy(() => import("./EmployeeProfile/EmployeeProfile"));
 const Vacations = lazy(() => import("./Vacations/Vacations"));

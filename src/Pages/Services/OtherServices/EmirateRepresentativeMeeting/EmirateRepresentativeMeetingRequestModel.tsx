@@ -1,11 +1,11 @@
+import CustomInput from "@Components/CustomInput";
+import CustomModal from "@Components/CustomModal";
+import FileInput from "@Components/FileInput/FileInput";
+import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Chip, Grid, Typography } from "@mui/material";
+import useToaster from "@utils/hooks/useSnackbar";
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import CustomInput from "../../Components/CustomInput";
-import CustomModal from "../../Components/CustomModal";
-import FileInput from "../../Components/FileInput/FileInput";
-import { SvgColor } from "../../Components/SvgColor";
-import useToaster from "../../utils/hooks/useSnackbar";
 
 type FormValues = {
   employeeName: string;

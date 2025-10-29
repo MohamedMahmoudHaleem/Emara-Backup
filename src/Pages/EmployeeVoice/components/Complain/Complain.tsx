@@ -1,13 +1,12 @@
+import CustomTable from "@Components/CustomTable/CustomTable";
+import DeleteDialogue from "@Components/DeleteDialogue";
+import ExportAsButton from "@Components/ExportAsButton";
+import SectionTitle from "@Components/SectionTitle";
+import StatusChip from "@Components/StatusChip";
+import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, IconButton } from "@mui/material";
+import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
-import CustomTable from "../../../../Components/CustomTable/CustomTable";
-import DeleteDialogue from "../../../../Components/DeleteDialogue";
-import ExportAsButton from "../../../../Components/ExportAsButton";
-import SectionTitle from "../../../../Components/SectionTitle";
-import StatusChip from "../../../../Components/StatusChip";
-import { SvgColor } from "../../../../Components/SvgColor";
-import useToaster from "../../../../utils/hooks/useSnackbar";
-
 
 export default function Complain() {
   const [openDeleteModal, setOpenDeleteModal] = useState(false);

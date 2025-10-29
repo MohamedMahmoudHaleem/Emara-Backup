@@ -1,3 +1,4 @@
+import CustomModal from "@Components/CustomModal";
 import {
   Box,
   Button,
@@ -10,7 +11,6 @@ import {
 } from "@mui/material";
 import type { SelectChangeEvent } from "@mui/material/Select";
 import { useState } from "react";
-import CustomModal from "../../../Components/CustomModal";
 
 type Props = { open: boolean; onClose: () => void };
 

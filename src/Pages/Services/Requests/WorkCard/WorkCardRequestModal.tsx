@@ -1,3 +1,6 @@
+import CustomInput from "@Components/CustomInput";
+import CustomModal from "@Components/CustomModal";
+import FileInput from "@Components/FileInput/FileInput";
 import {
   Box,
   Button,
@@ -7,12 +10,9 @@ import {
   Select,
   Typography,
 } from "@mui/material";
+import useToaster from "@utils/hooks/useSnackbar";
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import CustomInput from "../../../../Components/CustomInput";
-import CustomModal from "../../../../Components/CustomModal";
-import FileInput from "../../../../Components/FileInput/FileInput";
-import useToaster from "../../../../utils/hooks/useSnackbar";
 
 type WorkCardData = {
   id?: string;

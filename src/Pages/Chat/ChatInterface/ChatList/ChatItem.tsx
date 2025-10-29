@@ -5,7 +5,7 @@ import {
   ListItemButton,
   Typography,
 } from "@mui/material";
-import { formatTimeAgo } from "../../../../utils/helpers/convertDate";
+import { formatTimeAgo } from "@utils/helpers/convertDate";
 import type { IChat } from "../../types/chat.type";
 
 type Props = {

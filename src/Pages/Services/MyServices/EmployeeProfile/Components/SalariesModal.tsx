@@ -1,5 +1,5 @@
+import CustomModal from "@Components/CustomModal";
 import { Box, Grid, Typography } from "@mui/material";
-import CustomModal from "../../../../../Components/CustomModal";
 
 type Props = { open: boolean; onClose: () => void };
 

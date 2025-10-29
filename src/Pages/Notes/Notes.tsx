@@ -1,9 +1,9 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomCard from "@Components/CustomCard";
+import CustomPagination from "@Components/CustomTable/CustomPagination";
+import TableTopBar from "@Components/CustomTable/TableTopBar";
+import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomCard from "../../Components/CustomCard";
-import CustomPagination from "../../Components/CustomTable/CustomPagination";
-import TableTopBar from "../../Components/CustomTable/TableTopBar";
-import SectionTitle from "../../Components/SectionTitle";
 import NoteCard from "./NoteCard";
 
 const workCardData = [

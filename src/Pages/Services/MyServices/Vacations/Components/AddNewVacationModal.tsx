@@ -1,3 +1,5 @@
+import CustomModal from "@Components/CustomModal";
+import StatusChip from "@Components/StatusChip";
 import {
   Box,
   Button,
@@ -11,8 +13,6 @@ import {
 } from "@mui/material";
 import type { SelectChangeEvent } from "@mui/material/Select";
 import React, { useState } from "react";
-import CustomModal from "../../../../../Components/CustomModal";
-import StatusChip from "../../../../../Components/StatusChip";
 
 type Props = { open: boolean; onClose: () => void };
 

@@ -1,6 +1,6 @@
+import RenderFallback from "@Components/RenderFallback";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
-import RenderFallback from "../Components/RenderFallback";
 import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
 import IconsPage from "../Pages/IconsPage";
@@ -20,11 +20,6 @@ const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
 const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
-
-const EmirateRepresentativeMeeting = lazy(
-  () =>
-    import("../Pages/EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
-);
 const EmployeeVoice = lazy(
   () => import("../Pages/EmployeeVoice/EmployeeVoice")
 );
@@ -32,18 +27,6 @@ const TelephoneDirectory = lazy(
   () => import("../Pages/TelephoneDirectory/TelephoneDirectory")
 );
 const WebExApp = lazy(() => import("../Pages/WebExApp/WebExApp"));
-const CalendarMeetings = lazy(
-  () => import("../Pages/CalendarMeetings/CalendarMeetings")
-);
-const EmirateModels = lazy(
-  () => import("../Pages/EmirateModels/EmirateModels")
-);
-const GreetingCards = lazy(
-  () => import("../Pages/GreetingCards/GreetingCards")
-);
-const MediaCoverage = lazy(
-  () => import("../Pages/MediaCoverage/MediaCoverage")
-);
 const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
 );
@@ -86,14 +69,6 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <ServicesRouter />
-            </Suspense>
-          ),
-        },
-        {
-          path: "emirateRepresentativeMeeting",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <EmirateRepresentativeMeeting />
             </Suspense>
           ),
         },
@@ -142,38 +117,6 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <ShareFiles />
-            </Suspense>
-          ),
-        },
-        {
-          path: "mediaCoverage",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <MediaCoverage />
-            </Suspense>
-          ),
-        },
-        {
-          path: "calendarMeetings",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <CalendarMeetings />
-            </Suspense>
-          ),
-        },
-        {
-          path: "emirateModels",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <EmirateModels />
-            </Suspense>
-          ),
-        },
-        {
-          path: "greetingCards",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <GreetingCards />
             </Suspense>
           ),
         },

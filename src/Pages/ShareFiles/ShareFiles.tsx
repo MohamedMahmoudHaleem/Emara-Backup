@@ -1,8 +1,8 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomPagination from "@Components/CustomTable/CustomPagination";
+import TableTopBar from "@Components/CustomTable/TableTopBar";
+import SectionTitle from "@Components/SectionTitle";
 import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomPagination from "../../Components/CustomTable/CustomPagination";
-import TableTopBar from "../../Components/CustomTable/TableTopBar";
-import SectionTitle from "../../Components/SectionTitle";
 import FileCard from "./FileCard";
 
 export default function ShareFiles() {

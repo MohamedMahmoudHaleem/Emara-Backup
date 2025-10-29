@@ -1,5 +1,5 @@
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Divider, styled, Typography } from "@mui/material";
-import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 
 const ContainerBox = styled(Box)(() => ({
   display: "flex",

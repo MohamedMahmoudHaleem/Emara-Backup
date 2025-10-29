@@ -1,8 +1,8 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomCard from "@Components/CustomCard";
+import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
 import { useState } from "react";
-import BreadCrumbs from "../../../../Components/BreadCrumbs";
-import CustomCard from "../../../../Components/CustomCard";
-import SectionTitle from "../../../../Components/SectionTitle";
 import CreateTaskModal from "./CreateTaskModal";
 import DndTasks from "./DndTasks/DndTasks";
 

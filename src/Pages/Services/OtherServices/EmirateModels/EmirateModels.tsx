@@ -1,11 +1,11 @@
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomCard from "@Components/CustomCard";
+import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import SectionTitle from "../../Components/SectionTitle";
-import CustomCard from "../../Components/CustomCard";
 
 import { useCallback, useState } from "react";
-import NewSocialAddition from "./components/NewEmirateModels";
 import Models from "./components/Models";
+import NewSocialAddition from "./components/NewEmirateModels";
 
 const workCardData = [
   {

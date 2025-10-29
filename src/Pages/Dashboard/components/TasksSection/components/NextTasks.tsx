@@ -1,8 +1,6 @@
+import CustomCard from "@Components/CustomCard";
+import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { Box, Typography } from "@mui/material";
-import CustomCard from "../../../../../Components/CustomCard";
-import StatusChip, {
-  type StatusType,
-} from "../../../../../Components/StatusChip";
 
 interface Task {
   type: string;

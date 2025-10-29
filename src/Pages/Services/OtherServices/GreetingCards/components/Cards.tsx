@@ -1,8 +1,17 @@
-import { Badge, Box, Button, Grid, InputAdornment, Popover, TextField, Typography } from "@mui/material";
+import SettingsButton from "@Components/SettingsButton";
+import StatusChip, { StatusType } from "@Components/StatusChip";
+import { SvgColor } from "@Components/SvgColor";
+import {
+  Badge,
+  Box,
+  Button,
+  Grid,
+  InputAdornment,
+  Popover,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { useState } from "react";
-import SettingsButton from "../../../Components/SettingsButton";
-import StatusChip, { StatusType } from "../../../Components/StatusChip";
-import { SvgColor } from "../../../Components/SvgColor";
 type MeetingCard = {
   id: number;
   title: string;
@@ -12,7 +21,6 @@ type MeetingCard = {
   count: number | string;
   date: string;
   to: string;
-  
 };
 
 const MeetingsCardData: MeetingCard[] = [
@@ -26,13 +34,12 @@ const MeetingsCardData: MeetingCard[] = [
     count: 600,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
   },
   {
     id: 2,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -44,7 +51,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 3,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -56,7 +63,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 4,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -68,7 +75,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 1,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -80,7 +87,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 2,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -92,7 +99,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 3,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -104,7 +111,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 4,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -116,7 +123,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 1,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -128,7 +135,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 2,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -140,7 +147,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 3,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -152,7 +159,7 @@ const MeetingsCardData: MeetingCard[] = [
     id: 4,
     date: " 14 أكتوبر، 2025",
     to: "عامه",
-    
+
     title: "شهر رمضان المُبارك",
     status: "presence",
     coming: "coming",
@@ -162,20 +169,20 @@ const MeetingsCardData: MeetingCard[] = [
   },
 ];
 export default function Cards() {
-    const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
-        null
-      );
-    
-      const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-        setFilterAnchorEl(event.currentTarget);
-      };
-    
-      const handleFilterClose = () => {
-        setFilterAnchorEl(null);
-      };
-    
-      const filterOpen = Boolean(filterAnchorEl);
-    
+  const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
+    null
+  );
+
+  const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setFilterAnchorEl(event.currentTarget);
+  };
+
+  const handleFilterClose = () => {
+    setFilterAnchorEl(null);
+  };
+
+  const filterOpen = Boolean(filterAnchorEl);
+
   return (
     <>
       <Box>

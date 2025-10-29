@@ -1,7 +1,9 @@
+import CustomModal from "@Components/CustomModal";
 import {
   Autocomplete,
   Box,
   Button,
+  Checkbox,
   FormControl,
   Grid,
   MenuItem,
@@ -10,10 +12,7 @@ import {
   Typography,
 } from "@mui/material";
 import type { SelectChangeEvent } from "@mui/material/Select";
-import { useState } from "react";
-import CustomModal from "../../../Components/CustomModal";
-
-type Props = { open: boolean; onClose: () => void };
+import React, { useState } from "react";
 
 const top100Films = [
   { title: "محمد سالم ", year: 1111 },
@@ -21,20 +20,26 @@ const top100Films = [
   { title: "محمد سالم ", year: 1111 },
   { title: "محمد سالم ", year: 1111 },
 ];
+type Props = { open: boolean; onClose: () => void };
 
-export default function NewSocialAddition({ open, onClose }: Props) {
+export default function GreetingCardsAdd({ open, onClose }: Props) {
   const [leaveType, setLeaveType] = useState("");
+  const [receiveSalary, setReceiveSalary] = useState(false);
 
   const handleChangeLeaveType = (event: SelectChangeEvent) => {
     setLeaveType(event.target.value as string);
+  };
+
+  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setReceiveSalary(event.target.checked);
   };
 
   return (
     <CustomModal
       open={open}
       onClose={onClose}
-      title="اضافة اجتماع  جديد"
-      icon={<img src="/assets/images/icons/file.svg" alt="" />}
+      title="إرسال بطاقة تهنئة"
+      icon={<img src="/assets/images/icons/gift-card.svg" alt="" />}
     >
       <Grid container spacing={3} sx={{ py: "1rem" }}>
         <Grid size={{ md: 12, lg: 12 }}>
@@ -48,74 +53,35 @@ export default function NewSocialAddition({ open, onClose }: Props) {
               color: "#161616",
             }}
           >
-            عنوان الاجتماع
+            عنوان البطاقة
           </Typography>
-          <TextField
-            fullWidth
-            placeholder="اجتماع متابعة المشاريع"
-            variant="outlined"
+          <TextField fullWidth placeholder="مبروك التكريم" variant="outlined" />
+        </Grid>
+        <Grid size={{ md: 12, lg: 12 }}>
+          <Typography
+            component="label"
+            sx={{
+              display: "block",
+              mb: 1,
+              fontSize: "14px",
+              fontWeight: 500,
+              color: "#161616",
+            }}
+          >
+            المُرسل إليه
+          </Typography>
+          <Autocomplete
+            multiple
+            id="tags-outlined"
+            options={top100Films}
+            getOptionLabel={(option) => option.title}
+            defaultValue={[top100Films[0]]}
+            filterSelectedOptions
+            renderInput={(params) => (
+              <TextField {...params} placeholder="Favorites" />
+            )}
           />
         </Grid>
-        <Grid size={{ md: 12, lg: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            طريقة عقد الاجتماع{" "}
-          </Typography>
-          <FormControl fullWidth>
-            <Select
-              value={leaveType}
-              onChange={handleChangeLeaveType}
-              displayEmpty
-            >
-              <MenuItem value="">
-                <em style={{ color: "#9e9e9e" }}>اختر طريقة عقد الاجتماع</em>
-              </MenuItem>
-              <MenuItem value="annual">حضوري</MenuItem>
-              <MenuItem value="summer">حضوري</MenuItem>
-              <MenuItem value="winter">حضوري</MenuItem>
-            </Select>
-          </FormControl>
-        </Grid>
-        <Grid size={{ md: 12, lg: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            تاريخ الاجتماع
-          </Typography>
-          <TextField fullWidth placeholder="16/10/2025" variant="outlined" />
-        </Grid>
-
-        {/* مدة الإجازة */}
-        <Grid size={{ md: 12, lg: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            وقت الاجتماع
-          </Typography>
-          <TextField fullWidth placeholder="11:00AM" variant="outlined" />
-        </Grid>
 
         <Grid size={{ md: 12, lg: 12 }}>
           <Typography
@@ -128,7 +94,7 @@ export default function NewSocialAddition({ open, onClose }: Props) {
               color: "#161616",
             }}
           >
-            مدة الإجتماع{" "}
+            نوع البطاقة
           </Typography>
           <FormControl fullWidth>
             <Select
@@ -137,34 +103,15 @@ export default function NewSocialAddition({ open, onClose }: Props) {
               displayEmpty
             >
               <MenuItem value="">
-                <em style={{ color: "#9e9e9e" }}>اختر مدة الإجتماع </em>
+                <em style={{ color: "#9e9e9e" }}>اختر نوع البطاقة </em>
               </MenuItem>
-              <MenuItem value="annual">30 دقيقة</MenuItem>
-              <MenuItem value="summer">40 دقيقة</MenuItem>
-              <MenuItem value="winter">50 دقيقة</MenuItem>
+              <MenuItem value="annual">شهر رمضان </MenuItem>
+              <MenuItem value="summer"> عيد الفطر المبارك </MenuItem>
+              <MenuItem value="winter">عيد الأضحى المبارك</MenuItem>
             </Select>
           </FormControl>
         </Grid>
 
-        <Grid size={{ md: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            مكان الاجتماع
-          </Typography>
-          <TextField
-            fullWidth
-            placeholder="قاعة الاجتماعات - غرفة B-12"
-            variant="outlined"
-          />
-        </Grid>
         <Grid size={{ md: 12, lg: 12 }}>
           <Typography
             component="label"
@@ -176,35 +123,7 @@ export default function NewSocialAddition({ open, onClose }: Props) {
               color: "#161616",
             }}
           >
-            المشاركون{" "}
-          </Typography>
-          <FormControl fullWidth>
-            <Autocomplete
-              multiple
-              id="tags-outlined"
-              options={top100Films}
-              getOptionLabel={(option) => option.title}
-              defaultValue={[top100Films[0]]}
-              filterSelectedOptions
-              renderInput={(params) => (
-                <TextField {...params} placeholder="Favorites" />
-              )}
-            />
-          </FormControl>
-        </Grid>
-
-        <Grid size={{ md: 12, lg: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            تذكير بالاجتماع{" "}
+            نوع القالب
           </Typography>
           <FormControl fullWidth>
             <Select
@@ -213,11 +132,10 @@ export default function NewSocialAddition({ open, onClose }: Props) {
               displayEmpty
             >
               <MenuItem value="">
-                <em style={{ color: "#9e9e9e" }}>اختر تذكير بالاجتماع </em>
+                <em style={{ color: "#9e9e9e" }}>اختر نوع القالب </em>
               </MenuItem>
-              <MenuItem value="annual"> 30 دقيقة</MenuItem>
-              <MenuItem value="summer"> 50 دقيقة</MenuItem>
-              <MenuItem value="winter"> 60 دقيقة</MenuItem>
+              <MenuItem value="annual"> قالب أزرق - مناسبة دينية</MenuItem>
+              <MenuItem value="summer"> قالب أخضر - مناسبة وطنية</MenuItem>
             </Select>
           </FormControl>
         </Grid>
@@ -243,6 +161,21 @@ export default function NewSocialAddition({ open, onClose }: Props) {
             rows={3}
             variant="outlined"
           />
+        </Grid>
+
+        <Grid size={{ md: 12 }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
+            <Checkbox checked={receiveSalary} onChange={handleCheckboxChange} />
+            <Typography sx={{ fontSize: "14px", color: "#161616" }}>
+              جعل البطاقة عامة
+            </Typography>
+          </Box>
+          <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
+            <Checkbox checked={receiveSalary} onChange={handleCheckboxChange} />
+            <Typography sx={{ fontSize: "14px", color: "#161616" }}>
+              إرسال نسخة عبر البريد الإلكتروني
+            </Typography>
+          </Box>
         </Grid>
 
         {/* رفع المرفقات */}

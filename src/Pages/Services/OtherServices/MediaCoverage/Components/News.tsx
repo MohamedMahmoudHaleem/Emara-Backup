@@ -1,6 +1,6 @@
+import SettingsButton from "@Components/SettingsButton";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Grid, Typography } from "@mui/material";
-import SettingsButton from "../../../Components/SettingsButton";
-import { SvgColor } from "../../../Components/SvgColor/SvgColor";
 const workCardData = [
   {
     id: 1,
@@ -26,7 +26,7 @@ const workCardData = [
     dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
     count: "1.5M",
   },
-    {
+  {
     id: 1,
     title: "إطلاق مبادرة التحول الرقمي الشامل",
     dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
@@ -50,7 +50,7 @@ const workCardData = [
     dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
     count: "1.5M",
   },
-    {
+  {
     id: 1,
     title: "إطلاق مبادرة التحول الرقمي الشامل",
     dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",

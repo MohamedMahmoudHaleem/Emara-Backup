@@ -1,3 +1,6 @@
+import SettingsButton from "@Components/SettingsButton";
+import StatusChip, { StatusType } from "@Components/StatusChip";
+import { SvgColor } from "@Components/SvgColor";
 import {
   Badge,
   Box,
@@ -9,9 +12,6 @@ import {
   Typography,
 } from "@mui/material";
 import { useState } from "react";
-import SettingsButton from "../../../../Components/SettingsButton";
-import StatusChip, { StatusType } from "../../../../Components/StatusChip";
-import { SvgColor } from "../../../../Components/SvgColor";
 
 type EvidenceCard = {
   id: number;
