@@ -7,7 +7,7 @@
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
-      "@components/*": ["./src/Components/*"],
+      "@Components/*": ["./src/Components/*"],
       "@utils/*": ["./src/utils/*"],
       "@services/*": ["./src/services/*"]
     }
