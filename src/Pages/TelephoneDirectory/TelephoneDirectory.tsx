@@ -27,18 +27,6 @@ const workCardData = [
     icon: "/assets/images/icons/nav/building.svg",
     count: 50,
   },
-  // {
-  //   id: 3,
-  //   title: "الرسائل الغير المقروءة",
-  //   icon: "/assets/images/icons/reload.svg",
-  //   count: 20,
-  // },
-  // {
-  //   id: 3,
-  //   title: "الرسائل الغير المقروءة",
-  //   icon: "/assets/images/icons/reload.svg",
-  //   count: 20,
-  // },
 ];
 
 export default function TelephoneDirectory() {

@@ -1,7 +1,7 @@
 import Box from "@mui/material/Box";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
-import * as React from "react";
+import { useState } from "react";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -24,7 +24,6 @@ function CustomTabPanel(props: TabPanelProps) {
   );
 }
 
-// Accessibility props helper
 function a11yProps(index: number) {
   return {
     id: `simple-tab-${index}`,
@@ -51,7 +50,7 @@ export default function CustomTabs({
   onChange,
   tabsAriaLabel = "basic tabs example",
 }: CustomTabsProps) {
-  const [value, setValue] = React.useState(defaultValue);
+  const [value, setValue] = useState(defaultValue);
 
   const handleChange = (_: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -64,11 +63,11 @@ export default function CustomTabs({
     <Box sx={{ width: "100%" }}>
       <Box sx={{ borderBottom: 2, borderColor: "divider" }}>
         <Tabs value={value} onChange={handleChange} aria-label={tabsAriaLabel}>
-          {tabs.map((tab, index) => (
+          {tabs?.map((tab, index) => (
             <Tab
               key={index}
-              label={tab.label}
-              disabled={tab.disabled}
+              label={tab?.label}
+              disabled={tab?.disabled}
               {...a11yProps(index)}
               sx={{
                 width: "100%",
@@ -82,9 +81,9 @@ export default function CustomTabs({
           ))}
         </Tabs>
       </Box>
-      {tabs.map((tab, index) => (
+      {tabs?.map((tab, index) => (
         <CustomTabPanel key={index} value={value} index={index}>
-          {tab.content}
+          {tab?.content}
         </CustomTabPanel>
       ))}
     </Box>

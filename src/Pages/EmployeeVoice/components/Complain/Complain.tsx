@@ -8,52 +8,16 @@ import StatusChip from "../../../../Components/StatusChip";
 import { SvgColor } from "../../../../Components/SvgColor";
 import useToaster from "../../../../utils/hooks/useSnackbar";
 
-// type ComplainRequestData = {
-//   id: string;
-//   title: string;
-//   description: string;
-//   status: string;
-//   date: string;
-// };
-// type ComplainData = {
-//   id?: number;
-//   orderNum?: string;
-//   orderDate?: string;
-//   complainType?: string;
-//   importance?: string;
-//   status?: string;
-// };
+
 export default function Complain() {
-  // const [openRequestModal, setOpenRequestModal] = useState(false);
-  // const [editData, setEditData] = useState<ComplainRequestData | null>(null);
-  // const [isEditMode, setIsEditMode] = useState(false);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const toast = useToaster();
-
-  // const handleCreateRequest = () => {
-  //   setEditData(null);
-  //   setIsEditMode(false);
-  //   setOpenRequestModal(true);
-  // };
-
-  // const handleEditRequest = (data: ComplainData) => {
-  //   setEditData(data);
-  //   setIsEditMode(true);
-  //   setOpenRequestModal(true);
-  // };
-
-  // const handleCloseModal = () => {
-  //   setOpenRequestModal(false);
-  //   setEditData(null);
-  //   setIsEditMode(false);
-  // };
 
   const handleDeleteRequest = () => {
     setOpenDeleteModal(true);
   };
 
   const handleConfirmDelete = () => {
-    // Static delete functionality - no integration yet
     toast.success({
       title: "تم الحذف بنجاح",
       msg: "تم حذف طلب بطاقة العمل.",
@@ -66,6 +30,14 @@ export default function Complain() {
   };
   return (
     <Box>
+      <DeleteDialogue
+        open={openDeleteModal}
+        close={handleCloseDeleteModal}
+        title="حذف طلب الشكاوى"
+        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={handleConfirmDelete}
+      />
+
       <SectionTitle
         title="تقديم شكوى"
         description="يُمكنك إبلغنا عن أى مشكلة أو صعوبة تواجهك"
@@ -101,23 +73,7 @@ export default function Complain() {
                     color="black"
                   />
                 </IconButton>
-                <IconButton
-                  onClick={
-                    () => ({})
-                    // handleEditRequest({
-                    //   id: "1",
-                    //   requestNumber: "#4444",
-                    //   requestDate: "10 أكتوبر،2025",
-                    //   complain: "بطء في معالجة طلبات الإجازات",
-                    //   complainType: "الموارد البشرية",
-                    //   importance: "عاجلة",
-                    //   status: "قيد المراجعة",
-                    //   description:
-                    //     "تم استبدال بطاقة العمل الخاصة بك. يجب تجديد بطاقة العمل الخاصة بك",
-                    //   attachments: null,
-                    // })
-                  }
-                >
+                <IconButton onClick={() => ({})}>
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/edit.svg"
@@ -165,13 +121,6 @@ export default function Complain() {
               />
               تحميل كشف طلبات الشكاوى
             </Button>
-            <DeleteDialogue
-              open={openDeleteModal}
-              close={handleCloseDeleteModal}
-              title="حذف طلب الشكاوى"
-              subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
-              onDelete={handleConfirmDelete}
-            />
           </>
         }
       />
