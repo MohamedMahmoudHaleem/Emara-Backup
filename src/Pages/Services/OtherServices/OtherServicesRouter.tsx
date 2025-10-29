@@ -10,6 +10,11 @@ const EmirateModels = lazy(() => import("./EmirateModels/EmirateModels"));
 const GreetingCards = lazy(() => import("./GreetingCards/GreetingCards"));
 const ShareFiles = lazy(() => import("./ShareFiles/ShareFiles"));
 const Notes = lazy(() => import("./Notes/Notes"));
+const EmployeeVoice = lazy(() => import("./EmployeeVoice/EmployeeVoice"));
+const TelephoneDirectory = lazy(
+  () => import("./TelephoneDirectory/TelephoneDirectory")
+);
+const WebExApp = lazy(() => import("./WebExApp/WebExApp"));
 const CalendarMeetings = lazy(
   () => import("./CalendarMeetings/CalendarMeetings")
 );
@@ -69,6 +74,30 @@ const RequestsRouter = () => {
       element: (
         <Suspense fallback={<RenderFallback />}>
           <Notes />
+        </Suspense>
+      ),
+    },
+    {
+      path: "employee-voice",
+      element: (
+        <Suspense fallback={<RenderFallback />}>
+          <EmployeeVoice />
+        </Suspense>
+      ),
+    },
+    {
+      path: "telephone-directory",
+      element: (
+        <Suspense fallback={<RenderFallback />}>
+          <TelephoneDirectory />
+        </Suspense>
+      ),
+    },
+    {
+      path: "webex",
+      element: (
+        <Suspense fallback={<RenderFallback />}>
+          <WebExApp />
         </Suspense>
       ),
     },

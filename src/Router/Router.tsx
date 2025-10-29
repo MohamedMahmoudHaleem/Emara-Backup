@@ -21,12 +21,12 @@ const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
 const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
 const EmployeeVoice = lazy(
-  () => import("../Pages/EmployeeVoice/EmployeeVoice")
+  () => import("../Pages/Services/OtherServices/EmployeeVoice/EmployeeVoice")
 );
 const TelephoneDirectory = lazy(
-  () => import("../Pages/TelephoneDirectory/TelephoneDirectory")
+  () => import("../Pages/Services/OtherServices/TelephoneDirectory/TelephoneDirectory")
 );
-const WebExApp = lazy(() => import("../Pages/WebExApp/WebExApp"));
+const WebExApp = lazy(() => import("../Pages/Services/OtherServices/WebExApp/WebExApp"));
 const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
 );
