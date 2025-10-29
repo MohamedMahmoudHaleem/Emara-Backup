@@ -15,7 +15,7 @@ import {
   Typography,
 } from "@mui/material";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import DeleteDialogue from "../../Components/DeleteDialogue";
 import { SvgColor } from "../../Components/SvgColor";
 import Navbar from "./Navbar";
@@ -36,9 +36,16 @@ const DrawerContainer = styled("div")(({ theme }) => ({
 type Props = { children: React.ReactNode };
 
 const DrawerContent = () => {
+  const nav = useNavigate();
   const [logoutOpen, setOpenLogout] = useState(false);
   const openLogout = () => setOpenLogout(true);
   const closeLogout = () => setOpenLogout(false);
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    nav("/login");
+    closeLogout();
+  };
 
   return (
     <div style={{ height: "100dvh" }}>
@@ -47,7 +54,7 @@ const DrawerContent = () => {
         subtitle="هل أنت متأكد من رغبتك في تسجيل الخروج من الحساب؟ يُمكنك تسجيل الدخول مرة أخرى في أي وقت"
         open={logoutOpen}
         close={closeLogout}
-        onDelete={closeLogout}
+        onDelete={logout}
         icon={
           <SvgColor
             width={20}
