@@ -1,20 +1,13 @@
-import {
-
-  Box,
-  Button,
-  Grid,
-
-} from "@mui/material";
+import { Box, Button, Grid } from "@mui/material";
 import BreadCrumbs from "../../Components/BreadCrumbs";
+import CustomCard from "../../Components/CustomCard";
 import SectionTitle from "../../Components/SectionTitle";
 import { SvgColor } from "../../Components/SvgColor";
-import CustomCard from "../../Components/CustomCard";
 
 import { useCallback, useState } from "react";
+import Cards from "./components/Cards";
 import GreetingCardsAdd from "./components/GreetingCardsAdd";
 import UpcomingEvents from "./components/UpcomingEvents";
-import Cards from "./components/Cards";
-
 
 const workCardData = [
   {
@@ -41,7 +34,6 @@ export default function GreetingCards() {
   const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
   const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
 
-  
   return (
     <>
       <Box>
@@ -64,7 +56,7 @@ export default function GreetingCards() {
               onClick={openAddNewVacation}
               variant="contained"
               startIcon={
-                <SvgColor width={20} src="/assets/images/icons/send.svg" />
+                <SvgColor width={20} src="/assets/images/icons/chat/send.svg" />
               }
             >
               إرسال بطاقة تهنئة
@@ -87,9 +79,8 @@ export default function GreetingCards() {
 
         {/* --------------------------------------- */}
         <UpcomingEvents />
-   <Cards />
+        <Cards />
         {/* --------------------------------------- */}
-    
       </Box>
     </>
   );

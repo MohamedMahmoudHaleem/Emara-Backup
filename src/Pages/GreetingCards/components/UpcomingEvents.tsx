@@ -3,8 +3,8 @@ import { DateCalendar, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { ar } from "date-fns/locale";
-import { SvgColor } from "../../../Components/SvgColor";
 import { StatusType } from "../../../Components/StatusChip";
+import { SvgColor } from "../../../Components/SvgColor";
 interface Task {
   status: StatusType;
   title: string;
@@ -49,71 +49,71 @@ const leaves: Task[] = [
 ];
 export default function UpcomingEvents() {
   return (
-        <Box sx={{ my: 5 }}>
-          <Grid container spacing={2} sx={{ my: "2rem" }}>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box sx={{ width: "100%" }}>
-                <LocalizationProvider
-                  dateAdapter={AdapterDateFns}
-                  adapterLocale={ar}
-                >
-                  <DemoContainer components={["DateCalendar", "DateCalendar"]}>
-                    <DemoItem>
-                      <DateCalendar defaultValue={new Date("2022-04-17")} />
-                    </DemoItem>
-                  </DemoContainer>
-                </LocalizationProvider>
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 8 }}>
-              <Box
+    <Box sx={{ my: 5 }}>
+      <Grid container spacing={2} sx={{ my: "2rem" }}>
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <Box sx={{ width: "100%" }}>
+            <LocalizationProvider
+              dateAdapter={AdapterDateFns}
+              adapterLocale={ar}
+            >
+              <DemoContainer components={["DateCalendar", "DateCalendar"]}>
+                <DemoItem>
+                  <DateCalendar defaultValue={new Date("2022-04-17")} />
+                </DemoItem>
+              </DemoContainer>
+            </LocalizationProvider>
+          </Box>
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6, md: 8 }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                mt: "1.5rem",
+              }}
+            >
+              <Typography
+                component="h1"
                 sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
+                  fontSize: "16px",
+                  color: "#161616",
+                  fontWeight: "600",
+                  p: "0",
+                  m: "0",
                 }}
               >
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    mt: "1.5rem",
-                  }}
-                >
-                  <Typography
-                    component="h1"
-                    sx={{
-                      fontSize: "16px",
-                      color: "#161616",
-                      fontWeight: "600",
-                      p: "0",
-                      m: "0",
-                    }}
-                  >
-                    المناسبات القادمة
-                  </Typography>
-                  <Typography
-                    component="h1"
-                    sx={{
-                      fontSize: "16px",
-                      color: "#1F2A37",
-                      fontWeight: "500",
-                      p: "0",
-                      m: "0",
-                      width: "32px",
-                      height: "32px",
-                      border: "solid #E5E7EB 1px",
-                      borderRadius: "4px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    2
-                  </Typography>
-                </Box>
-                {/* <Box
+                المناسبات القادمة
+              </Typography>
+              <Typography
+                component="h1"
+                sx={{
+                  fontSize: "16px",
+                  color: "#1F2A37",
+                  fontWeight: "500",
+                  p: "0",
+                  m: "0",
+                  width: "32px",
+                  height: "32px",
+                  border: "solid #E5E7EB 1px",
+                  borderRadius: "4px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                2
+              </Typography>
+            </Box>
+            {/* <Box
                   sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}
                 >
                   <Box
@@ -144,113 +144,123 @@ export default function UpcomingEvents() {
                     <SvgColor src="/assets/images/icons/arrow.svg" width={12} />
                   </Box>
                 </Box> */}
-              </Box>
-              <Grid container spacing={2} sx={{ mt: "1rem" }}>
-                {leaves.map((leave, index) => (
-                  <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
+          </Box>
+          <Grid container spacing={2} sx={{ mt: "1rem" }}>
+            {leaves.map((leave, index) => (
+              <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
+                <Box
+                  sx={{
+                    bgcolor: "#F9FAFB",
+                    p: "20px",
+                    borderRadius: "16px",
+                    width: "100%",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
                     <Box
                       sx={{
-                        bgcolor: "#F9FAFB",
-                        p: "20px",
-                        borderRadius: "16px",
-                        width: "100%",
+                        display: "flex",
+                        gap: "1rem",
+                        alignItems: "center",
                       }}
                     >
+                      <Typography
+                        sx={{
+                          fontSize: "18px",
+                          color: "#1F2A37",
+                          fontWeight: "700",
+                        }}
+                      >
+                        {leave.title}
+                      </Typography>
                       <Box
                         sx={{
                           display: "flex",
+                          gap: ".3rem",
                           alignItems: "center",
-                          justifyContent: "space-between",
                         }}
                       >
-                        <Box sx={{ display: "flex", gap: "1rem",alignItems:"center" }}>
-                          <Typography
-                            sx={{
-                              fontSize: "18px",
-                              color: "#1F2A37",
-                              fontWeight: "700",
-                            }}
-                          >
-                            {leave.title}
-                          </Typography>
-                          <Box sx={{ display: "flex", gap: ".3rem",alignItems:"center" }}>
-                            <Typography
-                              sx={{
-                                fontSize: "12px",
-                                color: "#1F2A37",
-                                fontWeight: "400",
-                                display: "flex",
-                                alignItems: "center",
-                                gap: ".2rem",
-                                mt: ".4rem",
-                                border: "solid 1px #E5E7EB",
-                                borderRadius: "4px",
-                                p: "2px 4px",
-                              }}
-                            >
-                              <SvgColor
-                                color="#000"
-                                width={12}
-                                src="/assets/images/icons/calendar.svg"
-                              />
-                              {leave.date}
-                            </Typography>
-                            <Typography
-                              sx={{
-                                fontSize: "12px",
-                                color: "#80519F",
-                                fontWeight: "400",
-                                display: "flex",
-                                alignItems: "center",
-                                gap: ".2rem",
-                                mt: ".4rem",
-                                border: "solid 1px #E5E7EB",
-                                borderRadius: "4px",
-                                p: "2px 4px",
-                              }}
-                            >
-                              
-                              {leave.months}
-                            </Typography>
-                            <Typography
-                              sx={{
-                                fontSize: "12px",
-                                color: "#1849A9",
-                                fontWeight: "400",
-                                display: "flex",
-                                alignItems: "center",
-                                gap: ".2rem",
-                                mt: ".4rem",
-                                border: "solid 1px #E5E7EB",
-                                borderRadius: "4px",
-                                p: "2px 4px",
-                              }}
-                            >
-                              
-                              {leave.suitable}
-                            </Typography>
-                          </Box>
-                        </Box>
-                        <Button
-                        sx={{bgcolor:"#000"}}
-                          variant="contained"
-                          startIcon={
-                            <SvgColor
-                              width={20}
-                              src="/assets/images/icons/send.svg"
-                            />
-                          }
+                        <Typography
+                          sx={{
+                            fontSize: "12px",
+                            color: "#1F2A37",
+                            fontWeight: "400",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".2rem",
+                            mt: ".4rem",
+                            border: "solid 1px #E5E7EB",
+                            borderRadius: "4px",
+                            p: "2px 4px",
+                          }}
                         >
-                          إرسال تهنئة
-                        </Button>
-                        {/* <StatusChip status={leave.status} /> */}
+                          <SvgColor
+                            color="#000"
+                            width={12}
+                            src="/assets/images/icons/calendar.svg"
+                          />
+                          {leave.date}
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontSize: "12px",
+                            color: "#80519F",
+                            fontWeight: "400",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".2rem",
+                            mt: ".4rem",
+                            border: "solid 1px #E5E7EB",
+                            borderRadius: "4px",
+                            p: "2px 4px",
+                          }}
+                        >
+                          {leave.months}
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontSize: "12px",
+                            color: "#1849A9",
+                            fontWeight: "400",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".2rem",
+                            mt: ".4rem",
+                            border: "solid 1px #E5E7EB",
+                            borderRadius: "4px",
+                            p: "2px 4px",
+                          }}
+                        >
+                          {leave.suitable}
+                        </Typography>
                       </Box>
                     </Box>
-                  </Grid>
-                ))}
+                    <Button
+                      sx={{ bgcolor: "#000" }}
+                      variant="contained"
+                      startIcon={
+                        <SvgColor
+                          width={20}
+                          src="/assets/images/icons/chat/send.svg"
+                        />
+                      }
+                    >
+                      إرسال تهنئة
+                    </Button>
+                    {/* <StatusChip status={leave.status} /> */}
+                  </Box>
+                </Box>
               </Grid>
-            </Grid>
+            ))}
           </Grid>
-        </Box>
-  )
+        </Grid>
+      </Grid>
+    </Box>
+  );
 }
