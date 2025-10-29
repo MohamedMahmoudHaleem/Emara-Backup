@@ -57,7 +57,7 @@ const Notifications = lazy(
 );
 const WorkCard = lazy(() => import("../Pages/Requests/WorkCard"));
 const Vacations = lazy(() => import("../Pages/Vacations/Vacations"));
-
+const Offers = lazy(() => import("../Pages/Offers/Offers"));
 const MainRouter = () => {
   return useRoutes([
     {
@@ -189,6 +189,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <WebExApp />
+            </Suspense>
+          ),
+        },
+        {
+          path: "offers",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Offers />
             </Suspense>
           ),
         },
