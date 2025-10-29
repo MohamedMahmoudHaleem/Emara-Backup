@@ -1,7 +1,7 @@
 import { Box, Grid } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomCard from "../../Components/CustomCard";
-import SectionTitle from "../../Components/SectionTitle";
+import BreadCrumbs from "../../../Components/BreadCrumbs";
+import CustomCard from "../../../Components/CustomCard";
+import SectionTitle from "../../../Components/SectionTitle";
 import Evidences from "./components/Evidences";
 
 const workCardData = [

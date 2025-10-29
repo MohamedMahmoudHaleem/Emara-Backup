@@ -13,7 +13,9 @@ const Chat = lazy(() => import("../Pages/Chat/Chat"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
 const Notes = lazy(() => import("../Pages/Notes/Notes"));
 const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
-const Evidence = lazy(() => import("../Pages/Evidence/Evidence"));
+const EvidenceAndRegulationsRouter = lazy(
+  () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter")
+);
 const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
@@ -213,10 +215,10 @@ const MainRouter = () => {
           ),
         },
         {
-          path: "evidence",
+          path: "evidence-regulations/*",
           element: (
             <Suspense fallback={<RenderFallback />}>
-              <Evidence />
+              <EvidenceAndRegulationsRouter />
             </Suspense>
           ),
         },

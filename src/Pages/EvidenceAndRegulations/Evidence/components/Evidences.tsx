@@ -9,10 +9,11 @@ import {
   Typography,
 } from "@mui/material";
 import { useState } from "react";
-import SettingsButton from "../../../Components/SettingsButton";
-import StatusChip, { StatusType } from "../../../Components/StatusChip";
-import { SvgColor } from "../../../Components/SvgColor";
-type MeetingCard = {
+import SettingsButton from "../../../../Components/SettingsButton";
+import StatusChip, { StatusType } from "../../../../Components/StatusChip";
+import { SvgColor } from "../../../../Components/SvgColor";
+
+type EvidenceCard = {
   id: number;
   title: string;
   status: StatusType;
@@ -20,11 +21,11 @@ type MeetingCard = {
   dec: string;
   count: number | string;
   date: string;
-  Mostused: string;
+  mostUsed: string;
   PDF: string;
 };
 
-const MeetingsCardData: MeetingCard[] = [
+const EvidencesCardData: EvidenceCard[] = [
   {
     id: 1,
     title: "نموذج إجازة طارئة",
@@ -34,13 +35,13 @@ const MeetingsCardData: MeetingCard[] = [
     dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
     count: 600,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
   },
   {
     id: 2,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -52,7 +53,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 3,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -64,7 +65,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 4,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -76,7 +77,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 1,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -88,7 +89,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 2,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -100,7 +101,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 3,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -112,7 +113,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 4,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -124,7 +125,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 1,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -136,7 +137,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 2,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -148,7 +149,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 3,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -160,7 +161,7 @@ const MeetingsCardData: MeetingCard[] = [
   {
     id: 4,
     date: " 14 أكتوبر، 2025",
-    Mostused: "الأكثر استخدامًا",
+    mostUsed: "الأكثر استخدامًا",
     PDF: "PDF",
     title: "نموذج إجازة طارئة",
     status: "presence",
@@ -271,7 +272,7 @@ export default function Evidences() {
       </Box>
       {/* --------------------- */}
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-        {MeetingsCardData.map((item) => (
+        {EvidencesCardData.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
             <Box
               sx={{
@@ -380,7 +381,7 @@ export default function Evidences() {
                     width={12}
                     src="/assets/images/icons/Astar.svg"
                   />
-                  {item.Mostused}
+                  {item.mostUsed}
                 </Typography>
                 <Typography
                   sx={{

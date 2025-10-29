@@ -10,7 +10,7 @@ export type NavItem =
       label: string;
       icon?: string;
       children: NavItem[];
-      path?: never;
+      path?: string;
       onClick?: never;
     };
 
@@ -75,8 +75,9 @@ export const navData: NavItem[] = [
   {
     label: "الأدلة و اللوائح",
     icon: "document.svg",
+    path: "/evidence-regulations",
     children: [
-      { label: "الادلة الارشادية", path: "/evidence" },
+      { label: "الادلة الارشادية", path: "/" },
       // { label: "القرارات", path: "" },
       // { label: "التعاميم", path: "" },
       // { label: "السياسات", path: "" },
