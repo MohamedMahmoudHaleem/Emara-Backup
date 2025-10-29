@@ -40,7 +40,9 @@ const Notifications = lazy(
 const RequestsRouter = lazy(
   () => import("../Pages/Services/Requests/RequestsRouter")
 );
-const Offers = lazy(() => import("../Pages/Offers/Offers"));
+const Offers = lazy(
+  () => import("../Pages/Services/OtherServices/Offers/Offers")
+);
 
 const MainRouter = () => {
   return useRoutes([

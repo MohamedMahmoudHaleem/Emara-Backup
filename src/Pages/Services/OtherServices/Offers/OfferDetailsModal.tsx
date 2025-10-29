@@ -1,7 +1,7 @@
 import { Box, Card, Typography } from "@mui/material";
-import CustomModal from "../../Components/CustomModal";
-import { SvgColor } from "../../Components/SvgColor";
-import TitleChip from "../../Components/TitleChip";
+import CustomModal from "../../../../Components/CustomModal";
+import { SvgColor } from "../../../../Components/SvgColor";
+import TitleChip from "../../../../Components/TitleChip";
 import Ratings from "./components/Ratings";
 
 type Props = { open: boolean; onClose: () => void };

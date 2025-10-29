@@ -1,5 +1,5 @@
 import { Rating, Stack, Typography } from "@mui/material";
-import { SvgColor } from "../../../Components/SvgColor";
+import { SvgColor } from "../../../../../Components/SvgColor";
 
 type props = {
   textDirection?: string;

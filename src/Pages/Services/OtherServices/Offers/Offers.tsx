@@ -1,9 +1,9 @@
 import { Box, Grid } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomCard from "../../Components/CustomCard";
-import CustomPagination from "../../Components/CustomTable/CustomPagination";
-import TableTopBar from "../../Components/CustomTable/TableTopBar";
-import SectionTitle from "../../Components/SectionTitle";
+import BreadCrumbs from "../../../../Components/BreadCrumbs";
+import CustomCard from "../../../../Components/CustomCard";
+import CustomPagination from "../../../../Components/CustomTable/CustomPagination";
+import TableTopBar from "../../../../Components/CustomTable/TableTopBar";
+import SectionTitle from "../../../../Components/SectionTitle";
 import OffersCard from "./OffersCard";
 
 const offersCardData = [
@@ -28,7 +28,6 @@ const offersCardData = [
 ];
 
 export default function Offers() {
-
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
