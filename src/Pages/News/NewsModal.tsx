@@ -14,7 +14,7 @@ export default function NewsModal({ open, onClose }: Props) {
       icon={<img src={"/assets/images/icons/mail.svg"} alt="" />}
     >
       <img
-        src={open?.featured_image}
+        src={open?.featured_image?.url}
         style={{ borderRadius: "16px", width: "100%" }}
         alt=""
       />
