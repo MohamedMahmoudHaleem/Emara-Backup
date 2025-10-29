@@ -1,0 +1,34 @@
+import { Rating, Stack, Typography } from "@mui/material";
+import { SvgColor } from "../../../Components/SvgColor";
+
+type props = {
+  textDirection?: string;
+  //   style?: React.CSSProperties;
+};
+export default function Ratings({ textDirection = "column" }: props) {
+  const ratingValue = 3.5;
+  return (
+    <Stack
+      spacing={1}
+      marginBlock={1}
+      direction={textDirection === "row" ? "row" : "column"}
+    >
+      <Rating
+        sx={{ direction: "ltr", transform: "rotateY(180deg)" }}
+        readOnly
+        value={4.5}
+        precision={0.5}
+        slotProps={{ icon: { sx: { color: "#1B8354" } } }}
+        icon={
+          <SvgColor src="/assets/images/icons/star.svg" style={{ zIndex: 1 }} />
+        }
+        emptyIcon={
+          <SvgColor src="/assets/images/icons/star.svg" color="#E5E7EB" />
+        }
+      />
+      <Typography fontWeight={400} variant="subtitle2">
+        {ratingValue.toFixed(1)}
+      </Typography>
+    </Stack>
+  );
+}

@@ -4,7 +4,7 @@ import { SvgColor } from "./SvgColor/SvgColor";
 
 type CustomCardProps = {
   icon?: string;
-  title?: string;
+  title?: string | React.ReactNode;
   count?: number | string;
   children?: React.ReactNode;
   style?: React.CSSProperties;
