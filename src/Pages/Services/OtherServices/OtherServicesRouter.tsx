@@ -8,6 +8,8 @@ const EmirateRepresentativeMeeting = lazy(
 const MediaCoverage = lazy(() => import("./MediaCoverage/MediaCoverage"));
 const EmirateModels = lazy(() => import("./EmirateModels/EmirateModels"));
 const GreetingCards = lazy(() => import("./GreetingCards/GreetingCards"));
+const ShareFiles = lazy(() => import("./ShareFiles/ShareFiles"));
+const Notes = lazy(() => import("./Notes/Notes"));
 const CalendarMeetings = lazy(
   () => import("./CalendarMeetings/CalendarMeetings")
 );
@@ -51,6 +53,22 @@ const RequestsRouter = () => {
       element: (
         <Suspense fallback={<RenderFallback />}>
           <GreetingCards />
+        </Suspense>
+      ),
+    },
+    {
+      path: "files",
+      element: (
+        <Suspense fallback={<RenderFallback />}>
+          <ShareFiles />
+        </Suspense>
+      ),
+    },
+    {
+      path: "notes",
+      element: (
+        <Suspense fallback={<RenderFallback />}>
+          <Notes />
         </Suspense>
       ),
     },

@@ -11,8 +11,8 @@ import ProtectedRoute from "./ProtectedRoute";
 const Login = lazy(() => import("../Pages/Login/Login"));
 const Chat = lazy(() => import("../Pages/Chat/Chat"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
-const Notes = lazy(() => import("../Pages/Notes/Notes"));
-const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
+const Notes = lazy(() => import("../Pages/Services/OtherServices/Notes/Notes"));
+const ShareFiles = lazy(() => import("../Pages/Services/OtherServices/ShareFiles/ShareFiles"));
 const EvidenceAndRegulationsRouter = lazy(
   () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter")
 );
