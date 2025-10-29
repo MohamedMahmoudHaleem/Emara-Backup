@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { SvgColor } from "../../../Components/SvgColor/SvgColor";
+import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 
 interface RewardCardProps {
   title: string;

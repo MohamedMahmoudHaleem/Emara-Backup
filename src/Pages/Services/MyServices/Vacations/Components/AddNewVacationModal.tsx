@@ -9,10 +9,10 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import CustomModal from "../../../Components/CustomModal";
-import React, { useState } from "react";
 import type { SelectChangeEvent } from "@mui/material/Select";
-import StatusChip from "../../../Components/StatusChip";
+import React, { useState } from "react";
+import CustomModal from "../../../../../Components/CustomModal";
+import StatusChip from "../../../../../Components/StatusChip";
 
 type Props = { open: boolean; onClose: () => void };
 

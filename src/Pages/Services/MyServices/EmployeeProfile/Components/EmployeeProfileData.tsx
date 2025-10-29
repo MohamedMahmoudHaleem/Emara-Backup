@@ -1,6 +1,6 @@
 import { Box, Grid, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
-import { SvgColor } from "../../../Components/SvgColor/SvgColor";
+import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 
 export default function EmployeeProfileData() {
   return (

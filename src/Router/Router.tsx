@@ -19,10 +19,7 @@ const EvidenceAndRegulationsRouter = lazy(
 const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
-const EmployeeProfile = lazy(
-  () => import("../Pages/EmployeeProfile/EmployeeProfile")
-);
-const Tasks = lazy(() => import("../Pages/Tasks/Tasks"));
+const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
 const Maintenance = lazy(() => import("../Pages/Maintenance/Maintenance"));
 const TechnicalSupport = lazy(
   () => import("../Pages/TechnicalSupport/TechnicalSupport")
@@ -54,7 +51,6 @@ const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
 );
 const WorkCard = lazy(() => import("../Pages/Requests/WorkCard"));
-const Vacations = lazy(() => import("../Pages/Vacations/Vacations"));
 
 const MainRouter = () => {
   return useRoutes([
@@ -87,21 +83,14 @@ const MainRouter = () => {
           ),
         },
         {
-          path: "employee-profile",
+          path: "services/*",
           element: (
             <Suspense fallback={<RenderFallback />}>
-              <EmployeeProfile />
+              <ServicesRouter />
             </Suspense>
           ),
         },
-        {
-          path: "vacations",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Vacations />
-            </Suspense>
-          ),
-        },
+
         {
           path: "maintenance",
           element: (
@@ -123,14 +112,6 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <EmirateRepresentativeMeeting />
-            </Suspense>
-          ),
-        },
-        {
-          path: "tasks",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Tasks />
             </Suspense>
           ),
         },

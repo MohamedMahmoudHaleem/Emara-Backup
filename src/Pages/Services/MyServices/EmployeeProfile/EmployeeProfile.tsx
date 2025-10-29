@@ -1,12 +1,12 @@
 import { Box, Tab, Tabs } from "@mui/material";
 import React from "react";
-import BreadCrumbs from "../../Components/BreadCrumbs";
+import BreadCrumbs from "../../../../Components/BreadCrumbs";
+import AllowancesBonuses from "./Components/AllowancesBonuses";
+import DefinitionEmployee from "./Components/DefinitionEmployee";
+import EmployeeProfileData from "./Components/EmployeeProfileData";
 import FunctionalData from "./Components/FunctionalData";
 import PersonalData from "./Components/PersonalData";
 import Salaries from "./Components/Salaries";
-import AllowancesBonuses from "./Components/AllowancesBonuses";
-import EmployeeProfileData from "./Components/EmployeeProfileData";
-import DefinitionEmployee from "./Components/DefinitionEmployee";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -87,7 +87,7 @@ export default function EmployeeProfile() {
           <AllowancesBonuses />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={4}>
-         <DefinitionEmployee />
+          <DefinitionEmployee />
         </CustomTabPanel>
       </Box>
     </>

@@ -56,7 +56,12 @@ export default function NavParentItem({
 
             if (children)
               return (
-                <NavParentItem key={label} label={label} children={children} />
+                <NavParentItem
+                  key={label}
+                  label={label}
+                  children={children}
+                  path={parentPath ? parentPath + path : path}
+                />
               );
 
             return (

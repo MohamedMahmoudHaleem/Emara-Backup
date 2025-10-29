@@ -10,8 +10,8 @@ import {
   type SelectChangeEvent,
 } from "@mui/material";
 import { useCallback, useState } from "react";
-import CustomTable from "../../../Components/CustomTable/CustomTable";
-import { SvgColor } from "../../../Components/SvgColor/SvgColor";
+import CustomTable from "../../../../../Components/CustomTable/CustomTable";
+import { SvgColor } from "../../../../../Components/SvgColor/SvgColor";
 import SalariesModal from "./SalariesModal";
 
 export default function Salaries() {
