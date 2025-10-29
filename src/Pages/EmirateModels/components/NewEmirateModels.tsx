@@ -1,7 +1,6 @@
 import {
   Box,
   Button,
-  Checkbox,
   FormControl,
   Grid,
   MenuItem,
@@ -9,23 +8,17 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import CustomModal from "../../../Components/CustomModal";
-import React, { useState } from "react";
 import type { SelectChangeEvent } from "@mui/material/Select";
-import StatusChip from "../../../Components/StatusChip";
+import { useState } from "react";
+import CustomModal from "../../../Components/CustomModal";
 
 type Props = { open: boolean; onClose: () => void };
 
 export default function NewSocialAddition({ open, onClose }: Props) {
   const [leaveType, setLeaveType] = useState("");
-  const [receiveSalary, setReceiveSalary] = useState(false);
 
   const handleChangeLeaveType = (event: SelectChangeEvent) => {
     setLeaveType(event.target.value as string);
-  };
-
-  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setReceiveSalary(event.target.checked);
   };
 
   return (
@@ -217,7 +210,7 @@ export default function NewSocialAddition({ open, onClose }: Props) {
               </MenuItem>
               <MenuItem value="annual"> 30 دقيقة</MenuItem>
               <MenuItem value="summer"> 50 دقيقة</MenuItem>
-              <MenuItem value="winter">  60 دقيقة</MenuItem>
+              <MenuItem value="winter"> 60 دقيقة</MenuItem>
             </Select>
           </FormControl>
         </Grid>
@@ -234,7 +227,7 @@ export default function NewSocialAddition({ open, onClose }: Props) {
               color: "#161616",
             }}
           >
-         وصف الاجتماع
+            وصف الاجتماع
           </Typography>
           <TextField
             fullWidth
@@ -244,60 +237,6 @@ export default function NewSocialAddition({ open, onClose }: Props) {
             variant="outlined"
           />
         </Grid>
-
-        {/* رفع المرفقات */}
-        {/* <Grid size={{ md: 12 }}>
-          <Box
-            sx={{
-              border: "1px dashed #D2D6DB",
-              borderRadius: "8px",
-              p: "1.5rem",
-            }}
-          >
-            <Typography sx={{ fontWeight: 500, mb: ".5rem" }}>
-              رفع المرفقات
-            </Typography>
-            <Typography sx={{ fontSize: "13px", color: "#555", mb: "1rem" }}>
-              الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ
-              المدعومة .pdf و .png و .jpg
-            </Typography>
-            <Button
-              variant="contained"
-              component="label"
-              sx={{
-                bgcolor: "#101828",
-                "&:hover": { bgcolor: "#000" },
-                textTransform: "none",
-                px: "2rem",
-              }}
-            >
-              تصفح للملفات
-              <input type="file" hidden accept=".pdf,.jpg,.png" />
-            </Button>
-          </Box>
-        </Grid>
-
-        <Grid size={{ md: 12 }}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-            <Box sx={{ width: "50px", height: "50px", borderRadius: "100px" }}>
-              {
-                <img
-                  src="/assets/images/Image.svg"
-                  style={{ width: "100%", height: "100%" }}
-                  alt=""
-                />
-              }
-            </Box>
-            <Box sx={{ textAlign: "center" }}>
-              <Typography sx={{ fontWeight: 600, fontSize: "16px" }}>
-                سعد ياسر الدوسري
-              </Typography>
-              <Typography sx={{ fontSize: "13px", color: "#666" }}>
-                المدير المباشر
-              </Typography>
-            </Box>
-          </Box>
-        </Grid> */}
 
         <Grid size={{ md: 12 }}>
           <Box

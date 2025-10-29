@@ -71,6 +71,17 @@ export const navData: NavItem[] = [
       { label: "الأرشفة", path: "/archive" },
     ],
   },
+  {
+    label: "الأدلة و اللوائح",
+    icon: "document.svg",
+    children: [
+      { label: "الادلة الارشادية", path: "/evidence" },
+      // { label: "القرارات", path: "" },
+      // { label: "التعاميم", path: "" },
+      // { label: "السياسات", path: "" },
+      // { label: "القواعد", path: "" },
+    ],
+  },
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];
 

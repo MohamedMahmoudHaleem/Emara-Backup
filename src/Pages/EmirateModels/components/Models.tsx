@@ -8,10 +8,11 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import SettingsButton from "../../../Components/SettingsButton";
-import { SvgColor } from "../../../Components/SvgColor";
-import StatusChip, { StatusType } from "../../../Components/StatusChip";
 import { useState } from "react";
+import SettingsButton from "../../../Components/SettingsButton";
+import StatusChip, { StatusType } from "../../../Components/StatusChip";
+import { SvgColor } from "../../../Components/SvgColor";
+
 type MeetingCard = {
   id: number;
   title: string;

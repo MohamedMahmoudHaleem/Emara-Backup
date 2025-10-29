@@ -3,15 +3,8 @@ import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import RenderFallback from "../Components/RenderFallback";
 import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
-import CalendarMeetings from "../Pages/CalendarMeetings/CalendarMeetings";
-import EmirateModels from "../Pages/EmirateModels/EmirateModels";
-import GreetingCards from "../Pages/GreetingCards/GreetingCards";
 import IconsPage from "../Pages/IconsPage";
-import MediaCoverage from "../Pages/MediaCoverage/MediaCoverage";
 import { NotFound } from "../Pages/NotFound/NotFound";
-import Notifications from "../Pages/Notifications/Notifications";
-import WorkCard from "../Pages/Requests/WorkCard";
-import Vacations from "../Pages/Vacations/Vacations";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -20,6 +13,7 @@ const Chat = lazy(() => import("../Pages/Chat/Chat"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
 const Notes = lazy(() => import("../Pages/Notes/Notes"));
 const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
+const Evidence = lazy(() => import("../Pages/Evidence/Evidence"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
 const EmployeeProfile = lazy(
@@ -46,6 +40,24 @@ const TelephoneDirectory = lazy(
 );
 const Archive = lazy(() => import("../Pages/Archive/Archive"));
 const WebExApp = lazy(() => import("../Pages/WebExApp/WebExApp"));
+const CalendarMeetings = lazy(
+  () => import("../Pages/CalendarMeetings/CalendarMeetings")
+);
+const EmirateModels = lazy(
+  () => import("../Pages/EmirateModels/EmirateModels")
+);
+const GreetingCards = lazy(
+  () => import("../Pages/GreetingCards/GreetingCards")
+);
+const MediaCoverage = lazy(
+  () => import("../Pages/MediaCoverage/MediaCoverage")
+);
+const Notifications = lazy(
+  () => import("../Pages/Notifications/Notifications")
+);
+const WorkCard = lazy(() => import("../Pages/Requests/WorkCard"));
+const Vacations = lazy(() => import("../Pages/Vacations/Vacations"));
+
 const MainRouter = () => {
   return useRoutes([
     {
@@ -225,6 +237,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <GreetingCards />
+            </Suspense>
+          ),
+        },
+        {
+          path: "evidence",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <Evidence />
             </Suspense>
           ),
         },
