@@ -85,8 +85,9 @@ export default function FAQ() {
       <TableTopBar title="الأسئلة" hasSearch />
 
       <Box sx={{ mt: 2.5 }}>
-        {questions?.map(({ question, answer }) => (
+        {questions?.map(({ question, answer }, i) => (
           <Accordion
+            key={i}
             sx={{
               border: "1px solid #D2D6DB",
               borderRadius: "16px !important",

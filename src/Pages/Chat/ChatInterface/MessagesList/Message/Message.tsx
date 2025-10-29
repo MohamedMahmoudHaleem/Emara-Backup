@@ -72,25 +72,32 @@ const Message: React.FC<MessageProps> = ({
             px: 1.5,
           }}
         >
-          {files?.map((file: any) => (
-            <Fragment key={file?.id}>
-              {file?.mime_type?.includes("image") ? (
-                <Box sx={{ width: 405, height: 405 }}>
-                  <img
-                    src={file?.full_path}
-                    alt=""
-                    style={{
-                      objectFit: "cover",
-                      objectPosition: "center",
-                      borderRadius: "2rem",
-                    }}
-                  />
-                </Box>
-              ) : (
-                file?.name
-              )}
-            </Fragment>
-          ))}
+          {files?.map(
+            (file: {
+              id: number;
+              name: string;
+              full_path: string;
+              mime_type: string;
+            }) => (
+              <Fragment key={file?.id}>
+                {file?.mime_type?.includes("image") ? (
+                  <Box sx={{ width: 405, height: 405 }}>
+                    <img
+                      src={file?.full_path}
+                      alt=""
+                      style={{
+                        objectFit: "cover",
+                        objectPosition: "center",
+                        borderRadius: "2rem",
+                      }}
+                    />
+                  </Box>
+                ) : (
+                  file?.name
+                )}
+              </Fragment>
+            )
+          )}
           {!files?.length && (
             <>
               <Typography

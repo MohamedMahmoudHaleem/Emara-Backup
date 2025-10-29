@@ -54,10 +54,13 @@ export default function NavParentItem({
             const selected = path === pathname || pathname.includes(path || "");
 
             if (children)
-              return <NavParentItem label={label} children={children} />;
+              return (
+                <NavParentItem key={label} label={label} children={children} />
+              );
 
             return (
               <ListItemButton
+                key={label}
                 sx={{
                   pr: 4,
                   borderRadius: "4px",

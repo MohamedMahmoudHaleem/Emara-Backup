@@ -22,6 +22,7 @@ export default function IconsPage() {
       <Grid container flexWrap={"wrap"} gap={2}>
         {svgFiles.map((svg) => (
           <Grid
+            key={svg?.name}
             size={1}
             sx={{
               backgroundColor: "#f3f3f2",

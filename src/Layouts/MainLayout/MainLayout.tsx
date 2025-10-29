@@ -49,7 +49,11 @@ const DrawerContent = () => {
         close={closeLogout}
         onDelete={closeLogout}
         icon={
-          <SvgColor width={20} src="/assets/images/icons/nav/logout.svg" color="#B42318" />
+          <SvgColor
+            width={20}
+            src="/assets/images/icons/nav/logout.svg"
+            color="#B42318"
+          />
         }
         btnText="تسجيل الخروج"
       />
@@ -59,7 +63,11 @@ const DrawerContent = () => {
       <DrawerContainer>
         <List>
           {navData.map((item) =>
-            item?.children ? <NavParentItem {...item} /> : <NavItem {...item} />
+            item?.children ? (
+              <NavParentItem key={item.label} {...item} />
+            ) : (
+              <NavItem key={item.label} {...item} />
+            )
           )}
         </List>
 
