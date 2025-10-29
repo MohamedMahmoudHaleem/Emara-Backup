@@ -9,49 +9,43 @@ import {
 } from "@mui/material";
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import CustomInput from "../../Components/CustomInput";
-import CustomModal from "../../Components/CustomModal";
-import FileInput from "../../Components/FileInput/FileInput";
-import { SvgColor } from "../../Components/SvgColor";
-import useToaster from "../../utils/hooks/useSnackbar";
+import CustomInput from "../../../../Components/CustomInput";
+import CustomModal from "../../../../Components/CustomModal";
+import FileInput from "../../../../Components/FileInput/FileInput";
+import useToaster from "../../../../utils/hooks/useSnackbar";
 
-type FormValues = {
-  employeeName: string;
-  employeeNumber: string;
-  requestNumber?: string;
-  requestDate?: string;
-  jobTitle: string;
-  hiringDate: string;
-  address: string;
-  phoneNumber: string;
-  maintenanceType: string;
-  priority: string;
-  description: string;
-  attachments: File | null;
-};
-type MaintenanceData = {
+type WorkCardData = {
   id?: string;
-  employeeName?: string;
   requestNumber?: string;
   requestDate?: string;
   status?: string;
-  employeeNumber?: string;
-  jobTitle?: string;
-  hiringDate?: string;
-  address?: string;
-  phoneNumber?: string;
-  maintenanceType?: string;
-  priority?: string;
-  description?: string;
+  employeeName: string;
+  jobTitle: string;
+  employeeNumber: string;
+  hiringDate: string;
+  requestType: string;
+  description: string;
   attachments?: File | null;
 };
+
 type Props = {
   open: boolean;
   onClose: () => void;
-  data?: MaintenanceData | null;
+  data?: WorkCardData | null;
   isEdit?: boolean;
 };
-export default function TechnicalSupportRequestModel({
+
+type FormValues = {
+  employeeName: string;
+  jobTitle: string;
+  employeeNumber: string;
+  hiringDate: string;
+  requestType: string;
+  description: string;
+  attachments: File | null;
+};
+
+export default function WorkCardRequestModal({
   open,
   onClose,
   data = null,
@@ -61,67 +55,65 @@ export default function TechnicalSupportRequestModel({
   const { control, handleSubmit, reset } = useForm<FormValues>({
     defaultValues: {
       employeeName: "",
-      employeeNumber: "",
       jobTitle: "",
+      employeeNumber: "",
       hiringDate: "",
-      address: "",
-      phoneNumber: "",
-      maintenanceType: "issue",
-      priority: "",
+      requestType: "issue",
       description: "",
       attachments: null,
     },
   });
+
+  // Reset form when data changes
   useEffect(() => {
     if (data && isEdit) {
       reset({
         employeeName: data.employeeName || "",
-        employeeNumber: data.employeeNumber || "",
         jobTitle: data.jobTitle || "",
+        employeeNumber: data.employeeNumber || "",
         hiringDate: data.hiringDate || "",
-        address: data.address || "",
-        phoneNumber: data.phoneNumber || "",
-        maintenanceType: data.maintenanceType || "issue",
-        priority: data.priority || "",
+        requestType: data.requestType || "issue",
         description: data.description || "",
         attachments: data.attachments || null,
       });
     } else {
       reset({
         employeeName: "",
-        employeeNumber: "",
         jobTitle: "",
+        employeeNumber: "",
         hiringDate: "",
-        address: "",
-        phoneNumber: "",
-        maintenanceType: "issue",
-        priority: "",
+        requestType: "issue",
         description: "",
         attachments: null,
       });
     }
   }, [data, isEdit, reset]);
+
   const onSubmit = () => {
     // Here you'd send values to backend
     if (isEdit) {
       toast.success({
         title: "تم تحديث الطلب بنجاح",
-        msg: "تم تحديث طلب صيانة.",
+        msg: "تم تحديث طلب بطاقة العمل.",
       });
     } else {
       toast.success({
         title: "تم إرسال الطلب بنجاح",
-        msg: "تم إنشاء طلب صيانة جديد.",
+        msg: "تم إنشاء طلب بطاقة عمل جديد.",
       });
     }
     onClose();
   };
+
   return (
     <CustomModal
       open={open}
       onClose={onClose}
-      title={isEdit ? "تعديل طلب صيانة" : "طلب صيانة جديد"}
-      icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
+      paperSx={{ maxWidth: "820px" }}
+      title={isEdit ? "عرض طلب بطاقة عمل" : "طلب بطاقة عمل جديد"}
+      icon={
+        <img src="/assets/images/icons/file.svg" style={{ width: 20 }} alt="" />
+      }
       underTitleContent={
         isEdit && data ? (
           <Box>
@@ -138,7 +130,6 @@ export default function TechnicalSupportRequestModel({
                     color: "#F79009",
                     fontSize: "12px",
                     height: "24px",
-                    fontWeight: "800",
                   }}
                 />
               )}
@@ -218,10 +209,10 @@ export default function TechnicalSupportRequestModel({
           <Grid size={12}>
             <Box>
               <Typography variant="body2" sx={{ mb: 1 }}>
-                نوع المشكلة<span style={{ color: "red" }}>*</span>
+                نوع الطلب <span style={{ color: "red" }}>*</span>
               </Typography>
               <Controller
-                name="maintenanceType"
+                name="requestType"
                 control={control}
                 render={({ field }) => (
                   <Select
@@ -230,34 +221,15 @@ export default function TechnicalSupportRequestModel({
                     displayEmpty
                     sx={{ height: "56px" }}
                   >
-                    <MenuItem value="personal">أخري</MenuItem>
+                    <MenuItem value="issue">إصدار بطاقة عمل</MenuItem>
+                    <MenuItem value="renew">تجديد بطاقة عمل</MenuItem>
+                    <MenuItem value="replace">إستبدال بطاقة عمل</MenuItem>
                   </Select>
                 )}
               />
             </Box>
           </Grid>
-          <Grid size={12}>
-            <Box>
-              <Typography variant="body2" sx={{ mb: 1 }}>
-                مستوى الأهمية <span style={{ color: "red" }}>*</span>
-              </Typography>
-              <Controller
-                name="priority"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    fullWidth
-                    {...field}
-                    displayEmpty
-                    sx={{ height: "56px" }}
-                  >
-                    <MenuItem value="ordinary">عادية</MenuItem>
-                    <MenuItem value="urgent">عاجلة</MenuItem>
-                  </Select>
-                )}
-              />
-            </Box>
-          </Grid>
+
           <Grid size={{ xs: 12 }}>
             <Controller
               name="description"

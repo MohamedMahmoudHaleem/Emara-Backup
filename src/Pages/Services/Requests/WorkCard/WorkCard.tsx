@@ -1,13 +1,13 @@
 import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useState } from "react";
-import CustomCard from "../../Components/CustomCard";
-import CustomTable from "../../Components/CustomTable/CustomTable";
-import DeleteDialogue from "../../Components/DeleteDialogue";
-import ExportAsButton from "../../Components/ExportAsButton";
-import SectionTitle from "../../Components/SectionTitle";
-import StatusChip, { type StatusType } from "../../Components/StatusChip";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import useToaster from "../../utils/hooks/useSnackbar";
+import CustomCard from "../../../../Components/CustomCard";
+import CustomTable from "../../../../Components/CustomTable/CustomTable";
+import DeleteDialogue from "../../../../Components/DeleteDialogue";
+import ExportAsButton from "../../../../Components/ExportAsButton";
+import SectionTitle from "../../../../Components/SectionTitle";
+import StatusChip, { type StatusType } from "../../../../Components/StatusChip";
+import { SvgColor } from "../../../../Components/SvgColor/SvgColor";
+import useToaster from "../../../../utils/hooks/useSnackbar";
 import WorkCardRequestModal from "./WorkCardRequestModal";
 
 type WorkCardData = {

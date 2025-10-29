@@ -9,11 +9,11 @@ import {
 } from "@mui/material";
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import CustomInput from "../../Components/CustomInput";
-import CustomModal from "../../Components/CustomModal";
-import FileInput from "../../Components/FileInput/FileInput";
-import { SvgColor } from "../../Components/SvgColor";
-import useToaster from "../../utils/hooks/useSnackbar";
+import CustomInput from "../../../../Components/CustomInput";
+import CustomModal from "../../../../Components/CustomModal";
+import FileInput from "../../../../Components/FileInput/FileInput";
+import { SvgColor } from "../../../../Components/SvgColor";
+import useToaster from "../../../../utils/hooks/useSnackbar";
 
 type FormValues = {
   employeeName: string;
@@ -51,7 +51,7 @@ type Props = {
   data?: MaintenanceData | null;
   isEdit?: boolean;
 };
-export default function MaintenanceRequestModel({
+export default function TechnicalSupportRequestModel({
   open,
   onClose,
   data = null,
@@ -218,7 +218,7 @@ export default function MaintenanceRequestModel({
           <Grid size={12}>
             <Box>
               <Typography variant="body2" sx={{ mb: 1 }}>
-                نوع الصيانة <span style={{ color: "red" }}>*</span>
+                نوع المشكلة<span style={{ color: "red" }}>*</span>
               </Typography>
               <Controller
                 name="maintenanceType"
@@ -230,8 +230,7 @@ export default function MaintenanceRequestModel({
                     displayEmpty
                     sx={{ height: "56px" }}
                   >
-                    <MenuItem value="personal">الجهاز الشخصي</MenuItem>
-                    <MenuItem value="public">الجهاز العام</MenuItem>
+                    <MenuItem value="personal">أخري</MenuItem>
                   </Select>
                 )}
               />

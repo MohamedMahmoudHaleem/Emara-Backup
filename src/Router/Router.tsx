@@ -20,10 +20,7 @@ const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
 const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
-const Maintenance = lazy(() => import("../Pages/Maintenance/Maintenance"));
-const TechnicalSupport = lazy(
-  () => import("../Pages/TechnicalSupport/TechnicalSupport")
-);
+
 const EmirateRepresentativeMeeting = lazy(
   () =>
     import("../Pages/EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
@@ -50,7 +47,9 @@ const MediaCoverage = lazy(
 const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
 );
-const WorkCard = lazy(() => import("../Pages/Requests/WorkCard"));
+const RequestsRouter = lazy(
+  () => import("../Pages/Services/Requests/RequestsRouter")
+);
 
 const MainRouter = () => {
   return useRoutes([
@@ -90,23 +89,6 @@ const MainRouter = () => {
             </Suspense>
           ),
         },
-
-        {
-          path: "maintenance",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Maintenance />
-            </Suspense>
-          ),
-        },
-        {
-          path: "technical-support",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <TechnicalSupport />
-            </Suspense>
-          ),
-        },
         {
           path: "emirateRepresentativeMeeting",
           element: (
@@ -116,10 +98,10 @@ const MainRouter = () => {
           ),
         },
         {
-          path: "working-card",
+          path: "requests/*",
           element: (
             <Suspense fallback={<RenderFallback />}>
-              <WorkCard />
+              <RequestsRouter />
             </Suspense>
           ),
         },

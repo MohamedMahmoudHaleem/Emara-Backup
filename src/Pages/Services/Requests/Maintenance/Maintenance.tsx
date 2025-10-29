@@ -1,14 +1,14 @@
 import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useState } from "react";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomCard from "../../Components/CustomCard";
-import CustomTable from "../../Components/CustomTable/CustomTable";
-import DeleteDialogue from "../../Components/DeleteDialogue";
-import ExportAsButton from "../../Components/ExportAsButton";
-import SectionTitle from "../../Components/SectionTitle";
-import StatusChip from "../../Components/StatusChip";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import useToaster from "../../utils/hooks/useSnackbar";
+import BreadCrumbs from "../../../../Components/BreadCrumbs";
+import CustomCard from "../../../../Components/CustomCard";
+import CustomTable from "../../../../Components/CustomTable/CustomTable";
+import DeleteDialogue from "../../../../Components/DeleteDialogue";
+import ExportAsButton from "../../../../Components/ExportAsButton";
+import SectionTitle from "../../../../Components/SectionTitle";
+import StatusChip from "../../../../Components/StatusChip";
+import { SvgColor } from "../../../../Components/SvgColor/SvgColor";
+import useToaster from "../../../../utils/hooks/useSnackbar";
 import MaintenanceRequestModel from "./MaintenanceRequestModel";
 
 const MaintenanceData = [
@@ -174,13 +174,13 @@ export default function Maintenance() {
                       jobTitle: "مدير قسم",
                       employeeNumber: "EPD-2011-1245",
                       hiringDate: "1/08/2011",
-                      address:"الطابق الثالث - غرفة 404 - مبنى إمارة المنطقة", 
-                      phoneNumber:"0123456789",
-                      maintenanceType:"الجهاز الشخصي",
-                      priority:"عادية",
-                      description:"تم استبدال بطاقة العمل الخاصة بك. يجب تجديد بطاقة العمل الخاصة بك",
-                      attachments: null
-
+                      address: "الطابق الثالث - غرفة 404 - مبنى إمارة المنطقة",
+                      phoneNumber: "0123456789",
+                      maintenanceType: "الجهاز الشخصي",
+                      priority: "عادية",
+                      description:
+                        "تم استبدال بطاقة العمل الخاصة بك. يجب تجديد بطاقة العمل الخاصة بك",
+                      attachments: null,
                     })
                   }
                 >
