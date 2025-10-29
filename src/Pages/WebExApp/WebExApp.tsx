@@ -35,7 +35,7 @@ export default function WebExApp() {
         <BreadCrumbs
           crumbs={[
             { name: "الرئيسية", path: "/" },
-            { name: "الأعمال" },
+            { name: "الخدمات" },
             { name: "خدمات أخرى" },
             { name: "تطبيق WebEx" },
           ]}

@@ -1,11 +1,11 @@
 import { Box, Button, Grid, IconButton } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomCard from "../../Components/CustomCard";
-import CustomTable from "../../Components/CustomTable/CustomTable";
-import SectionTitle from "../../Components/SectionTitle";
-import StatusChip from "../../Components/StatusChip";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import ExportAsButton from "../../Components/ExportAsButton";
+import BreadCrumbs from "../../../Components/BreadCrumbs";
+import CustomCard from "../../../Components/CustomCard";
+import CustomTable from "../../../Components/CustomTable/CustomTable";
+import ExportAsButton from "../../../Components/ExportAsButton";
+import SectionTitle from "../../../Components/SectionTitle";
+import StatusChip from "../../../Components/StatusChip";
+import { SvgColor } from "../../../Components/SvgColor/SvgColor";
 
 const workCardData = [
   {
@@ -40,7 +40,7 @@ export default function FacilitatingResources() {
         <BreadCrumbs
           crumbs={[
             { name: "الرئيسية", path: "/" },
-            { name: "الأعمال" },
+            { name: "الأعمال", path: "/business" },
             { name: "تسهيل الموارد" },
           ]}
         />

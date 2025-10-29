@@ -14,6 +14,7 @@ const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
 const Notes = lazy(() => import("../Pages/Notes/Notes"));
 const ShareFiles = lazy(() => import("../Pages/ShareFiles/ShareFiles"));
 const Evidence = lazy(() => import("../Pages/Evidence/Evidence"));
+const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
 const EmployeeProfile = lazy(
@@ -28,17 +29,12 @@ const EmirateRepresentativeMeeting = lazy(
   () =>
     import("../Pages/EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
 );
-const FacilitatingResources = lazy(
-  () => import("../Pages/FacilitatingResources/FacilitatingResources")
-);
-const TextMessages = lazy(() => import("../Pages/TextMessages/TextMessages"));
 const EmployeeVoice = lazy(
   () => import("../Pages/EmployeeVoice/EmployeeVoice")
 );
 const TelephoneDirectory = lazy(
   () => import("../Pages/TelephoneDirectory/TelephoneDirectory")
 );
-const Archive = lazy(() => import("../Pages/Archive/Archive"));
 const WebExApp = lazy(() => import("../Pages/WebExApp/WebExApp"));
 const CalendarMeetings = lazy(
   () => import("../Pages/CalendarMeetings/CalendarMeetings")
@@ -129,14 +125,6 @@ const MainRouter = () => {
           ),
         },
         {
-          path: "text-messages",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <TextMessages />
-            </Suspense>
-          ),
-        },
-        {
           path: "tasks",
           element: (
             <Suspense fallback={<RenderFallback />}>
@@ -153,14 +141,6 @@ const MainRouter = () => {
           ),
         },
         {
-          path: "facilitating-resources",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <FacilitatingResources />
-            </Suspense>
-          ),
-        },
-        {
           path: "employee-voice",
           element: (
             <Suspense fallback={<RenderFallback />}>
@@ -173,14 +153,6 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <TelephoneDirectory />
-            </Suspense>
-          ),
-        },
-        {
-          path: "archive",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Archive />
             </Suspense>
           ),
         },
@@ -245,6 +217,14 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <Evidence />
+            </Suspense>
+          ),
+        },
+        {
+          path: "business/*",
+          element: (
+            <Suspense fallback={<RenderFallback />}>
+              <BusinessRouter />
             </Suspense>
           ),
         },

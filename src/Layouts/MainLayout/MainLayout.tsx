@@ -15,7 +15,7 @@ import {
   Typography,
 } from "@mui/material";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import DeleteDialogue from "../../Components/DeleteDialogue";
 import { SvgColor } from "../../Components/SvgColor";
 import Navbar from "./Navbar";
@@ -105,6 +105,10 @@ const DrawerContent = () => {
 export default function MainLayout({ children }: Props) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isClosing, setIsClosing] = React.useState(false);
+    const l = useLocation();
+    console.log("====================================");
+    console.log(l.pathname);
+    console.log("====================================");
 
   const handleDrawerClose = () => {
     setIsClosing(true);

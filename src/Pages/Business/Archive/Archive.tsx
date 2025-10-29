@@ -1,11 +1,11 @@
 import { Box, Button, Grid, IconButton } from "@mui/material";
-import BreadCrumbs from "../../Components/BreadCrumbs";
-import CustomCard from "../../Components/CustomCard";
-import CustomTable from "../../Components/CustomTable/CustomTable";
-import ExportAsButton from "../../Components/ExportAsButton";
-import SectionTitle from "../../Components/SectionTitle";
-import { SvgColor } from "../../Components/SvgColor/SvgColor";
-import TitleChip from "../../Components/TitleChip";
+import BreadCrumbs from "../../../Components/BreadCrumbs";
+import CustomCard from "../../../Components/CustomCard";
+import CustomTable from "../../../Components/CustomTable/CustomTable";
+import ExportAsButton from "../../../Components/ExportAsButton";
+import SectionTitle from "../../../Components/SectionTitle";
+import { SvgColor } from "../../../Components/SvgColor/SvgColor";
+import TitleChip from "../../../Components/TitleChip";
 
 const ArchiveData = [
   {
@@ -35,7 +35,7 @@ export default function Archive() {
         <BreadCrumbs
           crumbs={[
             { name: "الرئيسية", path: "/" },
-            { name: "الأعمال" },
+            { name: "الأعمال", path: "/business" },
             { name: "الأرشفة" },
           ]}
         />
@@ -99,7 +99,7 @@ export default function Archive() {
           size: "3.0MB",
           archivedType: "تقارير سنوية",
           date: "10 أكتوبر، 2025",
-          status: ( 
+          status: (
             <TitleChip
               title="غير مؤرشف"
               color="#2E7D32"
