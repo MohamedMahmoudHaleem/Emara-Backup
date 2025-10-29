@@ -3,7 +3,15 @@ import CustomModal from "../../Components/CustomModal";
 import Markdown from "../../Components/MarkDown/Markdown";
 import { SvgColor } from "../../Components/SvgColor";
 
-type Props = { open?: any; onClose: () => void };
+type Props = {
+  open?: {
+    featured_image: { url: string };
+    title: string;
+    content: string;
+    published_at: { string: string };
+  };
+  onClose: () => void;
+};
 
 export default function NewsModal({ open, onClose }: Props) {
   return (
@@ -34,7 +42,7 @@ export default function NewsModal({ open, onClose }: Props) {
       </Box>
 
       <Typography mt={2}>
-        <Markdown value={open?.content} />
+        <Markdown value={open?.content || ""} />
       </Typography>
     </CustomModal>
   );
