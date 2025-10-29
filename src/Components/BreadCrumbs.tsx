@@ -6,7 +6,6 @@ import {
   type SxProps,
 } from "@mui/material";
 import { Link } from "react-router-dom";
-import { Fragment } from "react/jsx-runtime";
 import { SvgColor } from "./SvgColor/SvgColor";
 
 type Props = { crumbs: { name: string; path?: string }[]; sx?: SxProps };
@@ -31,23 +30,22 @@ export default function BreadCrumbs({ crumbs, sx }: Props) {
       }
       aria-label="breadcrumb"
     >
-      {crumbs.map((crumb) => (
-        <Fragment key={crumb.name}>
-          {crumb?.path ? (
-            <Crumb
-              //@ts-expect-error valid prop
-              component={Link}
-              underline="hover"
-              color="inherit"
-              to={crumb.path}
-            >
-              {crumb.name}
-            </Crumb>
-          ) : (
-            <Typography>{crumb.name}</Typography>
-          )}
-        </Fragment>
-      ))}
+      {crumbs.map((crumb) =>
+        crumb?.path ? (
+          <Crumb
+            key={crumb.name}
+            //@ts-expect-error valid prop
+            component={Link}
+            underline="hover"
+            color="inherit"
+            to={crumb.path}
+          >
+            {crumb.name}
+          </Crumb>
+        ) : (
+          <Typography key={crumb.name}>{crumb.name}</Typography>
+        )
+      )}
     </Breadcrumbs>
   );
 }
