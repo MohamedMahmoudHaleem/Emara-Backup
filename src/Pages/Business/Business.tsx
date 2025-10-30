@@ -16,7 +16,11 @@ const businessRoutes = [
     path: "archive",
     icon: "/assets/images/icons/archived.svg",
   },
-  { label: "الدعم الفني", path: "", icon: "/assets/images/icons/headset.svg" },
+  {
+    label: "الدعم الفني",
+    full_path: "/services/requests/technical-support",
+    icon: "/assets/images/icons/headset.svg",
+  },
   {
     label: "الرسائل النصية",
     path: "text-messages",
@@ -46,7 +50,7 @@ export default function Business() {
             >
               <CardActionArea
                 component={Link}
-                to={`/business/${route.path}`}
+                to={route.full_path ?? `/business/${route.path}`}
                 sx={{ p: 2 }}
               >
                 <Box
