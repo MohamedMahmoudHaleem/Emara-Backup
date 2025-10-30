@@ -14,13 +14,13 @@ import VacationsCard from "./Components/VacationsCard";
 
 import CustomTable from "@Components/CustomTable/CustomTable";
 import StatusChip, { type StatusType } from "@Components/StatusChip";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { ar } from "date-fns/locale/ar";
 import { useCallback, useState } from "react";
-import { SvgColor } from "./@Components/SvgColor/SvgColor";
 import AddNewVacationModal from "./Components/AddNewVacationModal";
 import LeaveDetailsModal from "./Components/LeaveDetailsModal";
 
