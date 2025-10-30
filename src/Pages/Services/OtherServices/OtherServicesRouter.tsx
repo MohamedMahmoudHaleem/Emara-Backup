@@ -11,6 +11,7 @@ const GreetingCards = lazy(() => import("./GreetingCards/GreetingCards"));
 const ShareFiles = lazy(() => import("./ShareFiles/ShareFiles"));
 const Notes = lazy(() => import("./Notes/Notes"));
 const EmployeeVoice = lazy(() => import("./EmployeeVoice/EmployeeVoice"));
+const Offers = lazy(() => import("./Offers/Offers"));
 const TelephoneDirectory = lazy(
   () => import("./TelephoneDirectory/TelephoneDirectory")
 );
@@ -98,6 +99,14 @@ const RequestsRouter = () => {
       element: (
         <Suspense fallback={<RenderFallback />}>
           <WebExApp />
+        </Suspense>
+      ),
+    },
+    {
+      path: "offers",
+      element: (
+        <Suspense fallback={<RenderFallback />}>
+          <Offers />
         </Suspense>
       ),
     },
