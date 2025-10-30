@@ -1,5 +1,6 @@
-import { Component, type ErrorInfo, type ReactNode } from "react";
-import { Error } from "../../../Pages/Error/Error";
+import { Component, lazy, type ErrorInfo, type ReactNode } from "react";
+
+const Error = lazy(() => import("@/Pages/Error/Error"));
 
 interface Props {
   children: ReactNode;

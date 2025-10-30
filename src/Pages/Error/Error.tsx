@@ -1,6 +1,6 @@
 import { Box, Button, Typography } from "@mui/material";
 
-export function Error() {
+export default function Error() {
   return (
     <Box
       display="flex"
