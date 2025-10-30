@@ -4,11 +4,15 @@ interface ChipProps {
   title: string;
   backgroundColor: string;
   color: string;
+  dotted?: boolean;
+  styles?: React.CSSProperties;
 }
 export default function TitleChip({
   title,
   color,
   backgroundColor,
+  dotted = true,
+  styles,
 }: ChipProps) {
   return (
     <Box
@@ -22,16 +26,19 @@ export default function TitleChip({
         px: 1,
         py: 0.5,
         gap: 0.5,
+        ...styles,
       }}
     >
-      <Box
-        sx={{
-          width: 10,
-          height: 10,
-          borderRadius: "50%",
-          bgcolor: color,
-        }}
-      />
+      {dotted && (
+        <Box
+          sx={{
+            width: 10,
+            height: 10,
+            borderRadius: "50%",
+            bgcolor: color,
+          }}
+        />
+      )}
 
       <Typography
         variant="caption"

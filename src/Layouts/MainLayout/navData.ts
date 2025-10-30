@@ -60,6 +60,7 @@ export const navData: NavItem[] = [
           { label: "الملاحظات", path: "/notes" },
           { label: "صوت الموظف", path: "/employee-voice" },
           { label: "دليل الهاتف", path: "/telephone-directory" },
+          { label: "العروض", path: "/offers" },
           { label: "تطبيق  WebEx", path: "/webex" },
         ],
       },
