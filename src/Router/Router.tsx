@@ -9,7 +9,6 @@ import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
-const Chat = lazy(() => import("../Pages/Chat/Chat"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
 const EvidenceAndRegulationsRouter = lazy(
   () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter")
@@ -89,14 +88,6 @@ const MainRouter = () => {
           element: (
             <Suspense fallback={<RenderFallback />}>
               <Notifications />
-            </Suspense>
-          ),
-        },
-        {
-          path: "chat",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Chat />
             </Suspense>
           ),
         },

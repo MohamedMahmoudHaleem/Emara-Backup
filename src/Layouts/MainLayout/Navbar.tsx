@@ -1,4 +1,3 @@
-import { SvgColor } from "@Components/SvgColor/SvgColor";
 import {
   Box,
   Container,
@@ -52,13 +51,6 @@ export default function Navbar({ handleDrawerToggle }: Props) {
           </Box>
 
           <AccountContainer>
-            <IconButton>
-              <SvgColor
-                width={24}
-                src="/assets/images/icons/mail.svg"
-                color="#000"
-              />
-            </IconButton>
             <IconButton style={{ margin: "0px 10px" }}>
               <img width={24} src="/assets/images/icons/bell.svg" alt="" />
             </IconButton>
