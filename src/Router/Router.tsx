@@ -11,7 +11,6 @@ import ProtectedRoute from "./ProtectedRoute";
 const Login = lazy(() => import("../Pages/Login/Login"));
 const Chat = lazy(() => import("../Pages/Chat/Chat"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
-
 const EvidenceAndRegulationsRouter = lazy(
   () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter")
 );
@@ -19,7 +18,6 @@ const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const News = lazy(() => import("../Pages/News/News"));
 const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
-
 const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
 );
