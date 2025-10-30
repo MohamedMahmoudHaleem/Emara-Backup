@@ -1,5 +1,4 @@
-import RenderFallback from "@Components/RenderFallback";
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
 const Business = lazy(() => import("./Business"));
@@ -11,37 +10,18 @@ const Archive = lazy(() => import("./Archive/Archive"));
 
 const BusinessRouter = () => {
   return useRoutes([
-    {
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <Business />
-        </Suspense>
-      ),
-      index: true,
-    },
+    { element: <Business />, index: true },
     {
       path: "facilitating-resources",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <FacilitatingResources />
-        </Suspense>
-      ),
+      element: <FacilitatingResources />,
     },
     {
       path: "text-messages",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <TextMessages />
-        </Suspense>
-      ),
+      element: <TextMessages />,
     },
     {
       path: "archive",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <Archive />
-        </Suspense>
-      ),
+      element: <Archive />,
     },
     {
       path: "*",

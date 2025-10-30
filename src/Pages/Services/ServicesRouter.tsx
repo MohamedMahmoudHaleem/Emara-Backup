@@ -1,5 +1,4 @@
-import RenderFallback from "@Components/RenderFallback";
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
 const MyServicesRouter = lazy(() => import("./MyServices/MyServicesRouter"));
@@ -12,27 +11,15 @@ const ServicesRouter = () => {
   return useRoutes([
     {
       path: "my-services/*",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <MyServicesRouter />
-        </Suspense>
-      ),
+      element: <MyServicesRouter />,
     },
     {
       path: "requests/*",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <RequestsRouter />
-        </Suspense>
-      ),
+      element: <RequestsRouter />,
     },
     {
       path: "other-services/*",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <OtherServicesRouter />
-        </Suspense>
-      ),
+      element: <OtherServicesRouter />,
     },
     {
       path: "*",

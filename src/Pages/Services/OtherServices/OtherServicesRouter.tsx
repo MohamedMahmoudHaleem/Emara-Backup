@@ -1,5 +1,4 @@
-import RenderFallback from "@Components/RenderFallback";
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
 const EmirateRepresentativeMeeting = lazy(
@@ -24,91 +23,47 @@ const RequestsRouter = () => {
   return useRoutes([
     {
       path: "representative-meeting",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <EmirateRepresentativeMeeting />
-        </Suspense>
-      ),
+      element: <EmirateRepresentativeMeeting />,
     },
     {
       path: "media-coverage",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <MediaCoverage />
-        </Suspense>
-      ),
+      element: <MediaCoverage />,
     },
     {
       path: "calendar-meetings",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <CalendarMeetings />
-        </Suspense>
-      ),
+      element: <CalendarMeetings />,
     },
     {
       path: "emirate-models",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <EmirateModels />
-        </Suspense>
-      ),
+      element: <EmirateModels />,
     },
     {
       path: "greeting-cards",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <GreetingCards />
-        </Suspense>
-      ),
+      element: <GreetingCards />,
     },
     {
       path: "files",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <ShareFiles />
-        </Suspense>
-      ),
+      element: <ShareFiles />,
     },
     {
       path: "notes",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <Notes />
-        </Suspense>
-      ),
+      element: <Notes />,
     },
     {
       path: "employee-voice",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <EmployeeVoice />
-        </Suspense>
-      ),
+      element: <EmployeeVoice />,
     },
     {
       path: "telephone-directory",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <TelephoneDirectory />
-        </Suspense>
-      ),
+      element: <TelephoneDirectory />,
     },
     {
       path: "webex",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <WebExApp />
-        </Suspense>
-      ),
+      element: <WebExApp />,
     },
     {
       path: "offers",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <Offers />
-        </Suspense>
-      ),
+      element: <Offers />,
     },
     {
       path: "*",

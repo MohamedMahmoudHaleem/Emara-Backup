@@ -27,112 +27,46 @@ const MainRouter = () => {
       path: "/",
       element: (
         <ProtectedRoute>
-          <Suspense fallback={<RenderFallback />}>
-            <MainLayout>
-              <Outlet />
-            </MainLayout>
-          </Suspense>
+          <MainLayout>
+            <Outlet />
+          </MainLayout>
         </ProtectedRoute>
       ),
       children: [
-        {
-          index: true,
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Dashboard />
-            </Suspense>
-          ),
-        },
-        {
-          path: "news",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <News />
-            </Suspense>
-          ),
-        },
-        {
-          path: "services/*",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <ServicesRouter />
-            </Suspense>
-          ),
-        },
-        {
-          path: "icons",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <IconsPage />
-            </Suspense>
-          ),
-        },
+        { index: true, element: <Dashboard /> },
+        { path: "news", element: <News /> },
+        { path: "services/*", element: <ServicesRouter /> },
+        { path: "icons", element: <IconsPage /> },
         {
           path: "evidence-regulations/*",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <EvidenceAndRegulationsRouter />
-            </Suspense>
-          ),
+          element: <EvidenceAndRegulationsRouter />,
         },
-        {
-          path: "business/*",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <BusinessRouter />
-            </Suspense>
-          ),
-        },
-        {
-          path: "notifications",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <Notifications />
-            </Suspense>
-          ),
-        },
-        {
-          path: "faq",
-          element: (
-            <Suspense fallback={<RenderFallback />}>
-              <FAQ />
-            </Suspense>
-          ),
-        },
+        { path: "business/*", element: <BusinessRouter /> },
+        { path: "notifications", element: <Notifications /> },
+        { path: "faq", element: <FAQ /> },
       ],
     },
-
     {
       path: "login",
       element: (
         <ProtectedAuth>
           <AuthLayout>
-            <Suspense fallback={<RenderFallback />}>
-              <Login />
-            </Suspense>
+            <Login />
           </AuthLayout>
         </ProtectedAuth>
       ),
     },
-    {
-      path: "404",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <NotFound />
-        </Suspense>
-      ),
-    },
-    {
-      path: "*",
-      element: <Navigate to="/404" replace />,
-    },
+    { path: "404", element: <NotFound /> },
+    { path: "*", element: <Navigate to="/404" replace /> },
   ]);
 };
 
 export default function Router() {
   return (
     <BrowserRouter>
-      <MainRouter />
+      <Suspense fallback={<RenderFallback />}>
+        <MainRouter />
+      </Suspense>
     </BrowserRouter>
   );
 }

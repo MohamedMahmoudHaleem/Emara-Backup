@@ -1,5 +1,4 @@
-import RenderFallback from "@Components/RenderFallback";
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
 const WorkCard = lazy(() => import("./WorkCard/WorkCard"));
@@ -12,27 +11,15 @@ const RequestsRouter = () => {
   return useRoutes([
     {
       path: "work-card",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <WorkCard />
-        </Suspense>
-      ),
+      element: <WorkCard />,
     },
     {
       path: "maintenance",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <Maintenance />
-        </Suspense>
-      ),
+      element: <Maintenance />,
     },
     {
       path: "technical-support",
-      element: (
-        <Suspense fallback={<RenderFallback />}>
-          <TechnicalSupport />
-        </Suspense>
-      ),
+      element: <TechnicalSupport />,
     },
     {
       path: "*",
