@@ -54,7 +54,7 @@ export default function OffersCard() {
             <AttendingBox>
               <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
               <Typography fontWeight={400} variant="subtitle2">
-                ساري حتى: 2025-11-11
+                ساري حتى: 2025-11-11
               </Typography>
             </AttendingBox>
             <AttendingBox>
@@ -68,7 +68,8 @@ export default function OffersCard() {
           <Button
             variant="contained"
             startIcon={<img src="/assets/images/icons/qrcode.svg" alt="" />}
-            sx={{ mt: 2, width: "40%" }}
+            sx={{ mt: 2, maxWidth: "156px" }}
+            fullWidth
             onClick={handleOpenModal}
           >
             استخدم العرض
