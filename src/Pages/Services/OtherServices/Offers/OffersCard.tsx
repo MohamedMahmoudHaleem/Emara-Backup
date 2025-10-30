@@ -1,7 +1,7 @@
+import { SvgColor } from "@Components/SvgColor";
+import TitleChip from "@Components/TitleChip";
 import { Box, Button, styled, Typography } from "@mui/material";
 import { useState } from "react";
-import { SvgColor } from "../../../../Components/SvgColor";
-import TitleChip from "../../../../Components/TitleChip";
 import OfferDetailsModal from "./OfferDetailsModal";
 import Ratings from "./components/Ratings";
 
