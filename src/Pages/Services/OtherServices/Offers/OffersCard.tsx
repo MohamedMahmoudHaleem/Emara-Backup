@@ -54,7 +54,7 @@ export default function OffersCard() {
             <AttendingBox>
               <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
               <Typography fontWeight={400} variant="subtitle2">
-                ساري حتى: 2025-11-11
+                ساري حتى:2025-11-11
               </Typography>
             </AttendingBox>
             <AttendingBox>
