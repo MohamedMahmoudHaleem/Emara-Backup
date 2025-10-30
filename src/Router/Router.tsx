@@ -1,4 +1,4 @@
-import RenderFallback from "@/Components/RenderFallback";
+import RenderFallback from "@Components/RenderFallback";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import AuthLayout from "../Layouts/AuthLayout";
