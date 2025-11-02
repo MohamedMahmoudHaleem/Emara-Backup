@@ -56,7 +56,7 @@ export default function TableTopBar({
       }}
     >
       {title && (
-        <Typography variant="subtitle1" fontWeight={700}>
+        <Typography variant="h6" fontWeight={700}>
           {title}
         </Typography>
       )}

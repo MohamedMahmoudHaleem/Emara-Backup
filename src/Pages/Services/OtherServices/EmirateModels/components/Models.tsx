@@ -1,3 +1,4 @@
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import SettingsButton from "@Components/SettingsButton";
 import StatusChip, { StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
@@ -189,6 +190,8 @@ export default function Models() {
 
   return (
     <Box>
+      <TableTopBar title="النماذج" hasSearch filters />
+
       <Box
         sx={{
           display: "flex",

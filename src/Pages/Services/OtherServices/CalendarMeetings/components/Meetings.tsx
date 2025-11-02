@@ -1,17 +1,8 @@
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import SettingsButton from "@Components/SettingsButton";
 import StatusChip, { StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
-import {
-  Badge,
-  Box,
-  Button,
-  Grid,
-  InputAdornment,
-  Popover,
-  TextField,
-  Typography,
-} from "@mui/material";
-import { useState } from "react";
+import { Box, Grid, Typography } from "@mui/material";
 
 type MeetingCard = {
   id: number;
@@ -172,103 +163,10 @@ const MeetingsCardData: MeetingCard[] = [
   },
 ];
 export default function Meetings() {
-  const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
-    null
-  );
-
-  const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setFilterAnchorEl(event.currentTarget);
-  };
-
-  const handleFilterClose = () => {
-    setFilterAnchorEl(null);
-  };
-
-  const filterOpen = Boolean(filterAnchorEl);
   return (
     <Box>
-      <Box
-        sx={{
-          display: "flex",
-          gap: 2,
-          alignItems: "center",
-          justifyContent: "space-between",
-          p: "0.5rem",
-          width: "100%",
-          mt: "3rem",
-        }}
-      >
-        <Typography fontSize={18} fontWeight={700}>
-          الاجتماعات
-        </Typography>
+      <TableTopBar title="الاجتماعات" hasSearch filters />
 
-        <Box display="flex" gap={2}>
-          <TextField
-            size="small"
-            placeholder="بحث ..."
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <img src="/assets/images/icons/search.svg" alt="search" />
-                  </InputAdornment>
-                ),
-              },
-            }}
-            sx={{ width: 1, maxWidth: 320 }}
-          />
-
-          <Box sx={{ display: "flex", gap: "10px" }}>
-            <Badge color="error" variant="dot">
-              <Button
-                sx={{
-                  borderColor: "border.secondary",
-                  width: 40,
-                  height: 40,
-                  minWidth: "unset",
-                }}
-                variant="outlined"
-                onClick={handleFilterClick}
-              >
-                <img src="/assets/images/icons/table/filter.svg" alt="filter" />
-              </Button>
-            </Badge>
-
-            <Popover
-              open={filterOpen}
-              anchorEl={filterAnchorEl}
-              onClose={handleFilterClose}
-              anchorOrigin={{
-                vertical: "bottom",
-                horizontal: "left",
-              }}
-              slotProps={{
-                paper: {
-                  elevation: 1,
-                  sx: { borderRadius: "0.75rem", p: 2, minWidth: 220 },
-                },
-              }}
-            >
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
-                mb={1}
-              >
-                <Typography fontWeight={600}>الفلاتر</Typography>
-                <Button size="small" onClick={handleFilterClose}>
-                  إعادة تعيين
-                </Button>
-              </Box>
-
-              <Typography variant="body2" color="text.secondary">
-                لا توجد فلاتر حالياً.
-              </Typography>
-            </Popover>
-          </Box>
-        </Box>
-      </Box>
-      {/* --------------------- */}
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {MeetingsCardData.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
