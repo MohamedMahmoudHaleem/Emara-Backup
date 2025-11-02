@@ -85,9 +85,9 @@ export const navData: NavItem[] = [
       // { label: "التعاميم", path: "" },
       // { label: "السياسات", path: "" },
       // { label: "القواعد", path: "" },
+      { label: "التعاميم", path: "/general" },
     ],
   },
-  { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];
 
 export type NavAction = {
