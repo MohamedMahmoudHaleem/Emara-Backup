@@ -1,4 +1,4 @@
-import CustomModal from "@Components/CustomModal";
+import CustomModal from "@/Components/CustomModal";
 import {
   Autocomplete,
   Box,

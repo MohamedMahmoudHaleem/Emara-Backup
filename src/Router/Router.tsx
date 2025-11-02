@@ -1,4 +1,3 @@
-import RenderFallback from "@Components/RenderFallback";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import AuthLayout from "../Layouts/AuthLayout";
@@ -7,6 +6,8 @@ import IconsPage from "../Pages/IconsPage";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
+import RenderFallback from "@/Components/RenderFallback";
+import Settings from "@/Pages/Settings/Settings";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
@@ -20,6 +21,7 @@ const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
 const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
 );
+
 
 const MainRouter = () => {
   return useRoutes([
@@ -44,6 +46,8 @@ const MainRouter = () => {
         { path: "business/*", element: <BusinessRouter /> },
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },
+        { path: "settings", element: <Settings /> },
+
       ],
     },
     {

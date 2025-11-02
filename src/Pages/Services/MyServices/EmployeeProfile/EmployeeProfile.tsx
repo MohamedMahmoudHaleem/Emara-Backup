@@ -1,4 +1,3 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
 import { Box, Tab, Tabs } from "@mui/material";
 import React from "react";
 import AllowancesBonuses from "./Components/AllowancesBonuses";
@@ -7,6 +6,7 @@ import EmployeeProfileData from "./Components/EmployeeProfileData";
 import FunctionalData from "./Components/FunctionalData";
 import PersonalData from "./Components/PersonalData";
 import Salaries from "./Components/Salaries";
+import BreadCrumbs from "@/Components/BreadCrumbs";
 
 interface TabPanelProps {
   children?: React.ReactNode;
