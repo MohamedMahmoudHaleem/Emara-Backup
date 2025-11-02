@@ -4,14 +4,12 @@ export type NavItem =
       icon?: string;
       path: string;
       children?: never;
-      onClick?: never;
     }
   | {
       label: string;
       icon?: string;
       children: NavItem[];
       path?: string;
-      onClick?: never;
     };
 
 export const navData: NavItem[] = [
@@ -92,15 +90,13 @@ export const navData: NavItem[] = [
   { label: "التعاميم", path: "/general", icon: "nav/mic.svg" },
 ];
 
-export type NavAction =
-  | NavItem
-  | {
-      label: string;
-      icon?: string;
-      onClick: (func: () => void) => () => void;
-      children?: never;
-      path?: never;
-    };
+export type NavAction = {
+  label: string;
+  icon?: string;
+  action?: "logout";
+  path?: string;
+  color?: string;
+};
 
 export const navActions: NavAction[] = [
   { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
@@ -109,6 +105,7 @@ export const navActions: NavAction[] = [
   {
     label: "تسجيل الخروج",
     icon: "nav/logout.svg",
-    onClick: (openLogout) => () => openLogout(),
+    action: "logout",
+    color: "#B54708",
   },
 ];
