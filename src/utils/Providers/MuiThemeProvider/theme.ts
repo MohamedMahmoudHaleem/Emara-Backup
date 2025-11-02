@@ -134,6 +134,16 @@ const theme = createTheme({
         },
       },
     },
+    MuiMenu: {
+      styleOverrides: {
+        paper: {
+          border: "1px solid #D2D6DB",
+          borderRadius: "8px",
+          boxShadow: "0px 24px 48px -12px #1018282E",
+          minWidth: "170px",
+        },
+      },
+    },
   },
 });
 

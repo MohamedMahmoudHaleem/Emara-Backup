@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
@@ -6,7 +6,6 @@ import IconsPage from "../Pages/IconsPage";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
-import RenderFallback from "@/Components/RenderFallback";
 import Settings from "@/Pages/Settings/Settings";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
@@ -68,9 +67,7 @@ const MainRouter = () => {
 export default function Router() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<RenderFallback />}>
-        <MainRouter />
-      </Suspense>
+      <MainRouter />
     </BrowserRouter>
   );
 }

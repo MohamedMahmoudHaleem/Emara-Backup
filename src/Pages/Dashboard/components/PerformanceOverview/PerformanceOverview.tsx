@@ -1,8 +1,11 @@
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, Button, Grid, styled, Typography } from "@mui/material";
-import AttendingPieChart from "./components/AttendingPieChart";
-import TasksPercentageChart from "./components/TasksPercentageChart";
+import { Box, Button, Grid, Skeleton, styled, Typography } from "@mui/material";
+import { lazy, Suspense } from "react";
 
+const AttendingPieChart = lazy(() => import("./components/AttendingPieChart"));
+const TasksPercentageChart = lazy(
+  () => import("./components/TasksPercentageChart")
+);
 const StyleIcon = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
@@ -48,14 +51,18 @@ export default function PerformanceOverview() {
           <Button variant="outlined">عرض الكل</Button>
         </Box>
       </Box>
-      <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
-        <Grid size={{ xs: 12, lg: 4 }}>
-          <AttendingPieChart title="نسبة الحضور" />
+      <Suspense
+        fallback={<Skeleton variant="rounded" width={"100%"} height={350} />}
+      >
+        <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
+          <Grid size={{ xs: 12, lg: 4 }}>
+            <AttendingPieChart title="نسبة الحضور" />
+          </Grid>
+          <Grid size={{ xs: 12, lg: 8 }}>
+            <TasksPercentageChart title="نسبة المهام" />
+          </Grid>
         </Grid>
-        <Grid size={{ xs: 12, lg: 8 }}>
-          <TasksPercentageChart title="نسبة المهام" />
-        </Grid>
-      </Grid>
+      </Suspense>
     </>
   );
 }

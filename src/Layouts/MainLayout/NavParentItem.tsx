@@ -6,7 +6,7 @@ import {
   ListItemIcon,
   ListItemText,
 } from "@mui/material";
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { NavItem } from "./navData";
 import { SelectIndicator } from "./NavItem";
@@ -18,11 +18,29 @@ export default function NavParentItem({
   path: parentPath,
 }: NavItem) {
   const pathname = useLocation().pathname;
-  const [open, setOpen] = useState(false);
+
+  const isSelected = useCallback(
+    (path?: string) =>
+      new RegExp(`^${parentPath ? parentPath + path : path}(\\/|$)`).test(
+        pathname
+      ),
+    [pathname, parentPath]
+  );
+
+  const isChildSelected = useMemo(
+    () => children?.some(({ path }) => isSelected(path)),
+    [children, isSelected]
+  );
+
+  const [open, setOpen] = useState(isChildSelected);
 
   const handleClick = () => {
     setOpen((prev) => !prev);
   };
+
+  useEffect(() => {
+    if (isChildSelected) setOpen(isChildSelected);
+  }, [isChildSelected]);
 
   return (
     <>
@@ -52,7 +70,7 @@ export default function NavParentItem({
       <Collapse in={open} timeout="auto" unmountOnExit>
         <List component="div" disablePadding>
           {children?.map(({ label, path, children }) => {
-            const selected = path === pathname || pathname.includes(path || "");
+            const selected = isSelected(path);
 
             if (children)
               return (
