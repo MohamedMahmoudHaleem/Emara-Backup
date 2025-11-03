@@ -20,9 +20,9 @@ export default function Security() {
     confirm: false,
   });
 
- const togglePasswordVisibility = (field: "current" | "new" | "confirm") => {
-  setShowPassword((prev) => ({ ...prev, [field]: !prev[field] }));
-};
+  const togglePasswordVisibility = (field: "current" | "new" | "confirm") => {
+    setShowPassword((prev) => ({ ...prev, [field]: !prev[field] }));
+  };
 
   // بيانات الأجهزة النشطة (مثال)
   const activeDevices = [
@@ -81,11 +81,16 @@ export default function Security() {
                     <IconButton
                       onClick={() => togglePasswordVisibility("current")}
                       size="small"
+                      sx={{ p: 1 }}
                     >
                       {showPassword.current ? (
-                        <VisibilityOffIcon />
+                        <img
+                          src="/assets/images/icons/Eyeno.svg"
+                          width={16}
+                          alt=""
+                        />
                       ) : (
-                        <VisibilityIcon />
+                        <img src="/assets/images/icons/eye.svg" alt="" />
                       )}
                     </IconButton>
                   ),
@@ -112,11 +117,16 @@ export default function Security() {
                     <IconButton
                       onClick={() => togglePasswordVisibility("new")}
                       size="small"
+                      sx={{ p: 1 }}
                     >
                       {showPassword.new ? (
-                        <VisibilityOffIcon />
+                        <img
+                          src="/assets/images/icons/Eyeno.svg"
+                          width={16}
+                          alt=""
+                        />
                       ) : (
-                        <VisibilityIcon />
+                        <img src="/assets/images/icons/eye.svg" alt="" />
                       )}
                     </IconButton>
                   ),
@@ -143,11 +153,16 @@ export default function Security() {
                     <IconButton
                       onClick={() => togglePasswordVisibility("confirm")}
                       size="small"
+                      sx={{ p: 1 }}
                     >
                       {showPassword.confirm ? (
-                        <VisibilityOffIcon />
+                        <img
+                          src="/assets/images/icons/Eyeno.svg"
+                          width={16}
+                          alt=""
+                        />
                       ) : (
-                        <VisibilityIcon />
+                        <img src="/assets/images/icons/eye.svg" alt="" />
                       )}
                     </IconButton>
                   ),
@@ -211,7 +226,7 @@ export default function Security() {
               <Typography variant="caption" color="text.secondary">
                 {device.location}
               </Typography>
-              <Box sx={{ mt: 1,display:"flex",gap:".5rem" }}>
+              <Box sx={{ mt: 1, display: "flex", gap: ".5rem" }}>
                 <Chip
                   label={device.status}
                   size="small"
@@ -253,7 +268,7 @@ export default function Security() {
           color: "#384250",
           textTransform: "none",
           fontWeight: "bold",
-          bgcolor:"#F3F4F6"
+          bgcolor: "#F3F4F6",
         }}
       >
         تسجيل الخروج

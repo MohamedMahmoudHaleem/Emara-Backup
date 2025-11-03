@@ -1,11 +1,11 @@
-import { SvgColor } from "@Components/SvgColor/SvgColor";
+import CustomInput from "@/Components/CustomInput";
+import { SvgColor } from "@/Components/SvgColor";
 import {
   Box,
   Card,
   Grid,
   IconButton,
   LinearProgress,
-  TextField,
   Typography,
 } from "@mui/material";
 
@@ -83,193 +83,51 @@ export default function FunctionalData() {
         </Box>
         <Grid container spacing={3}>
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              تاريخ التعيين
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
-              placeholder="1/08/2011"
-              variant="outlined"
+            <CustomInput
+              fullWidth
+              label="      تاريخ التعيين"
+              placeholder="28/05/1990"
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              الدرجة الوظيفية
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
+            <CustomInput
+              fullWidth
+              label="الدرجة الوظيفية"
               placeholder="السابعة"
-              variant="outlined"
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              المؤهل
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
-              placeholder="بكالوريوس"
-              variant="outlined"
-            />
+            <CustomInput fullWidth label="المؤهل" placeholder="بكالوريوس" />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              القسم
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
+            <CustomInput
+              fullWidth
+              label="القسم"
               placeholder="مركز جسر الملك فهد - إمارة المنطقة الشرقية"
-              variant="outlined"
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              رقم الموظف{" "}
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
+            <CustomInput
+              fullWidth
+              label="رقم الموظف"
               placeholder="EPD-2011-1245"
-              variant="outlined"
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              الوظيفة
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
-              placeholder="مدير قسم"
-              variant="outlined"
-            />
+            <CustomInput fullWidth label="الوظيفة" placeholder="مدير قسم" />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              تاريخ آخر تعيين
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
+            <CustomInput
+              fullWidth
+              label="تاريخ آخر تعيين"
               placeholder="1/08/2020"
-              variant="outlined"
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              المرتبة
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
-              placeholder="السابعة"
-              variant="outlined"
-            />
+            <CustomInput fullWidth label="المرتبة" placeholder="السابعة" />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              رقم الوظيفة
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
-              placeholder="0478852"
-              variant="outlined"
-            />
+            <CustomInput fullWidth label="رقم الوظيفة" placeholder="0478852" />
           </Grid>
         </Grid>
       </Box>

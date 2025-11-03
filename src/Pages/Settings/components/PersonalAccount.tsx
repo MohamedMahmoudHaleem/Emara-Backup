@@ -1,3 +1,4 @@
+import CustomInput from "@/Components/CustomInput";
 import { SvgColor } from "@/Components/SvgColor";
 import {
   Box,
@@ -174,47 +175,18 @@ export default function PersonalAccount() {
       <Grid container spacing={3}>
         {/* اسم الموظف */}
         <Grid size={{ md: 12, lg: 6 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            اسم الموظف
-          </Typography>
-
-          <TextField
-            sx={{
-              width: "100%",
-            }}
+          <CustomInput
+            fullWidth
+            label=" اسم الموظف"
             placeholder="خالد الشمري"
-            variant="outlined"
           />
         </Grid>
         {/* تاريخ الميلاد */}
         <Grid size={{ md: 12, lg: 6 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            تاريخ الميلاد
-          </Typography>
-          <TextField
-            sx={{
-              width: "100%",
-            }}
+          <CustomInput
+            fullWidth
+            label="    تاريخ الميلاد"
             placeholder="28/05/1990"
-            variant="outlined"
           />
         </Grid>
         {/* الجنسية */}
@@ -279,125 +251,66 @@ export default function PersonalAccount() {
         </Grid>
         {/* رقم الهوية */}
         <Grid size={{ md: 12, lg: 6 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            رقم الهوية
-          </Typography>
-          <TextField
-            sx={{
-              width: "100%",
-            }}
+          <CustomInput
+            fullWidth
+            label="    رقم الهوية"
             placeholder="1010682415"
-            variant="outlined"
           />
         </Grid>
         {/* تاريخ إصدار الهوية */}
         <Grid size={{ md: 12, lg: 6 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            تاريخ إصدار الهوية
-          </Typography>
-          <TextField
-            sx={{
-              width: "100%",
-            }}
+          <CustomInput
+            fullWidth
+            label="      تاريخ إصدار الهوية"
             placeholder="28/01/2008"
-            variant="outlined"
           />
-          {/* <LocalizationProvider
-                dateAdapter={AdapterDateFns}
-                adapterLocale={arLocale}
-              >
-                <DatePicker
-                  value={issueDate}
-                  onChange={(newValue) => setIssueDate(newValue)}
-                  format="dd/MM/yyyy"
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      variant: "outlined",
-                      placeholder: "28/01/2008",
-                    },
-                  }}
-                />
-              </LocalizationProvider> */}
         </Grid>
         {/* رقم الجوال */}
         <Grid size={{ md: 12, lg: 6 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            رقم الجوال
-          </Typography>
-          <TextField
-            sx={{
-              width: "100%",
-            }}
+          <CustomInput
+            fullWidth
+            label=" رقم الجوال"
             placeholder="555-123-456"
-            variant="outlined"
           />
         </Grid>
 
         <Grid size={{ md: 12 }}>
           <Grid size={{ md: 4 }}>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              gap: "1rem",
-              mt: "1rem",
-            }}
-          >
-            <Button
-              variant="contained"
+            <Box
               sx={{
-                minWidth: "150px",
-                bgcolor: "#007F4E",
-                "&:hover": { bgcolor: "#00673F" },
-                textTransform: "none",
-                width: "100%",
+                display: "flex",
+                justifyContent: "center",
+                gap: "1rem",
+                mt: "1rem",
               }}
             >
-              حفظ التغييرات
-            </Button>
-            <Button
-              variant="outlined"
-              sx={{
-                minWidth: "150px",
-                borderColor: "#D0D5DD",
-                color: "#000",
-                fontWeight: 500,
-                textTransform: "none",
-                width: "100%",
-              }}
-            >
-              إلغاء
-            </Button>
-          </Box>
-        </Grid>
+              <Button
+                variant="contained"
+                sx={{
+                  minWidth: "150px",
+                  bgcolor: "#007F4E",
+                  "&:hover": { bgcolor: "#00673F" },
+                  textTransform: "none",
+                  width: "100%",
+                }}
+              >
+                حفظ التغييرات
+              </Button>
+              <Button
+                variant="outlined"
+                sx={{
+                  minWidth: "150px",
+                  borderColor: "#D0D5DD",
+                  color: "#000",
+                  fontWeight: 500,
+                  textTransform: "none",
+                  width: "100%",
+                }}
+              >
+                إلغاء
+              </Button>
+            </Box>
+          </Grid>
         </Grid>
       </Grid>
     </>
