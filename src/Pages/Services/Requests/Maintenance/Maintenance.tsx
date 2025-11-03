@@ -39,11 +39,14 @@ export default function Maintenance() {
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
     request?: TMaintenanceRequest | null;
+    isEditing?: boolean;
   }>({ open: false });
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
-  const openMaintenanceRequestModal = (data?: TMaintenanceRequest) =>
-    setOpenRequestModal({ open: true, request: data });
+  const openMaintenanceRequestModal = (
+    data?: TMaintenanceRequest,
+    isEditing?: boolean
+  ) => setOpenRequestModal({ open: true, request: data, isEditing });
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
@@ -137,14 +140,16 @@ export default function Maintenance() {
             label: "الإجراءات",
             renderValue: (row) => (
               <>
-                <IconButton onClick={() => {}}>
+                <IconButton onClick={() => openMaintenanceRequestModal(row)}>
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/eye.svg"
                     color="black"
                   />
                 </IconButton>
-                <IconButton onClick={() => openMaintenanceRequestModal(row)}>
+                <IconButton
+                  onClick={() => openMaintenanceRequestModal(row, true)}
+                >
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/edit.svg"

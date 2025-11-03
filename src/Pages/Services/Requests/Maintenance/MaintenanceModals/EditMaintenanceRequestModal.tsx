@@ -19,6 +19,7 @@ type Props = {
   open: {
     open: boolean;
     request?: TMaintenanceRequest | null;
+    isEditing?: boolean;
   };
   onClose: () => void;
 };
@@ -28,7 +29,7 @@ export default function EditMaintenanceRequestModal({ open, onClose }: Props) {
   const toast = useToaster();
   const request = open?.request;
 
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(open?.isEditing);
 
   const methods = useForm({
     resolver: yupResolver(schema),
