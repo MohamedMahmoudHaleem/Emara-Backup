@@ -121,10 +121,9 @@ export default function EditMaintenanceRequestModal({ open, onClose }: Props) {
         <form onSubmit={onSubmit}>
           <MaintenanceRequestForm
             onClose={onClose}
-            btnText="حفظ التغييرات"
             {...(!isEditing
               ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
-              : {})}
+              : { btnText: "حفظ التغييرات" })}
           />
         </form>
       </FormProvider>
