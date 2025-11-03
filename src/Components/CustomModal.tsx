@@ -45,7 +45,6 @@ const CustomModal: React.FC<CustomModalProps> = ({
       onClose={onClose}
       aria-labelledby="modal-modal-title"
       aria-describedby="modal-modal-description"
-      closeAfterTransition
     >
       <Box
         sx={{
@@ -59,7 +58,13 @@ const CustomModal: React.FC<CustomModalProps> = ({
       >
         <Paper sx={{ ...modalStyle, ...paperSx }}>
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Box sx={{ display: "flex", gap: 2, alignItems: underTitleContent ?"flex-start" : "center" }}>
+            <Box
+              sx={{
+                display: "flex",
+                gap: 2,
+                alignItems: underTitleContent ? "flex-start" : "center",
+              }}
+            >
               {icon && (
                 <Box
                   sx={{
@@ -103,7 +108,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
             sx={{
               width: 1,
               height: 1,
-              maxHeight: "80vh",
+              maxHeight: "70vh",
               overflow: "auto",
               pt: 3,
               ...boxSx,
