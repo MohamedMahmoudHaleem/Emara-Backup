@@ -55,11 +55,11 @@ export default function PerformanceOverview() {
         fallback={<Skeleton variant="rounded" width={"100%"} height={350} />}
       >
         <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
-          <Grid size={{ xs: 12, lg: 4 }}>
-            <AttendingPieChart title="نسبة الحضور" />
-          </Grid>
           <Grid size={{ xs: 12, lg: 8 }}>
-            <TasksPercentageChart title="نسبة المهام" />
+            <TasksPercentageChart title="نسبة الملاحظات الأخيرة" />
+          </Grid>
+          <Grid size={{ xs: 12, lg: 4 }}>
+            <AttendingPieChart title="نسبة إنجاز المهام" />
           </Grid>
         </Grid>
       </Suspense>
