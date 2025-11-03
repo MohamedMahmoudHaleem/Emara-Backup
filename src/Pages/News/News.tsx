@@ -1,10 +1,10 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomTable from "@Components/CustomTable/CustomTable";
 import { IconButton, Typography } from "@mui/material";
-import { getNewsService } from "@services/news";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import NewsModal from "./NewsModal";
+import { getNewsService } from "@/services/news";
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomTable from "@/Components/CustomTable/CustomTable";
 
 export default function News() {
   const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
