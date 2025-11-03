@@ -1,6 +1,6 @@
 import NotificationsSection from "./components/NotificationsSection/NotificationsSection";
 import PerformanceOverview from "./components/PerformanceOverview/PerformanceOverview";
-import TasksSection from "./components/TasksSection/TasksSection";
+import TopServices from "./components/TopServices/TopServices";
 import WelcomeUser from "./components/WelcomeUser/WelcomeUser";
 
 export default function Dashboard() {
@@ -8,7 +8,8 @@ export default function Dashboard() {
     <>
       <WelcomeUser />
       <PerformanceOverview />
-      <TasksSection />
+      {/* <TasksSection /> */}
+      <TopServices />
       <NotificationsSection />
     </>
   );
