@@ -1,4 +1,7 @@
-import { getMaintenanceRequestsService } from "@/services/maintenance";
+import {
+  deleteMaintenanceRequestService,
+  getMaintenanceRequestsService,
+} from "@/services/maintenance";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -7,7 +10,7 @@ import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { TMaintenanceRequest } from "./maintenance.type";
@@ -31,30 +34,43 @@ const maintenanceCounts = {
 
 export default function Maintenance() {
   const toast = useToaster();
+  const queryClient = useQueryClient();
 
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
     request?: TMaintenanceRequest | null;
   }>({ open: false });
-  const [openDeleteModal, setOpenDeleteModal] = useState(false);
+  const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
   const openMaintenanceRequestModal = (data?: TMaintenanceRequest) =>
     setOpenRequestModal({ open: true, request: data });
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
-  const handleDeleteRequest = () => setOpenDeleteModal(true);
+  const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
-  const handleCloseDeleteModal = () => {
-    setOpenDeleteModal(false);
-  };
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
 
-  const handleConfirmDelete = () => {
-    toast.success({
-      title: "تم الحذف بنجاح",
-      msg: "تم حذف طلب بطاقة العمل.",
-    });
-    setOpenDeleteModal(false);
-  };
+  const deleteMaintenanceRequest = useMutation({
+    mutationFn: async () => {
+      if (openDeleteModal)
+        return await deleteMaintenanceRequestService({
+          id: openDeleteModal,
+        });
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
+      toast.success({
+        title: "تم تحديث الطلب بنجاح",
+        msg: "تم تحديث طلب صيانة.",
+      });
+
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
 
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -135,7 +151,11 @@ export default function Maintenance() {
                     color="black"
                   />
                 </IconButton>
-                <IconButton onClick={() => handleDeleteRequest()}>
+                <IconButton
+                  onClick={() =>
+                    typeof row?.id === "number" && handleDeleteRequest(row?.id)
+                  }
+                >
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/delete.svg"
@@ -188,11 +208,11 @@ export default function Maintenance() {
       )}
 
       <DeleteDialogue
-        open={openDeleteModal}
+        open={!!openDeleteModal}
         close={handleCloseDeleteModal}
         title="حذف طلب بطاقة الصيانة"
         subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
-        onDelete={handleConfirmDelete}
+        onDelete={deleteMaintenanceRequest.mutate}
       />
     </Box>
   );

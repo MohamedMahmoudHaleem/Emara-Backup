@@ -79,8 +79,8 @@ export default function MaintenanceRequestForm({
                 {...field}
                 label="نوع الصيانة"
                 options={[
-                  { label: "الجهاز الشخصي", value: "personal" },
-                  { label: "الجهاز العام", value: "public" },
+                  { label: "الجهاز الشخصي", value: "personal_device" },
+                  { label: "الجهاز العام", value: "other" },
                 ]}
               />
             )}

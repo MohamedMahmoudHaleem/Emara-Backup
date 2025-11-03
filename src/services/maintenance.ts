@@ -1,4 +1,5 @@
 import {
+  delRequest,
   getRequest,
   postRequest,
   putRequest,
@@ -41,6 +42,18 @@ export const editMaintenanceRequestService = async ({
   const data = await putRequest({
     endPoint: maintenanceApi,
     body: sendData,
+    params: id,
+  });
+  return data;
+};
+
+export const deleteMaintenanceRequestService = async ({
+  id,
+}: {
+  id: number;
+}) => {
+  const data = await delRequest({
+    endPoint: maintenanceApi,
     params: id,
   });
   return data;

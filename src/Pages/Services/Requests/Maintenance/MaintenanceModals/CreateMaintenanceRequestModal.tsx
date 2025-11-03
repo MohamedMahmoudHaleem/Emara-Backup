@@ -4,7 +4,7 @@ import { appendFormData } from "@/utils/helpers/appendFormData";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
@@ -22,6 +22,7 @@ export default function CreateMaintenanceRequestModal({
   onClose,
 }: Props) {
   const toast = useToaster();
+  const queryClient = useQueryClient();
 
   const methods = useForm({
     resolver: yupResolver(schema),
@@ -44,6 +45,7 @@ export default function CreateMaintenanceRequestModal({
     },
     onSuccess: (data) => {
       if (data?.code === 200) {
+        queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
         toast.success({
           title: "تم إرسال الطلب بنجاح",
           msg: "تم إنشاء طلب صيانة جديد.",

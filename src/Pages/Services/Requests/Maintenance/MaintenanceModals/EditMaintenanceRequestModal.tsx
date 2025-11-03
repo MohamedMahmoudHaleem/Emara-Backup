@@ -5,7 +5,7 @@ import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Chip, Typography } from "@mui/material";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -24,6 +24,7 @@ type Props = {
 };
 
 export default function EditMaintenanceRequestModal({ open, onClose }: Props) {
+  const queryClient = useQueryClient();
   const toast = useToaster();
   const request = open?.request;
 
@@ -67,6 +68,7 @@ export default function EditMaintenanceRequestModal({ open, onClose }: Props) {
     },
     onSuccess: (data) => {
       if (data?.code === 200) {
+        queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
         toast.success({
           title: "تم تحديث الطلب بنجاح",
           msg: "تم تحديث طلب صيانة.",
