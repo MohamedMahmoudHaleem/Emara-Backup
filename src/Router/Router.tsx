@@ -1,3 +1,4 @@
+import { EnumsContextProvider } from "@/Contexts/EnumsContext";
 import { lazy } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import AuthLayout from "../Layouts/AuthLayout";
@@ -27,7 +28,9 @@ const MainRouter = () => {
       element: (
         <ProtectedRoute>
           <MainLayout>
-            <Outlet />
+            <EnumsContextProvider>
+              <Outlet />
+            </EnumsContextProvider>
           </MainLayout>
         </ProtectedRoute>
       ),
