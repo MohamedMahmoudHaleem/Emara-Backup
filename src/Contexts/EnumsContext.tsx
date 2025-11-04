@@ -5,14 +5,14 @@ import { createContext, useContext } from "react";
 
 type TEnums = {
   isError: boolean;
-  isLoggedIn: boolean;
+  isLoading: boolean;
   enums: Record<string, any>;
 };
 
 export const enumsContext = createContext<TEnums>({
   isError: false,
   enums: {},
-  isLoggedIn: false,
+  isLoading: false,
 });
 
 export const EnumsContextProvider = ({
@@ -29,9 +29,9 @@ export const EnumsContextProvider = ({
   return (
     <enumsContext.Provider
       value={{
-        enums: data,
+        enums: data?.data,
         isError: isError,
-        isLoggedIn: isFetching,
+        isLoading: isFetching,
       }}
     >
       {children}
