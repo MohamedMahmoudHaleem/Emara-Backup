@@ -1,10 +1,10 @@
+import CustomInput from "@/Components/CustomInput";
 import {
   Box,
   FormControl,
   Grid,
   MenuItem,
   Select,
-  TextField,
   Typography,
 } from "@mui/material";
 import type { SelectChangeEvent } from "@mui/material/Select";
@@ -67,47 +67,18 @@ export default function PersonalData() {
         <Grid container spacing={3}>
           {/* اسم الموظف */}
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              اسم الموظف
-            </Typography>
-
-            <TextField
-              sx={{
-                width: "100%",
-              }}
+            <CustomInput
+              fullWidth
+              label=" اسم الموظف"
               placeholder="خالد الشمري"
-              variant="outlined"
             />
           </Grid>
           {/* تاريخ الميلاد */}
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              تاريخ الميلاد
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
+            <CustomInput
+              fullWidth
+              label="تاريخ الميلاد"
               placeholder="28/05/1990"
-              variant="outlined"
             />
           </Grid>
           {/* الجنسية */}
@@ -172,85 +143,26 @@ export default function PersonalData() {
           </Grid>
           {/* رقم الهوية */}
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              رقم الهوية
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
+            <CustomInput
+              fullWidth
+              label="    رقم الهوية"
               placeholder="1010682415"
-              variant="outlined"
             />
           </Grid>
           {/* تاريخ إصدار الهوية */}
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              تاريخ إصدار الهوية
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
+            <CustomInput
+              fullWidth
+              label="      تاريخ إصدار الهوية"
               placeholder="28/01/2008"
-              variant="outlined"
             />
-            {/* <LocalizationProvider
-                dateAdapter={AdapterDateFns}
-                adapterLocale={arLocale}
-              >
-                <DatePicker
-                  value={issueDate}
-                  onChange={(newValue) => setIssueDate(newValue)}
-                  format="dd/MM/yyyy"
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      variant: "outlined",
-                      placeholder: "28/01/2008",
-                    },
-                  }}
-                />
-              </LocalizationProvider> */}
           </Grid>
           {/* رقم الجوال */}
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              رقم الجوال
-            </Typography>
-            <TextField
-              sx={{
-                width: "100%",
-              }}
+            <CustomInput
+              fullWidth
+              label=" رقم الجوال"
               placeholder="555-123-456"
-              variant="outlined"
             />
           </Grid>
         </Grid>

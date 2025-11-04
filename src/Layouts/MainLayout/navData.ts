@@ -100,7 +100,7 @@ export type NavAction = {
 
 export const navActions: NavAction[] = [
   { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
-  { label: "الإعدادات", path: "/", icon: "nav/settings.svg" },
+  { label: "الإعدادات", path: "/settings", icon: "nav/settings.svg" },
   { label: "الأسئلة الشائعة", path: "/faq", icon: "nav/question.svg" },
   {
     label: "تسجيل الخروج",

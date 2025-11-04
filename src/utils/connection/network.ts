@@ -6,7 +6,6 @@ axios.interceptors.response.use(undefined, async (error) => {
     window.location.reload();
     return axios(error.config);
   }
-
   throw error;
 });
 
