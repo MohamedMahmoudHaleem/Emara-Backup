@@ -5,6 +5,9 @@ const EmirateRepresentativeMeeting = lazy(
   () => import("./EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
 );
 const MediaCoverage = lazy(() => import("./MediaCoverage/MediaCoverage"));
+const ClinicAppointments = lazy(
+  () => import("./ClinicAppointments/ClinicAppointments")
+);
 const EmirateModels = lazy(() => import("./EmirateModels/EmirateModels"));
 const GreetingCards = lazy(() => import("./GreetingCards/GreetingCards"));
 const ShareFiles = lazy(() => import("./ShareFiles/ShareFiles"));
@@ -27,6 +30,10 @@ const RequestsRouter = () => {
     {
       path: "representative-meeting",
       element: <EmirateRepresentativeMeeting />,
+    },
+    {
+      path: "clinic-appointments",
+      element: <ClinicAppointments />,
     },
     {
       path: "media-coverage",
