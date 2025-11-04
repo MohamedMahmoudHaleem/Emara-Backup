@@ -40,6 +40,7 @@ export default defineConfig([
     rules: {
       "react-refresh/only-export-components": "off",
       "import/no-unresolved": "error",
+      "@typescript-eslint/no-explicit-any": "off",
     },
   },
 ]);
