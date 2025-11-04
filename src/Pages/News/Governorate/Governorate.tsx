@@ -1,0 +1,92 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import SectionTitle from "@/Components/SectionTitle";
+import { getNewsService } from "@/services/news";
+import { IconButton, Typography } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
+import { useCallback, useState } from "react";
+import NewsModal from "../Components/NewsModal";
+
+export default function Governorate() {
+  const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
+  const openNews = useCallback(
+    (row: Record<string, unknown>) => setNewsOpen(row),
+    []
+  );
+  const closeNews = useCallback(() => setNewsOpen(undefined), []);
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getNewsService({
+        page: currentPage,
+        type: "governorate",
+      }),
+    queryKey: ["get-news", currentPage],
+  });
+
+  return (
+    <div>
+      <NewsModal open={newsOpen} onClose={closeNews} />
+
+      <BreadCrumbs
+        crumbs={[
+          { name: "الرئيسية", path: "/" },
+          { name: "يومية الإمارة و المحافظات" },
+        ]}
+      />
+
+      <SectionTitle
+        title="يومية المحافظات"
+        description="الإطلاع على أالأخبار و اليوميات الخاصة بالمحافظات"
+        sx={{ my: 5 }}
+      />
+
+      <CustomTable
+        isLoading={isLoading}
+        title="يومية الإمارة و المحافظات"
+        columns={[
+          { key: "title", label: "اسم الخبر", nowrap: true },
+          {
+            key: "content",
+            label: "محتوى الخبر",
+            renderValue: (row) => (
+              <Typography
+                variant="body2"
+                sx={{
+                  WebkitLineClamp: 1,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
+                  wordBreak: "break-word",
+                  whiteSpace: "pre-line",
+                }}
+              >
+                {`${row?.content}`}
+              </Typography>
+            ),
+          },
+          { key: "published_at.human", label: "تاريخ النشر", nowrap: true },
+          {
+            key: "actions",
+            label: "الإجراءات",
+            renderValue: (row) => (
+              <IconButton onClick={() => openNews(row)}>
+                <img src="/assets/images/icons/eye.svg" alt="" />
+              </IconButton>
+            ),
+          },
+        ]}
+        rows={data?.data || []}
+        hasPagination
+        totalPagesCount={data?.meta?.last_page}
+        handlePageChange={setCurrentPage}
+        page={currentPage}
+        hasSearch
+        filters={"filters"}
+      />
+    </div>
+  );
+}

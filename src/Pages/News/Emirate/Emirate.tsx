@@ -1,10 +1,11 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomTable from "@Components/CustomTable/CustomTable";
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import SectionTitle from "@/Components/SectionTitle";
+import { getNewsService } from "@/services/news";
 import { IconButton, Typography } from "@mui/material";
-import { getNewsService } from "@services/news";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import NewsModal from "./NewsModal";
+import NewsModal from "../Components/NewsModal";
 
 export default function News() {
   const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
@@ -20,6 +21,7 @@ export default function News() {
     queryFn: async () =>
       getNewsService({
         page: currentPage,
+        type: "emirate",
       }),
     queryKey: ["get-news", currentPage],
   });
@@ -33,6 +35,12 @@ export default function News() {
           { name: "الرئيسية", path: "/" },
           { name: "يومية الإمارة و المحافظات" },
         ]}
+      />
+
+      <SectionTitle
+        title="يومية الإمارة"
+        description="الإطلاع على أالأخبار و اليوميات الخاصة بالإمارة"
+        sx={{ my: 5 }}
       />
 
       <CustomTable
@@ -71,9 +79,9 @@ export default function News() {
             ),
           },
         ]}
-        rows={data || []}
+        rows={data?.data || []}
         hasPagination
-        totalPagesCount={1}
+        totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
         hasSearch

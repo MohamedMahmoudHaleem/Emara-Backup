@@ -6,13 +6,17 @@ axios.interceptors.response.use(undefined, async (error) => {
     window.location.reload();
     return axios(error.config);
   }
-
   throw error;
 });
 
 const baseURL: string = import.meta.env.VITE_API_URL || "";
+export type TObject = Record<
+  string,
+  string | number | boolean | bigint | undefined
+>;
+export type TBody = TObject | FormData;
 
-const sanitizeObject = (obj?: Record<string, any>) => {
+const sanitizeObject = (obj?: TObject) => {
   if (!obj) return undefined;
   return Object.fromEntries(
     Object.entries(obj).filter(
@@ -25,20 +29,21 @@ interface RequestOptions {
   endPoint: string;
   params?: string | number;
   token?: string | null;
-  query?: Record<string, string | number | boolean | bigint | undefined>;
-  body?: Record<string, string | number | boolean | bigint> | FormData;
+  query?: TObject;
+  body?: TBody;
 }
 const getRequest = async ({ query, params, endPoint }: RequestOptions) => {
   const token = localStorage.getItem("token");
-  const {
-    data: { data },
-  } = await axios.get(`${baseURL}/${endPoint}${params ? `/${params}` : ""}`, {
-    params: sanitizeObject(query),
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-  });
+  const { data } = await axios.get(
+    `${baseURL}/${endPoint}${params ? `/${params}` : ""}`,
+    {
+      params: sanitizeObject(query),
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
   return data;
 };
 

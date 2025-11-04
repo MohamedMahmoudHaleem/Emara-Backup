@@ -121,7 +121,7 @@ export default function Login() {
                     {showPassword ? (
                       <img src="/assets/images/icons/eye.svg" alt="" />
                     ) : (
-                      <img src="/assets/images/icons/eye.svg" alt="" />
+                      <img src="/assets/images/icons/eye-off.svg" alt="" />
                     )}
                   </IconButton>
                 </InputAdornment>

@@ -62,21 +62,22 @@ export default function CustomTabs({
   return (
     <Box sx={{ width: "100%" }}>
       <Box sx={{ borderBottom: 2, borderColor: "divider" }}>
-        <Tabs value={value} onChange={handleChange} aria-label={tabsAriaLabel}>
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          aria-label={tabsAriaLabel}
+          sx={{
+            "& .MuiTabs-flexContainer": {
+              justifyContent: "space-between",
+            },
+          }}
+        >
           {tabs?.map((tab, index) => (
             <Tab
               key={index}
               label={tab?.label}
               disabled={tab?.disabled}
               {...a11yProps(index)}
-              sx={{
-                width: "100%",
-                display: "flex",
-                justifyContent: "space-between",
-                "& .MuiTabs-flexContainer": {
-                  justifyContent: "space-between",
-                },
-              }}
             />
           ))}
         </Tabs>

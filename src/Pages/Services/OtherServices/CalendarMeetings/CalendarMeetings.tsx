@@ -1,13 +1,14 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomCard from "@Components/CustomCard";
-import SectionTitle from "@Components/SectionTitle";
-import { SvgColor } from "@Components/SvgColor";
+
 import { Box, Button, Grid } from "@mui/material";
 
 import { useCallback, useState } from "react";
 import AnnualCalendar from "./components/AnnualCalendar";
 import Meetings from "./components/Meetings";
 import NewSocialAddition from "./components/NewSocialAddition";
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import SectionTitle from "@/Components/SectionTitle";
+import { SvgColor } from "@/Components/SvgColor";
+import CustomCard from "@/Components/CustomCard";
 
 const workCardData = [
   {
