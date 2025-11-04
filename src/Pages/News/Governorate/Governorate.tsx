@@ -23,7 +23,7 @@ export default function Governorate() {
         page: currentPage,
         type: "governorate",
       }),
-    queryKey: ["get-news", currentPage],
+    queryKey: ["get-governorate-news", currentPage],
   });
 
   return (

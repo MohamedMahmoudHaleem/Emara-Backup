@@ -23,7 +23,7 @@ export default function News() {
         page: currentPage,
         type: "emirate",
       }),
-    queryKey: ["get-news", currentPage],
+    queryKey: ["get-emirate-news", currentPage],
   });
 
   return (
