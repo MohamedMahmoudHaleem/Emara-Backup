@@ -18,6 +18,16 @@ export const navData: NavItem[] = [
     label: "يومية الإمارة و المحافظات",
     path: "/news",
     icon: "nav/building.svg",
+    children: [
+      {
+        label: "يومية الإمارة",
+        path: "/emirate",
+      },
+      {
+        label: "يومية المحافظات",
+        path: "/governorate",
+      },
+    ],
   },
   {
     label: "الخدمات",

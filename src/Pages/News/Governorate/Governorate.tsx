@@ -1,12 +1,12 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import { getNewsService } from "@/services/news";
 import { IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import NewsModal from "./NewsModal";
-import { getNewsService } from "@/services/news";
-import BreadCrumbs from "@/Components/BreadCrumbs";
-import CustomTable from "@/Components/CustomTable/CustomTable";
+import NewsModal from "../Components/NewsModal";
 
-export default function News() {
+export default function Governorate() {
   const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
   const openNews = useCallback(
     (row: Record<string, unknown>) => setNewsOpen(row),
@@ -20,6 +20,7 @@ export default function News() {
     queryFn: async () =>
       getNewsService({
         page: currentPage,
+        type: "governorate",
       }),
     queryKey: ["get-news", currentPage],
   });
@@ -71,9 +72,9 @@ export default function News() {
             ),
           },
         ]}
-        rows={data || []}
+        rows={data?.data || []}
         hasPagination
-        totalPagesCount={1}
+        totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
         hasSearch

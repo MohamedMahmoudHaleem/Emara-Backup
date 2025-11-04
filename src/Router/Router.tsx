@@ -1,4 +1,5 @@
 import { EnumsContextProvider } from "@/Contexts/EnumsContext";
+import Settings from "@/Pages/Settings/Settings";
 import { lazy } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import AuthLayout from "../Layouts/AuthLayout";
@@ -7,7 +8,6 @@ import IconsPage from "../Pages/IconsPage";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
-import Settings from "@/Pages/Settings/Settings";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
@@ -16,7 +16,7 @@ const EvidenceAndRegulationsRouter = lazy(
 );
 const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
-const News = lazy(() => import("../Pages/News/News"));
+const NewsRouter = lazy(() => import("../Pages/News/NewsRouter"));
 const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
 const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
@@ -38,7 +38,7 @@ const MainRouter = () => {
       ),
       children: [
         { index: true, element: <Dashboard /> },
-        { path: "news", element: <News /> },
+        { path: "news/*", element: <NewsRouter /> },
         { path: "services/*", element: <ServicesRouter /> },
         { path: "icons", element: <IconsPage /> },
         {
@@ -49,7 +49,6 @@ const MainRouter = () => {
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },
         { path: "settings", element: <Settings /> },
-
       ],
     },
     {
