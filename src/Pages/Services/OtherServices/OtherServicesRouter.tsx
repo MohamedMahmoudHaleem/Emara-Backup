@@ -18,6 +18,9 @@ const WebExApp = lazy(() => import("./WebExApp/WebExApp"));
 const CalendarMeetings = lazy(
   () => import("./CalendarMeetings/CalendarMeetings")
 );
+const RequestHallReservation = lazy(
+  () => import("./RequestHallReservation/RequestHallReservation")
+);
 
 const RequestsRouter = () => {
   return useRoutes([
@@ -64,6 +67,10 @@ const RequestsRouter = () => {
     {
       path: "offers",
       element: <Offers />,
+    },
+    {
+      path: "hall-reservation",
+      element: <RequestHallReservation />,
     },
     {
       path: "*",
