@@ -50,8 +50,8 @@ function ProgressLayers({ completed, inProgress }: ChartProps) {
             data: inProgressData,
             innerRadius: "45%",
             outerRadius: "70%",
-            startAngle: -90,
-            endAngle: 270,
+            // startAngle: -90,
+            // endAngle: 270,
             cornerRadius: 3,
           },
         ]}
