@@ -33,6 +33,7 @@ type SelectInputProps = {
   helperText?: string;
   loading?: boolean;
   allowNone?: boolean;
+  isDisabled?: boolean;
 } & Omit<SelectProps, "value" | "onChange" | "defaultValue">;
 
 const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
@@ -47,10 +48,11 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
       value = "",
       defaultValue,
       onChange,
-      disabled,
+      isDisabled,
       helperText,
       loading,
       allowNone,
+      disabled = false,
       ...props
     },
     ref
@@ -68,7 +70,7 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
             {label}
           </Typography>
         </InputLabel>
-        <FormControl error={error} sx={{ width: 1 }} disabled={disabled}>
+        <FormControl error={error} sx={{ width: 1 }} disabled={isDisabled}>
           <Select
             size="small"
             labelId="select-models-label"
@@ -81,8 +83,9 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
             value={value}
             ref={ref}
             sx={{ borderRadius: "8px", zIndex: 1400, ...sx }}
-            disabled={disabled}
+            disabled={isDisabled}
             MenuProps={{ sx: { maxHeight: "350px" } }}
+            inputProps={{ ...props?.inputProps, readOnly: disabled }}
             {...props}
           >
             {allowNone && (
