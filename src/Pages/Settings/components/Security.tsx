@@ -1,17 +1,15 @@
-import {
-  Box,
-  Typography,
-  TextField,
-  Button,
-  IconButton,
-  Chip,
-  Avatar,
-  Grid,
-} from "@mui/material";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import { useState } from "react";
 import { SvgColor } from "@/Components/SvgColor";
+import {
+  Avatar,
+  Box,
+  Button,
+  Chip,
+  Grid,
+  IconButton,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { useState } from "react";
 
 export default function Security() {
   const [showPassword, setShowPassword] = useState({
@@ -260,7 +258,7 @@ export default function Security() {
           <SvgColor
             width={20}
             color="#1f1f1f"
-            src="/assets/images/icons/Leading-Icon.svg"
+            src="/assets/images/icons/nav/logout.svg"
           />
         }
         sx={{

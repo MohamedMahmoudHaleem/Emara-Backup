@@ -8,7 +8,6 @@ import {
   MenuItem,
   Select,
   SelectChangeEvent,
-  TextField,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
@@ -122,9 +121,9 @@ export default function PersonalAccount() {
                   }}
                 >
                   <SvgColor
-                    src="/assets/images/icons/Upload2.svg"
+                    src="/assets/images/icons/upload.svg"
                     width={20}
-                    color="black"
+                    color="#000000"
                   />
                   رفع صورة جديدة
                 </Typography>

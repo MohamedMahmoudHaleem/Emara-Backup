@@ -39,7 +39,7 @@ export default function Notifications() {
       desc: "موافقات ورفض طلبات الإجازة",
     },
     {
-      icon: "/assets/images/icons/video-01.svg",
+      icon: "/assets/images/icons/video.svg",
       title: "الاجتماعات",
       desc: "مواعيد وتفاصيل الاجتماعات",
     },
