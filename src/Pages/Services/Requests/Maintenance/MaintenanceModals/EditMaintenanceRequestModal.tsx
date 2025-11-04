@@ -13,7 +13,45 @@ import * as yup from "yup";
 import { TMaintenanceRequest } from "../maintenance.type";
 import MaintenanceRequestForm from "./MaintenanceRequestForm";
 
-const schema = yup.object({});
+const schema = yup.object({
+  employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
+  employee_number: yup.string().max(255, "رقم الموظف طويل جداً").optional(),
+  job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
+  hired_at: yup.date().typeError("تنسيق التاريخ غير صحيح").optional(),
+  location: yup.string().max(255, "العنوان طويل جداً").optional(),
+  phone: yup.string().max(255, "رقم الهاتف طويل جداً").optional(),
+  type: yup
+    .string()
+    .optional()
+    .oneOf(
+      [
+        "personal_device",
+        "earphones",
+        "system_update",
+        "air_conditioner",
+        "windows_and_doors",
+        "other",
+      ],
+      "invalid_type"
+    ),
+  level: yup.string().optional().oneOf(["urgent", "normal"], "invalid_level"),
+  description: yup.string().max(255, "الوصف طويل جداً").optional(),
+  attachments: yup
+    .array(
+      yup
+        .mixed()
+        .optional()
+        .test(
+          "file_size_must_be_less_than_2MB",
+          "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
+          (value: any) => {
+            if (!value) return true;
+            return value && value.size <= 2 * 1024 * 1024;
+          }
+        )
+    )
+    .optional(),
+});
 
 type Props = {
   open: {
@@ -34,17 +72,16 @@ export default function EditMaintenanceRequestModal({ open, onClose }: Props) {
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      id: request?.id || "",
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: request?.hired_at || "",
+      hired_at: request?.hired_at || undefined,
       location: request?.location || "",
       phone: request?.phone || "",
       type: request?.type?.value || "",
-      level: request?.level?.value || "normal",
+      level: request?.level?.value || "",
       description: request?.description || "",
-      attachments: request?.attachments || null,
+      attachments: request?.attachments || [],
     },
     disabled: !isEditing,
   });

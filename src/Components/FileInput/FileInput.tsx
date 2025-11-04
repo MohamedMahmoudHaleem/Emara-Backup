@@ -106,6 +106,8 @@ const ControllerRenderer = ({
     disabled,
   });
 
+  console.log({ value });
+
   return (
     <Box
       sx={{
@@ -116,7 +118,7 @@ const ControllerRenderer = ({
         ...sx,
       }}
     >
-      {value ? (
+      {(multiple ? value?.length > 0 : value) ? (
         !multiple ? (
           <Box
             sx={{
@@ -220,7 +222,10 @@ const ControllerRenderer = ({
           value.length > 0 && (
             <ul>
               {value.map((file: File, index: number) => (
-                <li key={index}>{file.name}</li>
+                <>
+                  <p>pdfLayout</p>
+                  <li key={index}>{file.name}</li>
+                </>
               ))}
             </ul>
           )
