@@ -8,10 +8,8 @@ export default function Dashboard() {
     <>
       <WelcomeUser />
       <PerformanceOverview />
-      {/* <TasksSection /> */}
       <TopServices />
       <NewlyAddedPoliciesAndDecisions />
-      {/* <NotificationsSection /> */}
     </>
   );
 }

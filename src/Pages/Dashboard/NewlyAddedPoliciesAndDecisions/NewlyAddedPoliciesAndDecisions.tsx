@@ -2,7 +2,7 @@ import CustomCard from "@/Components/CustomCard";
 import { SvgColor } from "@/Components/SvgColor";
 import { Box, Grid, IconButton, styled, Typography } from "@mui/material";
 
-const NewlyAddedPoliciesAndDecisionsData = [
+const newlyAddedPoliciesAndDecisionsData = [
   {
     id: 1,
 
@@ -70,7 +70,7 @@ export default function NewlyAddedPoliciesAndDecisions() {
         </Box>
       </Box>
       <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
-        {NewlyAddedPoliciesAndDecisionsData.map((item) => (
+        {newlyAddedPoliciesAndDecisionsData.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
             <CustomCard icon={item.icon}>
               <Typography variant="h6">{item.title}</Typography>
