@@ -10,6 +10,7 @@ import { formatFileSize } from "@utils/helpers/formatFileSize";
 import { useEffect } from "react";
 import { type Accept, useDropzone } from "react-dropzone";
 import { type Control, Controller } from "react-hook-form";
+import { SvgColor } from "../SvgColor";
 
 type FileInputProps = {
   control: Control<any>;
@@ -112,7 +113,7 @@ const ControllerRenderer = ({
     <Box
       sx={{
         my: 2,
-        border: "1px dashed",
+        border:  "1px dashed",
         borderColor: "border.main",
         borderRadius: "4px",
         ...sx,
@@ -220,14 +221,62 @@ const ControllerRenderer = ({
           </Box>
         ) : (
           value.length > 0 && (
-            <ul>
+            <>
               {value.map((file: File, index: number) => (
-                <>
-                  <p>pdfLayout</p>
-                  <li key={index}>{file.name}</li>
-                </>
+                <Box
+                  key={index}
+                  sx={{
+                    backgroundColor: "#F9FAFB",
+                    borderRadius: "4px",
+                    m: 2,
+                    p: 2,
+                    width: "274px",
+                  }}
+                >
+                  <img width={242} src="/assets/images/icons/doc-preview.svg" />
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      mt: 2,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 1,
+                      }}
+                    >
+                      <SvgColor
+                        src="/assets/images/icons/file.svg"
+                        color="black"
+                      />
+                      <Typography variant="button">{file.name}</Typography>
+                    </Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        gap: 1,
+                      }}
+                    >
+                      <SvgColor
+                        src="/assets/images/icons/eye.svg"
+                        color="black"
+                      />
+                      <SvgColor
+                        src="/assets/images/icons/download.svg"
+                        color="black"
+                      />
+                    </Box>
+                  </Box>
+                </Box>
               ))}
-            </ul>
+            </>
           )
         )
       ) : (
