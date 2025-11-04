@@ -83,7 +83,7 @@ export default function Security() {
                     >
                       {showPassword.current ? (
                         <img
-                          src="/assets/images/icons/Eyeno.svg"
+                          src="/assets/images/icons/eye-off.svg"
                           width={16}
                           alt=""
                         />
@@ -119,7 +119,7 @@ export default function Security() {
                     >
                       {showPassword.new ? (
                         <img
-                          src="/assets/images/icons/Eyeno.svg"
+                          src="/assets/images/icons/eye-off.svg"
                           width={16}
                           alt=""
                         />
@@ -155,7 +155,7 @@ export default function Security() {
                     >
                       {showPassword.confirm ? (
                         <img
-                          src="/assets/images/icons/Eyeno.svg"
+                          src="/assets/images/icons/eye-off.svg"
                           width={16}
                           alt=""
                         />
