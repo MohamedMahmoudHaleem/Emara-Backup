@@ -50,6 +50,10 @@ export const navData: NavItem[] = [
             label: "لقاء وكيل الإمارة",
             path: "/representative-meeting",
           },
+          {
+            label: "عيادة الإمارة",
+            path: "/clinic-appointments",
+          },
           { label: "التغطية الإعلامية", path: "/media-coverage" },
           { label: "التقويم و الإجتماعات", path: "/calendar-meetings" },
           { label: "نماذج الإمارة", path: "/emirate-models" },
