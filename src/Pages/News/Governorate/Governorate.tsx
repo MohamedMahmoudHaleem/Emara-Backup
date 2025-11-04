@@ -1,5 +1,6 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
+import SectionTitle from "@/Components/SectionTitle";
 import { getNewsService } from "@/services/news";
 import { IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
@@ -34,6 +35,12 @@ export default function Governorate() {
           { name: "الرئيسية", path: "/" },
           { name: "يومية الإمارة و المحافظات" },
         ]}
+      />
+
+      <SectionTitle
+        title="يومية المحافظات"
+        description="الإطلاع على أالأخبار و اليوميات الخاصة بالمحافظات"
+        sx={{ my: 5 }}
       />
 
       <CustomTable
