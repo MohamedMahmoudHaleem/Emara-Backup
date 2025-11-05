@@ -11,7 +11,7 @@ import { formatFileSize } from "@utils/helpers/formatFileSize";
 import { useEffect } from "react";
 import { type Accept, useDropzone } from "react-dropzone";
 import { type Control, Controller } from "react-hook-form";
-import { SvgColor } from "../SvgColor";
+import FileCard from "./FileCard";
 
 type FileInputProps = {
   control: Control<any>;
@@ -128,7 +128,7 @@ const ControllerRenderer = ({
         (!multiple ? (
           <>
             {value && (
-              <Grid size={{ xs: 12 }}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Box
                   sx={{
                     p: 1,
@@ -234,83 +234,8 @@ const ControllerRenderer = ({
           <>
             {value.length > 0 &&
               value.map((file: File, index: number) => (
-                <Grid size={{ xs: 12, md: 6 }}>
-                  <Box
-                    key={index}
-                    sx={{
-                      backgroundColor: "#F9FAFB",
-                      borderRadius: "4px",
-                      m: 2,
-                      p: 2,
-                      width: "274px",
-                    }}
-                  >
-                    <img
-                      width={242}
-                      src="/assets/images/icons/doc-preview.svg"
-                    />
-                    <Box
-                      sx={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        mt: 2,
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          gap: 1,
-                        }}
-                      >
-                        <SvgColor
-                          src="/assets/images/icons/file.svg"
-                          color="black"
-                        />
-                        <Typography
-                          variant="button"
-                          sx={{
-                            WebkitLineClamp: 1,
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                            display: "-webkit-box",
-                            WebkitBoxOrient: "vertical",
-                            wordBreak: "break-word",
-                            whiteSpace: "pre-line",
-                            width: 1,
-                            flexGrow: 1,
-                          }}
-                        >
-                          {file.name}
-                        </Typography>
-                      </Box>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          gap: 1,
-                        }}
-                      >
-                        <SvgColor
-                          src="/assets/images/icons/eye.svg"
-                          color="black"
-                        />
-                        <SvgColor
-                          src="/assets/images/icons/download.svg"
-                          color="black"
-                        />
-                        {!readOnly && (
-                          <SvgColor
-                            src="/assets/images/icons/delete.svg"
-                            color="red"
-                          />
-                        )}
-                      </Box>
-                    </Box>
-                  </Box>
+                <Grid key={index} size={{ xs: 12, md: 6 }}>
+                  <FileCard file={file} />
                 </Grid>
               ))}
           </>
