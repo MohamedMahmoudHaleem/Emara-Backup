@@ -1,9 +1,14 @@
-import { Box, Typography } from "@mui/material";
+import { IAttachment } from "@/types/attachment.type";
+import { Box, IconButton, Typography } from "@mui/material";
 import { SvgColor } from "../SvgColor";
 
-type Props = { file: File; readOnly?: boolean };
+type Props = {
+  file: IAttachment | File;
+  readOnly?: boolean;
+  onDelete?: () => void;
+};
 
-export default function FileCard({ file, readOnly }: Props) {
+export default function FileCard({ file, readOnly, onDelete }: Props) {
   return (
     <Box
       sx={{
@@ -46,7 +51,7 @@ export default function FileCard({ file, readOnly }: Props) {
               flexGrow: 1,
             }}
           >
-            {file.name}
+            {file instanceof File ? file?.name : file?.file_name}
           </Typography>
         </Box>
         <Box
@@ -57,10 +62,30 @@ export default function FileCard({ file, readOnly }: Props) {
             gap: 1,
           }}
         >
-          <SvgColor src="/assets/images/icons/eye.svg" color="black" />
-          <SvgColor src="/assets/images/icons/download.svg" color="black" />
+          <IconButton size="small" sx={{ p: "6px" }}>
+            <SvgColor
+              width={20}
+              src="/assets/images/icons/eye.svg"
+              color="black"
+            />
+          </IconButton>
+
+          <IconButton size="small" sx={{ p: "6px" }}>
+            <SvgColor
+              width={20}
+              src="/assets/images/icons/download.svg"
+              color="black"
+            />
+          </IconButton>
+
           {!readOnly && (
-            <SvgColor src="/assets/images/icons/delete.svg" color="red" />
+            <IconButton size="small" sx={{ p: "6px" }} onClick={onDelete}>
+              <SvgColor
+                width={20}
+                src="/assets/images/icons/delete.svg"
+                color="red"
+              />
+            </IconButton>
           )}
         </Box>
       </Box>

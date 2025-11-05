@@ -31,4 +31,5 @@ export type TMaintenanceRequestForm = {
   level?: string;
   description?: string;
   attachments?: File[] | null;
+  deleted_attachment_ids?: number[] | null;
 };

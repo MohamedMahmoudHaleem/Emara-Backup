@@ -18,7 +18,12 @@ export default function MaintenanceRequestForm({
     control,
     register,
     formState: { errors },
+    setValue,
+    watch,
   } = useFormContext<TMaintenanceRequestForm>();
+
+  console.log({ errors });
+
   return (
     <>
       <Grid container spacing={2}>
@@ -172,7 +177,12 @@ export default function MaintenanceRequestForm({
               "application/pdf": [".pdf"],
               "image/*": [".png", ".jpg", ".jpeg"],
             }}
-            required={false}
+            setDeletedFiles={(id: number) =>
+              setValue("deleted_attachment_ids", [
+                ...(watch("deleted_attachment_ids") || []),
+                id,
+              ])
+            }
           />
         </Grid>
       </Grid>

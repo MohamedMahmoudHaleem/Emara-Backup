@@ -42,7 +42,7 @@ const schema = yup.object({
           "file_size_must_be_less_than_2MB",
           "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
           (value: any) => {
-            if (!value) return true;
+            if (!value || value?.id) return true;
             return value && value.size <= 2 * 1024 * 1024;
           }
         )
@@ -91,6 +91,13 @@ export default function EditMaintenanceForm({
       const formData = new FormData();
 
       Object.entries(submitData).forEach(([key, value]) => {
+        if (key === "attachments") {
+          return appendFormData(
+            formData,
+            key,
+            value?.filter((v: any) => !v?.id)
+          );
+        }
         appendFormData(formData, key, value);
       });
 
