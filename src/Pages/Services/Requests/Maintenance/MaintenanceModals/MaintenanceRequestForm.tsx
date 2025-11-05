@@ -22,8 +22,6 @@ export default function MaintenanceRequestForm({
     watch,
   } = useFormContext<TMaintenanceRequestForm>();
 
-  console.log({ errors });
-
   return (
     <>
       <Grid container spacing={2}>
