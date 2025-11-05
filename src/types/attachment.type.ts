@@ -1,5 +1,5 @@
 export interface IAttachment {
-  id?: number;
+  id: number;
   url: string;
   extension: string;
   file_name: string;
