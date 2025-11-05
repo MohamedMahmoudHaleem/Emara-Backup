@@ -32,6 +32,13 @@ export const createMaintenanceRequestService = async ({
   return data;
 };
 
+export const showMaintenanceRequestService = async ({ id }: { id: string }) => {
+  const data = await getRequest({
+    endPoint: maintenanceApi,
+    params: id,
+  });
+  return data;
+};
 export const editMaintenanceRequestService = async ({
   sendData,
   id,

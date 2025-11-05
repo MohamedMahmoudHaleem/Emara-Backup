@@ -15,7 +15,7 @@ import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { TMaintenanceRequest } from "./maintenance.type";
 import CreateMaintenanceRequestModal from "./MaintenanceModals/CreateMaintenanceRequestModal";
-import EditMaintenanceRequestModal from "./MaintenanceModals/EditMaintenanceRequestModal";
+import EditMaintenanceRequestModal from "./MaintenanceModals/EditMaintenanceModal/EditMaintenanceRequestModal";
 
 const maintenanceCounts = {
   total: {
@@ -205,12 +205,14 @@ export default function Maintenance() {
         onClose={handleCloseModal}
       />
 
-      {openRequestModal?.request?.id && (
-        <EditMaintenanceRequestModal
-          open={openRequestModal}
-          onClose={handleCloseModal}
-        />
-      )}
+      <EditMaintenanceRequestModal
+        open={
+          openRequestModal?.request?.id && openRequestModal
+            ? openRequestModal
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
 
       <DeleteDialogue
         open={!!openDeleteModal}
