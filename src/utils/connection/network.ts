@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { AxiosRequestConfig } from "axios";
 
 axios.interceptors.response.use(undefined, async (error) => {
   if (error.response?.status === 401) {
@@ -6,7 +6,6 @@ axios.interceptors.response.use(undefined, async (error) => {
     window.location.reload();
     return axios(error.config);
   }
-
   throw error;
 });
 
@@ -29,8 +28,14 @@ interface RequestOptions {
   token?: string | null;
   query?: TObject;
   body?: TBody;
+  options?: AxiosRequestConfig<any>;
 }
-const getRequest = async ({ query, params, endPoint }: RequestOptions) => {
+const getRequest = async ({
+  query,
+  params,
+  endPoint,
+  options,
+}: RequestOptions) => {
   const token = localStorage.getItem("token");
   const { data } = await axios.get(
     `${baseURL}/${endPoint}${params ? `/${params}` : ""}`,
@@ -40,6 +45,7 @@ const getRequest = async ({ query, params, endPoint }: RequestOptions) => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
+      ...options,
     }
   );
   return data;

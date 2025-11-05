@@ -5,6 +5,9 @@ const EmirateRepresentativeMeeting = lazy(
   () => import("./EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
 );
 const MediaCoverage = lazy(() => import("./MediaCoverage/MediaCoverage"));
+const ClinicAppointments = lazy(
+  () => import("./ClinicAppointments/ClinicAppointments")
+);
 const EmirateModels = lazy(() => import("./EmirateModels/EmirateModels"));
 const GreetingCards = lazy(() => import("./GreetingCards/GreetingCards"));
 const ShareFiles = lazy(() => import("./ShareFiles/ShareFiles"));
@@ -18,12 +21,19 @@ const WebExApp = lazy(() => import("./WebExApp/WebExApp"));
 const CalendarMeetings = lazy(
   () => import("./CalendarMeetings/CalendarMeetings")
 );
+const RequestHallReservation = lazy(
+  () => import("./RequestHallReservation/RequestHallReservation")
+);
 
 const RequestsRouter = () => {
   return useRoutes([
     {
       path: "representative-meeting",
       element: <EmirateRepresentativeMeeting />,
+    },
+    {
+      path: "clinic-appointments",
+      element: <ClinicAppointments />,
     },
     {
       path: "media-coverage",
@@ -64,6 +74,10 @@ const RequestsRouter = () => {
     {
       path: "offers",
       element: <Offers />,
+    },
+    {
+      path: "hall-reservation",
+      element: <RequestHallReservation />,
     },
     {
       path: "*",

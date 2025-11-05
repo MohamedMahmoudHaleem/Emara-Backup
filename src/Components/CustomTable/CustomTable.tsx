@@ -17,9 +17,9 @@ interface IColumn {
   key: string;
   label: string;
   hidden?: boolean;
-  renderValue?: (row: Record<string, unknown>) => React.ReactNode;
+  renderValue?: (row: Record<string, any>) => React.ReactNode;
   sortable?: boolean;
-  nowrap?: boolean
+  nowrap?: boolean;
 }
 
 export interface ISort {
@@ -49,7 +49,7 @@ type Props = {
   isFiltered?: boolean;
   resetFilters?: () => void;
   handleClickRow?: (
-    row: unknown
+    row: any
   ) =>
     | ((e: React.MouseEvent<HTMLTableRowElement, MouseEvent>) => void)
     | undefined;

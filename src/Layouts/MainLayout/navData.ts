@@ -18,6 +18,16 @@ export const navData: NavItem[] = [
     label: "يومية الإمارة و المحافظات",
     path: "/news",
     icon: "nav/building.svg",
+    children: [
+      {
+        label: "يومية الإمارة",
+        path: "/emirate",
+      },
+      {
+        label: "يومية المحافظات",
+        path: "/governorate",
+      },
+    ],
   },
   {
     label: "الخدمات",
@@ -50,6 +60,10 @@ export const navData: NavItem[] = [
             label: "لقاء وكيل الإمارة",
             path: "/representative-meeting",
           },
+          {
+            label: "عيادة الإمارة",
+            path: "/clinic-appointments",
+          },
           { label: "التغطية الإعلامية", path: "/media-coverage" },
           { label: "التقويم و الإجتماعات", path: "/calendar-meetings" },
           { label: "نماذج الإمارة", path: "/emirate-models" },
@@ -60,6 +74,7 @@ export const navData: NavItem[] = [
           { label: "دليل الهاتف", path: "/telephone-directory" },
           { label: "العروض", path: "/offers" },
           { label: "تطبيق  WebEx", path: "/webex" },
+          { label: "طلب حجز قاعة", path: "/hall-reservation" },
         ],
       },
     ],
@@ -100,7 +115,7 @@ export type NavAction = {
 
 export const navActions: NavAction[] = [
   { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
-  { label: "الإعدادات", path: "/", icon: "nav/settings.svg" },
+  { label: "الإعدادات", path: "/settings", icon: "nav/settings.svg" },
   { label: "الأسئلة الشائعة", path: "/faq", icon: "nav/question.svg" },
   {
     label: "تسجيل الخروج",

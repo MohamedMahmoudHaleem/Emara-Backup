@@ -3,39 +3,43 @@ import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
 
-import { useCallback, useState } from "react";
-import Models from "./components/Models";
-import NewSocialAddition from "./components/NewEmirateModels";
+import CustomPagination from "@/Components/CustomTable/CustomPagination";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import { getModelsService } from "@/services/emirateModels";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import ModelCard from "./components/ModelCard";
+import { IEmirateModel } from "./emirateModel.type";
 
-const workCardData = [
-  {
-    id: 1,
-    title: " إجمالي النماذج",
-    icon: "/assets/images/icons/calendar.svg",
-    count: 30,
-  },
-  {
-    id: 2,
-    title: "المُضافة حديثًا",
-    icon: "/assets/images/icons/timing.svg",
-    count: 14,
-  },
-  {
-    id: 3,
-    title: "الأكثر استخدامًا",
-    icon: "/assets/images/icons/clock.svg",
-    count: 10,
-  },
-  {
-    id: 4,
+const countCards = {
+  downloads: {
     title: "عدد التحميلات",
     icon: "/assets/images/icons/reject.svg",
-    count: 5.2,
   },
-];
+  latest: {
+    title: "المُضافة حديثًا",
+    icon: "/assets/images/icons/timing.svg",
+  },
+  most_used: {
+    title: "الأكثر استخدامًا",
+    icon: "/assets/images/icons/clock.svg",
+  },
+  total: {
+    title: " إجمالي النماذج",
+    icon: "/assets/images/icons/calendar.svg",
+  },
+};
+
 export default function EmirateModels() {
-  const [newVacation, setAddNewVacation] = useState(false);
-  const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getModelsService({
+        page: currentPage,
+      }),
+    queryKey: ["get-emirate-models", currentPage],
+  });
 
   return (
     <>
@@ -55,22 +59,38 @@ export default function EmirateModels() {
           title="نماذج الإمارة"
           description="جميع النماذج والطلبات الرسمية المعتمدة للمعاملات"
         />
+
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-          {workCardData.map((item) => (
-            <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
+          {Object.entries(countCards).map(([key, item]) => (
+            <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.title}>
               <CustomCard
-                count={item.count}
+                count={data?.data?.counts?.[key]}
                 title={item.title}
                 icon={item.icon}
                 settings
+                isLoading={isLoading}
               />
             </Grid>
           ))}
         </Grid>
-        <NewSocialAddition open={newVacation} onClose={closeAddNewVacation} />
 
-        {/* --------------------------------------- */}
-        <Models />
+        <TableTopBar title="النماذج" hasSearch filters />
+
+        <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
+          {data?.data?.emirate_forms.map((model: IEmirateModel) => (
+            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={model.id}>
+              <ModelCard model={model} />
+            </Grid>
+          ))}
+        </Grid>
+
+        <CustomPagination
+          page={currentPage}
+          totalPages={data?.meta?.last_page}
+          totalItems={data?.meta?.total}
+          itemsPerPage={12}
+          onPageChange={setCurrentPage}
+        />
       </Box>
     </>
   );

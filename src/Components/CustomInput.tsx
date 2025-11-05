@@ -6,12 +6,18 @@ import {
 } from "@mui/material";
 import { forwardRef, type Ref } from "react";
 
+type Props = TextFieldProps<"outlined" | "standard" | "filled"> & {
+  isDisabled?: boolean;
+};
+
 export default forwardRef(function CustomInput(
   {
     label,
     variant = "outlined",
+    disabled = false,
+    isDisabled = false,
     ...props
-  }: TextFieldProps<"outlined" | "standard" | "filled">,
+  }: Props,
   ref: Ref<HTMLInputElement> | undefined
 ) {
   return (
@@ -21,7 +27,19 @@ export default forwardRef(function CustomInput(
           {label}
         </Typography>
       </InputLabel>
-      <TextField ref={ref} variant={variant} {...props}  />
+      <TextField
+        ref={ref}
+        variant={variant}
+        disabled={isDisabled}
+        slotProps={{
+          ...props?.slotProps,
+          input: {
+            ...props?.slotProps?.input,
+            readOnly: disabled,
+          },
+        }}
+        {...props}
+      />
     </>
   );
 });

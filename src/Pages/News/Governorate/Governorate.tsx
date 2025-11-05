@@ -1,12 +1,13 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomTable from "@Components/CustomTable/CustomTable";
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import SectionTitle from "@/Components/SectionTitle";
+import { getNewsService } from "@/services/news";
 import { IconButton, Typography } from "@mui/material";
-import { getNewsService } from "@services/news";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import NewsModal from "./NewsModal";
+import NewsModal from "../Components/NewsModal";
 
-export default function News() {
+export default function Governorate() {
   const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
   const openNews = useCallback(
     (row: Record<string, unknown>) => setNewsOpen(row),
@@ -20,8 +21,9 @@ export default function News() {
     queryFn: async () =>
       getNewsService({
         page: currentPage,
+        type: "governorate",
       }),
-    queryKey: ["get-news", currentPage],
+    queryKey: ["get-governorate-news", currentPage],
   });
 
   return (
@@ -33,6 +35,12 @@ export default function News() {
           { name: "الرئيسية", path: "/" },
           { name: "يومية الإمارة و المحافظات" },
         ]}
+      />
+
+      <SectionTitle
+        title="يومية المحافظات"
+        description="الإطلاع على أالأخبار و اليوميات الخاصة بالمحافظات"
+        sx={{ my: 5 }}
       />
 
       <CustomTable
@@ -71,9 +79,9 @@ export default function News() {
             ),
           },
         ]}
-        rows={data || []}
+        rows={data?.data || []}
         hasPagination
-        totalPagesCount={1}
+        totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
         hasSearch

@@ -174,7 +174,7 @@ export default function Maintenance() {
         rows={data?.data?.maintenance_requests || []}
         isLoading={isLoading}
         hasPagination
-        totalPagesCount={data?.meta?.total}
+        totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
         filters={"filters"}
