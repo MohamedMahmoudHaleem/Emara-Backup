@@ -12,7 +12,7 @@ type Props = { model: IEmirateModel };
 export default function ModelCard({ model }: Props) {
   const toast = useToaster();
 
-  const { mutate } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async () =>
       await downloadFile({
         service: () => downloadModelService({ id: model?.id }),
@@ -168,6 +168,7 @@ export default function ModelCard({ model }: Props) {
       </Box>
 
       <Button
+        loading={isPending}
         style={{ width: "max-content" }}
         variant="contained"
         startIcon={
