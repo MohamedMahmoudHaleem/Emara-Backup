@@ -14,7 +14,14 @@ export default function MaintenanceRequestForm({
   btnText = "إرسال",
   btnClick,
 }: Props) {
-  const { control, register } = useFormContext<TMaintenanceRequestForm>();
+  const {
+    control,
+    register,
+    formState: { errors },
+    setValue,
+    watch,
+  } = useFormContext<TMaintenanceRequestForm>();
+
   return (
     <>
       <Grid container spacing={2}>
@@ -24,6 +31,8 @@ export default function MaintenanceRequestForm({
             label="اسم الموظف"
             placeholder="اسم الموظف"
             {...register("employee_name")}
+            helperText={errors?.employee_name?.message}
+            error={!!errors?.employee_name?.message}
           />
         </Grid>
         <Grid size={{ xs: 12, md: 6 }}>
@@ -36,6 +45,8 @@ export default function MaintenanceRequestForm({
                 label="رقم الموظف"
                 placeholder="EPD-0000"
                 {...field}
+                helperText={errors?.employee_number?.message}
+                error={!!errors?.employee_number?.message}
               />
             )}
           />
@@ -51,6 +62,8 @@ export default function MaintenanceRequestForm({
                 label="المسمى الوظيفي"
                 placeholder="المسمى الوظيفي"
                 {...field}
+                helperText={errors?.job_title?.message}
+                error={!!errors?.job_title?.message}
               />
             )}
           />
@@ -66,8 +79,30 @@ export default function MaintenanceRequestForm({
                 fullWidth
                 label="تاريخ التعيين"
                 {...field}
+                helperText={errors?.hired_at?.message}
+                error={!!errors?.hired_at?.message}
               />
             )}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <CustomInput
+            fullWidth
+            label="الموقع"
+            placeholder="الموقع"
+            {...register("location")}
+            helperText={errors?.location?.message}
+            error={!!errors?.location?.message}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <CustomInput
+            fullWidth
+            label="رقم الجوال "
+            placeholder="رقم الجوال "
+            {...register("phone")}
+            helperText={errors?.phone?.message}
+            error={!!errors?.phone?.message}
           />
         </Grid>
         <Grid size={12}>
@@ -80,8 +115,14 @@ export default function MaintenanceRequestForm({
                 label="نوع الصيانة"
                 options={[
                   { label: "الجهاز الشخصي", value: "personal_device" },
-                  { label: "الجهاز العام", value: "other" },
+                  { label: "نوافذ و أبواب", value: "windows_and_doors" },
+                  { label: "مُكيف", value: "air_conditioner" },
+                  { label: "تحديث النظام", value: "system_update" },
+                  { label: "سماعات الأذن", value: "earphones" },
+                  { label: "أخرى", value: "other" },
                 ]}
+                helperText={errors?.type?.message}
+                error={!!errors?.type?.message}
               />
             )}
           />
@@ -98,6 +139,8 @@ export default function MaintenanceRequestForm({
                   { label: "عادية", value: "normal" },
                   { label: "عاجلة", value: "urgent" },
                 ]}
+                helperText={errors?.level?.message}
+                error={!!errors?.level?.message}
               />
             )}
           />
@@ -114,6 +157,8 @@ export default function MaintenanceRequestForm({
                 rows={4}
                 multiline
                 {...field}
+                helperText={errors?.description?.message}
+                error={!!errors?.description?.message}
               />
             )}
           />
@@ -124,11 +169,18 @@ export default function MaintenanceRequestForm({
             id="attachments"
             label="المرفقات (PDF, PNG, JPG)"
             control={control}
+            errorMessage={errors?.attachments?.message}
+            multiple
             accept={{
               "application/pdf": [".pdf"],
               "image/*": [".png", ".jpg", ".jpeg"],
             }}
-            required={false}
+            setDeletedFiles={(id: number) =>
+              setValue("deleted_attachment_ids", [
+                ...(watch("deleted_attachment_ids") || []),
+                id,
+              ])
+            }
           />
         </Grid>
       </Grid>

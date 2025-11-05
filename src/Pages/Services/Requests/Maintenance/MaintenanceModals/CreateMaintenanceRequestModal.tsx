@@ -10,7 +10,76 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import MaintenanceRequestForm from "./MaintenanceRequestForm";
 
-const schema = yup.object({});
+const schema = yup.object({
+  employee_name: yup
+    .string()
+    .max(255, "اسم الموظف طويل جداً")
+    .required("اسم الموظف مطلوب"),
+
+  employee_number: yup
+    .string()
+    .max(255, "رقم الموظف طويل جداً")
+    .required("رقم الموظف مطلوب"),
+
+  job_title: yup
+    .string()
+    .max(255, "المسمى الوظيفي طويل جداً")
+    .required("المسمى الوظيفي مطلوب"),
+
+  hired_at: yup
+    .date()
+    .typeError("تنسيق التاريخ غير صحيح")
+    .required("تاريخ التعيين مطلوب"),
+
+  location: yup
+    .string()
+    .max(255, "العنوان طويل جداً")
+    .required("العنوان مطلوب"),
+
+  phone: yup
+    .string()
+    .max(255, "رقم الهاتف طويل جداً")
+    .required("رقم الهاتف مطلوب"),
+
+  type: yup
+    .string()
+    .required("نوع الصيانة مطلوب")
+    .oneOf(
+      [
+        "personal_device",
+        "earphones",
+        "system_update",
+        "air_conditioner",
+        "windows_and_doors",
+        "other",
+      ],
+      "invalid_type"
+    ),
+
+  level: yup
+    .string()
+    .required("مستوى الأهمية مطلوب")
+    .oneOf(["urgent", "normal"], "invalid_level"),
+
+  description: yup.string().required("الوصف مطلوب"),
+
+  attachments: yup
+    .array(
+      yup
+        .mixed()
+        .required("الملف مطلوب")
+        .test(
+          "file_size_must_be_less_than_2MB",
+          "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
+          (value: any) => {
+            if (!value) return true;
+            return value && value.size <= 2 * 1024 * 1024;
+          }
+        )
+    )
+
+    .required("يجب إرفاق ملف واحد على الأقل"),
+});
 
 type Props = {
   open: boolean;

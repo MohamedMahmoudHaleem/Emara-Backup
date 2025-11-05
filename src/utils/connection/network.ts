@@ -10,10 +10,7 @@ axios.interceptors.response.use(undefined, async (error) => {
 });
 
 const baseURL: string = import.meta.env.VITE_API_URL || "";
-export type TObject = Record<
-  string,
-  string | number | boolean | bigint | undefined
->;
+export type TObject = Record<string, any>;
 export type TBody = TObject | FormData;
 
 const sanitizeObject = (obj?: TObject) => {
