@@ -1,17 +1,14 @@
 import { editMaintenanceRequestService } from "@/services/maintenance";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import CustomModal from "@Components/CustomModal";
-import { SvgColor } from "@Components/SvgColor";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Box, Chip, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { TMaintenanceRequest } from "../maintenance.type";
-import MaintenanceRequestForm from "./MaintenanceRequestForm";
+import { TMaintenanceRequest } from "../../maintenance.type";
+import MaintenanceRequestForm from "../MaintenanceRequestForm";
 
 const schema = yup.object({
   employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
@@ -52,22 +49,20 @@ const schema = yup.object({
     )
     .optional(),
 });
-
-type Props = {
-  open: {
-    open: boolean;
-    request?: TMaintenanceRequest | null;
-    isEditing?: boolean;
-  };
+interface Props {
+  request: TMaintenanceRequest;
+  editing?: boolean;
   onClose: () => void;
-};
-
-export default function EditMaintenanceRequestModal({ open, onClose }: Props) {
+}
+export default function EditMaintenanceForm({
+  request,
+  editing,
+  onClose,
+}: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
-  const request = open?.request;
 
-  const [isEditing, setIsEditing] = useState(open?.isEditing);
+  const [isEditing, setIsEditing] = useState(editing);
 
   const methods = useForm({
     resolver: yupResolver(schema),
@@ -121,47 +116,16 @@ export default function EditMaintenanceRequestModal({ open, onClose }: Props) {
       toast.error({ msg: "حدث خطأ ما" });
     },
   });
-
   return (
-    <CustomModal
-      open={open?.open}
-      onClose={onClose}
-      title={"تعديل طلب صيانة"}
-      icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
-      underTitleContent={
-        <Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-            <Typography color="#6C737F">رقم الطلب: {request?.id}</Typography>
-            {request?.status && (
-              <Chip
-                label={request?.status?.label}
-                size="small"
-                sx={{
-                  bgcolor: "#FFF4E5",
-                  color: "#F79009",
-                  fontSize: "12px",
-                  height: "24px",
-                  fontWeight: "800",
-                }}
-              />
-            )}
-          </Box>
-          <Typography color="#6C737F">
-            تاريخ الطلب: {request?.created_at?.human}
-          </Typography>
-        </Box>
-      }
-    >
-      <FormProvider {...methods}>
-        <form onSubmit={onSubmit}>
-          <MaintenanceRequestForm
-            onClose={onClose}
-            {...(!isEditing
-              ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
-              : { btnText: "حفظ التغييرات" })}
-          />
-        </form>
-      </FormProvider>
-    </CustomModal>
+    <FormProvider {...methods}>
+      <form onSubmit={onSubmit}>
+        <MaintenanceRequestForm
+          onClose={onClose}
+          {...(!isEditing
+            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            : { btnText: "حفظ التغييرات" })}
+        />
+      </form>
+    </FormProvider>
   );
 }
