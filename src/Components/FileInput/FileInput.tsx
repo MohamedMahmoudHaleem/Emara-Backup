@@ -36,6 +36,7 @@ interface ControllerRendererProps {
   value: any;
   errorMessage?: string;
   showImage?: boolean;
+  readOnly?: boolean;
 }
 
 export default function FileInput({
@@ -66,20 +67,25 @@ export default function FileInput({
       rules={{
         ...(required ? { required: "هذا الحقل مطلوب" } : { required: false }),
       }}
-      render={({ field: { onChange, value } }) => (
-        <ControllerRenderer
-          sx={sx}
-          disabled={disabled}
-          onChange={onChange}
-          multiple={multiple}
-          accept={accept}
-          label={label}
-          type={type}
-          value={value}
-          errorMessage={errorMessage}
-          showImage={showImage}
-        />
-      )}
+      render={({ field: { onChange, value, disabled: readOnly } }) => {
+        console.log({ readOnly });
+
+        return (
+          <ControllerRenderer
+            sx={sx}
+            disabled={disabled}
+            onChange={onChange}
+            multiple={multiple}
+            accept={accept}
+            label={label}
+            type={type}
+            value={value}
+            errorMessage={errorMessage}
+            showImage={showImage}
+            readOnly={readOnly}
+          />
+        );
+      }}
     />
   );
 }
@@ -95,6 +101,7 @@ const ControllerRenderer = ({
   value,
   errorMessage,
   showImage,
+  readOnly,
 }: ControllerRendererProps & { sx?: SxProps }) => {
   const onDrop = (acceptedFiles: File[]) => {
     if (disabled) return;
@@ -113,7 +120,7 @@ const ControllerRenderer = ({
     <Box
       sx={{
         my: 2,
-        border:  "1px dashed",
+        border: `${readOnly ? "1px dashed" : ""}`,
         borderColor: "border.main",
         borderRadius: "4px",
         ...sx,
@@ -222,60 +229,195 @@ const ControllerRenderer = ({
         ) : (
           value.length > 0 && (
             <>
-              {value.map((file: File, index: number) => (
-                <Box
-                  key={index}
-                  sx={{
-                    backgroundColor: "#F9FAFB",
-                    borderRadius: "4px",
-                    m: 2,
-                    p: 2,
-                    width: "274px",
-                  }}
-                >
-                  <img width={242} src="/assets/images/icons/doc-preview.svg" />
+              {value.map((file: File, index: number) =>
+                readOnly ? (
+                  <Box
+                    key={index}
+                    sx={{
+                      backgroundColor: "#F9FAFB",
+                      borderRadius: "4px",
+                      m: 2,
+                      p: 2,
+                      width: "274px",
+                    }}
+                  >
+                    <img
+                      width={242}
+                      src="/assets/images/icons/doc-preview.svg"
+                    />
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        mt: 2,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: 1,
+                        }}
+                      >
+                        <SvgColor
+                          src="/assets/images/icons/file.svg"
+                          color="black"
+                        />
+                        <Typography variant="button" sx={{}}>
+                          {file.name}
+                        </Typography>
+                      </Box>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          gap: 1,
+                        }}
+                      >
+                        <SvgColor
+                          src="/assets/images/icons/eye.svg"
+                          color="black"
+                        />
+                        <SvgColor
+                          src="/assets/images/icons/download.svg"
+                          color="black"
+                        />
+                        {!readOnly && (
+                          <SvgColor
+                            src="/assets/images/icons/delete.svg"
+                            color="red"
+                          />
+                        )}
+                      </Box>
+                    </Box>
+                  </Box>
+                ) : (
                   <Box
                     sx={{
                       display: "flex",
-                      justifyContent: "space-between",
                       alignItems: "center",
-                      mt: 2,
+                      justifyContent: "center",
+                      gap: 3,
                     }}
                   >
                     <Box
+                      key={index}
                       sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: 1,
+                        backgroundColor: "#F9FAFB",
+                        borderRadius: "4px",
+                        m: 2,
+                        p: 2,
+                        width: "274px",
                       }}
                     >
-                      <SvgColor
-                        src="/assets/images/icons/file.svg"
-                        color="black"
+                      <img
+                        width={242}
+                        src="/assets/images/icons/doc-preview.svg"
                       />
-                      <Typography variant="button">{file.name}</Typography>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          mt: 2,
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: 1,
+                          }}
+                        >
+                          <SvgColor
+                            src="/assets/images/icons/file.svg"
+                            color="black"
+                          />
+                          <Typography variant="button" sx={{}}>
+                            {file.name}
+                          </Typography>
+                        </Box>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            gap: 1,
+                          }}
+                        >
+                          <SvgColor
+                            src="/assets/images/icons/eye.svg"
+                            color="black"
+                          />
+                          <SvgColor
+                            src="/assets/images/icons/download.svg"
+                            color="black"
+                          />
+                          {!readOnly && (
+                            <SvgColor
+                              src="/assets/images/icons/delete.svg"
+                              color="red"
+                            />
+                          )}
+                        </Box>
+                      </Box>
                     </Box>
                     <Box
+                      {...getRootProps()}
                       sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        gap: 1,
+                        p: "16px",
+                        my: 2,
+                        px: 0.5,
+                        py: 5,
+                        borderRadius: "4px",
+                        border: "1px dashed #E5E7EB",
+                        backgroundColor: disabled
+                          ? "background.secondary"
+                          : "inherit",
+                        pointerEvents: disabled ? "none" : "auto",
+                        zIndex: 1500,
                       }}
                     >
-                      <SvgColor
-                        src="/assets/images/icons/eye.svg"
-                        color="black"
-                      />
-                      <SvgColor
-                        src="/assets/images/icons/download.svg"
-                        color="black"
-                      />
+                      <Typography sx={{ mb: 1 }}>
+                        رفع المرفقات {label || type}
+                      </Typography>
+
+                      <input {...getInputProps()} />
+
+                      {disabled ? (
+                        <Typography variant="body2">
+                          لا يمكنك رفع الملفات
+                        </Typography>
+                      ) : isDragActive ? (
+                        <Typography variant="body2">
+                          اسحب الملفات هنا
+                        </Typography>
+                      ) : (
+                        <Box textAlign="start">
+                          <Typography variant="body2">
+                            الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت،
+                            وتشمل الصيغ المدعومة .jpg و .png و .pdf.
+                          </Typography>
+                        </Box>
+                      )}
+
+                      <Button
+                        sx={{
+                          color: "#fff",
+                          backgroundColor: "#0D121C",
+                          mt: 2,
+                        }}
+                      >
+                        تصفح الملفات
+                      </Button>
                     </Box>
                   </Box>
-                </Box>
-              ))}
+                )
+              )}
             </>
           )
         )

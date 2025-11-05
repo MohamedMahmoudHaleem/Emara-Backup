@@ -131,9 +131,7 @@ export default function EditMaintenanceRequestModal({ open, onClose }: Props) {
       underTitleContent={
         <Box>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-            <Typography color="#6C737F">
-              رقم الطلب: {request?.id || "#4444"}
-            </Typography>
+            <Typography color="#6C737F">رقم الطلب: {request?.id}</Typography>
             {request?.status && (
               <Chip
                 label={request?.status?.label}
