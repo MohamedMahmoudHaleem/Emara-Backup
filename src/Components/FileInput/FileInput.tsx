@@ -3,6 +3,7 @@ import {
   Button,
   FormControl,
   FormHelperText,
+  Grid,
   type SxProps,
   Typography,
 } from "@mui/material";
@@ -67,25 +68,21 @@ export default function FileInput({
       rules={{
         ...(required ? { required: "هذا الحقل مطلوب" } : { required: false }),
       }}
-      render={({ field: { onChange, value, disabled: readOnly } }) => {
-        console.log({ readOnly });
-
-        return (
-          <ControllerRenderer
-            sx={sx}
-            disabled={disabled}
-            onChange={onChange}
-            multiple={multiple}
-            accept={accept}
-            label={label}
-            type={type}
-            value={value}
-            errorMessage={errorMessage}
-            showImage={showImage}
-            readOnly={readOnly}
-          />
-        );
-      }}
+      render={({ field: { onChange, value, disabled: readOnly } }) => (
+        <ControllerRenderer
+          sx={sx}
+          disabled={disabled}
+          onChange={onChange}
+          multiple={multiple}
+          accept={accept}
+          label={label}
+          type={type}
+          value={value}
+          errorMessage={errorMessage}
+          showImage={showImage}
+          readOnly={readOnly}
+        />
+      )}
     />
   );
 }
@@ -114,123 +111,130 @@ const ControllerRenderer = ({
     disabled,
   });
 
-  console.log({ value });
-
   return (
-    <Box
+    <Grid
+      container
       sx={{
         my: 2,
-        border: `${readOnly ? "1px dashed" : ""}`,
         borderColor: "border.main",
         borderRadius: "4px",
+        display: "flex",
+        alignItems: "center",
+        flexWrap: "wrap",
         ...sx,
       }}
     >
-      {(multiple ? value?.length > 0 : value) ? (
-        !multiple ? (
-          <Box
-            sx={{
-              p: 1,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <Box sx={{ display: "flex", alignItems: "center" }}>
-              <Box sx={{ ml: 2 }}>
-                <Typography
+      {(multiple ? value?.length > 0 : value) &&
+        (!multiple ? (
+          <>
+            {value && (
+              <Grid size={{ xs: 12 }}>
+                <Box
                   sx={{
-                    WebkitLineClamp: 1,
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    display: "-webkit-box",
-                    WebkitBoxOrient: "vertical",
-                    wordBreak: "break-word",
-                    whiteSpace: "pre-line",
-                    width: 1,
-                    flexGrow: 1,
+                    p: 1,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
                   }}
                 >
-                  {value?.name}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  {formatFileSize(value?.size)}
-                </Typography>
-              </Box>
-
-              {showImage && (
-                <>
-                  {typeof value === "string" && type === "Image" && (
-                    <Box
-                      position="relative"
-                      sx={{ width: "30px", height: "30px", ml: 2 }}
-                    >
-                      <img
-                        src={value}
-                        alt=""
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "contain",
-                          objectPosition: "center",
+                  <Box sx={{ display: "flex", alignItems: "center" }}>
+                    <Box sx={{ ml: 2 }}>
+                      <Typography
+                        sx={{
+                          WebkitLineClamp: 1,
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          display: "-webkit-box",
+                          WebkitBoxOrient: "vertical",
+                          wordBreak: "break-word",
+                          whiteSpace: "pre-line",
+                          width: 1,
+                          flexGrow: 1,
                         }}
-                      />
+                      >
+                        {value?.name}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {formatFileSize(value?.size)}
+                      </Typography>
                     </Box>
-                  )}
 
-                  {typeof value === "string" && type === "Video" && (
-                    <Box
-                      sx={{
-                        width: "15rem",
-                        aspectRatio: "16 / 7",
-                        ml: 2,
-                        borderRadius: "8px",
-                        overflow: "hidden",
-                        boxShadow: 1,
-                      }}
-                    >
-                      <video
-                        controls
-                        src={value}
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                          borderRadius: "8px",
-                          display: "block",
-                        }}
-                      />
-                    </Box>
-                  )}
-                </>
-              )}
-            </Box>
-            <Button
-              color="error"
-              size="small"
-              sx={{
-                p: 0,
-                minWidth: "unset",
-                borderRadius: "50%",
-                backgroundColor: "#FEF3F2",
-                width: "36px",
-                height: "36px",
-              }}
-              onClick={() => onChange(null)}
-            >
-              <img
-                src={"/assets/images/icons/delete.svg"}
-                width={18}
-                height={18}
-                alt=""
-              />
-            </Button>
-          </Box>
+                    {showImage && (
+                      <>
+                        {typeof value === "string" && type === "Image" && (
+                          <Box
+                            position="relative"
+                            sx={{ width: "30px", height: "30px", ml: 2 }}
+                          >
+                            <img
+                              src={value}
+                              alt=""
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "contain",
+                                objectPosition: "center",
+                              }}
+                            />
+                          </Box>
+                        )}
+
+                        {typeof value === "string" && type === "Video" && (
+                          <Box
+                            sx={{
+                              width: "15rem",
+                              aspectRatio: "16 / 7",
+                              ml: 2,
+                              borderRadius: "8px",
+                              overflow: "hidden",
+                              boxShadow: 1,
+                            }}
+                          >
+                            <video
+                              controls
+                              src={value}
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                                borderRadius: "8px",
+                                display: "block",
+                              }}
+                            />
+                          </Box>
+                        )}
+                      </>
+                    )}
+                  </Box>
+                  <Button
+                    color="error"
+                    size="small"
+                    sx={{
+                      p: 0,
+                      minWidth: "unset",
+                      borderRadius: "50%",
+                      backgroundColor: "#FEF3F2",
+                      width: "36px",
+                      height: "36px",
+                    }}
+                    onClick={() => onChange(null)}
+                  >
+                    <img
+                      src={"/assets/images/icons/delete.svg"}
+                      width={18}
+                      height={18}
+                      alt=""
+                    />
+                  </Button>
+                </Box>
+              </Grid>
+            )}
+          </>
         ) : (
-          value.length > 0 && (
-            <>
-              {value.map((file: File, index: number) =>
-                readOnly ? (
+          <>
+            {value.length > 0 &&
+              value.map((file: File, index: number) => (
+                <Grid size={{ xs: 12, md: 6 }}>
                   <Box
                     key={index}
                     sx={{
@@ -265,7 +269,20 @@ const ControllerRenderer = ({
                           src="/assets/images/icons/file.svg"
                           color="black"
                         />
-                        <Typography variant="button" sx={{}}>
+                        <Typography
+                          variant="button"
+                          sx={{
+                            WebkitLineClamp: 1,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            display: "-webkit-box",
+                            WebkitBoxOrient: "vertical",
+                            wordBreak: "break-word",
+                            whiteSpace: "pre-line",
+                            width: 1,
+                            flexGrow: 1,
+                          }}
+                        >
                           {file.name}
                         </Typography>
                       </Box>
@@ -294,172 +311,57 @@ const ControllerRenderer = ({
                       </Box>
                     </Box>
                   </Box>
-                ) : (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: 3,
-                    }}
-                  >
-                    <Box
-                      key={index}
-                      sx={{
-                        backgroundColor: "#F9FAFB",
-                        borderRadius: "4px",
-                        m: 2,
-                        p: 2,
-                        width: "274px",
-                      }}
-                    >
-                      <img
-                        width={242}
-                        src="/assets/images/icons/doc-preview.svg"
-                      />
-                      <Box
-                        sx={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          mt: 2,
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            gap: 1,
-                          }}
-                        >
-                          <SvgColor
-                            src="/assets/images/icons/file.svg"
-                            color="black"
-                          />
-                          <Typography variant="button" sx={{}}>
-                            {file.name}
-                          </Typography>
-                        </Box>
-                        <Box
-                          sx={{
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
-                            gap: 1,
-                          }}
-                        >
-                          <SvgColor
-                            src="/assets/images/icons/eye.svg"
-                            color="black"
-                          />
-                          <SvgColor
-                            src="/assets/images/icons/download.svg"
-                            color="black"
-                          />
-                          {!readOnly && (
-                            <SvgColor
-                              src="/assets/images/icons/delete.svg"
-                              color="red"
-                            />
-                          )}
-                        </Box>
-                      </Box>
-                    </Box>
-                    <Box
-                      {...getRootProps()}
-                      sx={{
-                        p: "16px",
-                        my: 2,
-                        px: 0.5,
-                        py: 5,
-                        borderRadius: "4px",
-                        border: "1px dashed #E5E7EB",
-                        backgroundColor: disabled
-                          ? "background.secondary"
-                          : "inherit",
-                        pointerEvents: disabled ? "none" : "auto",
-                        zIndex: 1500,
-                      }}
-                    >
-                      <Typography sx={{ mb: 1 }}>
-                        رفع المرفقات {label || type}
-                      </Typography>
-
-                      <input {...getInputProps()} />
-
-                      {disabled ? (
-                        <Typography variant="body2">
-                          لا يمكنك رفع الملفات
-                        </Typography>
-                      ) : isDragActive ? (
-                        <Typography variant="body2">
-                          اسحب الملفات هنا
-                        </Typography>
-                      ) : (
-                        <Box textAlign="start">
-                          <Typography variant="body2">
-                            الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت،
-                            وتشمل الصيغ المدعومة .jpg و .png و .pdf.
-                          </Typography>
-                        </Box>
-                      )}
-
-                      <Button
-                        sx={{
-                          color: "#fff",
-                          backgroundColor: "#0D121C",
-                          mt: 2,
-                        }}
-                      >
-                        تصفح الملفات
-                      </Button>
-                    </Box>
-                  </Box>
-                )
-              )}
-            </>
-          )
-        )
-      ) : (
-        <Box
-          {...getRootProps()}
+                </Grid>
+              ))}
+          </>
+        ))}
+      {(multiple ? !readOnly : !value) && (
+        <Grid
+          size={{ xs: 12, md: (multiple ? value?.length > 0 : value) ? 6 : 12 }}
           sx={{
-            p: "16px",
-            px: 1,
-            py: 2,
-            backgroundColor: disabled ? "background.secondary" : "inherit",
-            pointerEvents: disabled ? "none" : "auto",
-            zIndex: 1500,
+            border: "1px dashed",
+            borderColor: "border.main",
+            borderRadius: "4px",
           }}
         >
-          <Typography sx={{ mb: 1 }}>رفع المرفقات {label || type}</Typography>
+          <Box
+            {...getRootProps()}
+            sx={{
+              p: "16px",
+              px: 1,
+              py: 2,
+              backgroundColor: disabled ? "background.secondary" : "inherit",
+              pointerEvents: disabled ? "none" : "auto",
+            }}
+          >
+            <Typography sx={{ mb: 1 }}>رفع المرفقات {label || type}</Typography>
 
-          <input {...getInputProps()} />
+            <input {...getInputProps()} />
 
-          {disabled ? (
-            <Typography variant="body2">لا يمكنك رفع الملفات</Typography>
-          ) : isDragActive ? (
-            <Typography variant="body2">اسحب الملفات هنا</Typography>
-          ) : (
-            <Box textAlign="start">
-              <Typography variant="body2">
-                الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ
-                المدعومة .jpg و .png و .pdf.
-              </Typography>
-            </Box>
-          )}
+            {disabled ? (
+              <Typography variant="body2">لا يمكنك رفع الملفات</Typography>
+            ) : isDragActive ? (
+              <Typography variant="body2">اسحب الملفات هنا</Typography>
+            ) : (
+              <Box textAlign="start">
+                <Typography variant="body2">
+                  الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ
+                  المدعومة .jpg و .png و .pdf.
+                </Typography>
+              </Box>
+            )}
 
-          <Button sx={{ color: "#fff", backgroundColor: "#0D121C", mt: 2 }}>
-            تصفح الملفات
-          </Button>
-        </Box>
+            <Button sx={{ color: "#fff", backgroundColor: "#0D121C", mt: 2 }}>
+              تصفح الملفات
+            </Button>
+          </Box>
+        </Grid>
       )}
       {errorMessage && (
         <FormControl error>
           <FormHelperText>{errorMessage || "هذا الحقل مطلوب"}</FormHelperText>
         </FormControl>
       )}
-    </Box>
+    </Grid>
   );
 };
