@@ -22,7 +22,6 @@ export default function WorkCardRequestForm({
     setValue,
     watch,
   } = useFormContext<TWorkCardRequestForm>();
-  console.log("✌️ ~ WorkCardRequestForm ~ errors:", errors);
   return (
     <>
       <Grid container spacing={2}>
