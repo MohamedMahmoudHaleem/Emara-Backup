@@ -34,8 +34,8 @@ const schema = yup.object({
     .required("المسمى الوظيفي مطلوب"),
 
   hired_at: yup
-    .date()
-    .typeError("تنسيق التاريخ غير صحيح")
+    .string()
+    .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
     .required("تاريخ التعيين مطلوب"),
 
   type: yup
@@ -84,7 +84,6 @@ export default function CreateWorkCardRequestModal({ open, onClose }: Props) {
       return createWorkCardRequestService({ sendData: formData });
     },
     onSuccess: (data) => {
-      console.log("✌️ ~ CreateWorkCardRequestModal ~ data:", data);
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
         toast.success({
