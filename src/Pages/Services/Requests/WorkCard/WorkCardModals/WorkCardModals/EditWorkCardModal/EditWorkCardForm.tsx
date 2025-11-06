@@ -48,7 +48,6 @@ interface Props {
   editing?: boolean;
   onClose: () => void;
 }
-// Helper function to convert hired_at to YYYY-MM-DD format
 
 export default function EditWorkCardForm({ request, editing, onClose }: Props) {
   const queryClient = useQueryClient();
