@@ -8,7 +8,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { TWorkCardRequest } from "../../workCard.type";
+import { TWorkCardRequest } from "../workCard.type";
 import WorkCardRequestForm from "./WorkCardRequestForm";
 
 type Props = {

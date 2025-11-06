@@ -3,7 +3,7 @@ import { SvgColor } from "@/Components/SvgColor";
 import { showWorkCardRequestService } from "@/services/workCard";
 import { Box, Chip, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import { TWorkCardRequest } from "../../../workCard.type";
+import { TWorkCardRequest } from "../../workCard.type";
 import EditWorkCardForm from "./EditWorkCardForm";
 
 type Props = {

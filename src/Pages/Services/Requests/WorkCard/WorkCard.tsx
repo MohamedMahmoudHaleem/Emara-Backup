@@ -14,8 +14,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { type TWorkCardRequest } from "./workCard.type";
-import CreateWorkCardRequestModal from "./WorkCardModals/WorkCardModals/CreateWorkCardRequestModal";
-import EditWorkCardRequestModal from "./WorkCardModals/WorkCardModals/EditWorkCardModal/EditWorkCardRequestModal";
+import CreateWorkCardRequestModal from "./WorkCardModals/CreateWorkCardRequestModal";
+import EditWorkCardRequestModal from "./WorkCardModals/EditWorkCardModal/EditWorkCardRequestModal";
 
 const workCardCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
