@@ -1,15 +1,15 @@
 import CustomModal from "@/Components/CustomModal";
 import { SvgColor } from "@/Components/SvgColor";
-import { TMaintenanceRequest } from "@/Pages/Services/Requests/Maintenance/maintenance.type";
 import { showWorkCardRequestService } from "@/services/workCard";
 import { Box, Chip, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
+import { TWorkCardRequest } from "../../../workCard.type";
 import EditWorkCardForm from "./EditWorkCardForm";
 
 type Props = {
   open: {
     open: boolean;
-    request?: TMaintenanceRequest | null;
+    request?: TWorkCardRequest | null;
     isEditing?: boolean;
   };
   onClose: () => void;
