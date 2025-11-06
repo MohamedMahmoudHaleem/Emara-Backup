@@ -17,7 +17,10 @@ const schema = yup.object({
 
   job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
 
-  hired_at: yup.date().typeError("تنسيق التاريخ غير صحيح").optional(),
+  hired_at: yup
+    .string()
+    .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
+    .required("تاريخ التعيين مطلوب"),
 
   type: yup.string().optional().oneOf(["replacement", "create_new", "renewal"]),
 
@@ -56,7 +59,7 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: request?.hired_at || undefined,
+      hired_at: request?.hired_at || null,
       type: request?.type?.value || "",
       description: request?.description || "",
       attachments: request?.attachments || [],
