@@ -5,11 +5,18 @@ import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
-import StatusChip from "@Components/StatusChip";
+//
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useState } from "react";
-import TechnicalSupportRequestModel from "./TechnicalSupportRequestModel";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  deleteTechnicalSupportRequestService,
+  getTechnicalSupportRequestsService,
+} from "@/services/technicalSupport";
+import CreateTechnicalSupportRequestModal from "./TechnicalSupportModals/CreateTechnicalSupportRequestModal";
+import EditTechnicalSupportRequestModal from "./TechnicalSupportModals/EditTechnicalSupportRequestModal";
+//
 
 const technicalSupportData = [
   {
@@ -31,77 +38,52 @@ const technicalSupportData = [
     count: 99,
   },
 ];
-type TechnicalSupportData = {
-  id: string;
-  title?: string;
-  status: string;
-  requestNumber: string;
-  requestDate: string;
-  employeeName: string;
-  jobTitle: string;
-  employeeNumber: string;
-  hiringDate: string;
-  address: string;
-  priority: string;
-  phoneNumber: string;
-  maintenanceType: string;
-  description: string;
-  attachments?: File | null;
-};
-interface TechnicalSupportRequestData {
-  employeeName?: string;
-  employeeNumber?: string;
-  jobTitle?: string;
-  hiringDate?: string;
-  address?: string;
-  phoneNumber?: string;
-  maintenanceType?: string;
-  priority?: string;
-  description?: string;
-}
+//
 export default function TechnicalSupport() {
-  const [openRequestModal, setOpenRequestModal] = useState(false);
-  const [editData, setEditData] = useState<TechnicalSupportRequestData | null>(
-    null
-  );
-  const [isEditMode, setIsEditMode] = useState(false);
-  const [openDeleteModal, setOpenDeleteModal] = useState(false);
+  const [openRequestModal, setOpenRequestModal] = useState<{
+    open: boolean;
+    request?: any | null;
+    isEditing?: boolean;
+  }>({ open: false });
+  const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
   const toast = useToaster();
+  const queryClient = useQueryClient();
 
-  const handleCreateRequest = () => {
-    setEditData(null);
-    setIsEditMode(false);
-    setOpenRequestModal(true);
-  };
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const handleEditRequest = (data: TechnicalSupportData) => {
-    setEditData(data);
-    setIsEditMode(true);
-    setOpenRequestModal(true);
-  };
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getTechnicalSupportRequestsService({
+        page: currentPage,
+      }),
+    queryKey: ["get-technical-support", currentPage],
+  });
 
-  const handleCloseModal = () => {
-    setOpenRequestModal(false);
-    setEditData(null);
-    setIsEditMode(false);
-  };
+  const handleCreateRequest = () => setOpenRequestModal({ open: true });
 
-  const handleDeleteRequest = () => {
-    setOpenDeleteModal(true);
-  };
+  const handleEditRequest = (data: any) =>
+    setOpenRequestModal({ open: true, request: data, isEditing: true });
 
-  const handleConfirmDelete = () => {
-    // Static delete functionality - no integration yet
-    toast.success({
-      title: "تم الحذف بنجاح",
-      msg: "تم حذف طلب بطاقة العمل.",
-    });
-    setOpenDeleteModal(false);
-  };
+  const handleCloseModal = () => setOpenRequestModal({ open: false });
 
-  const handleCloseDeleteModal = () => {
-    setOpenDeleteModal(false);
-  };
+  const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
+
+  const deleteTSRequest = useMutation({
+    mutationFn: async () => {
+      if (openDeleteModal)
+        return await deleteTechnicalSupportRequestService({ id: openDeleteModal });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-technical-support"] });
+      toast.success({ title: "تم حذف الطلب", msg: "تم حذف طلب دعم فني." });
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -137,6 +119,7 @@ export default function TechnicalSupport() {
               title={item.title}
               icon={item.icon}
               settings
+              isLoading={isLoading}
             />
           </Grid>
         ))}
@@ -144,57 +127,33 @@ export default function TechnicalSupport() {
       <CustomTable
         title="كشف الدعم الفني"
         columns={[
-          { key: "orderNum", label: "رقم الطلب" },
-          { key: "orderDate", label: "تاريخ الطلب" },
-          { key: "employeeNum", label: "رقم الموظف" },
-          { key: "employeeTitle", label: "المسمي الوظيفي" },
-          { key: "maintenanceType", label: "نوع المشكلة" },
-          { key: "importance", label: "مستوي الأهميه" },
-          { key: "status", label: "حالة الطلب" },
+          { key: "id", label: "رقم الطلب" },
+          { key: "created_at.human", label: "تاريخ الطلب" },
+          { key: "employee_number", label: "رقم الموظف" },
+          { key: "job_title", label: "المسمي الوظيفي" },
+          { key: "type.label", label: "نوع المشكلة" },
+          { key: "level.label", label: "مستوي الأهميه" },
+          { key: "status.label", label: "حالة الطلب" },
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: () => (
+            renderValue: (row) => (
               <>
-                <IconButton onClick={() => {}}>
+                <IconButton onClick={() => handleEditRequest(row)}>
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/eye.svg"
                     color="black"
                   />
                 </IconButton>
-                <IconButton
-                  onClick={() => {
-                    handleEditRequest({
-                      id: "1",
-                      requestNumber: "#4444",
-                      requestDate: "10 أكتوبر،2025",
-                      status: "قيد المراجعة",
-                      employeeName: "خالد الشمري",
-                      jobTitle: "مدير قسم",
-                      employeeNumber: "EPD-2011-1245",
-                      hiringDate: "1/08/2011",
-                      address: "الطابق الثالث - غرفة 404 - مبنى إمارة المنطقة",
-                      phoneNumber: "0123456789",
-                      maintenanceType: "أخري",
-                      priority: "عادية",
-                      description:
-                        "تم استبدال بطاقة العمل الخاصة بك. يجب تجديد بطاقة العمل الخاصة بك",
-                      attachments: null,
-                    });
-                  }}
-                >
+                <IconButton onClick={() => handleEditRequest(row)}>
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/edit.svg"
                     color="black"
                   />
                 </IconButton>
-                <IconButton
-                  onClick={() => {
-                    handleDeleteRequest();
-                  }}
-                >
+                <IconButton onClick={() => typeof row?.id === "number" && handleDeleteRequest(row?.id)}>
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/delete.svg"
@@ -205,18 +164,12 @@ export default function TechnicalSupport() {
             ),
           },
         ]}
-        rows={Array.from({ length: 10 }).map(() => ({
-          orderNum: "1333",
-          orderDate: "10 أكتوبر 2025",
-          employeeNum: "EPD-2011-1245",
-          employeeTitle: "مدير قسم",
-          maintenanceType: "أجهزة",
-          importance: <StatusChip status="normal" />,
-          status: <StatusChip status="underReview" />,
-        }))}
+        rows={data?.data || []}
+        isLoading={isLoading}
         hasPagination
-        totalPagesCount={30}
-        page={1}
+        totalPagesCount={data?.meta?.last_page}
+        handlePageChange={setCurrentPage}
+        page={currentPage}
         filters={"filters"}
         hasSearch
         buttons={
@@ -240,18 +193,22 @@ export default function TechnicalSupport() {
           </>
         }
       />
-      <TechnicalSupportRequestModel
-        open={openRequestModal}
+      <CreateTechnicalSupportRequestModal
+        open={openRequestModal?.open && !openRequestModal?.request}
         onClose={handleCloseModal}
-        data={editData}
-        isEdit={isEditMode}
+      />
+      <EditTechnicalSupportRequestModal
+        open={
+          openRequestModal?.request ? openRequestModal : { open: false }
+        }
+        onClose={handleCloseModal}
       />
       <DeleteDialogue
-        open={openDeleteModal}
+        open={!!openDeleteModal}
         close={handleCloseDeleteModal}
         title="حذف طلب الدعم الفني"
         subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
-        onDelete={handleConfirmDelete}
+        onDelete={deleteTSRequest.mutate}
       />
     </Box>
   );
