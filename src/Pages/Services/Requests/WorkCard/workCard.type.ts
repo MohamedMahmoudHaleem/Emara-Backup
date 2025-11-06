@@ -4,7 +4,7 @@ export type TWorkCardRequest = {
   employee_number?: string;
   requestNumber?: string;
   job_title?: string;
-  hired_at?: Date | null;
+  hired_at?: Date | string | null;
   type?: { label: string; value: string };
   status?: { label: string; value: string };
   description?: string;
