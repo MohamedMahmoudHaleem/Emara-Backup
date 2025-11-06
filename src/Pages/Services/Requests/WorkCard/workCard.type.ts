@@ -5,7 +5,7 @@ export type TWorkCardRequest = {
   requestNumber?: string;
   job_title?: string;
   hired_at?: Date | null;
-  request_type?: { label: string; value: string };
+  type?: { label: string; value: string };
   status?: { label: string; value: string };
   description?: string;
   attachments?: File[] | null;
@@ -19,7 +19,7 @@ export type TWorkCardRequestForm = {
   requestNumber?: string;
   job_title?: string;
   hired_at?: string;
-  request_type?: string;
+  type?: string;
   status?: string;
   description?: string;
   attachments?: File[] | null;
