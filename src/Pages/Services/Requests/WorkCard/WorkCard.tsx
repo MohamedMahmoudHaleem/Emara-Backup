@@ -1,94 +1,95 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import {
+  deleteWorkCardRequestService,
+  getWorkCardRequestsService,
+} from "@/services/workCard";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
-import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
-import WorkCardRequestModal from "./WorkCardRequestModal";
+import { type TWorkCardRequest } from "./workCard.type";
+import CreateWorkCardRequestModal from "./WorkCardModals/WorkCardModals/CreateWorkCardRequestModal";
+import EditWorkCardRequestModal from "./WorkCardModals/WorkCardModals/EditWorkCardModal/EditWorkCardRequestModal";
 
-type WorkCardData = {
-  id?: string;
-  requestNumber?: string;
-  requestDate?: string;
-  status?: string;
-  employeeName: string;
-  jobTitle: string;
-  employeeNumber: string;
-  hiringDate: string;
-  requestType: string;
-  description: string;
-  attachments?: File | null;
+const workCardCounts = {
+  total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
+  under_review: {
+    title: "الطلبات قيد المراجعة",
+    icon: "/assets/images/icons/reload.svg",
+  },
+  finished: {
+    title: "الطلبات المكتملة",
+    icon: "/assets/images/icons/correct-circle.svg",
+  },
 };
 
 export default function WorkCard() {
-  const [openRequestModal, setOpenRequestModal] = useState(false);
-  const [editData, setEditData] = useState<WorkCardData | null>(null);
-  const [isEditMode, setIsEditMode] = useState(false);
-  const [openDeleteModal, setOpenDeleteModal] = useState(false);
-
   const toast = useToaster();
+  const queryClient = useQueryClient();
 
-  const handleCreateRequest = () => {
-    setEditData(null);
-    setIsEditMode(false);
-    setOpenRequestModal(true);
-  };
+  const [openRequestModal, setOpenRequestModal] = useState<{
+    open: boolean;
+    request?: TWorkCardRequest | null;
+    isEditing?: boolean;
+  }>({ open: false });
+  const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
-  const handleEditRequest = (data: WorkCardData) => {
-    setEditData(data);
-    setIsEditMode(true);
-    setOpenRequestModal(true);
-  };
+  const openWordCardRequestModal = (
+    data?: TWorkCardRequest,
+    isEditing?: boolean
+  ) => setOpenRequestModal({ open: true, request: data, isEditing });
 
-  const handleCloseModal = () => {
-    setOpenRequestModal(false);
-    setEditData(null);
-    setIsEditMode(false);
-  };
+  const handleCloseModal = () => setOpenRequestModal({ open: false });
 
-  const handleDeleteRequest = () => {
-    setOpenDeleteModal(true);
-  };
+  const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
-  const handleConfirmDelete = () => {
-    // Static delete functionality - no integration yet
-    toast.success({
-      title: "تم الحذف بنجاح",
-      msg: "تم حذف طلب بطاقة العمل.",
-    });
-    setOpenDeleteModal(false);
-  };
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
 
-  const handleCloseDeleteModal = () => {
-    setOpenDeleteModal(false);
-  };
-
-  const workCardData = [
-    {
-      id: 1,
-      title: "إجمالي الطلبات",
-      icon: "/assets/images/icons/files.svg",
-      count: 3,
+  const deleteWorkCardRequest = useMutation({
+    mutationFn: async () => {
+      if (openDeleteModal)
+        return await deleteWorkCardRequestService({ id: openDeleteModal });
     },
-    {
-      id: 1,
-      title: "الطلبات قيد المراجعة",
-      icon: "/assets/images/icons/reload.svg",
-      count: 55,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
+      toast.success({
+        title: "تم الحذف بنجاح",
+        msg: "تم حذف طلب بطاقة العمل.",
+      });
+      handleCloseDeleteModal();
     },
-    {
-      id: 1,
-      title: "الطلبات المكتملة",
-      icon: "/assets/images/icons/correct-circle.svg",
-      count: 4,
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
     },
-  ];
+  });
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getWorkCardRequestsService({
+        page: currentPage,
+      }),
+    queryKey: ["get-work-card", currentPage],
+  });
   return (
-    <div>
+    <Box>
+      <Box sx={{ mb: 4 }}>
+        <BreadCrumbs
+          crumbs={[
+            { name: "الرئيسية", path: "/" },
+            { name: "الخدمات" },
+            { name: "الطلبات" },
+            { name: "بطاقة عمل" },
+          ]}
+        />
+      </Box>
       <SectionTitle
         title="بطاقة عمل"
         description="إصدار أو تجديد أو إستبدال بطاقة العمل الخاصة بك"
@@ -98,19 +99,20 @@ export default function WorkCard() {
             startIcon={
               <SvgColor width={20} src="/assets/images/icons/plus.svg" />
             }
-            onClick={handleCreateRequest}
+            onClick={() => openWordCardRequestModal()}
           >
             طلب بطاقة عمل جديد
           </Button>
         }
       />
-      <Grid container spacing={3}>
-        {workCardData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+        {Object.entries(workCardCounts).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={item.count}
+              count={data?.data?.counts?.[key] || "-"}
               title={item.title}
               icon={item.icon}
+              isLoading={isLoading}
             />
           </Grid>
         ))}
@@ -118,72 +120,41 @@ export default function WorkCard() {
       <CustomTable
         title="طلبات بطاقة العمل"
         columns={[
-          { key: "requestNumber", label: "رقم الطلب" },
-          { key: "requestDate", label: "تاريخ الطلب" },
-          { key: "employeeNumber", label: "رقم الموظف" },
-          { key: "jobTitle", label: "المسمى الوظيفي" },
-          { key: "requestType", label: "نوع الطلب" },
-          {
-            key: "status",
-            label: "حالة الطلب",
-            renderValue: (row) => {
-              const status = row?.status as StatusType;
-              return <StatusChip status={status} />;
-            },
-          },
+          { key: "id", label: "رقم الطلب" },
+          { key: "created_at.human", label: "تاريخ الطلب" },
+          { key: "employee_number", label: "رقم الموظف" },
+          { key: "job_title", label: "المسمى الوظيفي" },
+          { key: "type.label", label: "نوع الطلب" },
+          { key: "status.label", label: "حالة الطلب" },
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: () => (
+            renderValue: (row) => (
               <Box sx={{ display: "flex", gap: 1 }}>
                 <IconButton
-                  onClick={() =>
-                    handleEditRequest({
-                      id: "1",
-                      requestNumber: "#4444",
-                      requestDate: "10 أكتوبر،2025",
-                      status: "قيد المراجعة",
-                      employeeName: "خالد الشمري",
-                      jobTitle: "مدير قسم",
-                      employeeNumber: "EPD-2011-1245",
-                      hiringDate: "1/08/2011",
-                      requestType: "renew",
-                      description:
-                        "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-                      attachments: null,
-                    })
-                  }
+                  onClick={() => openWordCardRequestModal(row)}
                   size="small"
                 >
                   <SvgColor
-                    color="#000"
+                    width={18}
+                    src="/assets/images/icons/eye.svg"
+                    color="black"
+                  />
+                </IconButton>
+                <IconButton
+                  onClick={() => openWordCardRequestModal(row, true)}
+                  size="small"
+                >
+                  <SvgColor
+                    color="black"
                     src="/assets/images/icons/pen.svg"
                     width={18}
                   />
                 </IconButton>
                 <IconButton
                   onClick={() =>
-                    handleEditRequest({
-                      id: "1",
-                      requestNumber: "#4444",
-                      requestDate: "10 أكتوبر،2025",
-                      status: "قيد المراجعة",
-                      employeeName: "خالد الشمري",
-                      jobTitle: "مدير قسم",
-                      employeeNumber: "EPD-2011-1245",
-                      hiringDate: "1/08/2011",
-                      requestType: "renew",
-                      description:
-                        "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-                      attachments: null,
-                    })
+                    typeof row?.id === "number" && handleDeleteRequest(row?.id)
                   }
-                  size="small"
-                >
-                  <img src="/assets/images/icons/eye.svg" alt="تعديل" />
-                </IconButton>
-                <IconButton
-                  onClick={() => handleDeleteRequest()}
                   size="small"
                   sx={{ color: "#F04438" }}
                 >
@@ -193,50 +164,12 @@ export default function WorkCard() {
             ),
           },
         ]}
-        rows={[
-          {
-            id: "1",
-            requestNumber: "4444",
-            requestDate: "10 أكتوبر، 2025",
-            employeeNumber: "EPD-2011...",
-            jobTitle: "مدير قسم",
-            requestType: "تجديد بطاقة عمل",
-            status: "underReview",
-            employeeName: "خالد الشمري",
-            hiringDate: "1/08/2011",
-            description: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-            attachments: null,
-          },
-          {
-            id: "2",
-            requestNumber: "4444",
-            requestDate: "01 أكتوبر، 2017",
-            employeeNumber: "EPD-2011...",
-            jobTitle: "قائد فريق",
-            requestType: "إستبدال بطاقة عمل",
-            status: "rejected",
-            employeeName: "أحمد العتيبي",
-            hiringDate: "15/03/2015",
-            description: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-            attachments: null,
-          },
-          {
-            id: "3",
-            requestNumber: "4444",
-            requestDate: "10 أكتوبر، 2011",
-            employeeNumber: "EPD-2011...",
-            jobTitle: "موظف",
-            requestType: "إصدار بطاقة عمل",
-            status: "completed",
-            employeeName: "محمد النعيمي",
-            hiringDate: "10/10/2011",
-            description: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-            attachments: null,
-          },
-        ]}
-        hasPagination={true}
-        totalPagesCount={2}
-        page={1}
+        rows={data?.data || []}
+        isLoading={isLoading}
+        hasPagination
+        totalPagesCount={data?.meta?.last_page}
+        page={currentPage}
+        handlePageChange={setCurrentPage}
         hasSearch
         filters={"filters"}
         buttons={
@@ -260,19 +193,25 @@ export default function WorkCard() {
           </>
         }
       />
-      <WorkCardRequestModal
-        open={openRequestModal}
+      <CreateWorkCardRequestModal
+        open={openRequestModal?.open && !openRequestModal?.request}
         onClose={handleCloseModal}
-        data={editData}
-        isEdit={isEditMode}
+      />
+      <EditWorkCardRequestModal
+        open={
+          openRequestModal?.request?.id && openRequestModal
+            ? openRequestModal
+            : { open: false }
+        }
+        onClose={handleCloseModal}
       />
       <DeleteDialogue
-        open={openDeleteModal}
+        open={!!openDeleteModal}
         close={handleCloseDeleteModal}
         title="حذف طلب بطاقة عمل"
         subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
-        onDelete={handleConfirmDelete}
+        onDelete={deleteWorkCardRequest.mutate}
       />
-    </div>
+    </Box>
   );
 }
