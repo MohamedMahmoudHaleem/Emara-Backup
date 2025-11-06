@@ -1,4 +1,3 @@
-import { TMaintenanceRequest } from "@/Pages/Services/Requests/Maintenance/maintenance.type";
 import { editWorkCardRequestService } from "@/services/workCard";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
@@ -8,6 +7,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
+import { TWorkCardRequest } from "../../../workCard.type";
 import WorkCardRequestForm from "../WorkCardRequestForm";
 
 const schema = yup.object({
@@ -43,10 +43,32 @@ const schema = yup.object({
     .optional(),
 });
 interface Props {
-  request: TMaintenanceRequest;
+  request: TWorkCardRequest;
   editing?: boolean;
   onClose: () => void;
 }
+// Helper function to convert hired_at to YYYY-MM-DD format
+const formatHiredAt = (hired_at: any): string => {
+  if (!hired_at) return "";
+
+  // If it's an object with string property
+  if (typeof hired_at === "object" && hired_at.string) {
+    // Extract date from "2009-01-15 00:00:00" format
+    return hired_at.string.split(" ")[0];
+  }
+
+  // If it's already a string in YYYY-MM-DD format
+  if (typeof hired_at === "string" && hired_at.match(/^\d{4}-\d{2}-\d{2}/)) {
+    return hired_at.split(" ")[0];
+  }
+
+  // If it's a Date object
+  if (hired_at instanceof Date) {
+    return hired_at.toISOString().split("T")[0];
+  }
+
+  return "";
+};
 export default function EditWorkCardForm({ request, editing, onClose }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
@@ -59,13 +81,14 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: request?.hired_at || null,
+      hired_at: formatHiredAt(request?.hired_at),
       type: request?.type?.value || "",
       description: request?.description || "",
       attachments: request?.attachments || [],
     },
     disabled: !isEditing,
   });
+
   const { handleSubmit } = methods;
   const onSubmit = handleSubmit((data) => {
     editWorkCardRequest.mutate(data);
