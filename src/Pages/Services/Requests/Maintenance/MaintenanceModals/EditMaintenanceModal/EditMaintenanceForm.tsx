@@ -110,8 +110,8 @@ export default function EditMaintenanceForm({
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
         toast.success({
-          title: "تم تحديث الطلب بنجاح",
-          msg: "تم تحديث طلب صيانة.",
+          title: "تم تعديل الطلب بنجاح",
+          msg: "تم تعديل طلب صيانة.",
         });
 
         onClose();
