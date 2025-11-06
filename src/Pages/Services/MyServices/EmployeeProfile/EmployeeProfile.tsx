@@ -1,5 +1,4 @@
 import { Box } from "@mui/material";
-import AllowancesBonuses from "./Components/AllowancesBonuses";
 import EmployeeProfileData from "./Components/EmployeeProfileData";
 import FunctionalData from "./Components/FunctionalData";
 import PersonalData from "./Components/PersonalData";
@@ -12,7 +11,7 @@ const myTabs = [
   { label: "البيانات الشخصية", content: <PersonalData /> },
   { label: "  البيانات الوظيفية", content: <FunctionalData /> },
   { label: "الرواتب", content: <Salaries /> },
-  { label: "البدلات و المكافآت", content: <AllowancesBonuses /> },
+  // { label: "البدلات و المكافآت", content: <AllowancesBonuses /> },
   { label: "تعريف الموظف", content: <DefinitionEmployee /> },
   
 ];

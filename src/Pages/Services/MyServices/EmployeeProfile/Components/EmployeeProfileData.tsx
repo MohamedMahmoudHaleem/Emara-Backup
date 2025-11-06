@@ -1,8 +1,14 @@
-import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { SvgColor } from "@/Components/SvgColor";
 import { Box, Grid, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
 
 export default function EmployeeProfileData() {
+  //    const { data, isLoading } = useQuery({
+  //   queryFn: async () =>
+  //     getEmploymentDetailsService(),
+  //   queryKey: ["get-employment-details"],
+  // });
+  // console.log("data.....",data);
   return (
     <>
       <Box

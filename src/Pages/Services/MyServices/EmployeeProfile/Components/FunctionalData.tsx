@@ -1,5 +1,6 @@
 import CustomInput from "@/Components/CustomInput";
 import { SvgColor } from "@/Components/SvgColor";
+import { getFunctionalDataService } from "@/services/FunctionalData";
 import {
   Box,
   Card,
@@ -8,41 +9,53 @@ import {
   LinearProgress,
   Typography,
 } from "@mui/material";
-
-const jobs = [
-  {
-    id: 1,
-    title: "مدير القسم الإداري",
-    subtitle: "مدير قسم",
-    from: "1/08/2021",
-    to: "حتى الآن",
-    status: "الوظيفة الحالية",
-    color: "#085D3A",
-    bg: "#DCFCE7",
-  },
-  {
-    id: 2,
-    title: "قائد فريق القسم الإداري",
-    subtitle: "قائد فريق",
-    from: "28/10/2015",
-    to: "1/08/2021",
-    status: "الوظيفة السابقة",
-    color: "#1849A9",
-    bg: "#DBEAFE",
-  },
-  {
-    id: 3,
-    title: "موظف بالقسم الإداري",
-    subtitle: "موظف",
-    from: "30/05/2011",
-    to: "28/10/2015",
-    status: "الوظيفة السابقة",
-    color: "#1849A9",
-    bg: "#DBEAFE",
-  },
-];
+import { useQuery } from "@tanstack/react-query";
+import Documents from "./Documents";
 
 export default function FunctionalData() {
+  // جلب البيانات الشخصية
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["get-functional-data"],
+    queryFn: async () => {
+      const res = await getFunctionalDataService();
+      return res?.data || {};
+    },
+  });
+
+
+  const jobs = [
+    {
+      id: 1,
+      title: "مدير القسم الإداري",
+      subtitle: "مدير قسم",
+      from: "1/08/2021",
+      to: "حتى الآن",
+      status: "الوظيفة الحالية",
+      color: "#085D3A",
+      bg: "#DCFCE7",
+    },
+    {
+      id: 2,
+      title: "قائد فريق القسم الإداري",
+      subtitle: "قائد فريق",
+      from: "28/10/2015",
+      to: "1/08/2021",
+      status: "الوظيفة السابقة",
+      color: "#1849A9",
+      bg: "#DBEAFE",
+    },
+    {
+      id: 3,
+      title: "موظف بالقسم الإداري",
+      subtitle: "موظف",
+      from: "30/05/2011",
+      to: "28/10/2015",
+      status: "الوظيفة السابقة",
+      color: "#1849A9",
+      bg: "#DBEAFE",
+    },
+  ];
+
   return (
     <>
       <Box>
@@ -85,52 +98,79 @@ export default function FunctionalData() {
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label="      تاريخ التعيين"
-              placeholder="28/05/1990"
+              label="تاريخ التعيين"
+              placeholder={data?.hiring_date?.string || "-"}
+              value={data?.hiring_date?.string || "-"}
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="الدرجة الوظيفية"
-              placeholder="السابعة"
+              placeholder={data?.grade?.label || "-"}
+              value={data?.grade?.label || "-"}
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput fullWidth label="المؤهل" placeholder="بكالوريوس" />
+            <CustomInput
+              fullWidth
+              label="المؤهل"
+              placeholder={data?.qualification || "-"}
+              value={data?.qualification || "-"}
+            />{" "}
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="القسم"
               placeholder="مركز جسر الملك فهد - إمارة المنطقة الشرقية"
+              value={"xxx"}
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="رقم الموظف"
-              placeholder="EPD-2011-1245"
+              placeholder={data?.employment_number || "-"}
+              value={data?.employment_number || "-"}
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput fullWidth label="الوظيفة" placeholder="مدير قسم" />
+            <CustomInput
+              fullWidth
+              label="الوظيفة"
+              placeholder={data?.job_name || "-"}
+              value={data?.job_name || "-"}
+            />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="تاريخ آخر تعيين"
-              placeholder="1/08/2020"
+              placeholder={data?.last_appointment_date?.string || "-"}
+              value={data?.last_appointment_date?.string || "-"}
             />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput fullWidth label="المرتبة" placeholder="السابعة" />
+            <CustomInput
+              fullWidth
+              label="المرتبة"
+              placeholder={data?.rank?.label || "-"}
+              value={data?.rank?.label || "-"}
+            />
           </Grid>
           <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput fullWidth label="رقم الوظيفة" placeholder="0478852" />
+            <CustomInput
+              fullWidth
+              label="رقم الوظيفة"
+              placeholder={data?.job_number || "-"}
+              value={data?.job_number || "-"}
+            />
           </Grid>
         </Grid>
       </Box>
+      {/* =============================================== */}
+
       <Box sx={{ my: 8 }}>
         <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
           <Box
@@ -304,128 +344,10 @@ export default function FunctionalData() {
           ))}
         </Box>
       </Box>
+
       {/* =============================================== */}
-      <Box>
-        <Box sx={{ mt: 2, mb: 0, display: "flex", gap: "1rem" }}>
-          <Box
-            sx={{
-              bgcolor: "bg.secondary",
-              width: "40px",
-              height: "40px",
-              borderRadius: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <img
-              style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/note.svg`}
-              alt=""
-            />
-          </Box>
-          <Box>
-            <Typography
-              component="h4"
-              sx={{
-                fontWeight: 700,
-                fontSize: "18px",
-                color: "#161616",
-                mb: 1,
-              }}
-            >
-              الوثائق
-            </Typography>
-            <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
-              الوثائق الخاصة بالموظف
-            </Typography>
-          </Box>
-        </Box>
-        {/* ------------------------------------------------------------------ */}
-        <Box>
-          <Grid container spacing={2}>
-            {[
-              { name: "الهوية الشخصية" },
-              { name: "شهادة الميلاد" },
-              { name: "السيرة الذاتية" },
-              { name: "برنت تأميني" },
-              { name: "للوهل الجامعي" },
-              { name: "فيش جنائي" },
-            ].map((doc, index) => (
-              <Grid key={index} size={{ xs: 12, sm: 6, md: 4 }}>
-                <Card
-                  sx={{
-                    bgcolor: "bg.secondary",
-                    borderRadius: "8px",
-                    p: 2,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    textAlign: "center",
-                    border: "1px solid #E5E7EB",
-                    "&:hover": {
-                      bgcolor: "#F3F4F6",
-                      boxShadow: "0 4px 8px rgba(0,0,0,0.05)",
-                    },
-                  }}
-                >
-                  <img src={"/assets/images/icons/doc-preview.svg"} alt="PDF" />
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      width: "100%",
-                      mt: ".5rem",
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: ".2rem",
-                      }}
-                    >
-                      <img
-                        src={"/assets/images/icons/document.svg"}
-                        alt="PDF"
-                        style={{ width: "16px", height: "16px" }}
-                      />
-                      <Typography
-                        component="h5"
-                        sx={{
-                          fontWeight: 600,
-                          fontSize: "16px",
-                          color: "#161616",
-                          m: 0,
-                        }}
-                      >
-                        {doc.name}.PDF
-                      </Typography>
-                    </Box>
-                    <Box sx={{ display: "flex", mt: 1 }}>
-                      <IconButton size="small" sx={{ color: "#384250" }}>
-                        <img
-                          src={"/assets/images/icons/eye.svg"}
-                          alt="PDF"
-                          style={{ width: "16px", height: "16px" }}
-                        />{" "}
-                      </IconButton>
-                      <IconButton size="small" sx={{ color: "#384250" }}>
-                        <img
-                          src={"/assets/images/icons/download.svg"}
-                          alt="PDF"
-                          style={{ width: "16px", height: "16px" }}
-                        />{" "}
-                      </IconButton>
-                    </Box>
-                  </Box>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
-        </Box>
-      </Box>
+    <Documents />
+    
       {/* =============================================== */}
       <Box>
         <Box sx={{ mt: 8, mb: 0, display: "flex", gap: "1rem" }}>

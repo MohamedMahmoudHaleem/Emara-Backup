@@ -1,29 +1,71 @@
+import { Button } from "@mui/material";
 import CustomInput from "@/Components/CustomInput";
 import {
-  Box,
-  FormControl,
-  Grid,
-  MenuItem,
-  Select,
-  Typography,
-} from "@mui/material";
-import type { SelectChangeEvent } from "@mui/material/Select";
+  editMobileNumberService,
+  getPersonalDataService,
+} from "@/services/personalData";
+import { Box, Grid, Typography, CircularProgress } from "@mui/material";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-hot-toast";
 import { useState } from "react";
-// import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-// import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-// import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-// import arLocale from 'date-fns/locale/ar-SA';
 
 export default function PersonalData() {
-  const [residence, setResidence] = useState("");
-  const handleChangeResidence = (event: SelectChangeEvent) => {
-    setResidence(event.target.value as string);
-  };
-  const [nationality, setNationality] = useState("");
+  const queryClient = useQueryClient();
 
-  const handleChangeNationality = (event: SelectChangeEvent) => {
-    setNationality(event.target.value as string);
-  };
+  // جلب البيانات الشخصية
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["get-personal-data"],
+    queryFn: async () => {
+      const res = await getPersonalDataService();
+      return res?.data || {};
+    },
+  });
+
+  // تخزين رقم الجوال للتعديل فقط
+  const [phone, setPhone] = useState("");
+
+  // لما البيانات تتجلب نحط رقم الجوال الحالي
+  if (data && !phone && data?.phone) {
+    setPhone(data.phone);
+  }
+
+  // تحديث رقم الجوال فقط
+  const editPhoneMutation = useMutation({
+    mutationFn: async () => {
+      const formData = new FormData();
+      formData.append("phone", phone);
+      return await editMobileNumberService({
+        sendData: formData,
+        id: String(data?.id),
+      });
+    },
+    onSuccess: (res) => {
+      if (res?.code === 200) {
+        toast.success("تم تحديث رقم الجوال بنجاح");
+        queryClient.invalidateQueries({ queryKey: ["get-personal-data"] });
+      } else {
+        toast.error(res?.message || "حدث خطأ ما");
+      }
+    },
+    onError: () => {
+      toast.error("حدث خطأ أثناء التحديث");
+    },
+  });
+
+  if (isLoading)
+    return (
+      <Box sx={{ textAlign: "center", py: 5 }}>
+        <CircularProgress />
+        <Typography sx={{ mt: 2 }}>جاري تحميل البيانات...</Typography>
+      </Box>
+    );
+
+  if (isError)
+    return (
+      <Typography sx={{ color: "error.main", textAlign: "center", py: 5 }}>
+        حدث خطأ أثناء تحميل البيانات
+      </Typography>
+    );
 
   return (
     <>
@@ -70,7 +112,7 @@ export default function PersonalData() {
             <CustomInput
               fullWidth
               label=" اسم الموظف"
-              placeholder="خالد الشمري"
+              value={data?.name || ""}
             />
           </Grid>
           {/* تاريخ الميلاد */}
@@ -78,94 +120,61 @@ export default function PersonalData() {
             <CustomInput
               fullWidth
               label="تاريخ الميلاد"
-              placeholder="28/05/1990"
+              value={data?.birthday?.string?.split(" ")[0] || ""}
             />
           </Grid>
           {/* الجنسية */}
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              الجنسية
-            </Typography>
-            <FormControl fullWidth>
-              <Select
-                id="nationality-select"
-                value={nationality}
-                onChange={handleChangeNationality}
-                displayEmpty
-              >
-                <MenuItem value="">
-                  <em style={{ color: "#9e9e9e" }}>اختر المملكة</em>
-                </MenuItem>
-                <MenuItem value={10}>المملكة العربية </MenuItem>
-                <MenuItem value={20}>المملكة العربية السعودية 2</MenuItem>
-                <MenuItem value={30}>المملكة العربية السعودية 3</MenuItem>
-              </Select>
-            </FormControl>
+            <CustomInput
+              fullWidth
+              label="الجنسية"
+              value={data?.nationality?.label || ""}
+            />
           </Grid>
           {/* مكان الإقامة */}
           <Grid size={{ md: 12, lg: 6 }}>
-            <Typography
-              component="label"
-              sx={{
-                display: "block",
-                mb: 1,
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "#161616",
-              }}
-            >
-              مكان الإقامة
-            </Typography>
-            <FormControl fullWidth>
-              <Select
-                id="residence-select"
-                value={residence}
-                onChange={handleChangeResidence}
-                displayEmpty
-              >
-                <MenuItem value="">
-                  <em style={{ color: "#9e9e9e" }}>اختر مكان الإقامة</em>
-                </MenuItem>
-                <MenuItem value={10}> الخبر 1</MenuItem>
-                <MenuItem value={20}> الخبر 2</MenuItem>
-                <MenuItem value={30}> الخبر 3</MenuItem>
-              </Select>
-            </FormControl>
+            <CustomInput
+              fullWidth
+              label="مكان الإقامة"
+              value={data?.residence || ""}
+            />
           </Grid>
           {/* رقم الهوية */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label="    رقم الهوية"
-              placeholder="1010682415"
+              label="رقم الهوية"
+              value={data?.national_id || ""}
             />
           </Grid>
           {/* تاريخ إصدار الهوية */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label="      تاريخ إصدار الهوية"
-              placeholder="28/01/2008"
+              label="تاريخ إصدار الهوية"
+              value={data?.national_id_issued_date?.string?.split(" ")[0] || ""}
             />
           </Grid>
           {/* رقم الجوال */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label=" رقم الجوال"
-              placeholder="555-123-456"
+              label="رقم الجوال"
+              value={phone}
+              onChange={(e: any) => setPhone(e.target.value)}
             />
           </Grid>
         </Grid>
+        <Box sx={{ mt: 4 }}>
+          <Button
+            variant="contained"
+            onClick={() => editPhoneMutation.mutate()}
+            disabled={editPhoneMutation.isPending}
+            sx={{ px: "2rem" }}
+          >
+            {editPhoneMutation.isPending ? "جاري الحفظ..." : "حفظ التعديل"}
+          </Button>
+        </Box>
       </Box>
     </>
   );
