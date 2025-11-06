@@ -1,3 +1,4 @@
+import { formatHiredAt } from "@/services/formatHiredAt";
 import { editWorkCardRequestService } from "@/services/workCard";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
@@ -48,27 +49,7 @@ interface Props {
   onClose: () => void;
 }
 // Helper function to convert hired_at to YYYY-MM-DD format
-const formatHiredAt = (hired_at: any): string => {
-  if (!hired_at) return "";
 
-  // If it's an object with string property
-  if (typeof hired_at === "object" && hired_at.string) {
-    // Extract date from "2009-01-15 00:00:00" format
-    return hired_at.string.split(" ")[0];
-  }
-
-  // If it's already a string in YYYY-MM-DD format
-  if (typeof hired_at === "string" && hired_at.match(/^\d{4}-\d{2}-\d{2}/)) {
-    return hired_at.split(" ")[0];
-  }
-
-  // If it's a Date object
-  if (hired_at instanceof Date) {
-    return hired_at.toISOString().split("T")[0];
-  }
-
-  return "";
-};
 export default function EditWorkCardForm({ request, editing, onClose }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
