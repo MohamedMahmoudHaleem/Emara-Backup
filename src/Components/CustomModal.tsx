@@ -3,6 +3,7 @@ import {
   Button,
   Modal,
   Paper,
+  Skeleton,
   Typography,
   type SxProps,
 } from "@mui/material";
@@ -18,6 +19,7 @@ interface CustomModalProps {
   title?: string;
   icon?: React.ReactNode;
   underTitleContent?: React.ReactNode;
+  isLoading?: boolean;
 }
 
 const modalStyle: SxProps = {
@@ -38,6 +40,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
   icon,
   closeBtnSx,
   underTitleContent,
+  isLoading = false,
 }) => {
   return (
     <Modal
@@ -114,7 +117,30 @@ const CustomModal: React.FC<CustomModalProps> = ({
               ...boxSx,
             }}
           >
-            {children}
+            {isLoading ? (
+              <>
+                {" "}
+                <Skeleton height={60} />
+                <Box sx={{ display: "flex", gap: 2 }}>
+                  <Skeleton height={60} width={"100%"} />
+                  <Skeleton height={60} width={"100%"} />
+                </Box>
+                <Box sx={{ display: "flex", gap: 2 }}>
+                  <Skeleton height={60} width={"80%"} />
+                  <Skeleton height={60} width={"20%"} />
+                </Box>
+                <Box sx={{ display: "flex", gap: 2 }}>
+                  <Skeleton height={60} width={"100%"} />
+                  <Skeleton height={60} width={"100%"} />
+                </Box>
+                <Box sx={{ display: "flex", gap: 2 }}>
+                  <Skeleton height={200} width={"50%"} />
+                  <Skeleton height={200} width={"50%"} />
+                </Box>
+              </>
+            ) : (
+              children
+            )}
           </Box>
         </Paper>
       </Box>

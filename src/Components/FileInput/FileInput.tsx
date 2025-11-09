@@ -122,6 +122,7 @@ const ControllerRenderer = ({
                       setDeletedFiles(value?.id);
                     }
                   }}
+                  readOnly={readOnly}
                 />
               </Grid>
             )}
@@ -133,6 +134,7 @@ const ControllerRenderer = ({
                 <Grid key={index} size={{ xs: 12, md: 6 }}>
                   <FileCard
                     file={file}
+                    readOnly={readOnly}
                     onDelete={() => {
                       onChange(
                         value?.filter?.((f: any, i: number) =>
