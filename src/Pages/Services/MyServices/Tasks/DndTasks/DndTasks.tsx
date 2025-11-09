@@ -24,18 +24,20 @@ import {
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
-import BoardSection from "./BoardSection";
-import { INITIAL_TASKS } from "./data";
-import TaskItem from "./TaskItem";
-import { type BoardSections as BoardSectionsType } from "./types/tasks.types";
-import { findBoardSectionContainer, initializeBoard } from "./utils/board";
+import BoardSection from "./components/BoardSection";
+import TaskItem from "./components/TaskItem/TaskItem";
+import { ITasks } from "./types/tasks.type";
+import { findBoardSectionContainer } from "./utils/board";
 import { getTaskById } from "./utils/tasks";
 
-const DndTasks = ({ openAddTask }: { openAddTask: () => void }) => {
-  const tasks = INITIAL_TASKS;
-  const initialBoardSections = initializeBoard(INITIAL_TASKS);
-  const [boardSections, setBoardSections] =
-    useState<BoardSectionsType>(initialBoardSections);
+const DndTasks = ({
+  openAddTask,
+  tasks,
+}: {
+  openAddTask: () => void;
+  tasks: ITasks;
+}) => {
+  const [boardSections, setBoardSections] = useState(tasks);
 
   const [activeTaskId, setActiveTaskId] = useState<null | string>(null);
 
@@ -158,7 +160,9 @@ const DndTasks = ({ openAddTask }: { openAddTask: () => void }) => {
     ...defaultDropAnimation,
   };
 
-  const task = activeTaskId ? getTaskById(tasks, activeTaskId) : null;
+  const task = activeTaskId
+    ? getTaskById(Object.values(tasks)?.flat(), activeTaskId)
+    : null;
 
   return (
     <>

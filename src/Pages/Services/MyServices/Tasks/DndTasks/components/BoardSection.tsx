@@ -6,15 +6,15 @@ import {
 import { Button } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { BOARD_SECTIONS } from "./constants";
+import { BOARD_SECTIONS } from "../constants";
+import { type ITask } from "../types/tasks.type";
 import SortableTaskItem from "./SortableTaskItem";
-import TaskItem from "./TaskItem";
-import { type Task } from "./types/tasks.types";
+import TaskItem from "./TaskItem/TaskItem";
 
 type BoardSectionProps = {
   id: string;
   title: string;
-  tasks: Task[];
+  tasks: ITask[];
   openAddTask: () => void;
 };
 
@@ -40,7 +40,7 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
           <Box
             sx={{
               backgroundColor: {
-                backlog: "#175CD3",
+                todo: "#175CD3",
                 in_progress: "#DBA102",
                 done: "#067647",
               }[title],
@@ -57,12 +57,12 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
           sx={{
             border: "1px solid",
             backgroundColor: {
-              backlog: "#EFF8FF",
+              todo: "#EFF8FF",
               in_progress: "#FFFAEB",
               done: "#ECFDF3",
             }[title],
             borderColor: {
-              backlog: "#B2DDFF",
+              todo: "#B2DDFF",
               in_progress: "#FEDF89",
               done: "#ABEFC6",
             }[title],
@@ -77,7 +77,7 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
           <Typography
             color={
               {
-                backlog: "#1849A9",
+                todo: "#1849A9",
                 in_progress: "#93370D",
                 done: "#085D3A",
               }[title]
