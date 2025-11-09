@@ -71,6 +71,7 @@ export default function NavParentItem({
         <List component="div" disablePadding>
           {children?.map(({ label, path, children }) => {
             const selected = isSelected(path);
+            const url: string = (parentPath ? parentPath + path : path) || "";
 
             if (children)
               return (
@@ -78,7 +79,7 @@ export default function NavParentItem({
                   key={label}
                   label={label}
                   children={children}
-                  path={parentPath ? parentPath + path : path}
+                  path={url}
                 />
               );
 
@@ -91,7 +92,7 @@ export default function NavParentItem({
                   backgroundColor: selected ? "#F3F4F6" : "",
                 }}
                 component={Link}
-                to={parentPath ? parentPath + path : path}
+                to={url}
               >
                 {selected && <SelectIndicator />}
 
