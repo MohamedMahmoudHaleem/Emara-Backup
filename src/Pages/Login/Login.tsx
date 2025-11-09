@@ -93,6 +93,7 @@ export default function Login() {
         </Box>
 
         <CustomInput
+          schema={schema}
           {...register("email")}
           label={"البريد الإلكتروني "}
           fullWidth
@@ -103,6 +104,7 @@ export default function Login() {
         />
 
         <CustomInput
+          schema={schema}
           {...register("password")}
           fullWidth
           label={"كلمة المرور"}
