@@ -1,14 +1,14 @@
+import { createTechnicalSupportRequestService } from "@/services/technicalSupport";
+import { TObject } from "@/utils/connection/network";
+import { appendFormData } from "@/utils/helpers/appendFormData";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
-import { TObject } from "@/utils/connection/network";
-import { appendFormData } from "@/utils/helpers/appendFormData";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import TechnicalSupportRequestForm from "./TechnicalSupportRequestForm";
-import { createTechnicalSupportRequestService } from "@/services/technicalSupport";
 
 const schema = yup.object({
   employee_name: yup
@@ -77,14 +77,17 @@ type Props = {
   onClose: () => void;
 };
 
-export default function CreateTechnicalSupportRequestModal({ open, onClose }: Props) {
+export default function CreateTechnicalSupportRequestModal({
+  open,
+  onClose,
+}: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
 
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, reset } = methods;
 
   const addTSRequest = useMutation({
     mutationFn: (submitData: TObject) => {
@@ -97,7 +100,11 @@ export default function CreateTechnicalSupportRequestModal({ open, onClose }: Pr
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-technical-support"] });
-        toast.success({ title: "تم إرسال الطلب بنجاح", msg: "تم إنشاء طلب دعم فني جديد." });
+        toast.success({
+          title: "تم إرسال الطلب بنجاح",
+          msg: "تم إنشاء طلب دعم فني جديد.",
+        });
+        reset();
         onClose();
       } else {
         toast.error(data?.message);
@@ -127,5 +134,3 @@ export default function CreateTechnicalSupportRequestModal({ open, onClose }: Pr
     </CustomModal>
   );
 }
-
-

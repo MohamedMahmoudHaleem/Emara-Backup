@@ -1,19 +1,13 @@
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SettingsButton from "@Components/SettingsButton";
-import {
-  Avatar,
-  Box,
-  Card,
-  CardContent,
-  Divider,
-  LinearProgress,
-} from "@mui/material";
+import { Avatar, Box, Card, CardContent, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useCallback, useState } from "react";
-import { type Task } from "./types/tasks.types";
+import { type ITask } from "../../types/tasks.type";
+import StatusLinearProgress from "./StatusLinearProgress";
 
 type TaskItemProps = {
-  task: Task;
+  task: ITask;
 };
 
 const TaskItem = ({ task }: TaskItemProps) => {
@@ -54,7 +48,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
                 alt=""
               />
               <Typography mr={1} fontWeight={700} variant="caption">
-                {task.title}
+                {task?.title}
               </Typography>
             </Box>
             <SettingsButton
@@ -79,7 +73,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
               alt=""
             />
             <Typography variant="caption" mr={1}>
-              13 أكتوبر، 2025
+              {task?.deadline?.human}
             </Typography>
           </Box>
 
@@ -89,8 +83,8 @@ const TaskItem = ({ task }: TaskItemProps) => {
 
           <Box sx={{ display: "flex", alignItems: "center" }}>
             <Avatar
-              src={"/assets/images/Image.svg"}
-              alt={"ياسر سعد الدوسري"}
+              src={task?.reviewer?.avatar?.url}
+              alt={task?.reviewer?.name}
               style={{
                 width: 28,
                 height: 28,
@@ -98,12 +92,12 @@ const TaskItem = ({ task }: TaskItemProps) => {
                 border: "2px solid #E5E7EB",
               }}
             >
-              {"ياسر سعد الدوسري"?.charAt(0)?.toUpperCase()}
+              {task?.reviewer?.name?.charAt(0)?.toUpperCase()}
             </Avatar>
 
             <Box sx={{ display: "flex", flexDirection: "column" }}>
               <Typography variant="overline" fontWeight={700} lineHeight="18px">
-                ياسر سعد الدوسري
+                {task?.reviewer?.name}
               </Typography>
 
               <Typography
@@ -121,15 +115,24 @@ const TaskItem = ({ task }: TaskItemProps) => {
             <Typography color="text.secondary" variant="caption">
               إنجاز المهمة
             </Typography>
-            <Typography variant="caption" color="primary.main">
-              50%
+            <Typography
+              variant="caption"
+              color={
+                {
+                  todo: "#1570EF",
+                  in_progress: "#DBA102",
+                  done: "#079455",
+                }[task?.status?.value]
+              }
+            >
+              {task?.completion_percentage}%
             </Typography>
           </Box>
 
-          <LinearProgress
+          <StatusLinearProgress
             variant="determinate"
-            value={50}
-            sx={{ height: 8, borderRadius: "4px" }}
+            value={task?.completion_percentage}
+            status={task?.status?.value}
           />
         </CardContent>
       </Card>

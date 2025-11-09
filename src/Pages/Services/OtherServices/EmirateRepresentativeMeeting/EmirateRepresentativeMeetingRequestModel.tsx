@@ -309,7 +309,6 @@ export default function EmirateRepresentativeMeetingRequestModel({
                 "application/pdf": [".pdf"],
                 "image/*": [".png", ".jpg", ".jpeg"],
               }}
-              required={false}
             />
           </Grid>
         </Grid>

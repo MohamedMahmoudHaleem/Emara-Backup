@@ -3,7 +3,7 @@ import CustomSelect from "@/Components/CustomSelect";
 import FileInput from "@/Components/FileInput/FileInput";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
-import { TWorkCardRequestForm } from "../../workCard.type";
+import { TWorkCardRequestForm } from "../workCard.type";
 
 interface Props {
   btnText?: string;

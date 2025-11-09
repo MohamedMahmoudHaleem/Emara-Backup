@@ -69,7 +69,7 @@ export default function CreateWorkCardRequestModal({ open, onClose }: Props) {
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, reset } = methods;
   const onSubmit = handleSubmit((data) => {
     addWorkCardRequest.mutate(data);
   });
@@ -91,6 +91,7 @@ export default function CreateWorkCardRequestModal({ open, onClose }: Props) {
           title: "تم ارسال الطلب بنجاح",
           msg: "تم انشاء طلب بطاقة العمل جديد",
         });
+        reset();
         onClose();
       } else {
         toast.error(data?.message);
