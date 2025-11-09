@@ -6,14 +6,14 @@ import DeleteDialogue from "@Components/DeleteDialogue";
 import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 //
-import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, Button, Grid, IconButton } from "@mui/material";
-import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   deleteTechnicalSupportRequestService,
   getTechnicalSupportRequestsService,
 } from "@/services/technicalSupport";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { Box, Button, Grid, IconButton } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import CreateTechnicalSupportRequestModal from "./TechnicalSupportModals/CreateTechnicalSupportRequestModal";
 import EditTechnicalSupportRequestModal from "./TechnicalSupportModals/EditTechnicalSupportRequestModal";
 //
@@ -61,8 +61,8 @@ export default function TechnicalSupport() {
 
   const handleCreateRequest = () => setOpenRequestModal({ open: true });
 
-  const handleEditRequest = (data: any) =>
-    setOpenRequestModal({ open: true, request: data, isEditing: true });
+  const handleEditRequest = (data: any, isEditing?: boolean) =>
+    setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
@@ -146,14 +146,18 @@ export default function TechnicalSupport() {
                     color="black"
                   />
                 </IconButton>
-                <IconButton onClick={() => handleEditRequest(row)}>
+                <IconButton onClick={() => handleEditRequest(row, true)}>
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/edit.svg"
                     color="black"
                   />
                 </IconButton>
-                <IconButton onClick={() => typeof row?.id === "number" && handleDeleteRequest(row?.id)}>
+                <IconButton
+                  onClick={() =>
+                    typeof row?.id === "number" && handleDeleteRequest(row?.id)
+                  }
+                >
                   <SvgColor
                     width={18}
                     src="/assets/images/icons/delete.svg"
@@ -198,9 +202,7 @@ export default function TechnicalSupport() {
         onClose={handleCloseModal}
       />
       <EditTechnicalSupportRequestModal
-        open={
-          openRequestModal?.request ? openRequestModal : { open: false }
-        }
+        open={openRequestModal?.request ? openRequestModal : { open: false }}
         onClose={handleCloseModal}
       />
       <DeleteDialogue

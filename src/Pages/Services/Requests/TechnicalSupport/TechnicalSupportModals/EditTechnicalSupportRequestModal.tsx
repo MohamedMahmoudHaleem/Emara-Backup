@@ -1,19 +1,20 @@
-import CustomModal from "@Components/CustomModal";
-import { SvgColor } from "@Components/SvgColor";
-import { Box, Chip, Typography } from "@mui/material";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import useToaster from "@utils/hooks/useSnackbar";
-import { FormProvider, useForm } from "react-hook-form";
-import { useEffect } from "react";
-import * as yup from "yup";
-import TechnicalSupportRequestForm from "./TechnicalSupportRequestForm";
-import { TObject } from "@/utils/connection/network";
-import { appendFormData } from "@/utils/helpers/appendFormData";
+import { formatHiredAt } from "@/services/formatHiredAt";
 import {
   editTechnicalSupportRequestService,
   showTechnicalSupportRequestService,
 } from "@/services/technicalSupport";
+import { TObject } from "@/utils/connection/network";
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import CustomModal from "@Components/CustomModal";
+import { SvgColor } from "@Components/SvgColor";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { Box, Chip, Typography } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import useToaster from "@utils/hooks/useSnackbar";
+import { useEffect, useState } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import * as yup from "yup";
+import TechnicalSupportRequestForm from "./TechnicalSupportRequestForm";
 
 const schema = yup.object({
   employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
@@ -77,6 +78,8 @@ export default function EditTechnicalSupportRequestModal({
   const toast = useToaster();
   const queryClient = useQueryClient();
 
+  const [isEditing, setIsEditing] = useState(open?.isEditing);
+
   const { data, isLoading } = useQuery({
     queryFn: () =>
       open?.request?.id &&
@@ -86,24 +89,13 @@ export default function EditTechnicalSupportRequestModal({
   });
   const request = (data?.data || open?.request) as TTSRequest | null;
 
-  const hiredAtValue = (() => {
-    const v = request?.hired_at;
-    if (!v) return undefined;
-    if (typeof v === "string") return v.slice(0, 10);
-    try {
-      return new Date(v).toISOString().slice(0, 10);
-    } catch {
-      return undefined;
-    }
-  })();
-
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: hiredAtValue,
+      hired_at: formatHiredAt(request?.hired_at),
       location: request?.location || "",
       phone: request?.phone || "",
       type: request?.type?.value || "",
@@ -111,6 +103,7 @@ export default function EditTechnicalSupportRequestModal({
       description: request?.description || "",
       attachments: request?.attachments || [],
     },
+    disabled: !isEditing,
   });
   const { handleSubmit } = methods;
 
@@ -216,7 +209,9 @@ export default function EditTechnicalSupportRequestModal({
         <form onSubmit={onSubmit}>
           <TechnicalSupportRequestForm
             onClose={onClose}
-            btnText="حفظ التغييرات"
+            {...(!isEditing
+              ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+              : { btnText: "حفظ التغييرات" })}
           />
         </form>
       </FormProvider>
