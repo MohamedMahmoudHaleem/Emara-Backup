@@ -1,13 +1,12 @@
-import { Button } from "@mui/material";
 import CustomInput from "@/Components/CustomInput";
 import {
   editMobileNumberService,
   getPersonalDataService,
 } from "@/services/personalData";
-import { Box, Grid, Typography, CircularProgress } from "@mui/material";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
 import useToaster from "@/utils/hooks/useSnackbar";
+import { Box, Button, CircularProgress, Grid, Typography } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 
 export default function PersonalData() {
   const queryClient = useQueryClient();
@@ -40,11 +39,11 @@ export default function PersonalData() {
       });
     },
     onSuccess: () => {
-      toast.success({msg:"تم تحديث رقم الجوال بنجاح"});
+      toast.success({ msg: "تم تحديث رقم الجوال بنجاح" });
       queryClient.invalidateQueries({ queryKey: ["get-personal-data"] });
     },
     onError: () => {
-      toast.error({msg:"حدث خطأ أثناء التحديث"});
+      toast.error({ msg: "حدث خطأ أثناء التحديث" });
     },
   });
 
