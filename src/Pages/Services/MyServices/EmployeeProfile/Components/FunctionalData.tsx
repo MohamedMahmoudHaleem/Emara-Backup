@@ -1,19 +1,11 @@
 import CustomInput from "@/Components/CustomInput";
 import { SvgColor } from "@/Components/SvgColor";
 import { getFunctionalDataService } from "@/services/FunctionalData";
-import {
-  Box,
-  Card,
-  Grid,
-  IconButton,
-  LinearProgress,
-  Typography,
-} from "@mui/material";
+import { Box, Grid, LinearProgress, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import Documents from "./Documents";
 
 export default function FunctionalData() {
-  // جلب البيانات الشخصية
   const { data, isLoading, isError } = useQuery({
     queryKey: ["get-functional-data"],
     queryFn: async () => {
@@ -21,7 +13,6 @@ export default function FunctionalData() {
       return res?.data || {};
     },
   });
-
 
   const jobs = [
     {
@@ -95,76 +86,99 @@ export default function FunctionalData() {
           </Box>
         </Box>
         <Grid container spacing={3}>
+          {/* تاريخ التعيين */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="تاريخ التعيين"
-              placeholder={data?.hiring_date?.string || "-"}
-              value={data?.hiring_date?.string || "-"}
+              value={
+                data?.employment_details?.hired_at?.string?.split(" ")[0] || "-"
+              }
+              disabled
             />
           </Grid>
+
+          {/* الدرجة الوظيفية */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="الدرجة الوظيفية"
-              placeholder={data?.grade?.label || "-"}
-              value={data?.grade?.label || "-"}
+              value={data?.employment_details?.grade?.label || "-"}
+              disabled
             />
           </Grid>
+
+          {/* المؤهل */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="المؤهل"
-              placeholder={data?.qualification || "-"}
-              value={data?.qualification || "-"}
-            />{" "}
+              value={data?.employment_details?.qualification || "-"}
+              disabled
+            />
           </Grid>
+
+          {/* القسم */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="القسم"
-              placeholder="مركز جسر الملك فهد - إمارة المنطقة الشرقية"
-              value={"xxx"}
+              value={data?.employment_details?.department || "-"}
+              disabled
             />
           </Grid>
+
+          {/* رقم الموظف */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="رقم الموظف"
-              placeholder={data?.employment_number || "-"}
-              value={data?.employment_number || "-"}
+              value={data?.employment_details?.employee_number || "-"}
+              disabled
             />
           </Grid>
+
+          {/* الوظيفة */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="الوظيفة"
-              placeholder={data?.job_name || "-"}
-              value={data?.job_name || "-"}
+              value={data?.employment_details?.job_title || "-"}
+              disabled
             />
           </Grid>
+
+          {/* تاريخ آخر تعيين */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="تاريخ آخر تعيين"
-              placeholder={data?.last_appointment_date?.string || "-"}
-              value={data?.last_appointment_date?.string || "-"}
+              value={
+                data?.employment_details?.last_hired_at?.string?.split(
+                  " "
+                )[0] || "-"
+              }
+              disabled
             />
           </Grid>
+
+          {/* المرتبة */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="المرتبة"
-              placeholder={data?.rank?.label || "-"}
-              value={data?.rank?.label || "-"}
+              value={data?.employment_details?.rank?.label || "-"}
+              disabled
             />
           </Grid>
+
+          {/* رقم الوظيفة */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
               label="رقم الوظيفة"
-              placeholder={data?.job_number || "-"}
-              value={data?.job_number || "-"}
+              value={data?.employment_details?.job_number || "-"}
+              disabled
             />
           </Grid>
         </Grid>
@@ -236,7 +250,6 @@ export default function FunctionalData() {
                 position: "relative",
               }}
             >
-              {/* الخط الدائري في اليمين */}
               <Box
                 sx={{
                   position: "absolute",
@@ -346,8 +359,8 @@ export default function FunctionalData() {
       </Box>
 
       {/* =============================================== */}
-    <Documents />
-    
+      <Documents />
+
       {/* =============================================== */}
       <Box>
         <Box sx={{ mt: 8, mb: 0, display: "flex", gap: "1rem" }}>

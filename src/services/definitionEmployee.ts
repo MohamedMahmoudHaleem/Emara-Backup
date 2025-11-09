@@ -1,6 +1,6 @@
 import { getRequest } from "@/utils/connection/network";
 
-const definitionEmployeeApi = "attachments/employee-documents";
+const definitionEmployeeApi = "profile/employee-definitions";
 
 export const getDefinitionEmployeeService = async () => {
   const data = await getRequest({

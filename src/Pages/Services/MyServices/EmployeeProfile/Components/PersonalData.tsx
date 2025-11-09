@@ -13,7 +13,6 @@ export default function PersonalData() {
   const queryClient = useQueryClient();
   const toast = useToaster();
 
-  // جلب البيانات الشخصية
   const { data, isLoading, isError } = useQuery({
     queryKey: ["get-personal-data"],
     queryFn: async () => {
@@ -21,16 +20,14 @@ export default function PersonalData() {
       return res?.data || {};
     },
   });
-
-  // تخزين رقم الجوال للتعديل فقط
+  
   const [phone, setPhone] = useState("");
+  const [isEditing, setIsEditing] = useState(false); 
 
-  // لما البيانات تتجلب نحط رقم الجوال الحالي
   if (data && !phone && data?.phone) {
     setPhone(data.phone);
   }
 
-  // تحديث رقم الجوال فقط
   const editPhoneMutation = useMutation({
     mutationFn: async () => {
       const formData = new FormData();
@@ -40,11 +37,12 @@ export default function PersonalData() {
       });
     },
     onSuccess: () => {
-      toast.success({msg:"تم تحديث رقم الجوال بنجاح"});
+      toast.success({ msg: "تم تحديث رقم الجوال بنجاح" });
       queryClient.invalidateQueries({ queryKey: ["get-personal-data"] });
+      setIsEditing(false); 
     },
     onError: () => {
-      toast.error({msg:"حدث خطأ أثناء التحديث"});
+      toast.error({ msg: "حدث خطأ أثناء التحديث" });
     },
   });
 
@@ -64,8 +62,14 @@ export default function PersonalData() {
     );
 
   return (
-    <>
-      <Box>
+    <Box>
+      <Box
+        sx={{
+          justifyContent: "space-between",
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
         <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
           <Box
             sx={{
@@ -102,65 +106,101 @@ export default function PersonalData() {
           </Box>
         </Box>
 
-        <Grid container spacing={3}>
-          {/* اسم الموظف */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label=" اسم الموظف"
-              value={data?.name || ""}
-            />
-          </Grid>
-          {/* تاريخ الميلاد */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="تاريخ الميلاد"
-              value={data?.birthday?.string?.split(" ")[0] || ""}
-            />
-          </Grid>
-          {/* الجنسية */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="الجنسية"
-              value={data?.nationality?.label || ""}
-            />
-          </Grid>
-          {/* مكان الإقامة */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="مكان الإقامة"
-              value={data?.residence || ""}
-            />
-          </Grid>
-          {/* رقم الهوية */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="رقم الهوية"
-              value={data?.national_id || ""}
-            />
-          </Grid>
-          {/* تاريخ إصدار الهوية */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="تاريخ إصدار الهوية"
-              value={data?.national_id_issued_date?.string?.split(" ")[0] || ""}
-            />
-          </Grid>
-          {/* رقم الجوال */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="رقم الجوال"
-              value={phone}
-              onChange={(e: any) => setPhone(e.target.value)}
-            />
-          </Grid>
+        {!isEditing && (
+          <Button
+            style={{
+              background: "#1B8354",
+              color: "#fff",
+              textDecoration: "none",
+              fontWeight: "500",
+              display: "flex",
+              alignItems: "center",
+              gap: ".5rem",
+              borderRadius: "4px",
+              padding: "10px 16px",
+            }}
+            onClick={() => setIsEditing(true)} 
+          >
+            <img
+              style={{ marginTop: ".3rem" }}
+              src={`/assets/images/icons/pen.svg`}
+              alt=""
+              width={16}
+            />{" "}
+            تحديث البيانات
+          </Button>
+        )}
+      </Box>
+
+
+      <Grid container spacing={3}>
+        <Grid size={{ md: 12, lg: 6 }}>
+          <CustomInput
+            fullWidth
+            label="اسم الموظف"
+            value={data?.name || ""}
+            disabled
+          />
         </Grid>
+
+        <Grid size={{ md: 12, lg: 6 }}>
+          <CustomInput
+            fullWidth
+            label="تاريخ الميلاد"
+            value={data?.birthday?.string?.split(" ")[0] || ""}
+            disabled
+          />
+        </Grid>
+
+        <Grid size={{ md: 12, lg: 6 }}>
+          <CustomInput
+            fullWidth
+            label="الجنسية"
+            value={data?.nationality?.label || ""}
+            disabled
+          />
+        </Grid>
+
+        <Grid size={{ md: 12, lg: 6 }}>
+          <CustomInput
+            fullWidth
+            label="مكان الإقامة"
+            value={data?.address || ""}
+            disabled
+          />
+        </Grid>
+
+        <Grid size={{ md: 12, lg: 6 }}>
+          <CustomInput
+            fullWidth
+            label="رقم الهوية"
+            value={data?.national_id || ""}
+            disabled
+          />
+        </Grid>
+
+      <Grid size={{ md: 12, lg: 6 }}>
+  <CustomInput
+    fullWidth
+    label="تاريخ إصدار الهوية"
+    value={data?.national_id_issued_at?.string?.split(" ")[0] || ""}
+    disabled
+  />
+</Grid>
+
+
+        <Grid size={{ md: 12, lg: 6 }}>
+          <CustomInput
+            fullWidth
+            label="رقم الجوال"
+            value={phone}
+            onChange={(e: any) => setPhone(e.target.value)}
+            disabled={!isEditing} 
+          />
+        </Grid>
+      </Grid>
+
+      {isEditing && (
         <Box sx={{ mt: 4 }}>
           <Button
             variant="contained"
@@ -171,7 +211,7 @@ export default function PersonalData() {
             {editPhoneMutation.isPending ? "جاري الحفظ..." : "حفظ التعديل"}
           </Button>
         </Box>
-      </Box>
-    </>
+      )}
+    </Box>
   );
 }

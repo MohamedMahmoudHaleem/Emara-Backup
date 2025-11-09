@@ -1,4 +1,4 @@
-import { getDocumentsService } from "@/services/documents";
+import { getFunctionalDataService } from "@/services/FunctionalData";
 import {
   Box,
   Card,
@@ -13,10 +13,11 @@ export default function Documents() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["get-documents-data"],
     queryFn: async () => {
-      const res = await getDocumentsService();
-      return res?.data || [];
+      const res = await getFunctionalDataService();
+      return res?.data?.employment_documents || [];
     },
   });
+
 
   if (isLoading) {
     return (

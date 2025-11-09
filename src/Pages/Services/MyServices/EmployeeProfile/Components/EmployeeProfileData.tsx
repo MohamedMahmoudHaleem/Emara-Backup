@@ -1,6 +1,5 @@
 import { SvgColor } from "@/Components/SvgColor";
 import { Box, Grid, Typography } from "@mui/material";
-import { Link } from "react-router-dom";
 
 export default function EmployeeProfileData() {
   //    const { data, isLoading } = useQuery({
@@ -20,11 +19,7 @@ export default function EmployeeProfileData() {
         }}
       >
         <Box
-          sx={{
-            justifyContent: "space-between",
-            display: "flex",
-            alignItems: "center",
-          }}
+         
         >
           <Box
             sx={{
@@ -62,28 +57,7 @@ export default function EmployeeProfileData() {
               </Typography>
             </Box>
           </Box>
-          <Link
-            style={{
-              background: "#1B8354",
-              color: "#fff",
-              textDecoration: "none",
-              fontWeight: "500",
-              display: "flex",
-              alignItems: "center",
-              gap: ".5rem",
-              borderRadius: "4px",
-              padding: "10px 16px",
-            }}
-            to="/"
-          >
-            <img
-              style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/pen.svg`}
-              alt=""
-              width={16}
-            />{" "}
-            تحديث البيانات
-          </Link>
+
         </Box>
         {/* ----------------------------------- */}
         <Box>
