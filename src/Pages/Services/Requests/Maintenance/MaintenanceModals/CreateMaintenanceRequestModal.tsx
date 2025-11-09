@@ -96,7 +96,7 @@ export default function CreateMaintenanceRequestModal({
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, reset } = methods;
 
   const onSubmit = handleSubmit((data) => {
     addMaintenanceRequest.mutate(data);
@@ -119,6 +119,7 @@ export default function CreateMaintenanceRequestModal({
           title: "تم إرسال الطلب بنجاح",
           msg: "تم إنشاء طلب صيانة جديد.",
         });
+        reset();
         onClose();
       } else {
         toast.error(data?.message);
