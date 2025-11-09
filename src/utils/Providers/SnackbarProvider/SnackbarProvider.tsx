@@ -33,12 +33,13 @@ export const CustomSnackbar = React.forwardRef<
     <SnackbarContent
       ref={ref}
       sx={{
+        width: "100dvw",
+        maxWidth: "min(90dvw, 700px)",
         backgroundColor: "#fff",
         borderRadius: "8px",
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        width: 700,
         "& .MuiSnackbarContent-action": { m: 0 },
         height: 84,
         position: "relative",
