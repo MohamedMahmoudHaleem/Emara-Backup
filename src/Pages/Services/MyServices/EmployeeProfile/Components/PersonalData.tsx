@@ -6,11 +6,12 @@ import {
 } from "@/services/personalData";
 import { Box, Grid, Typography, CircularProgress } from "@mui/material";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "react-hot-toast";
 import { useState } from "react";
+import useToaster from "@/utils/hooks/useSnackbar";
 
 export default function PersonalData() {
   const queryClient = useQueryClient();
+  const toast = useToaster();
 
   // جلب البيانات الشخصية
   const { data, isLoading, isError } = useQuery({
@@ -36,19 +37,14 @@ export default function PersonalData() {
       formData.append("phone", phone);
       return await editMobileNumberService({
         sendData: formData,
-        id: String(data?.id),
       });
     },
-    onSuccess: (res) => {
-      if (res?.code === 200) {
-        toast.success("تم تحديث رقم الجوال بنجاح");
-        queryClient.invalidateQueries({ queryKey: ["get-personal-data"] });
-      } else {
-        toast.error(res?.message || "حدث خطأ ما");
-      }
+    onSuccess: () => {
+      toast.success({msg:"تم تحديث رقم الجوال بنجاح"});
+      queryClient.invalidateQueries({ queryKey: ["get-personal-data"] });
     },
     onError: () => {
-      toast.error("حدث خطأ أثناء التحديث");
+      toast.error({msg:"حدث خطأ أثناء التحديث"});
     },
   });
 

@@ -12,15 +12,12 @@ export const getPersonalDataService = async () => {
 
 export const editMobileNumberService = async ({
   sendData,
-  id,
 }: {
   sendData: TBody;
-  id: string;
 }) => {
   const data = await putRequest({
     endPoint: personalDataApi,
     body: sendData,
-    params: id,
   });
   return data;
 };
