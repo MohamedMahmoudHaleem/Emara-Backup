@@ -6,7 +6,15 @@ export type TMaintenanceRequest = {
   requestDate?: string;
   status?: { label: string; value: string };
   job_title?: string;
-  hired_at?: Date | null;
+  hired_at?:
+    | {
+        timestamp: number;
+        string: string;
+        human: string;
+      }
+    | string
+    | Date
+    | null;
   location?: string;
   phone?: string;
   type?: { label: string; value: string };

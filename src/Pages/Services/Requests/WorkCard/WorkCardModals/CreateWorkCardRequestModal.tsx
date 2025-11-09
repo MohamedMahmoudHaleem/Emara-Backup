@@ -1,0 +1,118 @@
+import { SvgColor } from "@/Components/SvgColor";
+import { createWorkCardRequestService } from "@/services/workCard";
+import { TObject } from "@/utils/connection/network";
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import CustomModal from "@Components/CustomModal";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import useToaster from "@utils/hooks/useSnackbar";
+import { FormProvider, useForm } from "react-hook-form";
+import * as yup from "yup";
+import { TWorkCardRequest } from "../workCard.type";
+import WorkCardRequestForm from "./WorkCardRequestForm";
+
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  data?: TWorkCardRequest | null;
+  isEdit?: boolean;
+};
+
+const schema = yup.object({
+  employee_name: yup
+    .string()
+    .max(255, "اسم الموظف طويل جداً")
+    .required("اسم الموظف مطلوب"),
+
+  employee_number: yup
+    .string()
+    .max(255, "رقم الموظف طويل جداً")
+    .required("رقم الموظف مطلوب"),
+
+  job_title: yup
+    .string()
+    .max(255, "المسمى الوظيفي طويل جداً")
+    .required("المسمى الوظيفي مطلوب"),
+
+  hired_at: yup
+    .string()
+    .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
+    .required("تاريخ التعيين مطلوب"),
+
+  type: yup
+    .string()
+    .required("نوع الطلب مطلوب")
+    .oneOf(["replacement", "create_new", "renewal"]),
+
+  description: yup.string().max(255, "الوصف طويل جداً").required("الوصف مطلوب"),
+
+  attachments: yup
+    .array(
+      yup
+        .mixed()
+        .required("الملف مطلوب")
+        .test(
+          "file_size_must_be_less_than_2MB",
+          "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
+          (value: any) => {
+            if (!value) return true;
+            return value && value.size <= 2 * 1024 * 1024;
+          }
+        )
+    )
+    .required("يجب إرفاق ملف واحد على الأقل"),
+});
+export default function CreateWorkCardRequestModal({ open, onClose }: Props) {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const methods = useForm({
+    resolver: yupResolver(schema),
+  });
+  const { handleSubmit } = methods;
+  const onSubmit = handleSubmit((data) => {
+    addWorkCardRequest.mutate(data);
+  });
+
+  const addWorkCardRequest = useMutation({
+    mutationFn: async (submitData: TObject) => {
+      const formData = new FormData();
+
+      Object.entries(submitData).forEach(([key, value]) => {
+        appendFormData(formData, key, value);
+      });
+
+      return createWorkCardRequestService({ sendData: formData });
+    },
+    onSuccess: (data) => {
+      if (data?.code === 200) {
+        queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
+        toast.success({
+          title: "تم ارسال الطلب بنجاح",
+          msg: "تم انشاء طلب بطاقة العمل جديد",
+        });
+        onClose();
+      } else {
+        toast.error(data?.message);
+      }
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
+  return (
+    <CustomModal
+      open={open}
+      onClose={onClose}
+      title={"طلب بطاقة عمل جديدة"}
+      icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
+    >
+      <FormProvider {...methods}>
+        <form onSubmit={onSubmit}>
+          <WorkCardRequestForm onClose={onClose} />
+        </form>
+      </FormProvider>
+    </CustomModal>
+  );
+}
