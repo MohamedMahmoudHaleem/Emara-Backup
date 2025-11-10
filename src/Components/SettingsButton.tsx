@@ -22,6 +22,8 @@ export default function SettingsButton({ menuItems, btnSx }: Props) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    event.preventDefault();
     setAnchorEl(event.currentTarget);
   };
   const handleClose = (onClick?: () => void) => () => {
@@ -58,7 +60,14 @@ export default function SettingsButton({ menuItems, btnSx }: Props) {
         }}
       >
         {menuItems?.map(({ label, onClick, icon, color }) => (
-          <MenuItem onClick={() => handleClose(onClick)()} key={label}>
+          <MenuItem
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              handleClose(onClick)();
+            }}
+            key={label}
+          >
             {icon && <SvgColor src={icon} color={color} width={24} />}
             <Typography mr="8px" color={color}>
               {label}
