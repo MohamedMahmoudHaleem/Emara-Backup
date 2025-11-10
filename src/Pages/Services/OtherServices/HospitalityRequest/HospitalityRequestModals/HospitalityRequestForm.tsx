@@ -1,4 +1,5 @@
 import CustomInput from "@/Components/CustomInput";
+import DateInput from "@/Components/DateInput";
 import { SvgColor } from "@/Components/SvgColor";
 import { parseTimeString } from "@/utils/helpers/parseTimeString";
 import { Box, Button, Grid, Typography } from "@mui/material";
@@ -29,28 +30,30 @@ export default function HospitalityRequestForm({
 }: Props) {
   const {
     control,
-    register,    
+    // register,
     formState: { errors },
   } = useFormContext<THospitalityRequestForm>();
   return (
     <>
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Box>
-            <Typography variant="body2">
-              تاريخ الضيافة <span style={{ color: "red" }}>*</span>
-            </Typography>
-            <CustomInput
-              fullWidth
-              type="date"
-              {...register("hospitality_date")}
-              helperText={errors?.hospitality_date?.message}
-              error={!!errors?.hospitality_date?.message}
-            />
-          </Box>
+        <Grid size={{ xs: 12 }}>
+          <Controller
+            name="hospitality_date"
+            control={control}
+            render={({ field }) => (
+              <DateInput
+                {...field}
+                label="تاريخ الضيافة"
+                required
+                helperText={errors?.hospitality_date?.message}
+                error={!!errors?.hospitality_date?.message}
+                sx={{ width: "fullWidth" }}
+              />
+            )}
+          />
         </Grid>
 
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid size={{ xs: 12 }}>
           <Box>
             <Typography variant="body2">
               وقت الضيافة <span style={{ color: "red" }}>*</span>
@@ -108,7 +111,7 @@ export default function HospitalityRequestForm({
           </Box>
         </Grid>
 
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid size={{ xs: 12 }}>
           <Box>
             <Typography variant="body2">
               عدد الأشخاص <span style={{ color: "red" }}>*</span>

@@ -1,8 +1,8 @@
 export type THospitalityRequest = {
   id?: string;
   requestNumber?: string;
-  hospitality_date?: string;
-  date?: string;
+  hospitality_date?: Date;
+  date?: Date;
   hospitality_time?: string;
   reserved_at?:
     | {
@@ -23,8 +23,8 @@ export type THospitalityRequest = {
 export type THospitalityRequestForm = {
   id?: string;
   requestNumber?: string;
-  hospitality_date: string;
-  date: string;
+  hospitality_date: Date;
+  date: Date | null;
   hospitality_time: Date | null;
   number_of_people: number;
   status?: { label: string; value: string };

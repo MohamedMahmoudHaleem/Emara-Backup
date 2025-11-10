@@ -1,13 +1,9 @@
 import { editHospitalityRequestService } from "@/services/HospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import { formatDate } from "@/utils/helpers/formatHiredAt";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { LocalizationProvider } from "@mui/x-date-pickers";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ar } from "date-fns/locale";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
@@ -15,14 +11,7 @@ import { THospitalityRequest } from "../../HospitalityRequest.type";
 import HospitalityRequestForm from "../HospitalityRequestForm";
 
 const schema = yup.object({
-  hospitality_date: yup
-    .string()
-    .nullable()
-    .test("date-format", "تنسيق التاريخ يجب أن يكون YYYY-MM-DD", (value) => {
-      if (!value || value === "") return true;
-      return /^\d{4}-\d{2}-\d{2}$/.test(value);
-    })
-    .optional(),
+  hospitality_date: yup.date().optional(),
 
   hospitality_time: yup
     .string()
@@ -81,7 +70,7 @@ export default function EditHospitalityForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      hospitality_date: formatDate(request?.date) || "",
+      hospitality_date: request?.date || "",
       hospitality_time: request?.time || "",
       number_of_people: request?.number_of_people || undefined,
       reason_for_hospitality: request?.reason_for_hospitality || "",
@@ -127,15 +116,15 @@ export default function EditHospitalityForm({
   });
 
   return (
-      <FormProvider {...methods}>
-        <form onSubmit={onSubmit}>
-          <HospitalityRequestForm
-            onClose={onClose}
-            {...(!isEditing
-              ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
-              : { btnText: "حفظ التغييرات" })}
-          />
-        </form>
-      </FormProvider>
+    <FormProvider {...methods}>
+      <form onSubmit={onSubmit}>
+        <HospitalityRequestForm
+          onClose={onClose}
+          {...(!isEditing
+            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            : { btnText: "حفظ التغييرات" })}
+        />
+      </form>
+    </FormProvider>
   );
 }

@@ -19,10 +19,7 @@ type Props = {
 };
 
 const schema = yup.object({
-  hospitality_date: yup
-    .string()
-    .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
-    .required("تاريخ الضيافة مطلوب"),
+  hospitality_date: yup.date().required("تاريخ الضيافة مطلوب"),
 
   hospitality_time: yup
     .string()
