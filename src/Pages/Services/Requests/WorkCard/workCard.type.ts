@@ -33,3 +33,4 @@ export type TWorkCardRequestForm = {
   attachments?: File[] | null;
   deleted_attachment_ids?: number[] | null;
 };
+

@@ -113,7 +113,7 @@ export function AsyncSelect({
       </InputLabel>
       <FormControl error={error} sx={{ width: 1 }} disabled={isDisabled}>
         <Select
-          value={value}
+          value={value || ""}
           MenuProps={{
             PaperProps: {
               style: { maxHeight: 300, overflow: "auto" },
@@ -135,7 +135,7 @@ export function AsyncSelect({
               </MenuItem>
             ))}
 
-          {hasNextPage && (
+          {hasNextPage && isFetchingNextPage && (
             <MenuItem disabled>
               <Box
                 ref={observerRef}
@@ -144,7 +144,7 @@ export function AsyncSelect({
                 alignItems="center"
                 py={1}
               >
-                {isFetchingNextPage && <CircularProgress size={18} />}
+                <CircularProgress size={18} />
               </Box>
             </MenuItem>
           )}

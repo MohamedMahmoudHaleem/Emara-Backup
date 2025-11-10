@@ -75,6 +75,7 @@ export const navData: NavItem[] = [
           { label: "العروض", path: "/offers" },
           { label: "تطبيق  WebEx", path: "/webex" },
           { label: "طلب حجز قاعة", path: "/hall-reservation" },
+          { label: "طلب ضيافة", path: "/hospitality-request" },
         ],
       },
     ],

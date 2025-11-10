@@ -1,5 +1,5 @@
 import { createTheme, type PaletteOptions } from "@mui/material/styles";
-
+import type {} from "@mui/x-date-pickers/themeAugmentation";
 declare module "@mui/material/styles" {
   interface Palette {
     border: {
@@ -144,6 +144,57 @@ const theme = createTheme({
         },
       },
     },
+    MuiTextField: {
+      defaultProps: {
+        size: "small",
+        fullWidth: true,
+        variant: "outlined",
+      },
+      styleOverrides: {
+        root: {
+          minHeight: "40px",
+          "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+            border: "1px solid #9DA4AE",
+            borderBottom: "2px solid #0D121C",
+          },
+          "&:hover .MuiOutlinedInput-notchedOutline": {
+            border: "1px solid #9DA4AE",
+            borderBottom: "2px solid #0D121C",
+          },
+        },
+      },
+    },
+    MuiDateField: {
+      defaultProps: {
+        slotProps: {
+          textField: {
+            sx: {},
+          },
+        },
+      },
+    },
+    // MuiDatePicker: {
+    //   defaultProps: {
+    //     slotProps: {
+    //       textField: {
+    //         size: "small",
+    //         fullWidth: true,
+    //         variant: "outlined",
+    //         sx: {
+    //           minHeight: "40px",
+    //           "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+    //             border: "1px solid #9DA4AE",
+    //             borderBottom: "2px solid #0D121C",
+    //           },
+    //           "&:hover .MuiOutlinedInput-notchedOutline": {
+    //             border: "1px solid #9DA4AE",
+    //             borderBottom: "2px solid #0D121C",
+    //           },
+    //         },
+    //       },
+    //     },
+    //   },
+    // },
   },
 });
 

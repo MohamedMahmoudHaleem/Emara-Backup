@@ -1,20 +1,41 @@
 import { AsyncSelect } from "@/Components/AsyncSelect";
 import CustomInput from "@/Components/CustomInput";
+import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
 import { getUsersService } from "@/services/users";
-import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
+import { ITaskForm } from "../types/tasks.type";
 
-type Props = { onClose: () => void };
+type Props = {
+  onClose: () => void;
+  btnClick?: () => void;
+  btnText?: string;
+  isLoading?: boolean;
+};
 
-export default function TaskForm({ onClose }: Props) {
-  const toast = useToaster();
-  const { control } = useFormContext();
+export default function TaskForm({
+  onClose,
+  btnClick,
+  btnText = "إرسال",
+  isLoading,
+}: Props) {
+  const {
+    control,
+    register,
+    formState: { errors },
+    setValue,
+    watch,
+  } = useFormContext<ITaskForm>();
 
   return (
     <div>
-      <CustomInput fullWidth label="اسم المهمة" placeholder="اسم المهمة" />
+      <CustomInput
+        {...register("title")}
+        fullWidth
+        label="اسم المهمة"
+        placeholder="اسم المهمة"
+      />
 
       <Grid container sx={{ my: 2 }} spacing={2}>
         <Grid size={{ xs: 12, md: 6 }}>
@@ -32,16 +53,18 @@ export default function TaskForm({ onClose }: Props) {
           />
         </Grid>
         <Grid size={{ xs: 12, md: 6 }}>
-          <CustomInput
-            fullWidth
-            label="تاريخ الإستحقاق"
-            placeholder="تاريخ الإستحقاق"
+          <Controller
+            name="deadline"
+            control={control}
+            render={({ field }) => (
+              <DateInput {...field} label="تاريخ الإستحقاق" />
+            )}
           />
         </Grid>
       </Grid>
 
       <Controller
-        name="assigned_to_id"
+        name="reviewer_id"
         control={control}
         render={({ field }) => (
           <AsyncSelect
@@ -58,35 +81,55 @@ export default function TaskForm({ onClose }: Props) {
         fullWidth
         label="وصف المهمة"
         placeholder="وصف المهمة"
+        {...register("description")}
         rows={4}
         multiline
       />
 
-      <FileInput id="file" control={control} />
+      <FileInput
+        id="attachments"
+        multiple
+        control={control}
+        label="المرفقات (PDF, PNG, JPG)"
+        errorMessage={errors?.attachments?.message}
+        accept={{
+          "application/pdf": [".pdf"],
+          "image/*": [".png", ".jpg", ".jpeg"],
+        }}
+        setDeletedFiles={(id: number) =>
+          setValue("deleted_attachment_ids", [
+            ...(watch("deleted_attachment_ids") || []),
+            id,
+          ])
+        }
+      />
 
       <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>
-        <Button
-          onClick={() => {
-            toast.success({
-              msg: "تم إنشاء المهمة الخاصة بك بنجاح",
-              title: "تم إنشاء مهمة جديدة بنجاح!",
-            });
-            onClose();
-          }}
-          variant="contained"
-          fullWidth
-          style={{ maxWidth: "184px" }}
-        >
-          إنشاء
-        </Button>
-        <Button
-          onClick={onClose}
-          variant="outlined"
-          fullWidth
-          style={{ maxWidth: "184px" }}
-        >
-          إلغاء
-        </Button>
+        {btnClick ? (
+          <Button
+            type="button"
+            variant="contained"
+            fullWidth
+            onClick={btnClick}
+            key="btn"
+          >
+            {btnText}
+          </Button>
+        ) : (
+          <Button
+            loading={isLoading}
+            type="submit"
+            variant="contained"
+            fullWidth
+          >
+            {btnText}
+          </Button>
+        )}
+        {onClose && (
+          <Button onClick={onClose} variant="outlined" fullWidth>
+            إغلاق
+          </Button>
+        )}
       </Box>
     </div>
   );

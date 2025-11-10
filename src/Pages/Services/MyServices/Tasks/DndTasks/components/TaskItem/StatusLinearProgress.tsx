@@ -1,5 +1,5 @@
 import { LinearProgress, linearProgressClasses, styled } from "@mui/material";
-import { Status } from "../../types/tasks.type";
+import { Status } from "../../../types/tasks.type";
 
 interface StatusLinearProgressProps {
   status: Status;
