@@ -1,6 +1,7 @@
 import { editWorkCardRequestService } from "@/services/workCard";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { formatDate } from "@/utils/helpers/formatDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -9,7 +10,6 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TWorkCardRequest } from "../../workCard.type";
 import WorkCardRequestForm from "../WorkCardRequestForm";
-import { formatHiredAt } from "@/utils/helpers/formatHiredAt";
 
 const schema = yup.object({
   employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
@@ -61,7 +61,7 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: formatHiredAt(request?.hired_at),
+      hired_at: formatDate(request?.hired_at),
       type: request?.type?.value || "",
       description: request?.description || "",
       attachments: request?.attachments || [],

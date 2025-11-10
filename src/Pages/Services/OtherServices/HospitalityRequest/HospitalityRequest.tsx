@@ -15,6 +15,7 @@ import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { THospitalityRequest } from "./HospitalityRequest.type";
 import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHospitalityRequestModal";
+import EditHospitalityRequestModal from "./HospitalityRequestModals/EditHospitalityRequestModal/EditHospitalityRequestModal";
 
 const hospitalityCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -56,7 +57,7 @@ export default function HospitalityRequest() {
         return await deleteHospitalityRequestService({ id: openDeleteModal });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
+      queryClient.invalidateQueries({ queryKey: ["get-hospitality-request"] });
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف طلب الضيافة.",
@@ -102,7 +103,7 @@ export default function HospitalityRequest() {
             }
             onClick={() => openHospitalityRequestModal()}
           >
-            طلب بطاقة عمل جديد
+            طلب ضيافة جديد
           </Button>
         }
       />
@@ -192,7 +193,7 @@ export default function HospitalityRequest() {
                 color="#fff"
                 width={15.5}
               />
-              تحميل كشف بطاقات العمل
+              تحميل كشف طلبات الضيافة
             </Button>
           </>
         }
@@ -201,14 +202,14 @@ export default function HospitalityRequest() {
         open={openRequestModal?.open && !openRequestModal?.request}
         onClose={handleCloseModal}
       />
-      {/* <EditWorkCardRequestModal
+      <EditHospitalityRequestModal
         open={
           openRequestModal?.request?.id && openRequestModal
             ? openRequestModal
             : { open: false }
         }
         onClose={handleCloseModal}
-      /> */}
+      />
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
