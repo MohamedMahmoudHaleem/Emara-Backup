@@ -1,20 +1,10 @@
 import CustomInput from "@/Components/CustomInput";
 import DateInput from "@/Components/DateInput";
-import { SvgColor } from "@/Components/SvgColor";
 import TimeInput from "@/Components/TimeInput";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { THospitalityRequestForm } from "../HospitalityRequest.type";
 
-const TimerIcon = () => {
-  return (
-    <SvgColor
-      src="/public/assets/images/icons/timing.svg"
-      width={18}
-      color="black"
-    />
-  );
-};
 interface Props {
   btnText?: string;
   onClose?: () => void;
