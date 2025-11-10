@@ -28,7 +28,6 @@ export default function HospitalityRequestForm({
   const {
     control,
     register,
-    reset,
     formState: { errors },
   } = useFormContext<THospitalityRequestForm>();
   return (
