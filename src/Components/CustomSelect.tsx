@@ -11,7 +11,7 @@ import {
   SxProps,
   Typography,
 } from "@mui/material";
-import { forwardRef, useEffect } from "react";
+import { forwardRef } from "react";
 
 interface Option {
   id?: string | number;
@@ -57,12 +57,6 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
     },
     ref
   ) => {
-    useEffect(() => {
-      if (defaultValue && value === undefined && onChange) {
-        onChange(defaultValue);
-      }
-    }, [defaultValue, value, onChange]);
-
     return (
       <>
         <InputLabel style={{ marginBottom: 8 }}>

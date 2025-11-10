@@ -1,16 +1,39 @@
+import Loader from "@/Components/Loader";
+import { getTasksService } from "@/services/tasks";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import CreateTaskModal from "./CreateTaskModal";
+import CreateTaskModal from "./TasksForms/CreateTaskModal";
 import DndTasks from "./DndTasks/DndTasks";
+
+const taskCards = {
+  todo: {
+    icon: "/assets/images/icons/task/todo.svg",
+    label: "مهمة لم تنفذ",
+  },
+  in_progress: {
+    label: "مهمة قيد التنفيذ",
+    icon: "/assets/images/icons/reload.svg",
+  },
+  done: {
+    label: "مهمة مكتملة",
+    icon: "/assets/images/icons/correct-circle.svg",
+  },
+};
 
 export default function Tasks() {
   const [addTask, setAddTask] = useState(false);
 
   const openAddTask = () => setAddTask(true);
   const closeAddTask = () => setAddTask(false);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () => getTasksService(),
+    queryKey: ["get-tasks"],
+  });
 
   return (
     <>
@@ -42,18 +65,23 @@ export default function Tasks() {
       />
 
       <Grid container spacing={3} sx={{ pb: 4 }}>
-        {Array.from({ length: 3 }).map((_, index) => (
-          <Grid key={index} size={{ xs: 12, lg: 4 }}>
+        {Object.entries(taskCards).map(([key, { icon, label }]) => (
+          <Grid key={key} size={{ xs: 12, lg: 4 }}>
             <CustomCard
-              title="مهمة قيد التنفيذ"
-              count={5}
-              icon="/assets/images/icons/airplane.svg"
+              isLoading={isLoading}
+              title={label}
+              count={data?.counts[key]}
+              icon={icon}
             />
           </Grid>
         ))}
       </Grid>
 
-      <DndTasks openAddTask={openAddTask} />
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <DndTasks openAddTask={openAddTask} tasks={data?.tasks} />
+      )}
     </>
   );
 }

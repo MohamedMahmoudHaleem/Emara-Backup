@@ -1,34 +1,12 @@
-import { BOARD_SECTIONS } from "../constants/index";
-import {
-  type BoardSections,
-  type Status,
-  type Task,
-} from "../types/tasks.types";
-import { getTasksByStatus } from "./tasks";
+import { ITask, ITasks } from "../types/tasks.type";
 
-export const initializeBoard = (tasks: Task[]) => {
-  const boardSections: BoardSections = {};
-
-  Object.keys(BOARD_SECTIONS).forEach((boardSectionKey) => {
-    boardSections[boardSectionKey] = getTasksByStatus(
-      tasks,
-      boardSectionKey as Status
-    );
-  });
-
-  return boardSections;
-};
-
-export const findBoardSectionContainer = (
-  boardSections: BoardSections,
-  id: string
-) => {
+export const findBoardSectionContainer = (boardSections: ITasks, id: string) => {
   if (id in boardSections) {
     return id;
   }
 
   const container = Object.keys(boardSections).find((key) =>
-    boardSections[key].find((item) => item.id === id)
+    boardSections[key].find((item: ITask) => item.id === id)
   );
   return container;
 };
