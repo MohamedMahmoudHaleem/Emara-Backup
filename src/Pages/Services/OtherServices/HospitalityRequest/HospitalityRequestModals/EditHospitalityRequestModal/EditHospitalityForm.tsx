@@ -127,7 +127,6 @@ export default function EditHospitalityForm({
   });
 
   return (
-    <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
           <HospitalityRequestForm
@@ -138,6 +137,5 @@ export default function EditHospitalityForm({
           />
         </form>
       </FormProvider>
-    </LocalizationProvider>
   );
 }

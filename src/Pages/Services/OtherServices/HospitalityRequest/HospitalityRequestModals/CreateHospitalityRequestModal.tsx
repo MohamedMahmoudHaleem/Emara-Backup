@@ -4,11 +4,8 @@ import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import CustomModal from "@Components/CustomModal";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { LocalizationProvider } from "@mui/x-date-pickers";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
-import { ar } from "date-fns/locale";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { THospitalityRequest } from "../HospitalityRequest.type";
@@ -101,9 +98,7 @@ export default function CreateHospitalityRequestModal({
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>
-            <HospitalityRequestForm onClose={onClose} />
-          </LocalizationProvider>
+          <HospitalityRequestForm onClose={onClose} />
         </form>
       </FormProvider>
     </CustomModal>
