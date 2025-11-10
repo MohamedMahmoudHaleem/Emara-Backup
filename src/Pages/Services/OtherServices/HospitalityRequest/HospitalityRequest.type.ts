@@ -25,7 +25,7 @@ export type THospitalityRequestForm = {
   requestNumber?: string;
   hospitality_date: Date;
   date: Date | null;
-  hospitality_time: Date | null;
+  hospitality_time: string;
   number_of_people: number;
   status?: { label: string; value: string };
   reason_for_hospitality: string;
