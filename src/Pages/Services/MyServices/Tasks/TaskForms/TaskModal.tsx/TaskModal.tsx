@@ -1,6 +1,8 @@
 import Loader from "@/Components/Loader";
+import StatusChip from "@/Components/StatusChip";
 import { showTaskService } from "@/services/tasks";
 import CustomModal from "@Components/CustomModal";
+import { StatusType } from "@Components/StatusChip";
 import { useQuery } from "@tanstack/react-query";
 import ShowTask from "./ShowTask";
 
@@ -20,10 +22,20 @@ export default function TaskModal({ open, onClose }: Props) {
     <CustomModal
       open={!!open}
       onClose={onClose}
-      title="إنشاء مهمة"
+      title={open?.isEditing ? "تعديل المهمة" : "عرض المهمة"}
       paperSx={{ maxWidth: "700px" }}
       icon={
         <img src="/assets/images/icons/list.svg" style={{ width: 20 }} alt="" />
+      }
+      underTitleContent={
+        <StatusChip
+          status={
+            { todo: "urgent", in_progress: "underReview", done: "completed" }[
+              data?.status?.value as string
+            ] as StatusType
+          }
+          text={data?.status?.label}
+        />
       }
     >
       {isLoading ? (

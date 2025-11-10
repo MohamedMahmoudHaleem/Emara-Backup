@@ -1,7 +1,10 @@
+import { deleteTaskService } from "@/services/tasks";
+import useToaster from "@/utils/hooks/useSnackbar";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SettingsButton from "@Components/SettingsButton";
 import { Avatar, Box, Card, CardContent, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TaskModal from "../../../TaskForms/TaskModal.tsx/TaskModal";
 import { type ITask } from "../../../types/tasks.type";
@@ -12,6 +15,9 @@ type TaskItemProps = {
 };
 
 const TaskItem = ({ task }: TaskItemProps) => {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
   const [deleteOpen, setDeleteOpen] = useState<boolean>(false);
   const [taskModalOpen, setTaskModalOpen] = useState<{
     id: number;
@@ -29,15 +35,38 @@ const TaskItem = ({ task }: TaskItemProps) => {
   const openDelete = useCallback(() => setDeleteOpen(true), []);
   const closeDelete = useCallback(() => setDeleteOpen(false), []);
 
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () => {
+      return await deleteTaskService({
+        id: task.id,
+      });
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-tasks"] });
+      toast.success({
+        title: "تم تحديث الطلب بنجاح",
+        msg: "تم تحديث طلب صيانة.",
+      });
+
+      closeDelete();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
   return (
     <>
       <DeleteDialogue
         title="حذف المهمة"
         subtitle="هل أنت متأكد من حذف هذه المهمة؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
         open={deleteOpen}
-        onDelete={closeDelete}
+        onDelete={mutate}
         close={closeDelete}
+        loading={isPending}
       />
+
       <TaskModal open={taskModalOpen} onClose={closeTask} />
 
       <Card

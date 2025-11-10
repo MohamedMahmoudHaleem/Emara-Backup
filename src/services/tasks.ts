@@ -1,4 +1,5 @@
 import {
+  delRequest,
   getRequest,
   postRequest,
   putRequest,
@@ -34,6 +35,14 @@ export const editTaskService = async ({ sendData }: { sendData: TBody }) => {
   const data = await putRequest({
     endPoint: taskAPI,
     body: sendData,
+  });
+  return data;
+};
+
+export const deleteTaskService = async ({ id }: { id: number }) => {
+  const data = await delRequest({
+    endPoint: taskAPI,
+    params: id,
   });
   return data;
 };
