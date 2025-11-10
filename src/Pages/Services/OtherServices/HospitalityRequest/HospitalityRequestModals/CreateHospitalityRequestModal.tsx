@@ -57,7 +57,6 @@ export default function CreateHospitalityRequestModal({
   const { handleSubmit, reset } = methods;
   const onSubmit = handleSubmit((data) => {
     addHospitalityRequest.mutate(data);
-    reset();
   });
 
   const addHospitalityRequest = useMutation({
@@ -75,6 +74,7 @@ export default function CreateHospitalityRequestModal({
         queryClient.invalidateQueries({
           queryKey: ["get-hospitality-request"],
         });
+        reset();
         toast.success({
           title: "تم ارسال الطلب بنجاح",
           msg: "تم انشاء طلب ضيافة جديد ",

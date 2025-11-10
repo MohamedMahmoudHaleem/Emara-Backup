@@ -29,7 +29,7 @@ export default function HospitalityRequestForm({
 }: Props) {
   const {
     control,
-    register,
+    register,    
     formState: { errors },
   } = useFormContext<THospitalityRequestForm>();
   return (
