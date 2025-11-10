@@ -1,4 +1,4 @@
-import { formatHiredAt } from "@/services/formatHiredAt";
+import { formatDate } from "@/services/formatDate";
 import {
   editTechnicalSupportRequestService,
   showTechnicalSupportRequestService,
@@ -95,7 +95,7 @@ export default function EditTechnicalSupportRequestModal({
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: formatHiredAt(request?.hired_at),
+      hired_at: formatDate(request?.hired_at),
       location: request?.location || "",
       phone: request?.phone || "",
       type: request?.type?.value || "",

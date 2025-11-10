@@ -24,7 +24,9 @@ const CalendarMeetings = lazy(
 const RequestHallReservation = lazy(
   () => import("./RequestHallReservation/RequestHallReservation")
 );
-
+const HospitalityRequest = lazy(
+  () => import("./HospitalityRequest/HospitalityRequest")
+);
 const RequestsRouter = () => {
   return useRoutes([
     {
@@ -78,6 +80,10 @@ const RequestsRouter = () => {
     {
       path: "hall-reservation",
       element: <RequestHallReservation />,
+    },
+    {
+      path: "hospitality-request",
+      element: <HospitalityRequest />,
     },
     {
       path: "*",

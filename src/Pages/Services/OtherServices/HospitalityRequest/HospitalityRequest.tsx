@@ -1,0 +1,222 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import {
+  deleteHospitalityRequestService,
+  getHospitalityRequestsService,
+} from "@/services/HospitalityRequest";
+import CustomCard from "@Components/CustomCard";
+import CustomTable from "@Components/CustomTable/CustomTable";
+import DeleteDialogue from "@Components/DeleteDialogue";
+import ExportAsButton from "@Components/ExportAsButton";
+import SectionTitle from "@Components/SectionTitle";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { Box, Button, Grid, IconButton } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import useToaster from "@utils/hooks/useSnackbar";
+import { useState } from "react";
+import { THospitalityRequest } from "./HospitalityRequest.type";
+import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHospitalityRequestModal";
+import EditHospitalityRequestModal from "./HospitalityRequestModals/EditHospitalityRequestModal/EditHospitalityRequestModal";
+
+const hospitalityCounts = {
+  total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
+  under_review: {
+    title: "الطلبات قيد المراجعة",
+    icon: "/assets/images/icons/reload.svg",
+  },
+  finished: {
+    title: "الطلبات المكتملة",
+    icon: "/assets/images/icons/correct-circle.svg",
+  },
+};
+
+export default function HospitalityRequest() {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const [openRequestModal, setOpenRequestModal] = useState<{
+    open: boolean;
+    request?: THospitalityRequest | null;
+    isEditing?: boolean;
+  }>({ open: false });
+  const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
+
+  const openHospitalityRequestModal = (
+    data?: THospitalityRequest,
+    isEditing?: boolean
+  ) => setOpenRequestModal({ open: true, request: data, isEditing });
+
+  const handleCloseModal = () => setOpenRequestModal({ open: false });
+
+  const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
+
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
+
+  const deleteHospitalityRequest = useMutation({
+    mutationFn: async () => {
+      if (openDeleteModal)
+        return await deleteHospitalityRequestService({ id: openDeleteModal });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-hospitality-request"] });
+      toast.success({
+        title: "تم الحذف بنجاح",
+        msg: "تم حذف طلب الضيافة.",
+      });
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getHospitalityRequestsService({
+        page: currentPage,
+      }),
+    queryKey: ["get-hospitality-request", currentPage],
+    
+  });
+
+  return (
+    <Box>
+      <Box sx={{ mb: 4 }}>
+        <BreadCrumbs
+          crumbs={[
+            { name: "الرئيسية", path: "/" },
+            { name: "الخدمات" },
+            { name: "خدمات أخرى" },
+            { name: "طلب ضيافة" },
+          ]}
+        />
+      </Box>
+      <SectionTitle
+        title="طلب ضيافة"
+        description="تقديم ومتابعة طلبات الضيافة"
+        button={
+          <Button
+            variant="contained"
+            startIcon={
+              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+            }
+            onClick={() => openHospitalityRequestModal()}
+          >
+            طلب ضيافة جديد
+          </Button>
+        }
+      />
+      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+        {Object.entries(hospitalityCounts).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
+            <CustomCard
+              count={data?.data?.counts?.[key] || "-"}
+              title={item.title}
+              icon={item.icon}
+              isLoading={isLoading}
+            />
+          </Grid>
+        ))}
+      </Grid>
+      <CustomTable
+        title="كشف طلبات الضيافة"
+        columns={[
+          { key: "id", label: "رقم الطلب" },
+          { key: "created_at.human", label: "تاريخ الطلب" },
+          { key: "reserved_at.human", label: "تاريخ الضيافة" },
+          { key: "time", label: "وقت الضيافة" },
+          { key: "number_of_people", label: "عدد الاشخاص" },
+          { key: "status.label", label: "حالة الطلب" },
+          {
+            key: "actions",
+            label: "الإجراءات",
+            renderValue: (row) => {
+              return (
+                <Box sx={{ display: "flex", gap: 1 }}>
+                  <IconButton
+                    onClick={() => openHospitalityRequestModal(row)}
+                    size="small"
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/eye.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                  <IconButton
+                    onClick={() => openHospitalityRequestModal(row, true)}
+                    size="small"
+                  >
+                    <SvgColor
+                      color="black"
+                      src="/assets/images/icons/pen.svg"
+                      width={18}
+                    />
+                  </IconButton>
+                  <IconButton
+                    onClick={() =>
+                      typeof row?.id === "number" &&
+                      handleDeleteRequest(row?.id)
+                    }
+                    size="small"
+                    sx={{ color: "#F04438" }}
+                  >
+                    <img src="/assets/images/icons/delete.svg" alt="حذف" />
+                  </IconButton>
+                </Box>
+              );
+            },
+          },
+        ]}
+        rows={data?.data?.hospitality_requests || []}
+        isLoading={isLoading}
+        hasPagination
+        totalPagesCount={data?.meta?.last_page}
+        page={currentPage}
+        handlePageChange={setCurrentPage}
+        hasSearch
+        filters={"filters"}
+        buttons={
+          <>
+            <ExportAsButton />
+
+            <Button
+              sx={{
+                bgcolor: "#0D121C",
+                color: "#fff",
+                minWidth: "fit-content",
+              }}
+            >
+              <SvgColor
+                src="/assets/images/icons/download.svg"
+                color="#fff"
+                width={15.5}
+              />
+              تحميل كشف طلبات الضيافة
+            </Button>
+          </>
+        }
+      />
+      <CreateHospitalityRequestModal
+        open={openRequestModal?.open && !openRequestModal?.request}
+        onClose={handleCloseModal}
+      />
+      <EditHospitalityRequestModal
+        open={
+          openRequestModal?.request?.id && openRequestModal
+            ? openRequestModal
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
+      <DeleteDialogue
+        open={!!openDeleteModal}
+        close={handleCloseDeleteModal}
+        title="حذف طلب الضيافة"
+        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={deleteHospitalityRequest.mutate}
+      />
+    </Box>
+  );
+}
