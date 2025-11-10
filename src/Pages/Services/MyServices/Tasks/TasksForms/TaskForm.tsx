@@ -1,32 +1,34 @@
-import CustomInput from "@Components/CustomInput";
-import CustomModal from "@Components/CustomModal";
-import FileInput from "@Components/FileInput/FileInput";
+import { AsyncSelect } from "@/Components/AsyncSelect";
+import CustomInput from "@/Components/CustomInput";
+import FileInput from "@/Components/FileInput/FileInput";
+import { getUsersService } from "@/services/users";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid } from "@mui/material";
-import useToaster from "@utils/hooks/useSnackbar";
-import { useForm } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 
-type Props = { open: boolean; onClose: () => void };
+type Props = { onClose: () => void };
 
-export default function CreateTaskModal({ open, onClose }: Props) {
+export default function TaskForm({ onClose }: Props) {
   const toast = useToaster();
-  const { control } = useForm();
+  const { control } = useFormContext();
+
   return (
-    <CustomModal
-      open={open}
-      onClose={onClose}
-      title="إنشاء مهمة"
-      paperSx={{ maxWidth: "700px" }}
-      icon={
-        <img src="/assets/images/icons/list.svg" style={{ width: 20 }} alt="" />
-      }
-    >
+    <div>
       <CustomInput fullWidth label="اسم المهمة" placeholder="اسم المهمة" />
+
       <Grid container sx={{ my: 2 }} spacing={2}>
         <Grid size={{ xs: 12, md: 6 }}>
-          <CustomInput
-            fullWidth
-            label="المسؤول عن المهمة"
-            placeholder="المسؤول عن المهمة"
+          <Controller
+            name="assigned_to_id"
+            control={control}
+            render={({ field }) => (
+              <AsyncSelect
+                {...field}
+                fetchItems={getUsersService}
+                label="المسؤول عن المهمة"
+                renderLabel={(option) => option.name}
+              />
+            )}
           />
         </Grid>
         <Grid size={{ xs: 12, md: 6 }}>
@@ -37,6 +39,20 @@ export default function CreateTaskModal({ open, onClose }: Props) {
           />
         </Grid>
       </Grid>
+
+      <Controller
+        name="assigned_to_id"
+        control={control}
+        render={({ field }) => (
+          <AsyncSelect
+            {...field}
+            fetchItems={getUsersService}
+            label="المتابع المباشر للمهمة"
+            renderLabel={(option) => option.name}
+            sx={{ mb: 2 }}
+          />
+        )}
+      />
 
       <CustomInput
         fullWidth
@@ -72,6 +88,6 @@ export default function CreateTaskModal({ open, onClose }: Props) {
           إلغاء
         </Button>
       </Box>
-    </CustomModal>
+    </div>
   );
 }
