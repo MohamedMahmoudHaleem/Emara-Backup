@@ -1,11 +1,8 @@
 import CustomInput from "@/Components/CustomInput";
 import DateInput from "@/Components/DateInput";
 import { SvgColor } from "@/Components/SvgColor";
-import { parseTimeString } from "@/utils/helpers/parseTimeString";
+import TimeInput from "@/Components/TimeInput";
 import { Box, Button, Grid, Typography } from "@mui/material";
-import { LocalizationProvider, TimePicker } from "@mui/x-date-pickers";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { ar } from "date-fns/locale";
 import { Controller, useFormContext } from "react-hook-form";
 import { THospitalityRequestForm } from "../HospitalityRequest.type";
 
@@ -54,61 +51,19 @@ export default function HospitalityRequestForm({
         </Grid>
 
         <Grid size={{ xs: 12 }}>
-          <Box>
-            <Typography variant="body2">
-              وقت الضيافة <span style={{ color: "red" }}>*</span>
-            </Typography>
-            <Controller
-              name="hospitality_time"
-              control={control}
-              render={({ field: { value, onChange, ...field } }) => {
-                // Convert string to Date for TimePicker
-                const dateValue = value ? parseTimeString(value) : null;
-                return (
-                  <LocalizationProvider
-                    dateAdapter={AdapterDateFns}
-                    adapterLocale={ar}
-                  >
-                    <TimePicker
-                      {...field}
-                      ampm={true}
-                      value={dateValue}
-                      onChange={(newValue) => {
-                        if (
-                          newValue &&
-                          newValue instanceof Date &&
-                          !isNaN(newValue.getTime())
-                        ) {
-                          const hours = newValue.getHours();
-                          const minutes = newValue.getMinutes();
-                          const period = hours >= 12 ? "PM" : "AM";
-                          const displayHours = hours % 12 || 12;
-                          const displayMinutes = minutes
-                            .toString()
-                            .padStart(2, "0");
-                          onChange(
-                            `${displayHours}:${displayMinutes}${period}`
-                          );
-                        } else {
-                          onChange("");
-                        }
-                      }}
-                      slots={{
-                        openPickerIcon: TimerIcon,
-                      }}
-                      slotProps={{
-                        textField: {
-                          fullWidth: true,
-                          helperText: errors?.hospitality_time?.message,
-                          error: !!errors?.hospitality_time?.message,
-                        },
-                      }}
-                    />
-                  </LocalizationProvider>
-                );
-              }}
-            />
-          </Box>
+          <Controller
+            name="hospitality_time"
+            control={control}
+            render={({ field }) => (
+              <TimeInput
+                label="وقت الضيافة"
+                required
+                {...field}
+                helperText={errors?.hospitality_time?.message}
+                error={!!errors?.hospitality_time?.message}
+              />
+            )}
+          />
         </Grid>
 
         <Grid size={{ xs: 12 }}>
