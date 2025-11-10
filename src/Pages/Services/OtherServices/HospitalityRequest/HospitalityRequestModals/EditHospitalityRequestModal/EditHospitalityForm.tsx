@@ -12,19 +12,21 @@ import HospitalityRequestForm from "../HospitalityRequestForm";
 
 const schema = yup.object({
   hospitality_date: yup.date().optional(),
-
-  hospitality_time: yup
-    .string()
-    .nullable()
-    .test(
-      "time-format",
-      "تنسيق الوقت يجب أن يكون h:mmAM/PM مثل 2:30PM أو 9:00AM",
-      (value) => {
-        if (!value || value === "") return true;
-        return /^(1[0-2]|[1-9]):[0-5][0-9](AM|PM)$/i.test(value);
-      }
-    )
-    .optional(),
+  // hospitality_date: yup
+  //   .string()
+  //   .nullable()
+  //   .test("date-format", "تنسيق التاريخ يجب أن يكون YYYY-MM-DD", (value) => {
+  //     if (!value || value === "") return true;
+  //     return /^\d{4}-\d{2}-\d{2}$/.test(value);
+  //   })
+  //   .optional(),
+  // hospitality_time: yup
+  //   .string()
+  //   .matches(
+  //     /^(1[0-2]|[1-9]):[0-5][0-9](AM|PM)$/i,
+  //     "تنسيق الوقت يجب أن يكون h:mmAM/PM مثل 2:30PM أو 9:00AM"
+  //   )
+  //   .optional(),
 
   number_of_people: yup
     .mixed()
