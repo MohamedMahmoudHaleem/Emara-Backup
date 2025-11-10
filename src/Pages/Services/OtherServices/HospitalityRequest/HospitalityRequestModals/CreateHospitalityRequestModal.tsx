@@ -1,15 +1,18 @@
 import { SvgColor } from "@/Components/SvgColor";
+import { createHospitalityRequestService } from "@/services/HospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import CustomModal from "@Components/CustomModal";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
+import { ar } from "date-fns/locale";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { THospitalityRequest } from "../HospitalityRequest.type";
 import HospitalityRequestForm from "./HospitalityRequestForm";
-import { createHospitalityRequestService } from "@/services/HospitalityRequest";
 
 type Props = {
   open: boolean;
@@ -54,12 +57,13 @@ export default function CreateHospitalityRequestModal({
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, reset } = methods;
   const onSubmit = handleSubmit((data) => {
-    addWorkCardRequest.mutate(data);
+    addHospitalityRequest.mutate(data);
+    reset();
   });
 
-  const addWorkCardRequest = useMutation({
+  const addHospitalityRequest = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -71,10 +75,12 @@ export default function CreateHospitalityRequestModal({
     },
     onSuccess: (data) => {
       if (data?.code === 200) {
-        queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
+        queryClient.invalidateQueries({
+          queryKey: ["get-hospitality-request"],
+        });
         toast.success({
           title: "تم ارسال الطلب بنجاح",
-          msg: "تم انشاء طلب بطاقة العمل جديد",
+          msg: "تم انشاء طلب ضيافة جديد ",
         });
         onClose();
       } else {
@@ -90,12 +96,14 @@ export default function CreateHospitalityRequestModal({
     <CustomModal
       open={open}
       onClose={onClose}
-      title={"طلب بطاقة عمل جديدة"}
+      title={"طلب ضيافة جديد"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <HospitalityRequestForm onClose={onClose} />
+          <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>
+            <HospitalityRequestForm onClose={onClose} />
+          </LocalizationProvider>
         </form>
       </FormProvider>
     </CustomModal>

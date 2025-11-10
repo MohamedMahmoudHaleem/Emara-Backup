@@ -13,7 +13,7 @@ export type THospitalityRequestForm = {
   id?: string;
   requestNumber?: string;
   hospitality_date: string;
-  hospitality_time: string;
+  hospitality_time: Date | null;
   number_of_people: number;
   status?: { label: string; value: string };
   reason_for_hospitality: string;

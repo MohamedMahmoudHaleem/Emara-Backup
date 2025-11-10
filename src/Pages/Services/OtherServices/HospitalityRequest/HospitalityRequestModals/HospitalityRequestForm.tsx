@@ -1,5 +1,6 @@
 import CustomInput from "@/Components/CustomInput";
 import { SvgColor } from "@/Components/SvgColor";
+import { parseTimeString } from "@/utils/helpers/parseTimeString";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { TimePicker } from "@mui/x-date-pickers";
 import { Controller, useFormContext } from "react-hook-form";
@@ -8,7 +9,7 @@ import { THospitalityRequestForm } from "../HospitalityRequest.type";
 const TimerIcon = () => {
   return (
     <SvgColor
-      src="/public/assets/images/icons/timer.svg"
+      src="/public/assets/images/icons/timing.svg"
       width={18}
       color="black"
     />
@@ -27,6 +28,7 @@ export default function HospitalityRequestForm({
   const {
     control,
     register,
+    reset,
     formState: { errors },
   } = useFormContext<THospitalityRequestForm>();
   return (
@@ -40,7 +42,6 @@ export default function HospitalityRequestForm({
             <CustomInput
               fullWidth
               type="date"
-              label="تاريخ الضيافة"
               {...register("hospitality_date")}
               helperText={errors?.hospitality_date?.message}
               error={!!errors?.hospitality_date?.message}
@@ -56,21 +57,45 @@ export default function HospitalityRequestForm({
             <Controller
               name="hospitality_time"
               control={control}
-              render={({ field }) => (
-                <TimePicker
-                  {...field}
-                  slots={{
-                    openPickerIcon: TimerIcon,
-                  }}
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      helperText: errors?.hospitality_time?.message,
-                      error: !!errors?.hospitality_time?.message,
-                    },
-                  }}
-                />
-              )}
+              render={({ field: { value, onChange, ...field } }) => {
+                // Convert string to Date for TimePicker
+                const dateValue = value ? parseTimeString(value) : null;
+                return (
+                  <TimePicker
+                    {...field}
+                    ampm={true}
+                    value={dateValue}
+                    onChange={(newValue) => {
+                      if (
+                        newValue &&
+                        newValue instanceof Date &&
+                        !isNaN(newValue.getTime())
+                      ) {
+                        const hours = newValue.getHours();
+                        const minutes = newValue.getMinutes();
+                        const period = hours >= 12 ? "PM" : "AM";
+                        const displayHours = hours % 12 || 12;
+                        const displayMinutes = minutes
+                          .toString()
+                          .padStart(2, "0");
+                        onChange(`${displayHours}:${displayMinutes}${period}`);
+                      } else {
+                        onChange("");
+                      }
+                    }}
+                    slots={{
+                      openPickerIcon: TimerIcon,
+                    }}
+                    slotProps={{
+                      textField: {
+                        fullWidth: true,
+                        helperText: errors?.hospitality_time?.message,
+                        error: !!errors?.hospitality_time?.message,
+                      },
+                    }}
+                  />
+                );
+              }}
             />
           </Box>
         </Grid>

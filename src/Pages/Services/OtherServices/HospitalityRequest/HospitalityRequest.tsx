@@ -16,7 +16,7 @@ import { useState } from "react";
 import { THospitalityRequest } from "./HospitalityRequest.type";
 import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHospitalityRequestModal";
 
-const workCardCounts = {
+const hospitalityCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
   under_review: {
     title: "الطلبات قيد المراجعة",
@@ -76,11 +76,9 @@ export default function HospitalityRequest() {
         page: currentPage,
       }),
     queryKey: ["get-hospitality-request", currentPage],
+    
   });
-  console.log(
-    "✌️ ~ HospitalityRequest ~ data?.data?.hospitality_requests:",
-    data?.data?.hospitality_requests
-  );
+
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -109,7 +107,7 @@ export default function HospitalityRequest() {
         }
       />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {Object.entries(workCardCounts).map(([key, item]) => (
+        {Object.entries(hospitalityCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
               count={data?.data?.counts?.[key] || "-"}
