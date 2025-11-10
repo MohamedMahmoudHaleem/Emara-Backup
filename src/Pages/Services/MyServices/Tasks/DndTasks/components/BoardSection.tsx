@@ -6,8 +6,8 @@ import {
 import { Button } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+import { type ITask } from "../../types/tasks.type";
 import { BOARD_SECTIONS } from "../constants";
-import { type ITask } from "../types/tasks.type";
 import SortableTaskItem from "./SortableTaskItem";
 import TaskItem from "./TaskItem/TaskItem";
 
@@ -15,7 +15,7 @@ type BoardSectionProps = {
   id: string;
   title: string;
   tasks: ITask[];
-  openAddTask: () => void;
+  openAddTask: (v?: string) => void;
 };
 
 const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
@@ -112,7 +112,7 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
           fontWeight: 500,
           minHeight: "40px",
         }}
-        onClick={openAddTask}
+        onClick={() => openAddTask(title)}
       >
         + إضافة مهمة
       </Button>

@@ -6,8 +6,8 @@ import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import CreateTaskModal from "./TasksForms/CreateTaskModal";
 import DndTasks from "./DndTasks/DndTasks";
+import CreateTaskModal from "./TasksForms/CreateTaskModal";
 
 const taskCards = {
   todo: {
@@ -25,10 +25,10 @@ const taskCards = {
 };
 
 export default function Tasks() {
-  const [addTask, setAddTask] = useState(false);
+  const [addTask, setAddTask] = useState<{ status: string }>();
 
-  const openAddTask = () => setAddTask(true);
-  const closeAddTask = () => setAddTask(false);
+  const openAddTask = (v: string = "todo") => setAddTask({ status: v });
+  const closeAddTask = () => setAddTask(undefined);
 
   const { data, isLoading } = useQuery({
     queryFn: async () => getTasksService(),
@@ -56,7 +56,7 @@ export default function Tasks() {
             variant="contained"
             startIcon={<img src="/assets/images/icons/plus.svg" alt="" />}
             style={{ maxHeight: "40px" }}
-            onClick={openAddTask}
+            onClick={() => openAddTask()}
           >
             إنشاء مهمة
           </Button>

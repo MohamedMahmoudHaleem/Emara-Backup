@@ -3,7 +3,7 @@ import SettingsButton from "@Components/SettingsButton";
 import { Avatar, Box, Card, CardContent, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useCallback, useState } from "react";
-import { type ITask } from "../../types/tasks.type";
+import { type ITask } from "../../../types/tasks.type";
 import StatusLinearProgress from "./StatusLinearProgress";
 
 type TaskItemProps = {
@@ -66,16 +66,18 @@ const TaskItem = ({ task }: TaskItemProps) => {
               ]}
             />
           </Box>
-          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-            <img
-              src="/assets/images/icons/calendar.svg"
-              style={{ width: "16px", height: "16px" }}
-              alt=""
-            />
-            <Typography variant="caption" mr={1}>
-              {task?.deadline?.human}
-            </Typography>
-          </Box>
+          {task?.deadline?.human && (
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <img
+                src="/assets/images/icons/calendar.svg"
+                style={{ width: "16px", height: "16px" }}
+                alt=""
+              />
+              <Typography variant="caption" mr={1}>
+                {task?.deadline?.human}
+              </Typography>
+            </Box>
+          )}
 
           <Typography color="text.secondary" variant="caption">
             المُتابع المباشر للمهمة:
