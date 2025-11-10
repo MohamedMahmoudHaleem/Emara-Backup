@@ -4,7 +4,6 @@ import {
   Button,
   FormControl,
   Grid,
-  IconButton,
   MenuItem,
   Select,
   Typography,
@@ -12,86 +11,80 @@ import {
 } from "@mui/material";
 import VacationsCard from "./Components/VacationsCard";
 
+import { getLeavesService, getScheduleLeavesService } from "@/services/leaves";
 import CustomTable from "@Components/CustomTable/CustomTable";
-import StatusChip, { type StatusType } from "@Components/StatusChip";
+import StatusChip from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
+import { useQuery } from "@tanstack/react-query";
 import { ar } from "date-fns/locale/ar";
-import { useCallback, useState } from "react";
-import AddNewVacationModal from "./Components/AddNewVacationModal";
-import LeaveDetailsModal from "./Components/LeaveDetailsModal";
-
-interface Task {
-  status: StatusType;
-  title: string;
-  date: string;
-  color: string;
-  bg: string;
-  border: string;
-}
-const rewardsData = [
-  {
-    title: "إجازة سنوية",
-    availableBalance: " 18",
-    balanceUsed: "4",
-    totalBalance: "22",
-  },
-  {
-    title: "إجازة مرضية",
-    availableBalance: " 30",
-    balanceUsed: " 0",
-    totalBalance: "30",
-  },
-  {
-    title: "إجازة طارئة",
-    availableBalance: " 7",
-    balanceUsed: "1",
-    totalBalance: "6",
-  },
-];
-const leaves: Task[] = [
-  {
-    title: "إجازة سنوية",
-    date: "12 : 14 أكتوبر، 2025",
-    status: "approved",
-    color: "#085D3A",
-    bg: "#ECFDF3",
-    border: "#ABEFC6",
-  },
-  {
-    title: "إجازة طارئة",
-    date: "12 : 14 أكتوبر، 2025",
-    status: "underReview",
-    color: "#93370D",
-    bg: "#FFFAEB",
-    border: "#93370d72",
-  },
-  {
-    title: "إجازة سنوية",
-    date: "20 : 25 أغسطس، 2025",
-    status: "rejected",
-    color: "#912018",
-    bg: "#FEF3F2",
-    border: "#91201872",
-  },
-];
+import { useMemo, useState } from "react";
+import { getArabicDate } from "@/utils/helpers/convertDate";
 
 export default function Vacations() {
-  const [newsOpen, setNewsOpen] = useState(false);
-  const closeNews = useCallback(() => setNewsOpen(false), []);
-  const openNews = useCallback(() => setNewsOpen(true), []);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const [newVacation, setAddNewVacation] = useState(false);
-  const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
-  const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
   const [residence, setResidence] = useState("");
 
   const handleChangeResidence = (event: SelectChangeEvent) => {
     setResidence(event.target.value as string);
   };
+  const { data: leavesData, isLoading } = useQuery({
+    queryFn: async () =>
+      getLeavesService({
+        page: currentPage,
+      }),
+    queryKey: ["get-leaves", currentPage],
+  });
+  const { data: scheduledLeavesData } = useQuery({
+    queryFn: async () =>
+      getScheduleLeavesService({
+        page: currentPage,
+      }),
+    queryKey: ["get-scheduled-leaves", currentPage],
+  });
+
+  interface RewardItem {
+    title: string;
+    availableBalance: string;
+    balanceUsed: string;
+    totalBalance: string;
+  }
+
+  const rewardsData = useMemo<RewardItem[]>(() => {
+    const candidateBalance =
+      (leavesData as any)?.data?.balance ??
+      (leavesData as any)?.data?.balances ??
+      (leavesData as any)?.data?.leave_balance ??
+      (leavesData as any)?.data?.leaves_balance;
+
+    if (!candidateBalance) return [];
+
+    const mapEntry = (
+      entry:
+        | {
+            type?: { label?: string };
+            days?: { total?: number; used?: number; remaining?: number };
+          }
+        | undefined,
+      fallbackTitle: string
+    ): RewardItem => ({
+      title: entry?.type?.label ?? fallbackTitle,
+      availableBalance: String(entry?.days?.remaining ?? 0),
+      balanceUsed: String(entry?.days?.used ?? 0),
+      totalBalance: String(entry?.days?.total ?? 0),
+    });
+
+    return [
+      mapEntry(candidateBalance.annual, "إجازة سنوية"),
+      mapEntry(candidateBalance.sick, "إجازة مرضية"),
+      mapEntry(candidateBalance.emergency, "إجازة طارئة"),
+    ];
+  }, [leavesData]);
+
   return (
     <>
       <BreadCrumbs
@@ -130,7 +123,7 @@ export default function Vacations() {
           </Typography>
         </Box>
 
-        <IconButton
+        {/* <IconButton
           style={{
             background: "#1B8354",
             color: "#fff",
@@ -151,9 +144,9 @@ export default function Vacations() {
             width={16}
           />{" "}
           طلب إجازة جديدة
-        </IconButton>
+        </IconButton> */}
       </Box>
-      <AddNewVacationModal open={newVacation} onClose={closeAddNewVacation} />
+      {/* <AddNewVacationModal open={newVacation} onClose={closeAddNewVacation} /> */}
 
       {/* --------------------------------------- */}
       <Box>
@@ -241,7 +234,7 @@ export default function Vacations() {
                     justifyContent: "center",
                   }}
                 >
-                  4
+                  {scheduledLeavesData?.data?.length ?? 0}
                 </Typography>
               </Box>
               <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
@@ -275,84 +268,70 @@ export default function Vacations() {
               </Box>
             </Box>
             <Grid container spacing={2} sx={{ mt: "1rem" }}>
-              {leaves.map((leave, index) => (
-                <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
-                  <Box
-                    sx={{
-                      bgcolor: "#F9FAFB",
-                      p: "20px",
-                      borderRadius: "16px",
-                      width: "100%",
-                    }}
-                  >
+              {(scheduledLeavesData?.data ?? []).map(
+                (leave: any, index: number) => (
+                  <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
                     <Box
                       sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
+                        bgcolor: "#F9FAFB",
+                        p: "20px",
+                        borderRadius: "16px",
+                        width: "100%",
                       }}
                     >
-                      <Box>
-                        <Typography
-                          sx={{
-                            fontSize: "18px",
-                            color: "#1F2A37",
-                            fontWeight: "700",
-                          }}
-                        >
-                          {leave.title}
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: "16px",
-                            color: "#1F2A37",
-                            fontWeight: "400",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".5rem",
-                            mt: ".4rem",
-                          }}
-                        >
-                          <SvgColor
-                            color="#000"
-                            width={15.5}
-                            src="/assets/images/icons/calendar.svg"
-                          />
-                          {leave.date}
-                        </Typography>
-                      </Box>
-                      {/* <Typography
+                      <Box
                         sx={{
-                          border: `${leave.border} solid 1px`,
-                          bgcolor: leave.bg,
                           display: "flex",
                           alignItems: "center",
-                          justifyContent: "center",
-                          color: leave.color,
-                          fontWeight: "500",
-                          fontSize: "15px",
-                          borderRadius: "100px",
-                          px: "1rem",
-                          py: ".2rem",
-                          gap: ".5rem",
+                          justifyContent: "space-between",
                         }}
                       >
-                        <Typography
-                          sx={{
-                            width: "10px",
-                            height: "10px",
-                            bgcolor: leave.color,
-                            borderRadius: "100px",
-                          }}
-                        ></Typography>
-                        {leave.status}
-                      </Typography> */}
-
-                      <StatusChip status={leave.status} />
+                        <Box>
+                          <Typography
+                            sx={{
+                              fontSize: "18px",
+                              color: "#1F2A37",
+                              fontWeight: "700",
+                            }}
+                          >
+                            {leave?.type?.label ?? "—"}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontSize: "16px",
+                              color: "#1F2A37",
+                              fontWeight: "400",
+                              display: "flex",
+                              alignItems: "center",
+                              gap: ".5rem",
+                              mt: ".4rem",
+                            }}
+                          >
+                            <SvgColor
+                              color="#000"
+                              width={15.5}
+                              src="/assets/images/icons/calendar.svg"
+                            />
+                            {`${getArabicDate(
+                              leave?.started_at?.string ?? ""
+                            )} : ${getArabicDate(
+                              leave?.ended_at?.string ?? ""
+                            )}`}
+                          </Typography>
+                        </Box>
+                        <StatusChip
+                          status={
+                            (leave?.status?.value as any) ?? "underReview"
+                          }
+                          color={leave?.status?.style?.color}
+                          backgroundColor={leave?.status?.style?.background}
+                          text={leave?.status?.label}
+                        />
+                      </Box>
                     </Box>
-                  </Box>
-                </Grid>
-              ))}
+                  </Grid>
+                )
+              )}
             </Grid>
           </Grid>
         </Grid>
@@ -361,61 +340,78 @@ export default function Vacations() {
 
       <Box sx={{ mt: 5 }}>
         <div>
-          <LeaveDetailsModal open={newsOpen} onClose={closeNews} />
+          {/* <LeaveDetailsModal open={newsOpen} onClose={closeNews} /> */}
 
           <CustomTable
+            isLoading={isLoading}
             title="كشف الإجازات"
             columns={[
-              { key: "requestNumber", label: "رقم الطلب" },
-              { key: "requestDate", label: "تاريخ الطلب" },
-              { key: "leaveType", label: "نوع الإجازة" },
-              { key: "leaveDuration", label: "مدة الإجازة" },
-              { key: "startDate", label: "تاريخ بداية الإجازة" },
-              { key: "endDate", label: "تاريخ إنتهاء الإجازة" },
-              { key: "status", label: "حالة الطلب" },
-
+              { key: "id", label: "رقم الطلب" },
               {
-                key: "actions",
-                label: "الإجراءات",
-                renderValue: () => (
-                  <>
-                    <IconButton onClick={openNews}>
-                      <img
-                        src="/assets/images/icons/eye.svg"
-                        width={16}
-                        alt=""
-                      />
-                    </IconButton>
-                    <IconButton>
-                      <SvgColor
-                        color="#000"
-                        width={16}
-                        src="/assets/images/icons/pen.svg"
-                      />
-                    </IconButton>
-                    <IconButton>
-                      <img
-                        src="/assets/images/icons/delete.svg"
-                        width={16}
-                        alt=""
-                      />
-                    </IconButton>
-                  </>
+                key: "created_at.string",
+                label: "تاريخ الطلب",
+                renderValue: (row: any) => getArabicDate(row.created_at.string),
+              },
+              { key: "type.label", label: "نوع الإجازة" },
+              { key: "days_count", label: "مدة الإجازة" },
+              {
+                key: "started_at.string",
+                label: "تاريخ بداية الإجازة",
+                renderValue: (row: any) => getArabicDate(row.started_at.string),
+              },
+              {
+                key: "ended_at.string",
+                label: "تاريخ إنتهاء الإجازة",
+                renderValue: (row: any) => getArabicDate(row.ended_at.string),
+              },
+              {
+                key: "status.label",
+                label: "حالة الطلب",
+                renderValue: (row: any) => (
+                  <StatusChip
+                    status={row.status.label}
+                    color={row.status?.style?.color}
+                    backgroundColor={row.status?.style?.background}
+                    text={row.status.label}
+                  />
                 ),
               },
+
+              // {
+              //   key: "actions",
+              //   label: "الإجراءات",
+              //   renderValue: () => (
+              //     <>
+              //       <IconButton onClick={openNews}>
+              //         <img
+              //           src="/assets/images/icons/eye.svg"
+              //           width={16}
+              //           alt=""
+              //         />
+              //       </IconButton>
+              //       <IconButton>
+              //         <SvgColor
+              //           color="#000"
+              //           width={16}
+              //           src="/assets/images/icons/pen.svg"
+              //         />
+              //       </IconButton>
+              //       <IconButton>
+              //         <img
+              //           src="/assets/images/icons/delete.svg"
+              //           width={16}
+              //           alt=""
+              //         />
+              //       </IconButton>
+              //     </>
+              //   ),
+              // },
             ]}
-            rows={Array.from({ length: 10 }).map(() => ({
-              requestNumber: "4444",
-              requestDate: "10 أكتوبر، 2025",
-              leaveType: "سنوية",
-              leaveDuration: "5",
-              startDate: "11 أكتوبر، 2025",
-              endDate: "16 أكتوبر، 2025",
-              status: "قيد المراجعة",
-            }))}
+            rows={leavesData?.data.leaves || []}
             hasPagination={true}
-            totalPagesCount={2}
-            page={1}
+            totalPagesCount={leavesData?.meta?.last_page}
+            page={currentPage}
+            handlePageChange={setCurrentPage}
             hasSearch
             filters={"filters"}
             buttons={
