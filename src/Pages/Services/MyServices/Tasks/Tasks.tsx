@@ -6,7 +6,7 @@ import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import CreateTaskModal from "./CreateTaskModal";
+import CreateTaskModal from "./TasksForms/CreateTaskModal";
 import DndTasks from "./DndTasks/DndTasks";
 
 const taskCards = {
