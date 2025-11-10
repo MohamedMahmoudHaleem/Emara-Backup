@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import Documents from "./Documents";
 
 export default function FunctionalData() {
-  const { data, isLoading, isError } = useQuery({
+  const { data } = useQuery({
     queryKey: ["get-functional-data"],
     queryFn: async () => {
       const res = await getFunctionalDataService();
@@ -81,7 +81,7 @@ export default function FunctionalData() {
               البيانات الوظيفية
             </Typography>
             <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
-              البيانات الشخصية الخاصة بالموظف
+             البيانات الوظيفية الخاصة بالموظف
             </Typography>
           </Box>
         </Box>

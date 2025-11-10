@@ -19,9 +19,9 @@ export default function PersonalData() {
       return res?.data || {};
     },
   });
-  
+
   const [phone, setPhone] = useState("");
-  const [isEditing, setIsEditing] = useState(false); 
+  const [isEditing, setIsEditing] = useState(false);
 
   if (data && !phone && data?.phone) {
     setPhone(data.phone);
@@ -38,7 +38,7 @@ export default function PersonalData() {
     onSuccess: () => {
       toast.success({ msg: "تم تحديث رقم الجوال بنجاح" });
       queryClient.invalidateQueries({ queryKey: ["get-personal-data"] });
-      setIsEditing(false); 
+      setIsEditing(false);
     },
     onError: () => {
       toast.error({ msg: "حدث خطأ أثناء التحديث" });
@@ -118,7 +118,7 @@ export default function PersonalData() {
               borderRadius: "4px",
               padding: "10px 16px",
             }}
-            onClick={() => setIsEditing(true)} 
+            onClick={() => setIsEditing(true)}
           >
             <img
               style={{ marginTop: ".3rem" }}
@@ -130,7 +130,6 @@ export default function PersonalData() {
           </Button>
         )}
       </Box>
-
 
       <Grid container spacing={3}>
         <Grid size={{ md: 12, lg: 6 }}>
@@ -178,15 +177,14 @@ export default function PersonalData() {
           />
         </Grid>
 
-      <Grid size={{ md: 12, lg: 6 }}>
-  <CustomInput
-    fullWidth
-    label="تاريخ إصدار الهوية"
-    value={data?.national_id_issued_at?.string?.split(" ")[0] || ""}
-    disabled
-  />
-</Grid>
-
+        <Grid size={{ md: 12, lg: 6 }}>
+          <CustomInput
+            fullWidth
+            label="تاريخ إصدار الهوية"
+            value={data?.national_id_issued_at?.string?.split(" ")[0] || ""}
+            disabled
+          />
+        </Grid>
 
         <Grid size={{ md: 12, lg: 6 }}>
           <CustomInput
@@ -194,13 +192,13 @@ export default function PersonalData() {
             label="رقم الجوال"
             value={phone}
             onChange={(e: any) => setPhone(e.target.value)}
-            disabled={!isEditing} 
+            disabled={!isEditing}
           />
         </Grid>
       </Grid>
 
       {isEditing && (
-        <Box sx={{ mt: 4 }}>
+        <Box sx={{ mt: 4, display: "flex", gap: "1rem" }}>
           <Button
             variant="contained"
             onClick={() => editPhoneMutation.mutate()}
@@ -208,6 +206,22 @@ export default function PersonalData() {
             sx={{ px: "2rem" }}
           >
             {editPhoneMutation.isPending ? "جاري الحفظ..." : "حفظ التعديل"}
+          </Button>
+          <Button
+            variant="contained"
+            onClick={() => {
+              setPhone(data?.phone || ""); 
+              setIsEditing(false); 
+            }}
+            disabled={editPhoneMutation.isPending}
+            sx={{
+              px: "2rem",
+              bgcolor: "transparent",
+              border: "solid 1px #D2D6DB",
+              color: "#000",
+            }}
+          >
+            إلغاء
           </Button>
         </Box>
       )}
