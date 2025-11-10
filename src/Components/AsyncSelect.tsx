@@ -54,7 +54,7 @@ export function AsyncSelect({
     isError,
     isFetching,
   } = useInfiniteQuery<FetchResponse, Error>({
-    queryKey: [queryKey],
+    queryKey: [queryKey, props?.name],
     queryFn: ({ pageParam = 1 }) => fetchItems({ page: Number(pageParam) }),
     getNextPageParam: (lastPage) => (lastPage?.meta?.current_page || 0) + 1,
     retry: 1,
