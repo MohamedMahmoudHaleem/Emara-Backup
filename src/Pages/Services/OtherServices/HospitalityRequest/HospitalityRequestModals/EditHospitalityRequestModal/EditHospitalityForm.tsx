@@ -23,17 +23,17 @@ const schema = yup.object({
   number_of_people: yup
     .mixed()
     .test("is-valid-number", "عدد الأشخاص يجب أن يكون رقماً", (value) => {
-      if (value === undefined || value === null || value === "") return true;
+      if (!value) return true;
       const num = typeof value === "number" ? value : Number(value);
       return !isNaN(num);
     })
     .test("is-integer", "عدد الأشخاص يجب أن يكون رقم صحيح", (value) => {
-      if (value === undefined || value === null || value === "") return true;
+      if (!value) return true;
       const num = typeof value === "number" ? value : Number(value);
       return Number.isInteger(num);
     })
     .test("min-value", "يجب أن يكون عدد الأشخاص على الأقل 1", (value) => {
-      if (value === undefined || value === null || value === "") return true;
+      if (!value) return true;
       const num = typeof value === "number" ? value : Number(value);
       return num >= 1;
     })
