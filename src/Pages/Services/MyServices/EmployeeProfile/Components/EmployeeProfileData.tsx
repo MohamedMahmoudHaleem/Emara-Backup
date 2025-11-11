@@ -1,8 +1,20 @@
-import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { SvgColor } from "@/Components/SvgColor";
+import { getProfileCardService } from "@/services/profileCard";
 import { Box, Grid, Typography } from "@mui/material";
-import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 
 export default function EmployeeProfileData() {
+  const { data, isLoading } = useQuery({
+    queryFn: async () => getProfileCardService(),
+    queryKey: ["get-employment-details"],
+  });
+
+  const user = data?.data;
+
+  if (isLoading) {
+    return <Typography>جاري تحميل البيانات...</Typography>;
+  }
+
   return (
     <>
       <Box
@@ -13,13 +25,7 @@ export default function EmployeeProfileData() {
           mt: "3rem",
         }}
       >
-        <Box
-          sx={{
-            justifyContent: "space-between",
-            display: "flex",
-            alignItems: "center",
-          }}
-        >
+        <Box>
           <Box
             sx={{
               display: "flex",
@@ -56,28 +62,6 @@ export default function EmployeeProfileData() {
               </Typography>
             </Box>
           </Box>
-          <Link
-            style={{
-              background: "#1B8354",
-              color: "#fff",
-              textDecoration: "none",
-              fontWeight: "500",
-              display: "flex",
-              alignItems: "center",
-              gap: ".5rem",
-              borderRadius: "4px",
-              padding: "10px 16px",
-            }}
-            to="/"
-          >
-            <img
-              style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/pen.svg`}
-              alt=""
-              width={16}
-            />{" "}
-            تحديث البيانات
-          </Link>
         </Box>
         {/* ----------------------------------- */}
         <Box>
@@ -91,18 +75,18 @@ export default function EmployeeProfileData() {
           >
             <img
               style={{ width: "64px", height: "64px", borderRadius: "100px" }}
-              src={`/assets/images/Image.svg`}
-              alt=""
+              src={user?.avatar?.url || "/assets/images/Image.svg"}
+              alt="avatar"
             />
             <Box>
               <Typography
                 component="h3"
                 sx={{ fontWeight: "700", fontSize: "18px", color: "#161616" }}
               >
-                خالد الشمري
+                {user?.name || "غير محدد"}
               </Typography>
               <Typography sx={{ color: "#384250", fontSize: "14px" }}>
-                موظف
+                {user?.job_title || "موظف"}
               </Typography>
             </Box>
           </Box>
@@ -134,7 +118,7 @@ export default function EmployeeProfileData() {
                   </Typography>
                   <Typography sx={{ color: "#384250" }}>
                     {" "}
-                    EPD-2011-1245
+                    {user?.job_number || "غير محدد"}
                   </Typography>
                 </Box>
               </Box>
@@ -168,7 +152,7 @@ export default function EmployeeProfileData() {
                   </Typography>
                   <Typography sx={{ color: "#384250" }}>
                     {" "}
-                    15 يناير، 2011
+                    {user?.hired_at?.string?.split(" ")[0] || "غير محدد"}
                   </Typography>
                 </Box>
               </Box>
@@ -200,7 +184,7 @@ export default function EmployeeProfileData() {
                   </Typography>
                   <Typography sx={{ color: "#384250" }}>
                     {" "}
-                    Kh.Alshamari@gmail.com
+                    {user?.email || "غير محدد"}
                   </Typography>
                 </Box>
               </Box>
@@ -233,8 +217,7 @@ export default function EmployeeProfileData() {
                     رقم الجوال
                   </Typography>
                   <Typography sx={{ color: "#384250" }}>
-                    {" "}
-                    +966-555-123-456
+                    {user?.phone || "غير محدد"}
                   </Typography>
                 </Box>
               </Box>
