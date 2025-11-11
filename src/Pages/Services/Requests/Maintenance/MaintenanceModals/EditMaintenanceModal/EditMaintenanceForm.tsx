@@ -1,4 +1,4 @@
-import { formatDate } from "@/services/formatDate";
+import { formatDateServer } from "@/services/formatDateServer";
 import { editMaintenanceRequestService } from "@/services/maintenance";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
@@ -74,7 +74,7 @@ export default function EditMaintenanceForm({
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: formatDate(request?.hired_at),
+      hired_at: formatDateServer(request?.hired_at),
       location: request?.location || "",
       phone: request?.phone || "",
       type: request?.type?.value || "",

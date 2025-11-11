@@ -25,15 +25,15 @@ export default function HospitalityRequestForm({
       <Grid container spacing={2}>
         <Grid size={{ xs: 12 }}>
           <Controller
-            name="hospitality_date"
+            name="reserved_at"
             control={control}
             render={({ field }) => (
               <DateInput
                 {...field}
                 label="تاريخ الضيافة"
                 required
-                helperText={errors?.hospitality_date?.message}
-                error={!!errors?.hospitality_date?.message}
+                helperText={errors?.reserved_at?.message}
+                error={!!errors?.reserved_at?.message}
                 sx={{ width: "fullWidth" }}
               />
             )}

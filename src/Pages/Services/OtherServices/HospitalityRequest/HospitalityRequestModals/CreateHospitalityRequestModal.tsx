@@ -19,8 +19,7 @@ type Props = {
 };
 
 const schema = yup.object({
-  hospitality_date: yup.date().required("تاريخ الضيافة مطلوب"),
-
+  reserved_at: yup.date().required("تاريخ الضيافة مطلوب"),
   hospitality_time: yup
     .string()
     .matches(

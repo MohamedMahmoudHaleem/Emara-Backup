@@ -11,22 +11,14 @@ import { THospitalityRequest } from "../../HospitalityRequest.type";
 import HospitalityRequestForm from "../HospitalityRequestForm";
 
 const schema = yup.object({
-  hospitality_date: yup.date().optional(),
-  // hospitality_date: yup
-  //   .string()
-  //   .nullable()
-  //   .test("date-format", "تنسيق التاريخ يجب أن يكون YYYY-MM-DD", (value) => {
-  //     if (!value || value === "") return true;
-  //     return /^\d{4}-\d{2}-\d{2}$/.test(value);
-  //   })
-  //   .optional(),
-  // hospitality_time: yup
-  //   .string()
-  //   .matches(
-  //     /^(1[0-2]|[1-9]):[0-5][0-9](AM|PM)$/i,
-  //     "تنسيق الوقت يجب أن يكون h:mmAM/PM مثل 2:30PM أو 9:00AM"
-  //   )
-  //   .optional(),
+  reserved_at: yup.date().optional(),
+  hospitality_time: yup
+    .string()
+    .matches(
+      /^(1[0-2]|[1-9]):[0-5][0-9](AM|PM)$/i,
+      "تنسيق الوقت يجب أن يكون h:mmAM/PM مثل 2:30PM أو 9:00AM"
+    )
+    .optional(),
 
   number_of_people: yup
     .mixed()
@@ -72,7 +64,9 @@ export default function EditHospitalityForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      hospitality_date: request?.date || "",
+      reserved_at: request?.reserved_at?.date
+        ? new Date(request?.reserved_at?.date)
+        : undefined,
       hospitality_time: request?.time || "",
       number_of_people: request?.number_of_people || undefined,
       reason_for_hospitality: request?.reason_for_hospitality || "",

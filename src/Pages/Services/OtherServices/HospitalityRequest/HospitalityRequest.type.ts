@@ -1,18 +1,21 @@
 export type THospitalityRequest = {
   id?: string;
   requestNumber?: string;
-  hospitality_date?: Date;
-  date?: Date;
+  // date?: {
+  //   timestamp: number;
+  //   string: string;
+  //   human: string;
+  //   date: string;
+  // };
   hospitality_time?: string;
-  reserved_at?:
-    | {
-        timestamp: number;
-        string: string;
-        human: string;
-      }
-    | string
-    | Date
-    | null;
+  reserved_at?: {
+    timestamp: number;
+    string: string;
+    human: string;
+    date: string;
+    time: string;
+  };
+
   time?: string;
   number_of_people?: number;
   reason_for_hospitality?: string;
@@ -23,8 +26,8 @@ export type THospitalityRequest = {
 export type THospitalityRequestForm = {
   id?: string;
   requestNumber?: string;
-  hospitality_date: Date;
-  date: Date | null;
+  reserved_at: Date;
+  // date: Date | null;
   hospitality_time: string;
   number_of_people: number;
   status?: { label: string; value: string };
