@@ -105,8 +105,7 @@ const CustomSnackbarProvider = ({
     <SnackbarProvider
       maxSnack={3}
       anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      autoHideDuration={3000}
-      preventDuplicate
+      autoHideDuration={2000}
       Components={{
         success: CustomSnackbar,
         // error: CustomSnackbar,

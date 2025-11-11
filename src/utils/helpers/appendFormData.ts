@@ -1,5 +1,9 @@
+import { format } from "date-fns";
+
 export const appendFormData = (formData: FormData, key: string, value: any) => {
-  if (
+  if (value instanceof Date) {
+    formData.append(key, format(value, "yyyy-MM-dd")); // Handle Date
+  } else if (
     value &&
     typeof value === "object" &&
     !Array.isArray(value) &&
@@ -15,9 +19,9 @@ export const appendFormData = (formData: FormData, key: string, value: any) => {
       appendFormData(formData, `${key}[${index}]`, arrayValue);
     });
   } else if (typeof value === "boolean") {
-    formData.append(key, value ? "1" : "0"); // Convert null/undefined to empty string
+    formData.append(key, value ? "1" : "0");
   } else {
     // Handle primitive values
-    if (value) formData.append(key, value ?? ""); // Convert null/undefined to empty string
+    formData.append(key, value ?? "");
   }
 };

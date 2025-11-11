@@ -1,7 +1,7 @@
-import { formatHiredAt } from "@/services/formatHiredAt";
 import { editMaintenanceRequestService } from "@/services/maintenance";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { formatDate } from "@/utils/helpers/formatDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -16,9 +16,9 @@ const schema = yup.object({
   employee_number: yup.string().max(255, "رقم الموظف طويل جداً").optional(),
   job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
   hired_at: yup
-      .string()
-      .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
-      .required("تاريخ التعيين مطلوب"),
+    .string()
+    .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
+    .required("تاريخ التعيين مطلوب"),
   location: yup.string().max(255, "العنوان طويل جداً").optional(),
   phone: yup.string().max(255, "رقم الهاتف طويل جداً").optional(),
   type: yup
@@ -74,7 +74,7 @@ export default function EditMaintenanceForm({
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: formatHiredAt(request?.hired_at),
+      hired_at: formatDate(request?.hired_at),
       location: request?.location || "",
       phone: request?.phone || "",
       type: request?.type?.value || "",

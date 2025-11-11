@@ -1,9 +1,13 @@
+import { deleteTaskService } from "@/services/tasks";
+import useToaster from "@/utils/hooks/useSnackbar";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SettingsButton from "@Components/SettingsButton";
 import { Avatar, Box, Card, CardContent, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import { type ITask } from "../../types/tasks.type";
+import TaskModal from "../../../TaskForms/TaskModal.tsx/TaskModal";
+import { type ITask } from "../../../types/tasks.type";
 import StatusLinearProgress from "./StatusLinearProgress";
 
 type TaskItemProps = {
@@ -11,10 +15,46 @@ type TaskItemProps = {
 };
 
 const TaskItem = ({ task }: TaskItemProps) => {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
   const [deleteOpen, setDeleteOpen] = useState<boolean>(false);
+  const [taskModalOpen, setTaskModalOpen] = useState<{
+    id: number;
+    isEditing?: boolean;
+  }>();
+
+  const openTask = useCallback(
+    (editing?: boolean) => {
+      setTaskModalOpen({ id: task.id, isEditing: editing });
+    },
+    [task.id]
+  );
+  const closeTask = useCallback(() => setTaskModalOpen(undefined), []);
 
   const openDelete = useCallback(() => setDeleteOpen(true), []);
   const closeDelete = useCallback(() => setDeleteOpen(false), []);
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () => {
+      return await deleteTaskService({
+        id: task.id,
+      });
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-tasks"] });
+      toast.success({
+        title: "تم تحديث الطلب بنجاح",
+        msg: "تم تحديث طلب صيانة.",
+      });
+
+      closeDelete();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
 
   return (
     <>
@@ -22,9 +62,13 @@ const TaskItem = ({ task }: TaskItemProps) => {
         title="حذف المهمة"
         subtitle="هل أنت متأكد من حذف هذه المهمة؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
         open={deleteOpen}
-        onDelete={closeDelete}
+        onDelete={mutate}
         close={closeDelete}
+        loading={isPending}
       />
+
+      <TaskModal open={taskModalOpen} onClose={closeTask} />
+
       <Card
         sx={{
           "&:active": { cursor: "grabbing" },
@@ -34,6 +78,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
           mb: 2,
         }}
         elevation={0}
+        onClick={() => openTask()}
       >
         <CardContent sx={{ p: 2 }}>
           <Box
@@ -56,6 +101,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
                 {
                   label: "تعديل المهمة",
                   icon: "/assets/images/icons/edit.svg",
+                  onClick: () => openTask(true),
                 },
                 {
                   label: "حذف المهمة",
@@ -66,16 +112,18 @@ const TaskItem = ({ task }: TaskItemProps) => {
               ]}
             />
           </Box>
-          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-            <img
-              src="/assets/images/icons/calendar.svg"
-              style={{ width: "16px", height: "16px" }}
-              alt=""
-            />
-            <Typography variant="caption" mr={1}>
-              {task?.deadline?.human}
-            </Typography>
-          </Box>
+          {task?.deadline?.human && (
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <img
+                src="/assets/images/icons/calendar.svg"
+                style={{ width: "16px", height: "16px" }}
+                alt=""
+              />
+              <Typography variant="caption" mr={1}>
+                {task?.deadline?.human}
+              </Typography>
+            </Box>
+          )}
 
           <Typography color="text.secondary" variant="caption">
             المُتابع المباشر للمهمة:
