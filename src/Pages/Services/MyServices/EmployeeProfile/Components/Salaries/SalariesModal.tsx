@@ -20,10 +20,7 @@ export default function SalariesModal({ open, onClose, salaryId }: Props) {
     enabled: !!salaryId,
   });
 
-  const deduction =
-    (data?.amounts?.basic?.riyal || 0) +
-    (data?.amounts?.adjustments?.riyal || 0) -
-    (data?.amounts?.net?.riyal || 0);
+  const deduction = 0;
 
   return (
     <CustomModal
