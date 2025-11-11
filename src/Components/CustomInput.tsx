@@ -27,7 +27,7 @@ export default forwardRef(function CustomInput(
     <>
       <InputLabel style={{ marginBottom: 8 }}>
         <Typography variant="body2" color="text.primary">
-          {required && (
+          {required && !disabled && (
             <Typography component="span" color="error" ml={0.5}>
               *
             </Typography>

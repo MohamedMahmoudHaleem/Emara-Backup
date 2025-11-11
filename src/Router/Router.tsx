@@ -1,4 +1,4 @@
-import { EnumsContextProvider } from "@/Contexts/EnumsContext";
+ import { EnumsContextProvider } from "@/Contexts/EnumsContext";
 import Settings from "@/Pages/Settings/Settings";
 import { lazy } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";

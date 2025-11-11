@@ -1,0 +1,136 @@
+import { AsyncSelect } from "@/Components/AsyncSelect";
+import CustomInput from "@/Components/CustomInput";
+import DateInput from "@/Components/DateInput";
+import FileInput from "@/Components/FileInput/FileInput";
+import { getUsersService } from "@/services/users";
+import { Box, Button, Grid } from "@mui/material";
+import { Controller, useFormContext } from "react-hook-form";
+import { ITaskForm } from "../types/tasks.type";
+
+type Props = {
+  onClose: () => void;
+  btnClick?: () => void;
+  btnText?: string;
+  isLoading?: boolean;
+};
+
+export default function TaskForm({
+  onClose,
+  btnClick,
+  btnText = "إرسال",
+  isLoading,
+}: Props) {
+  const {
+    control,
+    register,
+    formState: { errors },
+    setValue,
+    watch,
+  } = useFormContext<ITaskForm>();
+
+  return (
+    <div>
+      <CustomInput
+        {...register("title")}
+        fullWidth
+        label="اسم المهمة"
+        placeholder="اسم المهمة"
+      />
+
+      <Grid container sx={{ my: 2 }} spacing={2}>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Controller
+            name="assigned_to_id"
+            control={control}
+            render={({ field }) => (
+              <AsyncSelect
+                {...field}
+                fetchItems={getUsersService}
+                label="المسؤول عن المهمة"
+                renderLabel={(option) => option.name}
+              />
+            )}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Controller
+            name="deadline"
+            control={control}
+            render={({ field }) => (
+              <DateInput {...field} label="تاريخ الإستحقاق" />
+            )}
+          />
+        </Grid>
+      </Grid>
+
+      <Controller
+        name="reviewer_id"
+        control={control}
+        render={({ field }) => (
+          <AsyncSelect
+            {...field}
+            fetchItems={getUsersService}
+            label="المتابع المباشر للمهمة"
+            renderLabel={(option) => option.name}
+            sx={{ mb: 2 }}
+          />
+        )}
+      />
+
+      <CustomInput
+        fullWidth
+        label="وصف المهمة"
+        placeholder="وصف المهمة"
+        {...register("description")}
+        rows={4}
+        multiline
+      />
+
+      <FileInput
+        id="attachments"
+        multiple
+        control={control}
+        label="المرفقات (PDF, PNG, JPG)"
+        errorMessage={errors?.attachments?.message}
+        accept={{
+          "application/pdf": [".pdf"],
+          "image/*": [".png", ".jpg", ".jpeg"],
+        }}
+        setDeletedFiles={(id: number) =>
+          setValue("deleted_attachment_ids", [
+            ...(watch("deleted_attachment_ids") || []),
+            id,
+          ])
+        }
+      />
+
+      <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>
+        {btnClick ? (
+          <Button
+            type="button"
+            variant="contained"
+            fullWidth
+            onClick={btnClick}
+            key="btn"
+          >
+            {btnText}
+          </Button>
+        ) : (
+          <Button
+            loading={isLoading}
+            type="submit"
+            variant="contained"
+            fullWidth
+          >
+            {btnText}
+          </Button>
+        )}
+        {onClose && (
+          <Button onClick={onClose} variant="outlined" fullWidth>
+            إغلاق
+          </Button>
+        )}
+      </Box>
+    </div>
+  );
+}

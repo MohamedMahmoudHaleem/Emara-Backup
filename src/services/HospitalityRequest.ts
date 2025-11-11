@@ -1,0 +1,68 @@
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  putRequest,
+  TBody,
+} from "@utils/connection/network";
+
+const hospitalityApi = "hospitality-requests";
+
+export const getHospitalityRequestsService = async ({
+  page,
+}: {
+  page: number;
+}) => {
+  const data = await getRequest({
+    endPoint: hospitalityApi,
+    query: { page },
+  });
+  return data;
+};
+
+export const createHospitalityRequestService = async ({
+  sendData,
+}: {
+  sendData: TBody;
+}) => {
+  const data = await postRequest({
+    endPoint: hospitalityApi,
+    body: sendData,
+  });
+  return data;
+};
+
+export const showHospitalityRequestService = async ({ id }: { id: string }) => {
+  const data = await getRequest({
+    endPoint: hospitalityApi,
+    params: id,
+  });
+  return data;
+};
+
+export const editHospitalityRequestService = async ({
+  sendData,
+  id,
+}: {
+  sendData: TBody;
+  id: string;
+}) => {
+  const data = await putRequest({
+    endPoint: hospitalityApi,
+    body: sendData,
+    params: id,
+  });
+  return data;
+};
+
+export const deleteHospitalityRequestService = async ({
+  id,
+}: {
+  id: number;
+}) => {
+  const data = await delRequest({
+    endPoint: hospitalityApi,
+    params: id,
+  });
+  return data;
+};

@@ -23,10 +23,10 @@ import {
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ITasks } from "../types/tasks.type";
 import BoardSection from "./components/BoardSection";
 import TaskItem from "./components/TaskItem/TaskItem";
-import { ITasks } from "./types/tasks.type";
 import { findBoardSectionContainer } from "./utils/board";
 import { getTaskById } from "./utils/tasks";
 
@@ -34,7 +34,7 @@ const DndTasks = ({
   openAddTask,
   tasks,
 }: {
-  openAddTask: () => void;
+  openAddTask: (v?: string) => void;
   tasks: ITasks;
 }) => {
   const [boardSections, setBoardSections] = useState(tasks);
@@ -163,6 +163,10 @@ const DndTasks = ({
   const task = activeTaskId
     ? getTaskById(Object.values(tasks)?.flat(), activeTaskId)
     : null;
+
+  useEffect(() => {
+    if (tasks) setBoardSections(tasks);
+  }, [tasks]);
 
   return (
     <>

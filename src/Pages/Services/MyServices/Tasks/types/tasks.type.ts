@@ -1,7 +1,8 @@
+import { IAttachment } from "@/types/attachment.type";
 import { IUser } from "@/types/user.type";
 
 export interface ITask {
-  id: string;
+  id: number;
   title: string;
   description: string;
   status: { value: Status; label: string };
@@ -13,10 +14,24 @@ export interface ITask {
   };
   reviewer: IUser;
   assigned_to: IUser;
+  attachments: IAttachment[];
 }
 
 export type Status = "todo" | "in_progress" | "done";
 
 export interface ITasks {
   [status: string]: ITask[];
+}
+
+export interface ITaskForm {
+  id?: string;
+  title: string;
+  description?: string;
+  status: string;
+  completion_percentage: number;
+  deadline: Date;
+  reviewer_id: number;
+  assigned_to_id: number;
+  attachments?: File[] | null;
+  deleted_attachment_ids?: number[] | null;
 }

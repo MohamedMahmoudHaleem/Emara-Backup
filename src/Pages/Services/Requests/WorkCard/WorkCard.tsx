@@ -164,7 +164,7 @@ export default function WorkCard() {
             ),
           },
         ]}
-        rows={data?.data || []}
+        rows={data?.data?.business_cards || []}
         isLoading={isLoading}
         hasPagination
         totalPagesCount={data?.meta?.last_page}
