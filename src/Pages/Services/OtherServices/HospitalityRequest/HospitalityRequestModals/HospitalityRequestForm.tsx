@@ -17,7 +17,6 @@ export default function HospitalityRequestForm({
 }: Props) {
   const {
     control,
-    // register,
     formState: { errors },
   } = useFormContext<THospitalityRequestForm>();
   return (
@@ -25,15 +24,15 @@ export default function HospitalityRequestForm({
       <Grid container spacing={2}>
         <Grid size={{ xs: 12 }}>
           <Controller
-            name="reserved_at"
+            name="reserved_at.date"
             control={control}
             render={({ field }) => (
               <DateInput
                 {...field}
                 label="تاريخ الضيافة"
                 required
-                helperText={errors?.reserved_at?.message}
-                error={!!errors?.reserved_at?.message}
+                helperText={errors["reserved_at.date"]}
+                error={!!errors["reserved_at.date"]}
                 sx={{ width: "fullWidth" }}
               />
             )}
@@ -42,15 +41,15 @@ export default function HospitalityRequestForm({
 
         <Grid size={{ xs: 12 }}>
           <Controller
-            name="hospitality_time"
+            name="reserved_at.time"
             control={control}
             render={({ field }) => (
               <TimeInput
+              {...field}
                 label="وقت الضيافة"
                 required
-                {...field}
-                helperText={errors?.hospitality_time?.message}
-                error={!!errors?.hospitality_time?.message}
+                helperText={errors["reserved_at.time"]}
+                error={!!errors["reserved_at.time"]}
               />
             )}
           />

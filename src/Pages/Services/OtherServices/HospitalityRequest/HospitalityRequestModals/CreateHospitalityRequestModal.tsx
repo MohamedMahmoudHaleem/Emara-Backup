@@ -1,5 +1,6 @@
 import { SvgColor } from "@/Components/SvgColor";
 import { createHospitalityRequestService } from "@/services/HospitalityRequest";
+import { formatTimeString } from "@/services/TimeFormating/formatTimeString";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import CustomModal from "@Components/CustomModal";
@@ -19,15 +20,10 @@ type Props = {
 };
 
 const schema = yup.object({
-  reserved_at: yup.date().required("تاريخ الضيافة مطلوب"),
-  hospitality_time: yup
-    .string()
-    .matches(
-      /^(1[0-2]|[1-9]):[0-5][0-9](AM|PM)$/i,
-      "تنسيق الوقت يجب أن يكون h:mmAM/PM مثل 2:30PM أو 9:00AM"
-    )
-    .required("وقت الضيافة مطلوب"),
-
+  reserved_at: yup.object({
+    date: yup.date().required("تاريخ الضيافة مطلوب"),
+    time: yup.date().required("وقت الضيافة مطلوب"),
+  }),
   number_of_people: yup
     .number()
     .typeError("عدد الأشخاص يجب أن يكون رقماً")
@@ -52,7 +48,15 @@ export default function CreateHospitalityRequestModal({
   });
   const { handleSubmit, reset } = methods;
   const onSubmit = handleSubmit((data) => {
-    addHospitalityRequest.mutate(data);
+    console.log("✌️ ~ CreateHospitalityRequestModal ~ data:", data);
+    const formattedData = {
+      ...data,
+      reserved_at: {
+        ...data.reserved_at,
+        time: formatTimeString(data?.reserved_at?.time),
+      },
+    };
+    addHospitalityRequest.mutate(formattedData);
   });
 
   const addHospitalityRequest = useMutation({

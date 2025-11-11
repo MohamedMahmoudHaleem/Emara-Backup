@@ -1,4 +1,6 @@
 import { editHospitalityRequestService } from "@/services/HospitalityRequest";
+import { formatTimeString } from "@/services/TimeFormating/formatTimeString";
+import { parseTimeStringToDateObj } from "@/services/TimeFormating/parseTimeStringToDateObj";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -11,14 +13,10 @@ import { THospitalityRequest } from "../../HospitalityRequest.type";
 import HospitalityRequestForm from "../HospitalityRequestForm";
 
 const schema = yup.object({
-  reserved_at: yup.date().optional(),
-  hospitality_time: yup
-    .string()
-    .matches(
-      /^(1[0-2]|[1-9]):[0-5][0-9](AM|PM)$/i,
-      "تنسيق الوقت يجب أن يكون h:mmAM/PM مثل 2:30PM أو 9:00AM"
-    )
-    .optional(),
+  reserved_at: yup.object({
+    date: yup.date().optional(),
+    time: yup.date().optional(),
+  }),
 
   number_of_people: yup
     .mixed()
@@ -64,10 +62,14 @@ export default function EditHospitalityForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      reserved_at: request?.reserved_at?.date
-        ? new Date(request?.reserved_at?.date)
-        : undefined,
-      hospitality_time: request?.time || "",
+      reserved_at: {
+        date: request?.reserved_at?.date
+          ? new Date(request.reserved_at.date)
+          : undefined,
+        time: request?.reserved_at?.time
+          ? parseTimeStringToDateObj(request.reserved_at.time)
+          : undefined,
+      },
       number_of_people: request?.number_of_people || undefined,
       reason_for_hospitality: request?.reason_for_hospitality || "",
     },
@@ -76,7 +78,17 @@ export default function EditHospitalityForm({
 
   const { handleSubmit } = methods;
   const onSubmit = handleSubmit((data) => {
-    editHospitalityRequest.mutate(data);
+    const formattedData = {
+      ...data,
+      reserved_at: {
+        ...data.reserved_at,
+        time: data?.reserved_at?.time
+          ? formatTimeString(data.reserved_at.time)
+          : request.reserved_at?.time,
+      },
+    };
+    console.log("✌️ ~ EditHospitalityForm ~ data:", data);
+    editHospitalityRequest.mutate(formattedData);
   });
 
   const editHospitalityRequest = useMutation({

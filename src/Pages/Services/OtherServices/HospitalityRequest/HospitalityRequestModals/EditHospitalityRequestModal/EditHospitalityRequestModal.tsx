@@ -19,7 +19,7 @@ export default function EditHospitalityRequestModal({ open, onClose }: Props) {
     queryFn: () =>
       open?.request?.id &&
       showHospitalityRequestService({ id: open?.request?.id }),
-    queryKey: ["show-hospitality-request", open?.request?.id],
+    queryKey: ["get-hospitality-request", open?.request?.id], //get-hospitality-request
     enabled: !!open?.request?.id,
   });
   const request = data?.data;
