@@ -7,7 +7,7 @@ import { Button, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import DndTasks from "./DndTasks/DndTasks";
-import CreateTaskModal from "./TasksForms/CreateTaskModal";
+import CreateTaskModal from "./TaskForms/CreateTaskModal";
 
 const taskCards = {
   todo: {

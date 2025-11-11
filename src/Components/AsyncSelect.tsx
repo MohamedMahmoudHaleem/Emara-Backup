@@ -39,6 +39,7 @@ export function AsyncSelect({
   fetchItems,
   queryKey = "paginated-select",
   isDisabled = false,
+  disabled = false,
   error,
   renderLabel,
   renderValue,
@@ -119,6 +120,7 @@ export function AsyncSelect({
               style: { maxHeight: 300, overflow: "auto" },
             },
           }}
+          readOnly={disabled}
           {...props}
         >
           {isFetching && renderLoading}

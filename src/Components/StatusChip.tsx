@@ -37,7 +37,6 @@ const STATUS_LOCALIZATION = {
   normal: "عاديه",
   presence: "حضورى",
   coming: "قادم",
-  
 };
 
 export default function StatusChip({

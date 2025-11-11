@@ -1,7 +1,8 @@
+import { IAttachment } from "@/types/attachment.type";
 import { IUser } from "@/types/user.type";
 
 export interface ITask {
-  id: string;
+  id: number;
   title: string;
   description: string;
   status: { value: Status; label: string };
@@ -13,6 +14,7 @@ export interface ITask {
   };
   reviewer: IUser;
   assigned_to: IUser;
+  attachments: IAttachment[];
 }
 
 export type Status = "todo" | "in_progress" | "done";
