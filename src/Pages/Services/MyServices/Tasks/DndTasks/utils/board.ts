@@ -1,6 +1,9 @@
-import { ITask, ITasks } from "../types/tasks.type";
+import { ITask, ITasks } from "../../types/tasks.type";
 
-export const findBoardSectionContainer = (boardSections: ITasks, id: string) => {
+export const findBoardSectionContainer = (
+  boardSections: ITasks,
+  id: string
+) => {
   if (id in boardSections) {
     return id;
   }

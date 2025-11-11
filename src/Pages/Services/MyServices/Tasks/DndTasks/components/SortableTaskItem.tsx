@@ -3,7 +3,7 @@ import { CSS } from "@dnd-kit/utilities";
 
 type SortableTaskItemProps = {
   children: React.ReactNode;
-  id: string;
+  id: number;
 };
 
 const SortableTaskItem = ({ children, id }: SortableTaskItemProps) => {
