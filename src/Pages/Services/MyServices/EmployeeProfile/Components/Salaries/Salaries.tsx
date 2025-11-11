@@ -1,3 +1,6 @@
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import { SvgColor } from "@/Components/SvgColor";
+import { getSalariesService } from "@/services/salaries";
 import {
   Box,
   Button,
@@ -9,11 +12,8 @@ import {
   Typography,
   type SelectChangeEvent,
 } from "@mui/material";
-import { useCallback, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getSalariesService } from "@/services/salaries";
-import CustomTable from "@/Components/CustomTable/CustomTable";
-import { SvgColor } from "@/Components/SvgColor";
+import { useCallback, useState } from "react";
 import SalariesModal from "./SalariesModal";
 
 export default function Salaries() {
@@ -43,7 +43,6 @@ export default function Salaries() {
   });
 
   const main = data?.data?.main;
-  
 
   // ✅ تحويل بيانات الـ API إلى Rows جاهزة للجدول
   const rows =
@@ -137,7 +136,7 @@ export default function Salaries() {
             <Grid size={{ xs: 12, sm: 6, md: 4 }}>
               <Box>
                 <Typography sx={{ fontSize: "14px", color: "#384250" }}>
-                 بدل النقل
+                  بدل النقل
                 </Typography>
                 <Typography
                   sx={{
@@ -150,7 +149,8 @@ export default function Salaries() {
                     gap: ".2rem",
                   }}
                 >
-                  {main?.amounts?.adjustments?.riyal?.toLocaleString("ar-SA") || "—"}
+                  {main?.amounts?.adjustments?.riyal?.toLocaleString("ar-SA") ||
+                    "—"}
                   <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
                 </Typography>
                 <Typography
@@ -163,7 +163,7 @@ export default function Salaries() {
             <Grid size={{ xs: 12, sm: 6, md: 4 }}>
               <Box>
                 <Typography sx={{ fontSize: "14px", color: "#384250" }}>
-                صافي الراتب
+                  صافي الراتب
                 </Typography>
                 <Typography
                   sx={{

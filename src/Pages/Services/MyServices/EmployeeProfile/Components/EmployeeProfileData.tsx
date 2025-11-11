@@ -10,8 +10,6 @@ export default function EmployeeProfileData() {
   });
 
   const user = data?.data;
-  console.log("user",user);
-  
 
   if (isLoading) {
     return <Typography>جاري تحميل البيانات...</Typography>;
@@ -88,7 +86,7 @@ export default function EmployeeProfileData() {
                 {user?.name || "غير محدد"}
               </Typography>
               <Typography sx={{ color: "#384250", fontSize: "14px" }}>
-                 {user?.job_title || "موظف"}
+                {user?.job_title || "موظف"}
               </Typography>
             </Box>
           </Box>

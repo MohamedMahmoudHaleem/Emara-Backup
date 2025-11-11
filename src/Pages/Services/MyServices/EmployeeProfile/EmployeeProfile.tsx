@@ -1,17 +1,16 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTabs from "@/Components/CusotmTabs";
 import { Box } from "@mui/material";
-import DefinitionEmployee from "./Components/DefinitionEmployee";
+import DefinitionEmployee from "./Components/DefinitionEmployee/DefinitionEmployee";
 import EmployeeProfileData from "./Components/EmployeeProfileData";
-import FunctionalData from "./Components/FunctionalData";
-import PersonalData from "./Components/PersonalData";
-import Salaries from "./Components/Salaries";
+import FunctionalData from "./Components/FunctionalData/FunctionalData";
+import PersonalData from "./Components/PersonalData/PersonalData";
+import Salaries from "./Components/Salaries/Salaries";
 
 const myTabs = [
   { label: "البيانات الشخصية", content: <PersonalData /> },
   { label: "  البيانات الوظيفية", content: <FunctionalData /> },
   { label: "الرواتب", content: <Salaries /> },
-  // { label: "البدلات و المكافآت", content: <AllowancesBonuses /> },
   { label: "تعريف الموظف", content: <DefinitionEmployee /> },
 ];
 
