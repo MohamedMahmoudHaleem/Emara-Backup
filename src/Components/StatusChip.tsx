@@ -51,7 +51,6 @@ export default function StatusChip({
   color?: string;
   backgroundColor?: string;
 }) {
-  console.log("🚀 ~ StatusChip ~ backgroundColor:", backgroundColor)
   return (
     <Box
       sx={{

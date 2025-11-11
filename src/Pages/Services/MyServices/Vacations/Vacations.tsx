@@ -12,26 +12,37 @@ import {
 import VacationsCard from "./Components/VacationsCard";
 
 import { getLeavesService, getScheduleLeavesService } from "@/services/leaves";
+import { getArabicDate } from "@/utils/helpers/convertDate";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import StatusChip from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { useQuery } from "@tanstack/react-query";
 import { ar } from "date-fns/locale/ar";
 import { useMemo, useState } from "react";
-import { getArabicDate } from "@/utils/helpers/convertDate";
 
 export default function Vacations() {
   const [currentPage, setCurrentPage] = useState(1);
-
+  const [currentSchedulePage, setCurrentSchedulePage] = useState(1);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [residence, setResidence] = useState("");
+
+  const formattedDate = selectedDate
+    ?.toLocaleDateString("en-GB", {
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+    })
+    .split("/")
+    .reverse()
+    .join("-");
 
   const handleChangeResidence = (event: SelectChangeEvent) => {
     setResidence(event.target.value as string);
   };
+
   const { data: leavesData, isLoading } = useQuery({
     queryFn: async () =>
       getLeavesService({
@@ -39,50 +50,26 @@ export default function Vacations() {
       }),
     queryKey: ["get-leaves", currentPage],
   });
+
   const { data: scheduledLeavesData } = useQuery({
     queryFn: async () =>
       getScheduleLeavesService({
-        page: currentPage,
+        page: currentSchedulePage,
+        started_at_from: formattedDate,
+        started_at_to: formattedDate,
+        per_page: 3,
       }),
-    queryKey: ["get-scheduled-leaves", currentPage],
+    queryKey: ["get-scheduled-leaves", currentSchedulePage, formattedDate],
   });
 
-  interface RewardItem {
-    title: string;
-    availableBalance: string;
-    balanceUsed: string;
-    totalBalance: string;
-  }
-
-  const rewardsData = useMemo<RewardItem[]>(() => {
-    const candidateBalance =
-      (leavesData as any)?.data?.balance ??
-      (leavesData as any)?.data?.balances ??
-      (leavesData as any)?.data?.leave_balance ??
-      (leavesData as any)?.data?.leaves_balance;
-
-    if (!candidateBalance) return [];
-
-    const mapEntry = (
-      entry:
-        | {
-            type?: { label?: string };
-            days?: { total?: number; used?: number; remaining?: number };
-          }
-        | undefined,
-      fallbackTitle: string
-    ): RewardItem => ({
-      title: entry?.type?.label ?? fallbackTitle,
-      availableBalance: String(entry?.days?.remaining ?? 0),
-      balanceUsed: String(entry?.days?.used ?? 0),
-      totalBalance: String(entry?.days?.total ?? 0),
-    });
-
-    return [
-      mapEntry(candidateBalance.annual, "إجازة سنوية"),
-      mapEntry(candidateBalance.sick, "إجازة مرضية"),
-      mapEntry(candidateBalance.emergency, "إجازة طارئة"),
-    ];
+  const candidateBalance = useMemo(() => {
+    return (
+      leavesData?.data?.balance ??
+      leavesData?.data?.balances ??
+      leavesData?.data?.leave_balance ??
+      leavesData?.data?.leaves_balance ??
+      {}
+    );
   }, [leavesData]);
 
   return (
@@ -122,40 +109,42 @@ export default function Vacations() {
             تقديم ومتابعة طلبات الإجازات ورصيد الإجازات المتاح
           </Typography>
         </Box>
-
-        {/* <IconButton
-          style={{
-            background: "#1B8354",
-            color: "#fff",
-            textDecoration: "none",
-            fontWeight: "500",
-            display: "flex",
-            alignItems: "center",
-            gap: ".5rem",
-            borderRadius: "4px",
-            padding: "10px 16px",
-          }}
-          onClick={openAddNewVacation}
-        >
-          <img
-            style={{ marginTop: ".3rem" }}
-            src={`/assets/images/icons/plus.svg`}
-            alt=""
-            width={16}
-          />{" "}
-          طلب إجازة جديدة
-        </IconButton> */}
       </Box>
-      {/* <AddNewVacationModal open={newVacation} onClose={closeAddNewVacation} /> */}
 
-      {/* --------------------------------------- */}
       <Box>
         <Grid container spacing={2}>
-          {rewardsData.map((item, index) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index}>
-              <VacationsCard {...item} />
-            </Grid>
-          ))}
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <VacationsCard
+              title={candidateBalance?.annual?.type?.label ?? "إجازة سنوية"}
+              availableBalance={String(
+                candidateBalance?.annual?.days?.remaining ?? 0
+              )}
+              balanceUsed={String(candidateBalance?.annual?.days?.used ?? 0)}
+              totalBalance={String(candidateBalance?.annual?.days?.total ?? 0)}
+            />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <VacationsCard
+              title={candidateBalance?.sick?.type?.label ?? "إجازة مرضية"}
+              availableBalance={String(
+                candidateBalance?.sick?.days?.remaining ?? 0
+              )}
+              balanceUsed={String(candidateBalance?.sick?.days?.used ?? 0)}
+              totalBalance={String(candidateBalance?.sick?.days?.total ?? 0)}
+            />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <VacationsCard
+              title={candidateBalance?.emergency?.type?.label ?? "إجازة طارئة"}
+              availableBalance={String(
+                candidateBalance?.emergency?.days?.remaining ?? 0
+              )}
+              balanceUsed={String(candidateBalance?.emergency?.days?.used ?? 0)}
+              totalBalance={String(
+                candidateBalance?.emergency?.days?.total ?? 0
+              )}
+            />
+          </Grid>
         </Grid>
       </Box>
       {/* --------------------------------------- */}
@@ -181,11 +170,22 @@ export default function Vacations() {
                 dateAdapter={AdapterDateFns}
                 adapterLocale={ar}
               >
-                <DemoContainer components={["DateCalendar", "DateCalendar"]}>
-                  <DemoItem>
-                    <DateCalendar defaultValue={new Date("2022-04-17")} />
-                  </DemoItem>
-                </DemoContainer>
+                <Button
+                  onClick={() => {
+                    setSelectedDate(null);
+                    setCurrentSchedulePage(1);
+                  }}
+                >
+                  <SvgColor src="/assets/images/icons/reset.svg" width={16} />
+                  إعادة تعيين
+                </Button>
+                <DateCalendar
+                  value={selectedDate}
+                  onChange={(date) => {
+                    setCurrentSchedulePage(1);
+                    setSelectedDate(date);
+                  }}
+                />
               </LocalizationProvider>
             </Box>
           </Grid>
@@ -239,6 +239,9 @@ export default function Vacations() {
               </Box>
               <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
                 <Box
+                  onClick={() =>
+                    setCurrentSchedulePage(currentSchedulePage - 1)
+                  }
                   sx={{
                     width: "32px",
                     height: "32px",
@@ -247,11 +250,16 @@ export default function Vacations() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    pointerEvents: currentSchedulePage === 1 ? "none" : "auto",
+                    opacity: currentSchedulePage === 1 ? 0.5 : 1,
                   }}
                 >
                   <SvgColor src="/assets/images/icons/arrow.svg" width={12} />
                 </Box>
                 <Box
+                  onClick={() =>
+                    setCurrentSchedulePage(currentSchedulePage + 1)
+                  }
                   sx={{
                     transform: "rotate(180deg)",
                     width: "32px",
@@ -261,6 +269,16 @@ export default function Vacations() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    pointerEvents:
+                      currentSchedulePage ===
+                      scheduledLeavesData?.meta?.last_page
+                        ? "none"
+                        : "auto",
+                    opacity:
+                      currentSchedulePage ===
+                      scheduledLeavesData?.meta?.last_page
+                        ? 0.5
+                        : 1,
                   }}
                 >
                   <SvgColor src="/assets/images/icons/arrow.svg" width={12} />
@@ -376,36 +394,6 @@ export default function Vacations() {
                   />
                 ),
               },
-
-              // {
-              //   key: "actions",
-              //   label: "الإجراءات",
-              //   renderValue: () => (
-              //     <>
-              //       <IconButton onClick={openNews}>
-              //         <img
-              //           src="/assets/images/icons/eye.svg"
-              //           width={16}
-              //           alt=""
-              //         />
-              //       </IconButton>
-              //       <IconButton>
-              //         <SvgColor
-              //           color="#000"
-              //           width={16}
-              //           src="/assets/images/icons/pen.svg"
-              //         />
-              //       </IconButton>
-              //       <IconButton>
-              //         <img
-              //           src="/assets/images/icons/delete.svg"
-              //           width={16}
-              //           alt=""
-              //         />
-              //       </IconButton>
-              //     </>
-              //   ),
-              // },
             ]}
             rows={leavesData?.data.leaves || []}
             hasPagination={true}
