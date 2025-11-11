@@ -5,42 +5,20 @@ import {
   TimePickerProps,
 } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import { forwardRef, type Ref } from "react";
+import { FieldError } from "react-hook-form";
 import { ObjectSchema } from "yup";
 
 type Props = Omit<TimePickerProps<any>, "value" | "onChange"> & {
   isDisabled?: boolean;
   schema?: ObjectSchema<any>;
   required?: boolean;
-  helperText?: string;
+  helperText?: string | FieldError;
   error?: boolean;
-  value?: string;
-  onChange?: (value: string) => void;
+  value?: Date | null;
+  onChange?: (value: Date | null) => void;
 };
-
-function parseTimeString(timeStr: string): Date | null {
-  const match = timeStr.match(/^(\d{1,2}):(\d{2})(AM|PM)$/i);
-  if (!match) return null;
-
-  const hours = parseInt(match[1]);
-  const minutes = parseInt(match[2]);
-  const period = match[3].toUpperCase();
-
-  let hour24 = hours;
-  if (period === "PM" && hours !== 12) hour24 = hours + 12;
-  if (period === "AM" && hours === 12) hour24 = 0;
-
-  const date = new Date();
-  date.setHours(hour24, minutes, 0, 0);
-  return date;
-}
-
-function formatTimeString(date: Date | null): string {
-  if (!date || isNaN(date.getTime())) return "";
-  return format(date, "h:mma").toUpperCase();
-}
 
 export default forwardRef(function TimeInput(
   {
@@ -56,13 +34,6 @@ export default forwardRef(function TimeInput(
   }: Props,
   ref: Ref<HTMLInputElement> | undefined
 ) {
-  const dateValue = value ? parseTimeString(value) : null;
-
-  const handleChange = (newValue: Date | null) => {
-    const formattedTime = formatTimeString(newValue);
-    onChange?.(formattedTime);
-  };
-
   return (
     <>
       <InputLabel sx={{ mb: 1 }}>
@@ -82,8 +53,8 @@ export default forwardRef(function TimeInput(
           ref={ref}
           readOnly={disabled}
           disabled={isDisabled}
-          value={dateValue}
-          onChange={handleChange}
+          value={value}
+          onChange={onChange}
           ampm
           slots={{
             openPickerIcon: () => (
@@ -98,7 +69,11 @@ export default forwardRef(function TimeInput(
             inputAdornment: { sx: { ml: 0, mr: 1 } },
             openPickerButton: { sx: { p: 0, width: 20, height: 20 } },
             textField: {
-              helperText,
+              //hot fix but will remove later
+              helperText:
+                typeof helperText === "string"
+                  ? helperText
+                  : helperText?.message,
               error,
               size: "small",
               fullWidth: true,
