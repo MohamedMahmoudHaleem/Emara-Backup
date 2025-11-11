@@ -7,14 +7,13 @@ import {
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { ar } from "date-fns/locale";
 import { forwardRef, type Ref } from "react";
-import { FieldError } from "react-hook-form";
 import { ObjectSchema } from "yup";
 
 type Props = DatePickerProps & {
   isDisabled?: boolean;
   schema?: ObjectSchema<any>;
   required?: boolean;
-  helperText?: string | FieldError;
+  helperText?: string;
   error?: boolean;
 };
 
@@ -59,12 +58,8 @@ export default forwardRef(function DateInput(
             inputAdornment: { sx: { ml: 0, mr: 1 } },
             openPickerButton: { sx: { p: 0, width: "20px", height: "20px" } },
             textField: {
-              //hot fix but will remove later
-              helperText:
-                typeof helperText === "string"
-                  ? helperText
-                  : helperText?.message,
               startAdornment: null,
+              helperText,
               error,
               size: "small",
               fullWidth: true,

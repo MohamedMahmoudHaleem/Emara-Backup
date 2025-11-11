@@ -1,5 +1,4 @@
 import { editHospitalityRequestService } from "@/services/HospitalityRequest";
-import { formatTimeString } from "@/services/TimeFormating/formatTimeString";
 import { parseTimeStringToDateObj } from "@/services/TimeFormating/parseTimeStringToDateObj";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
@@ -77,19 +76,7 @@ export default function EditHospitalityForm({
   });
 
   const { handleSubmit } = methods;
-  const onSubmit = handleSubmit((data) => {
-    const formattedData = {
-      ...data,
-      reserved_at: {
-        ...data.reserved_at,
-        time: data?.reserved_at?.time
-          ? formatTimeString(data.reserved_at.time)
-          : request.reserved_at?.time,
-      },
-    };
-    console.log("✌️ ~ EditHospitalityForm ~ data:", data);
-    editHospitalityRequest.mutate(formattedData);
-  });
+  const onSubmit = handleSubmit((data) => editHospitalityRequest.mutate(data));
 
   const editHospitalityRequest = useMutation({
     mutationFn: (submitData: TObject) => {

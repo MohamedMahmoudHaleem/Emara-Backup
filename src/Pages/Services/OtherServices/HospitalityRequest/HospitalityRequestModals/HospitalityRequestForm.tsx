@@ -31,8 +31,8 @@ export default function HospitalityRequestForm({
                 {...field}
                 label="تاريخ الضيافة"
                 required
-                helperText={errors["reserved_at.date"]}
-                error={!!errors["reserved_at.date"]}
+                helperText={errors.reserved_at?.date?.message}
+                error={!!errors.reserved_at?.date}
                 sx={{ width: "fullWidth" }}
               />
             )}
@@ -45,11 +45,11 @@ export default function HospitalityRequestForm({
             control={control}
             render={({ field }) => (
               <TimeInput
-              {...field}
+                {...field}
                 label="وقت الضيافة"
                 required
-                helperText={errors["reserved_at.time"]}
-                error={!!errors["reserved_at.time"]}
+                helperText={errors?.reserved_at?.time?.message}
+                error={!!errors?.reserved_at?.time}
               />
             )}
           />

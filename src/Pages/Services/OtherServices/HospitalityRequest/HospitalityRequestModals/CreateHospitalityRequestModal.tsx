@@ -1,6 +1,5 @@
 import { SvgColor } from "@/Components/SvgColor";
 import { createHospitalityRequestService } from "@/services/HospitalityRequest";
-import { formatTimeString } from "@/services/TimeFormating/formatTimeString";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import CustomModal from "@Components/CustomModal";
@@ -47,17 +46,7 @@ export default function CreateHospitalityRequestModal({
     resolver: yupResolver(schema),
   });
   const { handleSubmit, reset } = methods;
-  const onSubmit = handleSubmit((data) => {
-    console.log("✌️ ~ CreateHospitalityRequestModal ~ data:", data);
-    const formattedData = {
-      ...data,
-      reserved_at: {
-        ...data.reserved_at,
-        time: formatTimeString(data?.reserved_at?.time),
-      },
-    };
-    addHospitalityRequest.mutate(formattedData);
-  });
+  const onSubmit = handleSubmit((data) => addHospitalityRequest.mutate(data));
 
   const addHospitalityRequest = useMutation({
     mutationFn: async (submitData: TObject) => {

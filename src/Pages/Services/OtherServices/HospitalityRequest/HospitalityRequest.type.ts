@@ -21,8 +21,6 @@ export type THospitalityRequestForm = {
     date: Date;
     time: Date;
   };
-  "reserved_at.date"?: Date;
-  "reserved_at.time"?: Date;
   number_of_people: number;
   status?: { label: string; value: string };
   reason_for_hospitality: string;
