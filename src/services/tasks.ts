@@ -31,10 +31,17 @@ export const createTaskService = async ({ sendData }: { sendData: TBody }) => {
   return data;
 };
 
-export const editTaskService = async ({ sendData }: { sendData: TBody }) => {
+export const editTaskService = async ({
+  sendData,
+  id,
+}: {
+  sendData: TBody;
+  id: number;
+}) => {
   const data = await putRequest({
     endPoint: taskAPI,
     body: sendData,
+    params: id,
   });
   return data;
 };
