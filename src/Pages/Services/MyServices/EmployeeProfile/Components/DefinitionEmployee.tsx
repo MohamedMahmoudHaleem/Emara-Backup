@@ -1,14 +1,7 @@
+import FileCard from "@/Components/FileInput/FileCard";
 import { getDefinitionEmployeeService } from "@/services/definitionEmployee";
-import {
-  Box,
-
-  Grid,
-
-  Typography,
-  CircularProgress,
-} from "@mui/material";
+import { Box, CircularProgress, Grid, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import CardDownloadFile from "./CardDownloadFile";
 
 export default function DefinitionEmployee() {
   const { data, isLoading, isError } = useQuery({
@@ -78,8 +71,7 @@ export default function DefinitionEmployee() {
         {data?.length > 0 ? (
           data.map((doc: any, index: number) => (
             <Grid key={index} size={{ xs: 12, sm: 6, md: 4 }}>
-                         <CardDownloadFile fileName={doc.file_name} url={doc.url} />
-           
+              <FileCard file={doc} />
             </Grid>
           ))
         ) : (

@@ -1,14 +1,7 @@
+import FileCard from "@/Components/FileInput/FileCard";
 import { getFunctionalDataService } from "@/services/FunctionalData";
-import {
-  Box,
-
-  Grid,
-
-  Typography,
-  CircularProgress,
-} from "@mui/material";
+import { Box, CircularProgress, Grid, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import CardDownloadFile from "./CardDownloadFile";
 
 export default function Documents() {
   const { data, isLoading, isError } = useQuery({
@@ -78,7 +71,7 @@ export default function Documents() {
         {data?.length > 0 ? (
           data.map((doc: any) => (
             <Grid key={doc.id} size={{ xs: 12, sm: 6, md: 4 }}>
-              <CardDownloadFile fileName={doc.file_name} url={doc.url} />
+              <FileCard file={doc} />
             </Grid>
           ))
         ) : (
