@@ -48,6 +48,11 @@ const CustomModal: React.FC<CustomModalProps> = ({
       onClose={onClose}
       aria-labelledby="modal-modal-title"
       aria-describedby="modal-modal-description"
+      slotProps={{
+        backdrop: { sx: { pointerEvents: "auto" } },
+      }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onPointerMove={(e) => e.stopPropagation()}
     >
       <Box
         sx={{
@@ -59,7 +64,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
           ...sx,
         }}
       >
-        <Paper sx={{ ...modalStyle, ...paperSx }}>
+        <Paper data-dndkit-no-drag sx={{ ...modalStyle, ...paperSx }}>
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Box
               sx={{

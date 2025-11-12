@@ -2,7 +2,7 @@ import { ITask, ITasks } from "../../types/tasks.type";
 
 export const findBoardSectionContainer = (
   boardSections: ITasks,
-  id: string
+  id: string | number
 ) => {
   if (id in boardSections) {
     return id;

@@ -1,3 +1,5 @@
+import { changeTaskStatusService } from "@/services/tasks";
+import useToaster from "@/utils/hooks/useSnackbar";
 import {
   DndContext,
   type DragEndEvent,
@@ -23,6 +25,7 @@ import {
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { ITasks } from "../types/tasks.type";
 import BoardSection from "./components/BoardSection";
@@ -37,7 +40,10 @@ const DndTasks = ({
   openAddTask: (v?: string) => void;
   tasks: ITasks;
 }) => {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
   const [boardSections, setBoardSections] = useState(tasks);
+  const [prevBoard, setPrevBoard] = useState<ITasks>();
 
   const [activeTaskId, setActiveTaskId] = useState<null | string>(null);
 
@@ -54,6 +60,29 @@ const DndTasks = ({
     setFilterAnchorEl(null);
   };
 
+  const { mutate } = useMutation({
+    mutationFn: async ({
+      status,
+      id,
+    }: {
+      status: string | number;
+      id: string | number;
+    }) => {
+      return await changeTaskStatusService({ status, id });
+    },
+    onSuccess: (data) => {
+      if (data?.code !== 200) {
+        toast.error(data?.message);
+      } else {
+        queryClient.invalidateQueries({ queryKey: ["get-tasks"] });
+      }
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+      if (prevBoard) setBoardSections(prevBoard);
+    },
+  });
+
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -66,6 +95,7 @@ const DndTasks = ({
   );
 
   const handleDragStart = ({ active }: DragStartEvent) => {
+    setPrevBoard(boardSections);
     setActiveTaskId(active.id as string);
   };
 
@@ -143,6 +173,10 @@ const DndTasks = ({
     );
 
     if (activeIndex !== overIndex) {
+      mutate({
+        status: overContainer,
+        id: active.id,
+      });
       setBoardSections((boardSection) => ({
         ...boardSection,
         [overContainer]: arrayMove(

@@ -3,10 +3,12 @@ import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Box, Slider, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
+import StatusLinearProgress from "../../DndTasks/components/TaskItem/StatusLinearProgress";
 import { ITask } from "../../types/tasks.type";
 import TaskForm from "../TaskForm";
 
@@ -31,6 +33,7 @@ const schema = yup.object({
         )
     )
     .optional(),
+  completion_percentage: yup.number().required("هذا الحقل مطلوب"),
 });
 
 type Props = { onClose: () => void; task: ITask; editing?: boolean };
@@ -48,7 +51,7 @@ export default function ShowTask({ onClose, task, editing }: Props) {
         appendFormData(formData, key, value);
       });
 
-      return editTaskService({ sendData: formData });
+      return editTaskService({ sendData: formData, id: task?.id });
     },
     onSuccess: (data) => {
       if (data?.code === 200) {
@@ -78,11 +81,12 @@ export default function ShowTask({ onClose, task, editing }: Props) {
       deadline: new Date(task?.deadline?.string),
       status: task?.status?.value,
       attachments: task?.attachments,
+      completion_percentage: task?.completion_percentage,
     },
     disabled: isPending || !isEditing,
   });
 
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, control } = methods;
 
   const onSubmit = handleSubmit((data) => {
     mutate(data);
@@ -96,6 +100,71 @@ export default function ShowTask({ onClose, task, editing }: Props) {
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
             : { btnText: "حفظ التغييرات" })}
+          inputs={
+            <Controller
+              name="completion_percentage"
+              control={control}
+              render={({ field }) => (
+                <Box width={1} sx={{ pl: 1 }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      mb: field?.disabled ? 1 : 0,
+                    }}
+                  >
+                    <Typography color="text.secondary" variant="caption">
+                      إنجاز المهمة
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      color={
+                        {
+                          todo: "#1570EF",
+                          in_progress: "#DBA102",
+                          done: "#079455",
+                        }[task?.status?.value]
+                      }
+                    >
+                      {field?.value}%
+                    </Typography>
+                  </Box>
+
+                  {field?.disabled ? (
+                    <StatusLinearProgress
+                      variant="determinate"
+                      value={field?.value}
+                      status={task?.status?.value}
+                    />
+                  ) : (
+                    <Slider
+                      aria-label="Small"
+                      valueLabelDisplay="auto"
+                      slotProps={{ thumb: { style: { display: "none" } } }}
+                      max={100}
+                      min={0}
+                      sx={{
+                        width: 1,
+                        "& .MuiSlider-track": {
+                          height: 8,
+                          backgroundColor: {
+                            todo: "#1570EF",
+                            in_progress: "#DBA102",
+                            done: "#079455",
+                          }[task?.status?.value],
+                        },
+                        "& .MuiSlider-rail": {
+                          height: 8,
+                          backgroundColor: "#E5E7EB",
+                        },
+                      }}
+                      {...field}
+                    />
+                  )}
+                </Box>
+              )}
+            />
+          }
         />
       </form>
     </FormProvider>

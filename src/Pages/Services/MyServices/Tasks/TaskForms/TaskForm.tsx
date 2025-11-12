@@ -12,6 +12,7 @@ type Props = {
   btnClick?: () => void;
   btnText?: string;
   isLoading?: boolean;
+  inputs?: React.ReactNode;
 };
 
 export default function TaskForm({
@@ -19,6 +20,7 @@ export default function TaskForm({
   btnClick,
   btnText = "إرسال",
   isLoading,
+  inputs,
 }: Props) {
   const {
     control,
@@ -103,6 +105,7 @@ export default function TaskForm({
           ])
         }
       />
+      {inputs}
 
       <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>
         {btnClick ? (

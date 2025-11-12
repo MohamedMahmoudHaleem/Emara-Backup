@@ -1,4 +1,5 @@
 import CustomModal from "@/Components/CustomModal";
+import Loader from "@/Components/Loader";
 import { SvgColor } from "@/Components/SvgColor";
 import { showHospitalityRequestService } from "@/services/HospitalityRequest";
 import { Box, Chip, Typography } from "@mui/material";
@@ -55,7 +56,7 @@ export default function EditHospitalityRequestModal({ open, onClose }: Props) {
       }
     >
       {isLoading ? (
-        <Typography>جاري التحميل</Typography>
+        <Loader />
       ) : (
         <EditHospitalityForm
           request={request}
