@@ -2,7 +2,7 @@ import BreadCrumbs from "@/Components/BreadCrumbs";
 import {
   deleteHospitalityRequestService,
   getHospitalityRequestsService,
-} from "@/services/HospitalityRequest";
+} from "@/services/hospitalityRequest";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";

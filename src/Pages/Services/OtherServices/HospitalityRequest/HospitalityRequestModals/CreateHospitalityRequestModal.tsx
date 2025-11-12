@@ -1,5 +1,5 @@
 import { SvgColor } from "@/Components/SvgColor";
-import { createHospitalityRequestService } from "@/services/HospitalityRequest";
+import { createHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import CustomModal from "@Components/CustomModal";

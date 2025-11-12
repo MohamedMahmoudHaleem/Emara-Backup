@@ -1,7 +1,7 @@
 import CustomModal from "@/Components/CustomModal";
 import Loader from "@/Components/Loader";
 import { SvgColor } from "@/Components/SvgColor";
-import { showHospitalityRequestService } from "@/services/HospitalityRequest";
+import { showHospitalityRequestService } from "@/services/hospitalityRequest";
 import { Box, Chip, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { THospitalityRequest } from "../../HospitalityRequest.type";

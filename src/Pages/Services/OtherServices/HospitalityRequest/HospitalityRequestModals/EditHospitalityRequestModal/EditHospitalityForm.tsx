@@ -1,4 +1,4 @@
-import { editHospitalityRequestService } from "@/services/HospitalityRequest";
+import { editHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { parseTimeStringToDateObj } from "@/utils/helpers/TimeFormating/parseTimeStringToDateObj";
