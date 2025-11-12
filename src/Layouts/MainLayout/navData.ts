@@ -1,16 +1,16 @@
 export type NavItem =
   | {
-      label: string;
-      icon?: string;
-      path: string;
-      children?: never;
-    }
+    label: string;
+    icon?: string;
+    path: string;
+    children?: never;
+  }
   | {
-      label: string;
-      icon?: string;
-      children: NavItem[];
-      path?: string;
-    };
+    label: string;
+    icon?: string;
+    children: NavItem[];
+    path?: string;
+  };
 
 export const navData: NavItem[] = [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
@@ -66,6 +66,7 @@ export const navData: NavItem[] = [
           },
           { label: "التغطية الإعلامية", path: "/media-coverage" },
           { label: "التقويم و الإجتماعات", path: "/calendar-meetings" },
+          { label: "الإستبيانات", path: "/questionnaires", },
           { label: "نماذج الإمارة", path: "/emirate-models" },
           { label: "بطاقات التهنئة", path: "/greeting-cards" },
           { label: "مشاركة ملفات الإمارة", path: "/files" },
