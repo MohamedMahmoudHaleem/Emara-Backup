@@ -30,7 +30,7 @@ const schema = yup.object({
     .required("المستلمون مطلوبون"),
   type: yup.string().required("نوع البطاقة مطلوب"),
   template: yup.string().required("نوع القالب مطلوب"),
-  message: yup.string(),
+  message: yup.string().required("الرسالة مطلوبة"),
   is_public: yup.boolean(),
   is_mailable: yup.boolean(),
 });
@@ -256,6 +256,8 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                     rows={3}
                     variant="outlined"
                     disabled={isPending}
+                    error={!!errors.message}
+                    helperText={errors.message?.message}
                   />
                 )}
               />
