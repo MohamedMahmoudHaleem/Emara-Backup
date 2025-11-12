@@ -1,4 +1,10 @@
-import { getRequest, postRequest, TBody } from "@/utils/connection/network";
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  putRequest,
+  TBody,
+} from "@/utils/connection/network";
 
 const deputyGovernorMeetingsApi = "deputy-governor-meetings";
 
@@ -38,14 +44,14 @@ export const showDeputyGovernorMeetingRequestService = async ({
   return data;
 };
 
-export const EditDeputyGovernorMeetingRequestService = async ({
+export const editDeputyGovernorMeetingRequestService = async ({
   sendData,
   id,
 }: {
-  sendData: any;
+  sendData: TBody;
   id: string;
 }) => {
-  const data = await getRequest({
+  const data = await putRequest({
     endPoint: deputyGovernorMeetingsApi,
     body: sendData,
     params: id,
@@ -56,9 +62,9 @@ export const EditDeputyGovernorMeetingRequestService = async ({
 export const deleteDeputyGovernorMeetingRequestService = async ({
   id,
 }: {
-  id: string;
+  id: number;
 }) => {
-  const data = await getRequest({
+  const data = await delRequest({
     endPoint: deputyGovernorMeetingsApi,
     params: id,
   });
