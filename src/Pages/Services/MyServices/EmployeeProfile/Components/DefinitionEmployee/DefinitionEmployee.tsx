@@ -1,21 +1,14 @@
-import { getFunctionalDataService } from "@/services/FunctionalData";
-import {
-  Box,
-
-  Grid,
-
-  Typography,
-  CircularProgress,
-} from "@mui/material";
+import FileCard from "@/Components/FileInput/FileCard";
+import { getDefinitionEmployeeService } from "@/services/definitionEmployee";
+import { Box, CircularProgress, Grid, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import CardDownloadFile from "./CardDownloadFile";
 
-export default function Documents() {
+export default function DefinitionEmployee() {
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["get-documents-data"],
+    queryKey: ["get-definition-employee-data"],
     queryFn: async () => {
-      const res = await getFunctionalDataService();
-      return res?.data?.employment_documents || [];
+      const res = await getDefinitionEmployeeService();
+      return res?.data || [];
     },
   });
 
@@ -40,7 +33,7 @@ export default function Documents() {
       <Box sx={{ mt: 2, mb: 0, display: "flex", gap: "1rem" }}>
         <Box
           sx={{
-            bgcolor: "bg.secondary",
+            bgcolor: "#F9FAFB",
             width: "40px",
             height: "40px",
             borderRadius: "100px",
@@ -65,10 +58,10 @@ export default function Documents() {
               mb: 1,
             }}
           >
-            الوثائق
+            تعريف الموظف
           </Typography>
           <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
-            الوثائق الخاصة بالموظف
+            يمكنك تحميل تعريفك الوظيفي والاطلاع عليه بسهولة
           </Typography>
         </Box>
       </Box>
@@ -76,14 +69,14 @@ export default function Documents() {
       {/* ------------------------------------------------------------------ */}
       <Grid container spacing={2}>
         {data?.length > 0 ? (
-          data.map((doc: any) => (
-            <Grid key={doc.id} size={{ xs: 12, sm: 6, md: 4 }}>
-              <CardDownloadFile fileName={doc.file_name} url={doc.url} />
+          data.map((doc: any, index: number) => (
+            <Grid key={index} size={{ xs: 12, sm: 6, md: 4 }}>
+              <FileCard file={doc} />
             </Grid>
           ))
         ) : (
           <Typography sx={{ textAlign: "center", width: "100%", mt: 3 }}>
-            لا توجد وثائق متاحة.
+            لا توجد بيانات لعرضها.
           </Typography>
         )}
       </Grid>

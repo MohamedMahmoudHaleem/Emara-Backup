@@ -1,19 +1,17 @@
-import { Box } from "@mui/material";
-import EmployeeProfileData from "./Components/EmployeeProfileData";
-import FunctionalData from "./Components/FunctionalData";
-import PersonalData from "./Components/PersonalData";
-import Salaries from "./Components/Salaries";
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTabs from "@/Components/CusotmTabs";
-import DefinitionEmployee from "./Components/DefinitionEmployee";
+import { Box } from "@mui/material";
+import DefinitionEmployee from "./Components/DefinitionEmployee/DefinitionEmployee";
+import EmployeeProfileData from "./Components/EmployeeProfileData";
+import FunctionalData from "./Components/FunctionalData/FunctionalData";
+import PersonalData from "./Components/PersonalData/PersonalData";
+import Salaries from "./Components/Salaries/Salaries";
 
 const myTabs = [
   { label: "البيانات الشخصية", content: <PersonalData /> },
   { label: "  البيانات الوظيفية", content: <FunctionalData /> },
   { label: "الرواتب", content: <Salaries /> },
-  // { label: "البدلات و المكافآت", content: <AllowancesBonuses /> },
   { label: "تعريف الموظف", content: <DefinitionEmployee /> },
-  
 ];
 
 export default function EmployeeProfile() {
@@ -26,7 +24,7 @@ export default function EmployeeProfile() {
         ]}
       />
       <EmployeeProfileData />
-      <Box sx={{ width: "100%", mt: "2rem" }}>
+      <Box sx={{ mt: "2rem" }}>
         <CustomTabs tabs={myTabs} />
       </Box>
     </>

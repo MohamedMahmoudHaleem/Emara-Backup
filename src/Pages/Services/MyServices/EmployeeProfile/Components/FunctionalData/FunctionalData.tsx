@@ -81,7 +81,7 @@ export default function FunctionalData() {
               البيانات الوظيفية
             </Typography>
             <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
-             البيانات الوظيفية الخاصة بالموظف
+              البيانات الوظيفية الخاصة بالموظف
             </Typography>
           </Box>
         </Box>

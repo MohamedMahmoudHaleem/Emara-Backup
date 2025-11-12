@@ -1,6 +1,6 @@
 import CustomModal from "@/Components/CustomModal";
 import { getSalaryDetailsService } from "@/services/salaries";
-import { Box, Grid, Typography, CircularProgress } from "@mui/material";
+import { Box, CircularProgress, Grid, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 
 type Props = {
@@ -20,11 +20,7 @@ export default function SalariesModal({ open, onClose, salaryId }: Props) {
     enabled: !!salaryId,
   });
 
-  // حساب الاستقطاع بأمان
-  const deduction =
-    (data?.amounts?.basic?.riyal || 0) +
-    (data?.amounts?.adjustments?.riyal || 0) -
-    (data?.amounts?.net?.riyal || 0);
+  const deduction = 0;
 
   return (
     <CustomModal

@@ -41,7 +41,7 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
     <Box
       sx={{
         backgroundColor: "#F9FAFB",
-        borderRadius: "4px",
+        borderRadius: "16px",
         m: 2,
         p: 2,
         width: "274px",
@@ -53,7 +53,7 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          mt: 2,
+          mt: 1,
         }}
       >
         <Box
@@ -66,7 +66,6 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
         >
           <SvgColor src="/assets/images/icons/file.svg" color="black" />
           <Typography
-            variant="button"
             sx={{
               WebkitLineClamp: 1,
               overflow: "hidden",
@@ -87,7 +86,7 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            gap: 1,
+            gap: 0.5,
           }}
         >
           {!(file instanceof File) && file?.id && (
@@ -97,7 +96,7 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
               onClick={() => window.open(file?.url)}
             >
               <SvgColor
-                width={20}
+                width={18}
                 src="/assets/images/icons/eye.svg"
                 color="black"
               />
@@ -112,14 +111,14 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
               onClick={() => mutate()}
             >
               <SvgColor
-                width={20}
+                width={13}
                 src="/assets/images/icons/download.svg"
                 color="black"
               />
             </IconButton>
           )}
 
-          {!readOnly && (
+          {!readOnly && onDelete && (
             <IconButton size="small" sx={{ p: "6px" }} onClick={onDelete}>
               <SvgColor
                 width={20}
