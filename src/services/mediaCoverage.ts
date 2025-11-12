@@ -28,7 +28,7 @@ export const createMediaCoverageService = async ({
   return data;
 };
 
-export const showMediaCoverageService = async ({ id }: { id: string }) => {
+export const showMediaCoverageService = async ({ id }: { id: number }) => {
   const data = await getRequest({
     endPoint: mediaApi,
     params: id,
@@ -41,7 +41,7 @@ export const editMediaCoverageService = async ({
   id,
 }: {
   sendData: TBody;
-  id: string;
+  id: number;
 }) => {
   const data = await putRequest({
     endPoint: mediaApi,

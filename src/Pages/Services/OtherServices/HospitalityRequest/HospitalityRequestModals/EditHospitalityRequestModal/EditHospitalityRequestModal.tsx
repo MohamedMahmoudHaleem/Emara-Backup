@@ -4,7 +4,7 @@ import { SvgColor } from "@/Components/SvgColor";
 import { showHospitalityRequestService } from "@/services/hospitalityRequest";
 import { Box, Chip, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import { THospitalityRequest } from "../../HospitalityRequest.type";
+import { THospitalityRequest } from "../../hospitalityRequest.type";
 import EditHospitalityForm from "./EditHospitalityForm";
 
 type Props = {
