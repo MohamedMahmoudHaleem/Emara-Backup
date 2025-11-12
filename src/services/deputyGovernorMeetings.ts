@@ -1,6 +1,6 @@
 import { getRequest, postRequest, TBody } from "@/utils/connection/network";
 
-const deputyGovernorMeetingsApi = "deputyGovernorMeetings";
+const deputyGovernorMeetingsApi = "deputy-governor-meetings";
 
 export const getDeputyGovernorMeetingsRequestService = async ({
   page,
