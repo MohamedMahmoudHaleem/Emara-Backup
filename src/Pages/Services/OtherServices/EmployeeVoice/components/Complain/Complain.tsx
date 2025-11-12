@@ -96,7 +96,7 @@ export default function Complain() {
           complainType: "الموارد البشرية",
           attachments: null,
           importance: <StatusChip status="urgent" />,
-          status: <StatusChip status="underReview" />,
+          status: <StatusChip status="under_review" />,
         }))}
         hasPagination
         totalPagesCount={2}

@@ -4,39 +4,38 @@ import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
 
+import { getMediaCoverageService } from "@/services/mediaCoverage";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import ExportAsButton from "@Components/ExportAsButton";
 import StatusChip from "@Components/StatusChip";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
-const workCardData = [
-  {
-    id: 1,
-    title: "خبر و مقال",
-    icon: "/assets/images/icons/news.svg",
-    count: 600,
+const mediaCounts = {
+  total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
+  under_review: {
+    title: "الطلبات قيد المراجعة",
+    icon: "/assets/images/icons/reload.svg",
   },
-  {
-    id: 2,
-    title: "فعالية",
-    icon: "/assets/images/icons/calendar.svg",
-    count: 50,
+  completed: {
+    title: "الطلبات المكتملة",
+    icon: "/assets/images/icons/correct-circle.svg",
   },
-  {
-    id: 3,
-    title: "بيان صحفي",
-    icon: "/assets/images/icons/file.svg",
-    count: 40,
-  },
-  {
-    id: 4,
-    title: "المشاهدات",
-    icon: "/assets/images/icons/eye.svg",
-    count: "1.5M",
-  },
-];
+};
 
 export default function MediaCoverage() {
-  
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getMediaCoverageService({
+        page: currentPage,
+      }),
+    queryKey: ["get-hospitality-request", currentPage],
+  });
+
+  const { counts, media_coverages, meta } = data || {};
+
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -66,13 +65,14 @@ export default function MediaCoverage() {
       />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-        {workCardData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
+        {Object.entries(mediaCounts)?.map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={item.count}
+              count={counts[key]}
               title={item.title}
               icon={item.icon}
               settings
+              isLoading={isLoading}
             />
           </Grid>
         ))}
@@ -90,14 +90,21 @@ export default function MediaCoverage() {
       ></Box>
       <Box>
         <CustomTable
+          isLoading={isLoading}
           title="كشف التغطيات الإعلامية"
           columns={[
-            { key: "orderNum", label: "رقم الطلب" },
-            { key: "orderDate", label: "تاريخ الطلب" },
-            { key: "mediaCoverageDate", label: "تاريخ التغطية الإعلامية" },
-            { key: "mediaCoverageTime", label: "وقت التغطية الإعلامية" },
-            { key: "numOfPeople", label: "عدد الأشخاص" },
-            { key: "status", label: "حالة الطلب" },
+            { key: "id", label: "رقم الطلب" },
+            { key: "created_at.date", label: "تاريخ الطلب" },
+            { key: "coverage_at.date", label: "تاريخ التغطية الإعلامية" },
+            { key: "coverage_at.time", label: "وقت التغطية الإعلامية" },
+            { key: "number_of_people", label: "عدد الأشخاص" },
+            {
+              key: "status.value",
+              label: "حالة الطلب",
+              renderValue: (row) => {
+                return <StatusChip status={row?.status?.value} />;
+              },
+            },
             {
               key: "actions",
               label: "الإجراءات",
@@ -128,17 +135,11 @@ export default function MediaCoverage() {
               ),
             },
           ]}
-          rows={Array.from({ length: 10 }).map(() => ({
-            orderNum: "1333",
-            orderDate: "10 أكتوبر 2025",
-            mediaCoverageDate: "28 نوفمبر، 2025",
-            mediaCoverageTime: "9:00 AM",
-            numOfPeople: "400",
-            status: <StatusChip status="normal" />,
-          }))}
+          rows={media_coverages}
           hasPagination
-          totalPagesCount={2}
-          page={1}
+          totalPagesCount={meta?.last_page}
+          page={currentPage}
+          handlePageChange={setCurrentPage}
           filters={"filters"}
           hasSearch
           buttons={
