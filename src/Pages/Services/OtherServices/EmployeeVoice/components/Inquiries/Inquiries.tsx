@@ -94,7 +94,7 @@ export default function Inquiries() {
           inquiriesType: "الموارد البشرية",
           attachments: null,
           importance: <StatusChip status="urgent" />,
-          status: <StatusChip status="underReview" />,
+          status: <StatusChip status="under_review" />,
         }))}
         hasPagination
         totalPagesCount={2}

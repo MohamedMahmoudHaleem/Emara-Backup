@@ -93,7 +93,7 @@ export default function Suggestions() {
           orderDate: "10 أكتوبر 2025",
           suggestionType: "الشؤون المالية",
           importance: <StatusChip status="urgent" />,
-          status: <StatusChip status="underReview" />,
+          status: <StatusChip status="under_review" />,
           attachments: null,
         }))}
         hasPagination
