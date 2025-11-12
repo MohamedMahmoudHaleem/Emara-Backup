@@ -36,7 +36,7 @@ export const editTaskService = async ({
   id,
 }: {
   sendData: TBody;
-  id: number;
+  id: number | string;
 }) => {
   const data = await putRequest({
     endPoint: taskAPI,
@@ -50,6 +50,21 @@ export const deleteTaskService = async ({ id }: { id: number }) => {
   const data = await delRequest({
     endPoint: taskAPI,
     params: id,
+  });
+  return data;
+};
+
+export const changeTaskStatusService = async ({
+  status,
+  id,
+}: {
+  status: string | number;
+  id: number | string;
+}) => {
+  const data = await putRequest({
+    endPoint: taskAPI,
+    body: { status },
+    params: id + "/status",
   });
   return data;
 };

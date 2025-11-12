@@ -4,7 +4,6 @@ export const findBoardSectionContainer = (
   boardSections: ITasks,
   id: string | number
 ) => {
-  id = Number(id);
   if (id in boardSections) {
     return id;
   }
