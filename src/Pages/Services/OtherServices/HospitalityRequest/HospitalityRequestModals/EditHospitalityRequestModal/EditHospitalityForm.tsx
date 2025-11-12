@@ -1,7 +1,7 @@
 import { editHospitalityRequestService } from "@/services/HospitalityRequest";
-import { parseTimeStringToDateObj } from "@/services/TimeFormating/parseTimeStringToDateObj";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { parseTimeStringToDateObj } from "@/utils/helpers/TimeFormating/parseTimeStringToDateObj";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
