@@ -1,10 +1,4 @@
-import {
-  delRequest,
-  getRequest,
-  postRequest,
-  putRequest,
-  TBody,
-} from "@utils/connection/network";
+import { delRequest, getRequest, postRequest, putRequest, TBody } from "@/utils/connection/network";
 
 const maintenanceApi = "maintenance-requests";
 

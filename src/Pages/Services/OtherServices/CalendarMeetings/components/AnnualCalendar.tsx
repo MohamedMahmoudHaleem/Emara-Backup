@@ -1,54 +1,33 @@
-import StatusChip, { StatusType } from "@Components/StatusChip";
-import { SvgColor } from "@Components/SvgColor";
+import StatusChip, { StatusType } from "@/Components/StatusChip";
+import { SvgColor } from "@/Components/SvgColor";
 import { Box, Grid, Typography } from "@mui/material";
 import { DateCalendar, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { ar } from "date-fns/locale";
 
-interface Task {
-  status: StatusType;
-  title: string;
-  date: string;
-  hour: string;
-  color: string;
-  bg: string;
-  border: string;
-  minutes: string;
+interface Option {
+  value: string;
+  label: string;
 }
-const leaves: Task[] = [
-  {
-    title: "إجازة سنوية",
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    status: "approved",
-    color: "#085D3A",
-    bg: "#ECFDF3",
-    border: "#ABEFC6",
-  },
-  {
-    title: "إجازة طارئة",
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    status: "underReview",
-    color: "#93370D",
-    bg: "#FFFAEB",
-    border: "#93370d72",
-  },
-  {
-    title: "إجازة سنوية",
-    date: " 25 أغسطس، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    status: "rejected",
-    color: "#912018",
-    bg: "#FEF3F2",
-    border: "#91201872",
-  },
-];
-export default function AnnualCalendar() {
+
+interface Meeting {
+  id?: number;
+  title: string;
+  scheduled_date: string;
+  scheduled_time: string;
+  duration?: Option;
+  type?: Option;
+  reminder?: Option;
+  status: Option & { value: "todo" | "upcoming" | "done" };
+}
+
+interface AnnualCalendarProps {
+  scheduled: Meeting[];
+}
+export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
+  // console.log("scheduled", scheduled);
+
   return (
     <Box sx={{ my: 5 }}>
       <Typography
@@ -124,12 +103,12 @@ export default function AnnualCalendar() {
                   justifyContent: "center",
                 }}
               >
-                2
+                {scheduled?.length ?? 0}
               </Typography>
             </Box>
           </Box>
           <Grid container spacing={2} sx={{ mt: "1rem" }}>
-            {leaves.map((leave, index) => (
+            {scheduled.map((meeting, index) => (
               <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
                 <Box
                   sx={{
@@ -154,7 +133,7 @@ export default function AnnualCalendar() {
                           fontWeight: "700",
                         }}
                       >
-                        {leave.title}
+                        {meeting?.title}
                       </Typography>
                       <Box sx={{ display: "flex", gap: ".3rem" }}>
                         <Typography
@@ -176,7 +155,7 @@ export default function AnnualCalendar() {
                             width={12}
                             src="/assets/images/icons/calendar.svg"
                           />
-                          {leave.date}
+                          {meeting?.scheduled_date}
                         </Typography>
                         <Typography
                           sx={{
@@ -197,7 +176,7 @@ export default function AnnualCalendar() {
                             width={12}
                             src="/assets/images/icons/timing.svg"
                           />
-                          {leave.hour}
+                          {meeting?.scheduled_time}
                         </Typography>
                         <Typography
                           sx={{
@@ -218,12 +197,32 @@ export default function AnnualCalendar() {
                             width={12}
                             src="/assets/images/icons/bell.svg"
                           />
-                          {leave.minutes}
+                          {meeting?.duration?.label}
                         </Typography>
                       </Box>
                     </Box>
 
-                    <StatusChip status={leave.status} />
+                    <Box
+                      sx={{
+                        display: "flex",
+                        gap: ".5rem",
+                      }}
+                    >
+                      <StatusChip
+                        status={"urgent"}
+                        text={meeting?.type?.label}
+                      />
+                      <StatusChip
+                        status={
+                          {
+                            todo: "urgent",
+                            upcoming: "underReview",
+                            done: "completed",
+                          }[meeting?.status?.value as string] as StatusType
+                        }
+                        text={meeting?.status?.label}
+                      />
+                    </Box>
                   </Box>
                 </Box>
               </Grid>
