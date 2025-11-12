@@ -96,6 +96,9 @@ export default function EditHospitalityForm({
         queryClient.invalidateQueries({
           queryKey: ["get-hospitality-request"],
         });
+        queryClient.invalidateQueries({
+          queryKey: ["show-hospitality-request", request?.id],
+        });
         toast.success({
           title: "تم التعديل بنجاح",
           msg: "تم تعديل الطلب بنجاح",
