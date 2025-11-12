@@ -36,6 +36,7 @@ const workCardData = [
 ];
 
 export default function MediaCoverage() {
+  
   return (
     <Box>
       <Box sx={{ mb: 4 }}>

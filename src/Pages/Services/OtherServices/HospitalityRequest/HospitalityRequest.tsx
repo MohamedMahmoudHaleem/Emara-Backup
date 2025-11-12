@@ -2,7 +2,7 @@ import BreadCrumbs from "@/Components/BreadCrumbs";
 import {
   deleteHospitalityRequestService,
   getHospitalityRequestsService,
-} from "@/services/HospitalityRequest";
+} from "@/services/hospitalityRequest";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
@@ -77,7 +77,6 @@ export default function HospitalityRequest() {
         page: currentPage,
       }),
     queryKey: ["get-hospitality-request", currentPage],
-    
   });
 
   return (
@@ -125,7 +124,7 @@ export default function HospitalityRequest() {
           { key: "id", label: "رقم الطلب" },
           { key: "created_at.human", label: "تاريخ الطلب" },
           { key: "reserved_at.human", label: "تاريخ الضيافة" },
-          { key: "time", label: "وقت الضيافة" },
+          { key: "reserved_at.time", label: "وقت الضيافة" },
           { key: "number_of_people", label: "عدد الاشخاص" },
           { key: "status.label", label: "حالة الطلب" },
           {

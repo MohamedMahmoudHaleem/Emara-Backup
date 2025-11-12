@@ -1,4 +1,4 @@
-export const formatDate = (hired_at: any): string => {
+export const formatDateServer = (hired_at: any): string => {
   if (!hired_at) return "";
 
   if (typeof hired_at === "object" && hired_at.string) {

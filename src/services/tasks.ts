@@ -31,10 +31,17 @@ export const createTaskService = async ({ sendData }: { sendData: TBody }) => {
   return data;
 };
 
-export const editTaskService = async ({ sendData }: { sendData: TBody }) => {
+export const editTaskService = async ({
+  sendData,
+  id,
+}: {
+  sendData: TBody;
+  id: number | string;
+}) => {
   const data = await putRequest({
     endPoint: taskAPI,
     body: sendData,
+    params: id,
   });
   return data;
 };
@@ -43,6 +50,21 @@ export const deleteTaskService = async ({ id }: { id: number }) => {
   const data = await delRequest({
     endPoint: taskAPI,
     params: id,
+  });
+  return data;
+};
+
+export const changeTaskStatusService = async ({
+  status,
+  id,
+}: {
+  status: string | number;
+  id: number | string;
+}) => {
+  const data = await putRequest({
+    endPoint: taskAPI,
+    body: { status },
+    params: id + "/status",
   });
   return data;
 };
