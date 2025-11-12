@@ -63,10 +63,14 @@ export default function CustomTabs({
     <Box sx={{ width: "100%" }}>
       <Box sx={{ borderBottom: 2, borderColor: "divider" }}>
         <Tabs
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
           value={value}
           onChange={handleChange}
           aria-label={tabsAriaLabel}
           sx={{
+            maxWidth: { xs: "90dvw", md: "unset" },
             "& .MuiTabs-flexContainer": {
               justifyContent: "space-between",
             },

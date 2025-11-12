@@ -24,7 +24,13 @@ export async function downloadAttachment({
   url: string;
   name: string;
 }) {
-  const { data } = await axios.get(url, { responseType: "blob" });
+    const token = localStorage.getItem("token");
+    const { data } = await axios.get(url, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      responseType: "blob",
+    });
 
   const blobUrl = URL.createObjectURL(data);
   const a = document.createElement("a");

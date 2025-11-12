@@ -37,15 +37,18 @@ const STATUS_LOCALIZATION = {
   normal: "عاديه",
   presence: "حضورى",
   coming: "قادم",
-  
 };
 
 export default function StatusChip({
   status,
   text,
+  color,
+  backgroundColor,
 }: {
-  status: StatusType;
+  status: StatusType ;
   text?: string;
+  color?: string;
+  backgroundColor?: string;
 }) {
   return (
     <Box
@@ -53,7 +56,7 @@ export default function StatusChip({
         display: "flex",
         alignItems: "center",
         justifyContent: "right",
-        backgroundColor: STATUS_DATA[status]?.backgroundColor,
+        backgroundColor: backgroundColor || STATUS_DATA[status]?.backgroundColor,
         width: "fit-content",
         borderRadius: 50,
         px: 1,
@@ -66,14 +69,14 @@ export default function StatusChip({
           width: 10,
           height: 10,
           borderRadius: "50%",
-          bgcolor: STATUS_DATA[status]?.color,
+          bgcolor: color || STATUS_DATA[status]?.color,
         }}
       />
 
       <Typography
         variant="caption"
         sx={{
-          color: STATUS_DATA[status]?.color,
+          color: color || STATUS_DATA[status]?.color,
           fontWeight: 600,
           fontSize: 14,
         }}

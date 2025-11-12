@@ -1,5 +1,6 @@
-import CustomTable from "@Components/CustomTable/CustomTable";
-import { SvgColor } from "@Components/SvgColor/SvgColor";
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import { SvgColor } from "@/Components/SvgColor";
+import { getSalariesService } from "@/services/salaries";
 import {
   Box,
   Button,
@@ -11,18 +12,46 @@ import {
   Typography,
   type SelectChangeEvent,
 } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import SalariesModal from "./SalariesModal";
 
 export default function Salaries() {
   const [newsOpen, setNewsOpen] = useState(false);
-  const closeNews = useCallback(() => setNewsOpen(false), []);
-  const openNews = useCallback(() => setNewsOpen(true), []);
+  const [selectedSalaryId, setSelectedSalaryId] = useState<number | null>(null);
   const [residence, setResidence] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const handleChangeResidence = (event: SelectChangeEvent) => {
     setResidence(event.target.value as string);
   };
+
+  const closeNews = useCallback(() => {
+    setNewsOpen(false);
+    setSelectedSalaryId(null);
+  }, []);
+
+  const openNews = useCallback((row: any) => {
+    setSelectedSalaryId(row.id);
+    setNewsOpen(true);
+  }, []);
+
+  // 🟩 جلب قائمة المرتبات (monthly)
+  const { data, isLoading } = useQuery({
+    queryFn: async () => getSalariesService({ page: currentPage }),
+    queryKey: ["get-salaries", currentPage],
+  });
+
+  const main = data?.data?.main;
+
+  // ✅ تحويل بيانات الـ API إلى Rows جاهزة للجدول
+  const rows =
+    data?.data?.monthly?.map((item: any) => ({
+      id: item.id,
+      year: item.period.year,
+      month: item.period.month,
+      net_salary: item.amounts.net.formatted,
+    })) || [];
 
   return (
     <>
@@ -93,7 +122,35 @@ export default function Salaries() {
                     gap: ".2rem",
                   }}
                 >
-                  30,000
+                  {main?.amounts?.basic?.riyal?.toLocaleString("ar-SA") || "—"}
+
+                  <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
+                </Typography>
+                <Typography
+                  sx={{ fontSize: "14px", color: "#384250", fontWeight: "700" }}
+                >
+                  شهادة التعريف بالراتب
+                </Typography>
+              </Box>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+              <Box>
+                <Typography sx={{ fontSize: "14px", color: "#384250" }}>
+                  بدل النقل
+                </Typography>
+                <Typography
+                  sx={{
+                    fontSize: "24px",
+                    color: "#161616",
+                    fontWeight: "700",
+                    pt: ".2rem",
+                    pb: "1.4rem",
+                    display: "flex",
+                    gap: ".2rem",
+                  }}
+                >
+                  {main?.amounts?.adjustments?.riyal?.toLocaleString("ar-SA") ||
+                    "—"}
                   <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
                 </Typography>
                 <Typography
@@ -119,33 +176,7 @@ export default function Salaries() {
                     gap: ".2rem",
                   }}
                 >
-                  29,000
-                  <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
-                </Typography>
-                <Typography
-                  sx={{ fontSize: "14px", color: "#384250", fontWeight: "700" }}
-                >
-                  شهادة التعريف بالراتب
-                </Typography>
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box>
-                <Typography sx={{ fontSize: "14px", color: "#384250" }}>
-                  الراتب الأساسي
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "24px",
-                    color: "#161616",
-                    fontWeight: "700",
-                    pt: ".2rem",
-                    pb: "1.4rem",
-                    display: "flex",
-                    gap: ".2rem",
-                  }}
-                >
-                  30,000
+                  {main?.amounts?.net?.riyal?.toLocaleString("ar-SA") || "—"}
                   <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
                 </Typography>
                 <Typography
@@ -171,32 +202,34 @@ export default function Salaries() {
 
       <Box sx={{ mt: 5 }}>
         <div>
-          <SalariesModal open={newsOpen} onClose={closeNews} />
+          <SalariesModal
+            open={newsOpen}
+            onClose={closeNews}
+            salaryId={selectedSalaryId}
+          />
 
           <CustomTable
+            handlePageChange={setCurrentPage}
+            isLoading={isLoading}
+            rows={rows}
             title="كشف الراتب"
             columns={[
-              { key: "name", label: "السنة" },
-              { key: "desc", label: "الشهر" },
-              { key: "date", label: "صافي الراتب" },
+              { key: "year", label: "السنة" },
+              { key: "month", label: "الشهر" },
+              { key: "net_salary", label: "صافي الراتب" },
               {
                 key: "actions",
                 label: "الإجراءات",
-                renderValue: () => (
-                  <IconButton onClick={openNews}>
+                renderValue: (row) => (
+                  <IconButton onClick={() => openNews(row)}>
                     <img src="/assets/images/icons/eye.svg" alt="" />
                   </IconButton>
                 ),
               },
             ]}
-            rows={Array.from({ length: 10 }).map(() => ({
-              name: "2025",
-              desc: "10",
-              date: "29,000",
-            }))}
-            hasPagination={true}
-            totalPagesCount={2}
-            page={1}
+            hasPagination
+            totalPagesCount={data?.meta?.last_page}
+            page={currentPage}
             hasSearch
             filters={"filters"}
             buttons={
@@ -221,9 +254,8 @@ export default function Salaries() {
                         تصدير كـ
                       </em>
                     </MenuItem>
-                    <MenuItem value={10}> الخبر 1</MenuItem>
-                    <MenuItem value={20}> الخبر 2</MenuItem>
-                    <MenuItem value={30}> الخبر 3</MenuItem>
+                    <MenuItem value="pdf">PDF</MenuItem>
+                    <MenuItem value="excel">Excel</MenuItem>
                   </Select>
                 </FormControl>
 
