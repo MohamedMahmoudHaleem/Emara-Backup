@@ -1,7 +1,7 @@
 import { editHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import { parseTimeStringToDateObj } from "@/utils/helpers/TimeFormating/parseTimeStringToDateObj";
+import { parseTimeStringToDate } from "@/utils/helpers/TimeFormatting/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -66,7 +66,7 @@ export default function EditHospitalityForm({
           ? new Date(request.reserved_at.date)
           : undefined,
         time: request?.reserved_at?.time
-          ? parseTimeStringToDateObj(request.reserved_at.time)
+          ? parseTimeStringToDate(request.reserved_at.time)
           : undefined,
       },
       number_of_people: request?.number_of_people || undefined,
