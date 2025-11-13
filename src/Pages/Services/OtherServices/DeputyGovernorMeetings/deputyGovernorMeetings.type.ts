@@ -55,19 +55,8 @@ export type TDeputyGovernorMeetingRequestForm = {
   phone?: string;
   interview_topic?: string;
   interview_reason: string;
-  interview_started_at: {
-    date: Date;
-    time: Date;
-  };
-  interview_ended_at: {
-    date: Date;
-    time: Date;
-  };
-  // hired_at?: {
-  //   timestamp: number;
-  //   string: Date;
-  //   human: Date;
-  // };
+  interview_started_at: Date;
+  interview_ended_at: Date;
   hired_at?: Date;
   attachments?: File[] | null;
   deleted_attachment_ids?: number[] | null;

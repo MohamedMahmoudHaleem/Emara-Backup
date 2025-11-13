@@ -24,6 +24,8 @@ export default function DeputyGovernorMeetingRequestForm({
     watch,
   } = useFormContext<TDeputyGovernorMeetingRequestForm>();
   console.log("✌️ ~ DeputyGovernorMeetingRequestForm ~ errors:", errors);
+console.log(watch("interview_started_at"));
+console.log(watch("hired_at"));
 
   return (
     <>
@@ -135,30 +137,30 @@ export default function DeputyGovernorMeetingRequestForm({
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, md: 6 }}>
               <Controller
-                name="interview_started_at.time"
+                name="interview_started_at"
                 control={control}
                 render={({ field }) => (
                   <TimeInput
                     {...field}
                     label="الوقت من"
                     required
-                    helperText={errors?.interview_started_at?.time?.message}
-                    error={!!errors?.interview_started_at?.time}
+                    helperText={errors?.interview_started_at?.message}
+                    error={!!errors?.interview_started_at}
                   />
                 )}
               />
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <Controller
-                name="interview_ended_at.time"
+                name="interview_ended_at"
                 control={control}
                 render={({ field }) => (
                   <TimeInput
                     {...field}
                     label="الوقت إلى"
                     required
-                    helperText={errors?.interview_ended_at?.time?.message}
-                    error={!!errors?.interview_ended_at?.time}
+                    helperText={errors?.interview_ended_at?.message}
+                    error={!!errors?.interview_ended_at}
                   />
                 )}
               />
