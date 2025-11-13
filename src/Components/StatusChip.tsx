@@ -2,7 +2,7 @@ import { Box, Typography } from "@mui/material";
 
 export type StatusType =
   | "urgent"
-  | "underReview"
+  | "under_review"
   | "completed"
   | "rejected"
   | "normal"
@@ -19,7 +19,6 @@ interface StatusData {
 
 const STATUS_DATA: Record<StatusType, StatusData> = {
   urgent: { backgroundColor: "#EFF8FF", color: "#1849A9" },
-  underReview: { backgroundColor: "#FFFAEB", color: "#93370D" },
   under_review: { backgroundColor: "#FFFAEB", color: "#93370D" },
   pending: { backgroundColor: "#FFF4E6", color: "#FF9800" },
   completed: { backgroundColor: "#ECFDF3", color: "#085D3A" },
@@ -31,7 +30,6 @@ const STATUS_DATA: Record<StatusType, StatusData> = {
 };
 const STATUS_LOCALIZATION = {
   urgent: "عاجلة",
-  underReview: "قيد المراجعة",
   under_review: "قيد المراجعة",
   pending: "قيد التنفيذ",
   completed: "مكتمل",

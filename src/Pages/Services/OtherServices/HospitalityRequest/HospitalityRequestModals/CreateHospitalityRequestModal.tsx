@@ -1,5 +1,5 @@
 import { SvgColor } from "@/Components/SvgColor";
-import { createHospitalityRequestService } from "@/services/HospitalityRequest";
+import { createHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import CustomModal from "@Components/CustomModal";
@@ -8,7 +8,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { THospitalityRequest } from "../HospitalityRequest.type";
+import { THospitalityRequest } from "../hospitalityRequest.type";
 import HospitalityRequestForm from "./HospitalityRequestForm";
 
 type Props = {

@@ -1,4 +1,4 @@
-import { formatTimeString } from "@/services/TimeFormating/formatTimeString";
+import { formatTimeString } from "@/utils/helpers/TimeFormating/formatTimeString";
 import { format } from "date-fns";
 
 export const appendFormData = (formData: FormData, key: string, value: any) => {

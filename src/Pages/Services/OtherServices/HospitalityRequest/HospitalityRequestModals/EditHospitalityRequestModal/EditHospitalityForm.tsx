@@ -1,14 +1,14 @@
-import { editHospitalityRequestService } from "@/services/HospitalityRequest";
-import { parseTimeStringToDateObj } from "@/services/TimeFormating/parseTimeStringToDateObj";
+import { editHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { parseTimeStringToDateObj } from "@/utils/helpers/TimeFormating/parseTimeStringToDateObj";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { THospitalityRequest } from "../../HospitalityRequest.type";
+import { THospitalityRequest } from "../../hospitalityRequest.type";
 import HospitalityRequestForm from "../HospitalityRequestForm";
 
 const schema = yup.object({
@@ -95,6 +95,9 @@ export default function EditHospitalityForm({
       if (data?.code === 200) {
         queryClient.invalidateQueries({
           queryKey: ["get-hospitality-request"],
+        });
+        queryClient.invalidateQueries({
+          queryKey: ["show-hospitality-request", request?.id],
         });
         toast.success({
           title: "تم التعديل بنجاح",
