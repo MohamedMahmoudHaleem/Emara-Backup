@@ -4,35 +4,36 @@ import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid } from "@mui/material";
 
+import { getGreetingCardsService } from "@/services/greetingCards";
+import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import Cards from "./components/Cards";
 import GreetingCardsAdd from "./components/GreetingCardsAdd";
 import UpcomingEvents from "./components/UpcomingEvents";
 
-const workCardData = [
-  {
-    id: 1,
+const greetingsCount = {
+  total: {
     title: "إجمالي الاجتماعات",
     icon: "/assets/images/icons/gift-card.svg",
-    count: 456,
   },
-  {
-    id: 2,
-    title: "البطاقات المُرسلة",
-    icon: "/assets/images/icons/timing.svg",
-    count: 20,
-  },
-  {
-    id: 3,
+  sent: { title: "البطاقات المُرسلة", icon: "/assets/images/icons/timing.svg" },
+  received: {
     title: "البطاقات المُستلمة",
     icon: "/assets/images/icons/mailOpen.svg",
-    count: 10,
   },
-];
+};
+
 export default function GreetingCards() {
   const [newVacation, setAddNewVacation] = useState(false);
   const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
   const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
+
+  const { data: greetingDataResponse, isLoading } = useQuery({
+    queryFn: async () => getGreetingCardsService({ page: 1 }),
+    queryKey: ["greeting-card", 1],
+  });
+
+  const counts = greetingDataResponse?.data?.counts || {};
 
   return (
     <>
@@ -64,23 +65,27 @@ export default function GreetingCards() {
           }
         />
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-          {workCardData.map((item) => (
-            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+          {Object.entries(greetingsCount).map(([key, item]) => (
+            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
               <CustomCard
-                count={item.count}
+                count={counts[key]}
                 title={item.title}
                 icon={item.icon}
                 settings
+                isLoading={isLoading}
               />
             </Grid>
           ))}
         </Grid>
+
         <GreetingCardsAdd open={newVacation} onClose={closeAddNewVacation} />
 
-        {/* --------------------------------------- */}
         <UpcomingEvents />
-        <Cards />
-        {/* --------------------------------------- */}
+
+        <Cards
+          data={greetingDataResponse?.data?.greeting_cards}
+          isLoading={isLoading}
+        />
       </Box>
     </>
   );
