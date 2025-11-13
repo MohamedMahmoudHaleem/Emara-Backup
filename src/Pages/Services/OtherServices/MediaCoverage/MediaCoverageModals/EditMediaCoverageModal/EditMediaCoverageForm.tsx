@@ -1,7 +1,7 @@
 import { editMediaCoverageService } from "@/services/mediaCoverage";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import { parseTimeStringToDateObj } from "@/utils/helpers/TimeFormating/parseTimeStringToDateObj";
+import { parseTimeStringToDate } from "@/utils/helpers/TimeFormatting/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -62,7 +62,7 @@ export default function EditMediaCoverageForm({
         ? new Date(request.coverage_at?.date)
         : undefined,
       coverage_time: request?.coverage_at
-        ? parseTimeStringToDateObj(request.coverage_at.time)
+        ? parseTimeStringToDate(request.coverage_at.time)
         : undefined,
       number_of_people: request?.number_of_people || undefined,
       reason_for_coverage: request?.reason_for_coverage || "",

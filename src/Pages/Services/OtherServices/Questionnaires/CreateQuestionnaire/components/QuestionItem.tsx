@@ -7,13 +7,13 @@ import DateInput from "@/Components/DateInput";
 import { RichTextEditor } from "@/Components/RichTextEditor";
 import { SvgColor } from "@/Components/SvgColor";
 
+import { type QuestionItemProps } from "./question-item.types";
+import { QuestionFileSettings } from "./QuestionFileSettings";
+import { QuestionItemFooter } from "./QuestionItemFooter";
 import { QuestionItemHeader } from "./QuestionItemHeader";
 import { QuestionOptionsList } from "./QuestionOptionsList";
-import { QuestionFileSettings } from "./QuestionFileSettings";
 import { QuestionScaleSettings } from "./QuestionScaleSettings";
-import { QuestionItemFooter } from "./QuestionItemFooter";
 import { useQuestionItem } from "./use-question-item";
-import { type QuestionItemProps } from "./question-item.types";
 
 const textPreviewContent = "<p dir='rtl' style='text-align: right;'>الوصف</p>";
 
@@ -119,9 +119,7 @@ export function QuestionItem({
           />
         ) : null}
 
-        {questionType === "date" ? (
-          <DateInput hasLabel={false} isDisabled />
-        ) : null}
+        {questionType === "date" ? <DateInput isDisabled /> : null}
 
         {questionType === "time" ? (
           <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>

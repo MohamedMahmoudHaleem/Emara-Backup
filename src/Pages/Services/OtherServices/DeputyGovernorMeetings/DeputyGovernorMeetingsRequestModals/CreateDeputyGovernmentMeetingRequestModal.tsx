@@ -1,0 +1,132 @@
+import CustomModal from "@/Components/CustomModal";
+import { SvgColor } from "@/Components/SvgColor";
+import { createDeputyGovernorMeetingRequestService } from "@/services/deputyGovernorMeetings";
+import { TObject } from "@/utils/connection/network";
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { FormProvider, useForm } from "react-hook-form";
+import * as yup from "yup";
+import DeputyGovernorMeetingRequestForm from "./DeputyGovernorMeetingRequestForm";
+
+const schema = yup.object({
+  employee_name: yup
+    .string()
+    .max(255, "اسم الموظف طويل جداً")
+    .required("اسم الموظف مطلوب"),
+
+  employee_number: yup
+    .string()
+    .max(255, "رقم الموظف طويل جداً")
+    .required("رقم الموظف مطلوب"),
+
+  job_title: yup
+    .string()
+    .max(255, "المسمى الوظيفي طويل جداً")
+    .required("المسمى الوظيفي مطلوب"),
+
+  hired_at: yup.date().required("تاريخ التعيين مطلوب"),
+  location: yup
+    .string()
+    .max(255, "العنوان طويل جداً")
+    .required("العنوان مطلوب"),
+
+  phone: yup
+    .string()
+    .max(255, "رقم الهاتف طويل جداً")
+    .required("رقم الهاتف مطلوب"),
+  interview_started_at: yup.date().required("وقت بداية المقابلة مطلوب"),
+  interview_ended_at: yup.date().required("وقت انتهاء المقابلة مطلوب"),
+  interview_topic: yup
+    .string()
+    .max(255, "موضوع المقابلة طويل جداً")
+    .required("موضوع المقابلة مطلوب"),
+
+  interview_reason: yup
+    .string()
+    .max(255, "سبب المقابلة طويل جداً")
+    .required("سبب المقابلة مطلوب"),
+  attachments: yup
+    .array(
+      yup
+        .mixed()
+        .required("الملف مطلوب")
+        .test(
+          "file_size_must_be_less_than_2MB",
+          "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
+          (value: any) => {
+            if (!value) return true;
+            return value && value.size <= 2 * 1024 * 1024;
+          }
+        )
+    )
+
+    .required("يجب إرفاق ملف واحد على الأقل"),
+});
+type Props = {
+  open: boolean;
+  onClose: () => void;
+};
+
+export default function CreateDeputyGovernmentMeetingRequestModal({
+  open,
+  onClose,
+}: Props) {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const methods = useForm({
+    resolver: yupResolver(schema),
+  });
+  const { handleSubmit, reset } = methods;
+
+  const onSubmit = handleSubmit((data) => {
+    addMeetingsRequest.mutate(data);
+  });
+
+  const addMeetingsRequest = useMutation({
+    mutationFn: (submitData: TObject) => {
+      const formData = new FormData();
+
+      Object.entries(submitData).forEach(([key, value]) => {
+        appendFormData(formData, key, value);
+      });
+
+      return createDeputyGovernorMeetingRequestService({ sendData: formData });
+    },
+    onSuccess: (data) => {
+      if (data?.code === 200) {
+        queryClient.invalidateQueries({
+          queryKey: ["get-deputyGovernorMeetings-request"],
+        });
+        toast.success({
+          title: "تم إرسال الطلب بنجاح",
+          msg: "تم إنشاء طلب موعد جديد.",
+        });
+        reset();
+        onClose();
+      } else {
+        toast.error(data?.message);
+      }
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
+  return (
+    <CustomModal
+      open={open}
+      onClose={onClose}
+      title={"طلب موعد مقابلة"}
+      icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
+    >
+      <FormProvider {...methods}>
+        <form onSubmit={onSubmit}>
+          <DeputyGovernorMeetingRequestForm onClose={onClose} />
+        </form>
+      </FormProvider>
+    </CustomModal>
+  );
+}

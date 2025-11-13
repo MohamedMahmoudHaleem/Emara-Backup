@@ -10,7 +10,6 @@ import { forwardRef, type Ref } from "react";
 import { ObjectSchema } from "yup";
 
 type Props = DatePickerProps & {
-  hasLabel?: boolean;
   isDisabled?: boolean;
   schema?: ObjectSchema<any>;
   required?: boolean;
@@ -21,7 +20,6 @@ type Props = DatePickerProps & {
 export default forwardRef(function DateInput(
   {
     label,
-    hasLabel = true,
     disabled = false,
     isDisabled = false,
     required,
@@ -34,7 +32,7 @@ export default forwardRef(function DateInput(
 ) {
   return (
     <>
-      {hasLabel && (
+      {label && (
         <InputLabel style={{ marginBottom: 8 }}>
           <Typography variant="body2" color="text.primary">
             {required && (
