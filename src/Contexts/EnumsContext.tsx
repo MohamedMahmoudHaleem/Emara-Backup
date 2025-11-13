@@ -18,6 +18,11 @@ export const enumsContext = createContext<TEnums>({
         option_file_type: [],
       },
     },
+    meetings: {
+      type: [],
+      duration: [],
+      reminder: [],
+    },
   },
   isLoading: false,
 });

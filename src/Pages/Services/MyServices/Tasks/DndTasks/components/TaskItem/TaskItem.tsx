@@ -1,7 +1,6 @@
 import { deleteTaskService } from "@/services/tasks";
 import useToaster from "@/utils/hooks/useSnackbar";
-import DeleteDialogue from "@Components/DeleteDialogue";
-import SettingsButton from "@Components/SettingsButton";
+
 import { Avatar, Box, Card, CardContent, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -9,6 +8,8 @@ import { useCallback, useState } from "react";
 import TaskModal from "../../../TaskForms/TaskModal.tsx/TaskModal";
 import { type ITask } from "../../../types/tasks.type";
 import StatusLinearProgress from "./StatusLinearProgress";
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import SettingsButton from "@/Components/SettingsButton";
 
 type TaskItemProps = {
   task: ITask;

@@ -10,7 +10,6 @@ export default function EmployeeProfileData() {
   });
 
   const user = data?.data;
-
   if (isLoading) {
     return <Typography>جاري تحميل البيانات...</Typography>;
   }

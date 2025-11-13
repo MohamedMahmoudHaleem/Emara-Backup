@@ -1,94 +1,115 @@
-
-import { Box, Button, Grid } from "@mui/material";
-
-import { useCallback, useState } from "react";
-import AnnualCalendar from "./components/AnnualCalendar";
-import Meetings from "./components/Meetings";
-import NewSocialAddition from "./components/NewSocialAddition";
 import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomCard from "@/Components/CustomCard";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
-import CustomCard from "@/Components/CustomCard";
+import { getMeetingsService } from "@/services/meetings";
+import { Box, Button, Grid, Typography } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import AnnualCalendar from "./components/AnnualCalendar";
+import CreateMeetingModal from "./components/MeetingForms/CreateMeetingModal";
+import ShowMeetingModal from "./components/MeetingForms/ShowMeeting/ShowMeetingModal";
+import Meetings from "./components/Meetings";
 
-const workCardData = [
-  {
-    id: 1,
+const meetingsCount = {
+  total: {
     title: "إجمالي الاجتماعات",
     icon: "/assets/images/icons/calendar.svg",
-    count: 24,
   },
-  {
-    id: 2,
+  upcoming: {
     title: "الاجتماعات القادمة",
     icon: "/assets/images/icons/timing.svg",
-    count: 7,
   },
-  {
-    id: 3,
+  completed: {
     title: "الاجتماعات المكتملة",
     icon: "/assets/images/icons/clock.svg",
-    count: 15,
   },
-  {
-    id: 4,
+  canceled: {
     title: "الاجتماعات الملغية",
     icon: "/assets/images/icons/reject.svg",
-    count: 2,
   },
-];
+};
+
 export default function CalendarMeetings() {
-  const [newVacation, setAddNewVacation] = useState(false);
-  const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
-  const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
+  const [meetingModalOpen, setOpenMeetingModal] = useState<{
+    open: boolean;
+    meeting?: any;
+    isEditing?: boolean;
+  }>({ open: false });
+
+  const openMeetingModal = (data?: any, isEditing?: boolean) =>
+    setOpenMeetingModal({ open: true, meeting: data, isEditing });
+
+  const handleCloseModal = () => setOpenMeetingModal({ open: false });
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () => getMeetingsService(),
+    queryKey: ["get-meetings"],
+  });
+
+  const { counts, meetings, scheduled } = data || {};
+
+  if (isLoading) {
+    return <Typography>جاري تحميل البيانات...</Typography>;
+  }
 
   return (
-    <>
-      <Box>
-        <Box sx={{ mb: 4 }}>
-          <BreadCrumbs
-            crumbs={[
-              { name: "الرئيسية", path: "/" },
-              { name: "الخدمات" },
-              { name: "خدمات أخرى" },
-              { name: "التقويم و الإجتماعات" },
-            ]}
-          />
-        </Box>
-
-        <SectionTitle
-          title="التقويم و الإجتماعات"
-          description="إدارة المواعيد والاجتماعات الخاصة بك"
-          button={
-            <Button
-              onClick={openAddNewVacation}
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-              }
-            >
-              اضافة اجتماع جديد
-            </Button>
-          }
+    <Box>
+      <Box sx={{ mb: 4 }}>
+        <BreadCrumbs
+          crumbs={[
+            { name: "الرئيسية", path: "/" },
+            { name: "الخدمات" },
+            { name: "خدمات أخرى" },
+            { name: "التقويم و الإجتماعات" },
+          ]}
         />
-        <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-          {workCardData.map((item) => (
-            <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
-              <CustomCard
-                count={item.count}
-                title={item.title}
-                icon={item.icon}
-                settings
-              />
-            </Grid>
-          ))}
-        </Grid>
-        <NewSocialAddition open={newVacation} onClose={closeAddNewVacation} />
-
-        {/* --------------------------------------- */}
-        <AnnualCalendar />
-        {/* --------------------------------------- */}
-        <Meetings />
       </Box>
-    </>
+      <SectionTitle
+        title="التقويم و الإجتماعات"
+        description="إدارة المواعيد والاجتماعات الخاصة بك"
+        button={
+          <Button
+            onClick={() => openMeetingModal()}
+            variant="contained"
+            startIcon={
+              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+            }
+          >
+            اضافة اجتماع جديد
+          </Button>
+        }
+      />
+      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
+        {Object.entries(meetingsCount).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={key}>
+            <CustomCard
+              count={counts?.[key]}
+              title={item.title}
+              icon={item.icon}
+              settings
+              isLoading={isLoading}
+            />
+          </Grid>
+        ))}
+      </Grid>
+
+      <CreateMeetingModal
+        open={meetingModalOpen?.open && !meetingModalOpen?.meeting}
+        onClose={handleCloseModal}
+      />
+
+      <ShowMeetingModal
+        open={
+          meetingModalOpen?.meeting?.id && meetingModalOpen
+            ? meetingModalOpen
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
+
+      <AnnualCalendar scheduled={scheduled} />
+      <Meetings meetings={meetings} openMeetingModal={openMeetingModal} />
+    </Box>
   );
 }

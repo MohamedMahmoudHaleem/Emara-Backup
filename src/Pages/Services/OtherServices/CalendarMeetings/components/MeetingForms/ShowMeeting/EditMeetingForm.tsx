@@ -1,0 +1,117 @@
+import { useState } from "react";
+
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { FormProvider, useForm } from "react-hook-form";
+import * as yup from "yup";
+
+import { editMeetingsRequestService } from "@/services/meetings";
+import { IUser } from "@/types/user.type";
+import { parseTimeStringToDate } from "@/utils/helpers/TimeFormatting/parseTimeStringToDate";
+import MeetingForm from "../MeetingForm";
+
+type Props = {
+  onClose: () => void;
+  meetingData?: any;
+  editing?: boolean;
+};
+
+const schema = yup.object().shape({
+  title: yup.string().required("عنوان الاجتماع مطلوب"),
+  type: yup.string().required("طريقة الاجتماع مطلوبة"),
+  scheduled_date: yup.date().optional(),
+  scheduled_time: yup.date().optional(),
+  duration: yup.string().required("مدة الاجتماع مطلوبة"),
+  location: yup.string().when("type", {
+    is: (val: string) => val === "offline" || val === "hybrid",
+    then: (schema) => schema.required("مكان الاجتماع مطلوب"),
+  }),
+  meeting_link: yup.string().when("type", {
+    is: (val: string) => val === "online" || val === "hybrid",
+    then: (schema) => schema.required("رابط الاجتماع مطلوب"),
+  }),
+  reminder: yup.string().required("التذكير مطلوب"),
+  description: yup.string().required("الوصف مطلوب"),
+  user_ids: yup.array().of(yup.number()).min(1, "برجاء اختيار المشاركين"),
+});
+
+export default function EditMeetingForm({
+  onClose,
+  meetingData,
+  editing,
+}: Props) {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const [isEditing, setIsEditing] = useState(editing);
+
+  const methods = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      title: meetingData?.title || "",
+      type: meetingData?.type?.value || "",
+      scheduled_date: meetingData?.scheduled_at?.string
+        ? new Date(meetingData?.scheduled_at?.string)
+        : undefined,
+      scheduled_time: meetingData?.scheduled_at?.time
+        ? parseTimeStringToDate(meetingData?.scheduled_at?.time)
+        : undefined,
+      duration: meetingData?.duration?.value || "",
+      location: meetingData?.location || "",
+      meeting_link: meetingData?.meeting_link || "",
+      reminder: meetingData?.reminder?.value || "",
+      description: meetingData?.description || "",
+      user_ids: meetingData?.users?.map((user: IUser) => user?.id) || [],
+    },
+    disabled: !isEditing,
+  });
+
+  const { handleSubmit, reset } = methods;
+
+  const mutation = useMutation({
+    mutationFn: (submitData: any) => {
+      const formData = new FormData();
+      Object.entries(submitData).forEach(([key, value]) => {
+        appendFormData(formData, key, value);
+      });
+
+      return editMeetingsRequestService({
+        sendData: formData,
+        id: meetingData.id,
+      });
+    },
+    onSuccess: (data) => {
+      if (data?.code === 200) {
+        queryClient.invalidateQueries({ queryKey: ["get-meetings"] });
+        toast.success({
+          title: "تم التعديل بنجاح",
+          msg: "تم تعديل الاجتماع.",
+        });
+        reset();
+        onClose();
+      } else {
+        toast.error(data?.message || "حدث خطأ أثناء الإرسال");
+      }
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ أثناء الإرسال" });
+    },
+  });
+
+  const onSubmit = handleSubmit((data) => mutation.mutate(data));
+
+  return (
+    <FormProvider {...methods}>
+      <form onSubmit={onSubmit}>
+        <MeetingForm
+          onClose={onClose}
+          {...(!isEditing
+            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            : { btnText: "حفظ التغييرات" })}
+        />
+      </form>
+    </FormProvider>
+  );
+}

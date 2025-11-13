@@ -1,174 +1,77 @@
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
-import SettingsButton from "@Components/SettingsButton";
-import StatusChip, { StatusType } from "@Components/StatusChip";
-import { SvgColor } from "@Components/SvgColor";
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import SettingsButton from "@/Components/SettingsButton";
+import StatusChip, { StatusType } from "@/Components/StatusChip";
+import { SvgColor } from "@/Components/SvgColor";
+import { deleteMeetingsRequestService } from "@/services/meetings";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Grid, Typography } from "@mui/material";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useState } from "react";
 
-type MeetingCard = {
+interface Meeting {
   id: number;
   title: string;
-  status: StatusType;
-  coming: StatusType;
-  dec: string;
-  count: number | string;
-  date: string;
-  hour: string;
-  minutes: string;
-};
+  description: string;
+  scheduled_date: string;
+  scheduled_time: string;
+  reminder?: { value: string; label: string };
+  status: { value: string; label: StatusType };
+  type: { value: string; label: StatusType };
+  duration?: { value: string; label: string };
+  location?: string;
+}
+interface AnnualCalendarProps {
+  meetings: Meeting[];
+  openMeetingModal?: (meeting: Meeting, isEditing?: boolean) => void;
+}
 
-const MeetingsCardData: MeetingCard[] = [
-  {
-    id: 1,
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
+export default function Meetings({
+  meetings,
+  openMeetingModal = () => {},
+}: AnnualCalendarProps) {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+  const [deleteOpen, setDeleteOpen] = useState<number>();
 
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 600,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-  },
-  {
-    id: 2,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
+  const openDelete = useCallback((v: number) => setDeleteOpen(v), []);
+  const closeDelete = useCallback(() => setDeleteOpen(undefined), []);
 
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 50,
-  },
-  {
-    id: 3,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () => {
+      if (deleteOpen)
+        return await deleteMeetingsRequestService({
+          id: deleteOpen,
+        });
+    },
 
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 40,
-  },
-  {
-    id: 4,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-meetings"] });
+      toast.success({
+        title: "تم تحديث الطلب بنجاح",
+        msg: "تم تحديث طلب صيانة.",
+      });
 
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: "1.5M",
-  },
-  {
-    id: 1,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 600,
-  },
-  {
-    id: 2,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 50,
-  },
-  {
-    id: 3,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 40,
-  },
-  {
-    id: 4,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: "1.5M",
-  },
-  {
-    id: 1,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 600,
-  },
-  {
-    id: 2,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 50,
-  },
-  {
-    id: 3,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 40,
-  },
-  {
-    id: 4,
-    date: " 14 أكتوبر، 2025",
-    hour: "11:00AM",
-    minutes: "30 دقيقة تذكير ",
-    title: "اجتماع متابعة المشاريع",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: "1.5M",
-  },
-];
-export default function Meetings() {
+      closeDelete();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
   return (
     <Box>
+      <DeleteDialogue
+        title="إلغاء الإجتماع"
+        subtitle="هل أنت متأكد من حذف هذه المهمة؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
+        open={!!deleteOpen}
+        onDelete={mutate}
+        close={closeDelete}
+        loading={isPending}
+      />
       <TableTopBar title="الاجتماعات" hasSearch filters />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-        {MeetingsCardData.map((item) => (
+        {meetings.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
             <Box
               sx={{
@@ -177,7 +80,9 @@ export default function Meetings() {
                 display: "flex",
                 flexDirection: "column",
                 gap: "1.2rem",
+                cursor: "pointer",
               }}
+              onClick={() => openMeetingModal(item)}
             >
               <Box
                 sx={{
@@ -204,7 +109,21 @@ export default function Meetings() {
                     src="/assets/images/icons/news.svg"
                   />
                 </Box>
-                <SettingsButton menuItems={[{ label: "Edit" }]} />
+                <SettingsButton
+                  menuItems={[
+                    {
+                      label: "تعديل",
+                      icon: "/assets/images/icons/edit.svg",
+                      onClick: () => openMeetingModal(item, true),
+                    },
+                    {
+                      label: "إلغاء الإجتماع",
+                      icon: "/assets/images/icons/delete.svg",
+                      color: "#B54708",
+                      onClick: () => openDelete(item?.id),
+                    },
+                  ]}
+                />
               </Box>
               <Box
                 sx={{
@@ -220,7 +139,7 @@ export default function Meetings() {
                     fontWeight: "700",
                   }}
                 >
-                  {item.title}
+                  {item?.title}
                 </Typography>
                 <Typography
                   sx={{
@@ -229,12 +148,22 @@ export default function Meetings() {
                     fontWeight: "400",
                   }}
                 >
-                  {item.dec}
+                  {item?.description}
                 </Typography>
               </Box>
               <Box sx={{ display: "flex", gap: ".5rem" }}>
-                <StatusChip status={item.coming} />
-                <StatusChip status={item.status} />
+                <StatusChip status={"urgent"} text={item?.type?.label} />
+
+                <StatusChip
+                  status={
+                    {
+                      todo: "urgent",
+                      upcoming: "underReview",
+                      done: "completed",
+                    }[item?.status?.value as string] as StatusType
+                  }
+                  text={item?.status?.label}
+                />
               </Box>
 
               <Box sx={{ display: "flex", gap: ".3rem" }}>
@@ -257,7 +186,7 @@ export default function Meetings() {
                     width={12}
                     src="/assets/images/icons/calendar.svg"
                   />
-                  {item.date}
+                  {item?.scheduled_date}
                 </Typography>
                 <Typography
                   sx={{
@@ -278,7 +207,7 @@ export default function Meetings() {
                     width={12}
                     src="/assets/images/icons/timing.svg"
                   />
-                  {item.hour}
+                  {item?.scheduled_time}
                 </Typography>
                 <Typography
                   sx={{
@@ -299,7 +228,7 @@ export default function Meetings() {
                     width={12}
                     src="/assets/images/icons/bell.svg"
                   />
-                  {item.minutes}
+                  {item?.reminder?.label}
                 </Typography>
               </Box>
             </Box>

@@ -1,0 +1,218 @@
+import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
+import CustomInput from "@/Components/CustomInput";
+import CustomSelect from "@/Components/CustomSelect";
+import DateInput from "@/Components/DateInput";
+import TimeInput from "@/Components/TimeInput";
+import { useEnums } from "@/Contexts/EnumsContext";
+import { getUsersService } from "@/services/users";
+import { Box, Button, FormControl, Grid } from "@mui/material";
+import { Controller, useFormContext } from "react-hook-form";
+
+type Props = { onClose: () => void; btnClick?: () => void; btnText?: string };
+
+export default function MeetingForm({
+  onClose,
+  btnClick,
+  btnText = "إرسال",
+}: Props) {
+  const {
+    enums: {
+      meetings: { type, duration, reminder },
+    },
+  } = useEnums();
+
+  const { control, watch } = useFormContext();
+
+  const selectedType = watch("type");
+
+  return (
+    <>
+      <Grid container spacing={3} sx={{ py: "1rem" }}>
+        <Grid size={{ md: 12 }}>
+          <Controller
+            name="title"
+            control={control}
+            render={({ field }) => (
+              <CustomInput
+                {...field}
+                label="عنوان الاجتماع"
+                fullWidth
+                placeholder="اجتماع متابعة المشاريع"
+              />
+            )}
+          />
+        </Grid>
+
+        <Grid size={{ md: 12 }}>
+          <Controller
+            name="type"
+            control={control}
+            render={({ field }) => (
+              <FormControl fullWidth>
+                <CustomSelect
+                  {...field}
+                  label="طريقة عقد الاجتماع"
+                  displayEmpty
+                  options={type}
+                  placeholder="اختر طريقة الاجتماع"
+                />
+              </FormControl>
+            )}
+          />
+        </Grid>
+
+        <Grid size={{ md: 12 }}>
+          <Controller
+            name="scheduled_date"
+            control={control}
+            render={({ field }) => (
+              <DateInput {...field} label="تاريخ الاجتماع" />
+            )}
+          />
+        </Grid>
+
+        <Grid size={{ md: 12 }}>
+          <Controller
+            name="scheduled_time"
+            control={control}
+            render={({ field }) => (
+              <TimeInput
+                {...field}
+                label="وقت الاجتماع"
+                required
+                placeholder="11:00AM"
+              />
+            )}
+          />
+        </Grid>
+
+        <Grid size={{ md: 12 }}>
+          <Controller
+            name="duration"
+            control={control}
+            render={({ field }) => (
+              <FormControl fullWidth>
+                <CustomSelect
+                  {...field}
+                  displayEmpty
+                  options={duration}
+                  placeholder="اختر المدة"
+                  label="مدة الاجتماع"
+                />
+              </FormControl>
+            )}
+          />
+        </Grid>
+
+        {(selectedType === "offline" || selectedType === "hybrid") && (
+          <Grid size={{ md: 12 }}>
+            <Controller
+              name="location"
+              control={control}
+              render={({ field }) => (
+                <CustomInput
+                  {...field}
+                  fullWidth
+                  placeholder="قاعة الاجتماعات - غرفة B-12"
+                  label="مكان الاجتماع"
+                />
+              )}
+            />
+          </Grid>
+        )}
+
+        {(selectedType === "online" || selectedType === "hybrid") && (
+          <Grid size={{ md: 12 }}>
+            <Controller
+              name="meeting_link"
+              control={control}
+              render={({ field }) => (
+                <CustomInput
+                  {...field}
+                  fullWidth
+                  placeholder="https://meeting-link.com"
+                  label="رابط الاجتماع"
+                />
+              )}
+            />
+          </Grid>
+        )}
+
+        <Grid size={{ md: 12 }}>
+          <Controller
+            name="user_ids"
+            control={control}
+            render={({ field }) => (
+              <AsyncAutoComplete
+                {...field}
+                fetchItems={getUsersService}
+                label="المشاركون "
+                getOptionLabel={(option) => option?.name}
+                getOptionKey={(option) => option?.id}
+                multiple
+                placeholder="اختر المشاركين"
+              />
+            )}
+          />
+        </Grid>
+
+        <Grid size={{ md: 12 }}>
+          <Controller
+            name="reminder"
+            control={control}
+            render={({ field }) => (
+              <FormControl fullWidth>
+                <CustomSelect
+                  {...field}
+                  displayEmpty
+                  options={reminder}
+                  placeholder="اختر وقت التذكير"
+                  label="تذكير بالاجتماع"
+                />
+              </FormControl>
+            )}
+          />
+        </Grid>
+
+        <Grid size={{ md: 12 }}>
+          <Controller
+            name="description"
+            control={control}
+            render={({ field }) => (
+              <CustomInput
+                {...field}
+                fullWidth
+                multiline
+                rows={3}
+                placeholder="هذا النص هو مثال لوصف الاجتماع..."
+                label="وصف الاجتماع"
+              />
+            )}
+          />
+        </Grid>
+      </Grid>
+      <Box sx={{ display: "flex", gap: 2, mt: 3 }}>
+        {btnClick ? (
+          <Button
+            type="button"
+            variant="contained"
+            fullWidth
+            onClick={btnClick}
+            key="btn"
+          >
+            {btnText}
+          </Button>
+        ) : (
+          <Button type="submit" variant="contained" fullWidth>
+            {btnText}
+          </Button>
+        )}
+        {onClose && (
+          <Button onClick={onClose} variant="outlined" fullWidth>
+            إغلاق
+          </Button>
+        )}
+      </Box>
+    </>
+  );
+}
