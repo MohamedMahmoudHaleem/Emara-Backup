@@ -1,0 +1,455 @@
+import { useEffect, useMemo } from "react";
+import { Box, Button, Chip, Grid, Stack, Typography } from "@mui/material";
+import { Controller, FormProvider, useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+
+import CustomModal from "@/Components/CustomModal";
+import CustomInput from "@/Components/CustomInput";
+import CustomSelect from "@/Components/CustomSelect";
+import FileInput from "@/Components/FileInput/FileInput";
+import Loader from "@/Components/Loader";
+import { SvgColor } from "@/Components/SvgColor";
+import {
+  createEmployeeVoiceSuggestionService,
+  getEmployeeVoiceSuggestionDetailsService,
+  updateEmployeeVoiceSuggestionService,
+} from "@/services/employeeVoice";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+import {
+  type CreateSuggestionFormValues,
+  type SuggestionDetailsResponse,
+} from "./suggestions.types";
+import { type IAttachment } from "@/types/attachment.type";
+
+const typeOptions = [
+  { value: "technical_development", label: "تطوير تقني" },
+  { value: "hr_development", label: "تطوير الموارد البشرية" },
+  { value: "employee_services", label: "خدمات الموظفين" },
+  { value: "work_environment", label: "بيئة العمل" },
+  { value: "other", label: "أخرى" },
+];
+
+const schema: yup.ObjectSchema<CreateSuggestionFormValues> = yup.object({
+  title: yup
+    .string()
+    .max(255, "العنوان طويل للغاية")
+    .required("عنوان المبادرة مطلوب"),
+  type: yup
+    .string()
+    .oneOf(
+      typeOptions.map((option) => option.value),
+      "نوع المبادرة غير صالح"
+    )
+    .required("نوع المبادرة مطلوب"),
+
+  description: yup
+    .string()
+    .max(1000, "الوصف طويل للغاية")
+    .required("الوصف مطلوب"),
+  impact: yup
+    .string()
+    .max(1000, "الأثر طويل للغاية")
+    .required("الأثر المتوقع مطلوب"),
+  attachments: yup
+    .array()
+    .of(
+      yup
+        .mixed<File | IAttachment>()
+        .defined()
+        .test("file-size", "يجب ألا يتجاوز حجم الملف 2 ميجابايت", (value) => {
+          if (!value || !(value instanceof File)) {
+            return true;
+          }
+          return value.size <= 2 * 1024 * 1024;
+        })
+    )
+    .nullable()
+    .default([])
+    .test(
+      "attachments-length",
+      "يجب إرفاق ملف واحد على الأقل",
+      (value) => !value || value.length === 0 || value.length >= 1
+    ),
+  deletedAttachmentIds: yup.array().of(yup.number().defined()).default([]),
+});
+
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  mode?: "create" | "edit" | "view";
+  suggestionId?: number | null;
+  canEdit?: boolean;
+  onSwitchToEdit?: () => void;
+};
+
+const defaultValues: CreateSuggestionFormValues = {
+  title: "",
+  type: "",
+  description: "",
+  impact: "",
+  attachments: [],
+  deletedAttachmentIds: [],
+};
+
+export default function CreateSuggestionModal({
+  open,
+  onClose,
+  mode = "create",
+  suggestionId,
+  canEdit = false,
+  onSwitchToEdit,
+}: Props) {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const isEditMode = mode === "edit";
+  const isViewMode = mode === "view";
+  const isReadOnly = isViewMode;
+
+  const methods = useForm<CreateSuggestionFormValues>({
+    resolver: yupResolver(schema),
+    defaultValues,
+  });
+
+  const {
+    register,
+    control,
+    handleSubmit,
+    reset,
+    setValue,
+    watch,
+    formState: { errors },
+  } = methods;
+
+  const {
+    data: suggestionDetailsResponse,
+    isLoading: isDetailsLoading,
+    isError: isDetailsError,
+  } = useQuery<SuggestionDetailsResponse>({
+    queryKey: ["employee-voice-suggestion", suggestionId],
+    queryFn: () =>
+      getEmployeeVoiceSuggestionDetailsService({ id: suggestionId as number }),
+    enabled: (isEditMode || isViewMode) && Boolean(suggestionId),
+  });
+
+  const suggestion = suggestionDetailsResponse?.data;
+
+  useEffect(() => {
+    if (!open) {
+      reset(defaultValues);
+    }
+  }, [open, reset]);
+
+  useEffect(() => {
+    if (!suggestion || (!isEditMode && !isViewMode)) {
+      return;
+    }
+
+    reset({
+      title: suggestion.title ?? "",
+      type: suggestion.type?.value ?? "",
+      description: suggestion.description ?? "",
+      impact: suggestion.impact ?? "",
+      attachments: suggestion.attachments ?? [],
+      deletedAttachmentIds: [],
+    });
+  }, [suggestion, isEditMode, isViewMode, reset]);
+
+  useEffect(() => {
+    if (!isDetailsError) {
+      return;
+    }
+
+    toast.error({
+      title: "حدث خطأ ما",
+      msg: "تعذر تحميل بيانات المبادرة.",
+    });
+  }, [isDetailsError, toast]);
+
+  const suggestionMutation = useMutation({
+    mutationFn: async (formValues: CreateSuggestionFormValues) => {
+      if (isReadOnly) {
+        return null;
+      }
+
+      const formData = new FormData();
+
+      appendFormData(formData, "title", formValues.title);
+      appendFormData(formData, "type", formValues.type);
+      appendFormData(formData, "description", formValues.description);
+      appendFormData(formData, "impact", formValues.impact);
+
+      const newFiles =
+        formValues.attachments?.filter(
+          (attachment) => attachment instanceof File
+        ) ?? [];
+
+      newFiles.forEach((file, index) => {
+        formData.append(`attachments[${index}]`, file);
+      });
+
+      if (isEditMode) {
+        formValues.deletedAttachmentIds?.forEach((id, index) => {
+          formData.append(`deleted_attachment_ids[${index}]`, String(id));
+        });
+
+        return await updateEmployeeVoiceSuggestionService({
+          id: suggestionId as number,
+          payload: formData,
+        });
+      }
+
+      return await createEmployeeVoiceSuggestionService({ payload: formData });
+    },
+    onSuccess: (response) => {
+      if (!response) {
+        onClose();
+        return;
+      }
+
+      if (response?.code === 200 || response?.success) {
+        queryClient.invalidateQueries({
+          queryKey: ["employee-voice-suggestions"],
+        });
+        toast.success({
+          title: isEditMode ? "تم تحديث المبادرة" : "تم إرسال المبادرة بنجاح",
+          msg: isEditMode
+            ? "تم تحديث بيانات المبادرة بنجاح."
+            : "تم تسجيل المبادرة وسيتم مراجعتها قريباً.",
+        });
+        reset(defaultValues);
+        onClose();
+        return;
+      }
+
+      toast.error({
+        title: "حدث خطأ ما",
+        msg: response?.message ?? "تعذر إرسال المبادرة. حاول مرة أخرى.",
+      });
+    },
+    onError: () => {
+      toast.error({
+        title: "حدث خطأ ما",
+        msg: "تعذر إرسال المبادرة. حاول مرة أخرى.",
+      });
+    },
+  });
+
+  const onSubmit = handleSubmit((formValues) => {
+    if (isReadOnly) {
+      onClose();
+      return;
+    }
+
+    suggestionMutation.mutate(formValues);
+  });
+
+  const modalTitle = useMemo(() => {
+    if (isViewMode) {
+      return "عرض المبادرة";
+    }
+
+    if (isEditMode) {
+      return "تعديل المبادرة";
+    }
+
+    return "طلب مبادرة جديدة";
+  }, [isEditMode, isViewMode]);
+
+  const submitLabel = isEditMode ? "تعديل" : "إرسال";
+
+  const underTitleContent =
+    (isEditMode || isViewMode) && suggestion ? (
+      <Stack spacing={0.5}>
+        <Stack direction="row" gap={1} alignItems="center">
+          <Typography color="#6C737F">رقم الطلب: {suggestion.id}</Typography>
+          {suggestion.status?.label ? (
+            <Chip
+              label={suggestion.status?.label}
+              size="small"
+              sx={{
+                bgcolor: "#FFF4E5",
+                color: "#F79009",
+                fontSize: "12px",
+                height: "24px",
+                fontWeight: 600,
+              }}
+            />
+          ) : null}
+        </Stack>
+        <Typography color="#6C737F">
+          تاريخ الطلب: {suggestion.created_at?.human ?? "--"}
+        </Typography>
+      </Stack>
+    ) : null;
+
+  return (
+    <CustomModal
+      open={open}
+      onClose={onClose}
+      title={modalTitle}
+      underTitleContent={underTitleContent}
+      icon={<SvgColor width={24} src="/assets/images/icons/idea.svg" />}
+    >
+      <FormProvider {...methods}>
+        <Box component="form" onSubmit={onSubmit}>
+          {isDetailsLoading && (isEditMode || isViewMode) ? (
+            <Loader sx={{ my: 4 }} />
+          ) : (isEditMode || isViewMode) && !suggestion ? (
+            <Typography sx={{ textAlign: "center", py: 4 }}>
+              تعذر العثور على بيانات المبادرة.
+            </Typography>
+          ) : (
+            <>
+              <Grid container spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <CustomInput
+                    fullWidth
+                    label="عنوان المبادرة"
+                    placeholder="أدخل عنوان المبادرة"
+                    {...register("title")}
+                    helperText={errors?.title?.message}
+                    error={!!errors?.title?.message}
+                    disabled={isReadOnly}
+                  />
+                </Grid>
+
+                <Grid size={{ xs: 12 }}>
+                  <Controller
+                    name="type"
+                    control={control}
+                    render={({ field }) => (
+                      <CustomSelect
+                        label="نوع المبادرة"
+                        options={typeOptions}
+                        value={field.value}
+                        onChange={(value) => field.onChange(value)}
+                        error={!!errors?.type?.message}
+                        helperText={errors?.type?.message}
+                        isDisabled={isReadOnly}
+                      />
+                    )}
+                  />
+                </Grid>
+
+                <Grid size={{ xs: 12 }}>
+                  <Controller
+                    name="description"
+                    control={control}
+                    render={({ field }) => (
+                      <CustomInput
+                        fullWidth
+                        label="وصف المبادرة"
+                        placeholder="أدخل وصف المبادرة"
+                        rows={4}
+                        multiline
+                        {...field}
+                        helperText={errors?.description?.message}
+                        error={!!errors?.description?.message}
+                        disabled={isReadOnly}
+                      />
+                    )}
+                  />
+                </Grid>
+
+                <Grid size={{ xs: 12 }}>
+                  <Controller
+                    name="impact"
+                    control={control}
+                    render={({ field }) => (
+                      <CustomInput
+                        fullWidth
+                        label="الأثر المتوقع"
+                        placeholder="أدخل الأثر المتوقع"
+                        rows={4}
+                        multiline
+                        {...field}
+                        helperText={errors?.impact?.message}
+                        error={!!errors?.impact?.message}
+                        disabled={isReadOnly}
+                      />
+                    )}
+                  />
+                </Grid>
+
+                <Grid size={{ xs: 12 }}>
+                  <FileInput
+                    id="attachments"
+                    label="المرفقات"
+                    control={control}
+                    multiple
+                    accept={{
+                      "application/pdf": [".pdf"],
+                      "image/*": [".png", ".jpg", ".jpeg"],
+                    }}
+                    errorMessage={errors?.attachments?.message}
+                    disabled={isReadOnly}
+                    setDeletedFiles={
+                      isEditMode
+                        ? (id: number) =>
+                            setValue("deletedAttachmentIds", [
+                              ...(watch("deletedAttachmentIds") ?? []),
+                              id,
+                            ])
+                        : undefined
+                    }
+                  />
+                </Grid>
+              </Grid>
+
+              {isReadOnly ? (
+                <Stack direction="row" gap={2} sx={{ mt: 3 }}>
+                  {canEdit && onSwitchToEdit ? (
+                    <Button
+                      type="button"
+                      variant="contained"
+                      fullWidth
+                      onClick={(event) => {
+                        event.preventDefault();
+                        onSwitchToEdit();
+                      }}
+                    >
+                      تعديل
+                    </Button>
+                  ) : null}
+                  <Button
+                    type="button"
+                    variant="outlined"
+                    fullWidth
+                    onClick={onClose}
+                  >
+                    إغلاق
+                  </Button>
+                </Stack>
+              ) : (
+                <Stack direction="row" gap={2} sx={{ mt: 3 }}>
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    fullWidth
+                    disabled={suggestionMutation.isPending}
+                  >
+                    {submitLabel}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outlined"
+                    fullWidth
+                    onClick={onClose}
+                    disabled={suggestionMutation.isPending}
+                  >
+                    إلغاء
+                  </Button>
+                </Stack>
+              )}
+            </>
+          )}
+        </Box>
+      </FormProvider>
+    </CustomModal>
+  );
+}
