@@ -31,7 +31,11 @@ const meetingsCount = {
 
 export default function CalendarMeetings() {
   const [newVacation, setAddNewVacation] = useState(false);
-  const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
+  const [editMeeting, setEditMeeting] = useState<any>(null);
+  const closeAddNewVacation = useCallback(() => {
+    setAddNewVacation(false);
+    setEditMeeting(null);
+  }, []);
   const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
 
   const { data, isLoading } = useQuery({
@@ -45,6 +49,10 @@ export default function CalendarMeetings() {
   if (isLoading) {
     return <Typography>جاري تحميل البيانات...</Typography>;
   }
+  const openEditMeetingForm = (meeting: any) => {
+    setEditMeeting(meeting);
+    setAddNewVacation(true);
+  };
 
   return (
     <Box>
@@ -87,9 +95,13 @@ export default function CalendarMeetings() {
         ))}
       </Grid>
 
-      {/* <NewSocialAddition open={newVacation} onClose={closeAddNewVacation} /> */}
+      <NewSocialAddition
+        open={newVacation || !!editMeeting}
+        onClose={closeAddNewVacation}
+        meetingData={editMeeting}
+      />
       <AnnualCalendar scheduled={scheduled} />
-      <Meetings meetings={meetings} />
+      <Meetings meetings={meetings} setEditMeeting={openEditMeetingForm} />
     </Box>
   );
 }

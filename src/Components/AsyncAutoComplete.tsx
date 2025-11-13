@@ -35,7 +35,7 @@ export type AsyncAutocompleteProps<
   label?: string;
   name?: string;
   /** The form field value (id or array of ids) */
-  value: Multiple extends true ? (string | number)[] : string | number | "";
+  value?: Multiple extends true ? (string | number)[] : string | number | "";
   fetchItems: ({
     page,
     search,
@@ -48,6 +48,7 @@ export type AsyncAutocompleteProps<
   helperText?: string;
   multiple?: Multiple;
   enableSearch?: boolean;
+  placeholder?: string;
   /** Field onChange — receives only id(s), not the full option object(s) */
   onChange?: (
     value: Multiple extends true ? (string | number)[] : string | number | ""
@@ -63,6 +64,7 @@ export function AsyncAutoComplete<
   Multiple extends boolean | undefined = false
 >({
   label,
+  placeholder,
   name,
   value,
   fetchItems,
@@ -222,6 +224,7 @@ export function AsyncAutoComplete<
           renderInput={(params) => (
             <TextField
               {...params}
+              placeholder={placeholder}
               error={error}
               helperText={helperText}
               InputProps={{

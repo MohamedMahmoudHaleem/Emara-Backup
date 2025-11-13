@@ -8,7 +8,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { THospitalityRequest } from "../../HospitalityRequest.type";
+import { THospitalityRequest } from "../../hospitalityRequest.type";
 import HospitalityRequestForm from "../HospitalityRequestForm";
 
 const schema = yup.object({
