@@ -23,23 +23,24 @@ interface Meeting {
 }
 interface AnnualCalendarProps {
   meetings: Meeting[];
+  setEditMeeting?: (meeting: Meeting) => void; 
 }
 
-export default function Meetings({ meetings }: AnnualCalendarProps) {
 
-
+export default function Meetings({ meetings, setEditMeeting = () => {}  }: AnnualCalendarProps) {
   const toast = useToaster();
   const queryClient = useQueryClient();
-  const [deleteOpen, setDeleteOpen] = useState<boolean>(false);
+  const [deleteOpen, setDeleteOpen] = useState<number>();
 
-  const openDelete = useCallback(() => setDeleteOpen(true), []);
-  const closeDelete = useCallback(() => setDeleteOpen(false), []);
+  const openDelete = useCallback((v: number) => setDeleteOpen(v), []);
+  const closeDelete = useCallback(() => setDeleteOpen(undefined), []);
 
   const { mutate, isPending } = useMutation({
     mutationFn: async () => {
-      return await deleteMeetingsRequestService({
-        id: meetings?.id,
-      });
+      if (deleteOpen)
+        return await deleteMeetingsRequestService({
+          id: deleteOpen,
+        });
     },
 
     onSuccess: () => {
@@ -60,7 +61,7 @@ export default function Meetings({ meetings }: AnnualCalendarProps) {
       <DeleteDialogue
         title="إلغاء الإجتماع"
         subtitle="هل أنت متأكد من حذف هذه المهمة؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
-        open={deleteOpen}
+        open={!!deleteOpen}
         onDelete={mutate}
         close={closeDelete}
         loading={isPending}
@@ -104,19 +105,18 @@ export default function Meetings({ meetings }: AnnualCalendarProps) {
                     src="/assets/images/icons/news.svg"
                   />
                 </Box>
-                {/* <SettingsButton menuItems={[{ label: "Edit", label: "Delete" }]} /> */}
                 <SettingsButton
                   menuItems={[
-                    {
-                      label: "تعديل ",
-                      icon: "/assets/images/icons/edit.svg",
-                      // onClick: () => openTask(true),
-                    },
+                     {
+      label: "تعديل",
+      icon: "/assets/images/icons/edit.svg",
+      onClick: () => setEditMeeting(item), 
+    },
                     {
                       label: "إلغاء الإجتماع",
                       icon: "/assets/images/icons/delete.svg",
                       color: "#B54708",
-                      onClick: openDelete,
+                      onClick: ()=>openDelete(item?.id),
                     },
                   ]}
                 />

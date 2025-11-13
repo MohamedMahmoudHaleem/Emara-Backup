@@ -1,4 +1,4 @@
-import { delRequest, getRequest, postRequest, TBody } from "@/utils/connection/network";
+import { delRequest, getRequest, postRequest, putRequest, TBody } from "@/utils/connection/network";
 
 const MeetingsApi = "meetings";
 
@@ -18,6 +18,21 @@ export const createMeetingsService = async ({
   const data = await postRequest({
     endPoint: MeetingsApi,
     body: sendData,
+  });
+  return data;
+};
+
+export const editMeetingsRequestService = async ({
+  sendData,
+  id,
+}: {
+  sendData: TBody;
+  id: string;
+}) => {
+  const data = await putRequest({
+    endPoint: MeetingsApi,
+    body: sendData,
+    params: id,
   });
   return data;
 };

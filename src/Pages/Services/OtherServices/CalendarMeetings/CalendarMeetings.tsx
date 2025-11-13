@@ -11,14 +11,19 @@ import { useQuery } from "@tanstack/react-query";
 import { getMeetingsService } from "@/services/meetings";
 
 export default function CalendarMeetings() {
-  const [newVacation, setAddNewVacation] = useState(false);
-  const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
+    const [newVacation, setAddNewVacation] = useState(false);
+  const [editMeeting, setEditMeeting] = useState<any>(null);
+  const closeAddNewVacation = useCallback(() => { setAddNewVacation(false); setEditMeeting(null); }, []);
   const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
+
 
   const { data, isLoading } = useQuery({
     queryFn: async () => getMeetingsService(),
     queryKey: ["get-meetings"],
   });
+
+  console.log("data....",data);
+  
 
   const counts = data?.data?.counts || {};
   const meetings = data?.data?.meetings || [];
@@ -54,6 +59,11 @@ export default function CalendarMeetings() {
   if (isLoading) {
     return <Typography>جاري تحميل البيانات...</Typography>;
   }
+  const openEditMeetingForm = (meeting: any) => {
+  setEditMeeting(meeting); 
+  setAddNewVacation(true); 
+};
+
 
   return (
     <Box>
@@ -95,9 +105,13 @@ export default function CalendarMeetings() {
         ))}
       </Grid>
 
-      <NewSocialAddition open={newVacation} onClose={closeAddNewVacation} />
+  <NewSocialAddition 
+        open={newVacation || !!editMeeting} 
+        onClose={closeAddNewVacation} 
+        meetingData={editMeeting} 
+      />
       <AnnualCalendar scheduled={scheduled} />
-      <Meetings meetings={meetings} />
+<Meetings meetings={meetings} setEditMeeting={openEditMeetingForm} />
     </Box>
   );
 }
