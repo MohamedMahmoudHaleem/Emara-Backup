@@ -3,10 +3,10 @@ import { delRequest, getRequest, postRequest, TBody } from "@/utils/connection/n
 const MeetingsApi = "meetings";
 
 export const getMeetingsService = async () => {
-  const data = await getRequest({
+  const { data, meta } = await getRequest({
     endPoint: MeetingsApi,
   });
-  return data;
+  return { ...data, meta };
 };
 
 

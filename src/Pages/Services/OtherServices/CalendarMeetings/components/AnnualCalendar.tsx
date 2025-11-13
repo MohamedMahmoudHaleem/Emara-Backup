@@ -26,8 +26,6 @@ interface AnnualCalendarProps {
   scheduled: Meeting[];
 }
 export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
-  // console.log("scheduled", scheduled);
-
   return (
     <Box sx={{ my: 5 }}>
       <Typography
