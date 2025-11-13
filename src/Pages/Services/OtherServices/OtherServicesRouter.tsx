@@ -27,9 +27,17 @@ const RequestHallReservation = lazy(
 const HospitalityRequest = lazy(
   () => import("./HospitalityRequest/HospitalityRequest")
 );
-const Questionnaires = lazy(() => import("./Questionnaires/Questionnaires"));
+const Questionnaires = lazy(
+  () => import("./Questionnaires/Questionnaires.tsx")
+);
 const CreateQuestionnaire = lazy(
   () => import("./Questionnaires/CreateQuestionnaire/CreateQuestionnaire")
+);
+const EditQuestionnaire = lazy(
+  () => import("./Questionnaires/[id]/EditQuestionnaire/EditQuestionnaire")
+);
+const ViewQuestionnaire = lazy(
+  () => import("./Questionnaires/[id]/ViewQuestionnaire/ViewQuestionnaire")
 );
 
 const RequestsRouter = () => {
@@ -57,6 +65,14 @@ const RequestsRouter = () => {
     {
       path: "questionnaires/create",
       element: <CreateQuestionnaire />,
+    },
+    {
+      path: "questionnaires/:id",
+      element: <ViewQuestionnaire />,
+    },
+    {
+      path: "questionnaires/:id/edit",
+      element: <EditQuestionnaire />,
     },
     {
       path: "emirate-models",
