@@ -1,3 +1,7 @@
+import {
+  deleteTechnicalSupportRequestService,
+  getTechnicalSupportRequestsService,
+} from "@/services/technicalSupport";
 import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
@@ -5,40 +9,25 @@ import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
-//
-import {
-  deleteTechnicalSupportRequestService,
-  getTechnicalSupportRequestsService,
-} from "@/services/technicalSupport";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import CreateTechnicalSupportRequestModal from "./TechnicalSupportModals/CreateTechnicalSupportRequestModal";
 import EditTechnicalSupportRequestModal from "./TechnicalSupportModals/EditTechnicalSupportRequestModal";
-//
 
-const technicalSupportData = [
-  {
-    id: 1,
-    title: "إجمالي الطلبات",
-    icon: "/assets/images/icons/files.svg",
-    count: 100,
-  },
-  {
-    id: 1,
+const techCount = {
+  total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
+  under_review: {
     title: "الطلبات قيد المراجعة",
     icon: "/assets/images/icons/reload.svg",
-    count: 1,
   },
-  {
-    id: 1,
+  completed: {
     title: "الطلبات المكتملة",
     icon: "/assets/images/icons/correct-circle.svg",
-    count: 99,
   },
-];
-//
+};
+
 export default function TechnicalSupport() {
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
@@ -59,6 +48,8 @@ export default function TechnicalSupport() {
     queryKey: ["get-technical-support", currentPage],
   });
 
+  const { meta, technical_supports, count } = data || {};
+
   const handleCreateRequest = () => setOpenRequestModal({ open: true });
 
   const handleEditRequest = (data: any, isEditing?: boolean) =>
@@ -71,7 +62,9 @@ export default function TechnicalSupport() {
   const deleteTSRequest = useMutation({
     mutationFn: async () => {
       if (openDeleteModal)
-        return await deleteTechnicalSupportRequestService({ id: openDeleteModal });
+        return await deleteTechnicalSupportRequestService({
+          id: openDeleteModal,
+        });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-technical-support"] });
@@ -84,6 +77,7 @@ export default function TechnicalSupport() {
   });
 
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
+
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -112,10 +106,10 @@ export default function TechnicalSupport() {
         }
       />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {technicalSupportData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+        {Object.entries(techCount).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={item.count}
+              count={count && count[key]}
               title={item.title}
               icon={item.icon}
               settings
@@ -168,10 +162,10 @@ export default function TechnicalSupport() {
             ),
           },
         ]}
-        rows={data?.data || []}
+        rows={technical_supports || []}
         isLoading={isLoading}
         hasPagination
-        totalPagesCount={data?.meta?.last_page}
+        totalPagesCount={meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
         filters={"filters"}

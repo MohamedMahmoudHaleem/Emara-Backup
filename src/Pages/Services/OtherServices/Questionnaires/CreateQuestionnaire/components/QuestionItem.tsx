@@ -1,38 +1,21 @@
-import { useEffect, useRef } from "react";
-import {
-  Box,
-  Button,
-  Checkbox,
-  FormControlLabel,
-  FormHelperText,
-  IconButton,
-  Input,
-  MenuItem,
-  Radio,
-  Stack,
-  Switch,
-  TextField,
-} from "@mui/material";
-import { Control, Controller, useFieldArray, useWatch } from "react-hook-form";
-import { RichTextEditor } from "@/Components/RichTextEditor";
-import { SvgColor } from "@/Components/SvgColor";
-import DateInput from "@/Components/DateInput";
+import { Box, Stack } from "@mui/material";
 import { LocalizationProvider, TimePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { ar } from "date-fns/locale";
-type QuestionTypeOption = {
-  value: string;
-  label: string;
-};
 
-type QuestionItemProps = {
-  control: Control<any>;
-  index: number;
-  questionTypes: QuestionTypeOption[];
-  disableRemove: boolean;
-  onDuplicate: () => void;
-  onRemove: () => void;
-};
+import DateInput from "@/Components/DateInput";
+import { RichTextEditor } from "@/Components/RichTextEditor";
+import { SvgColor } from "@/Components/SvgColor";
+
+import { type QuestionItemProps } from "./question-item.types";
+import { QuestionFileSettings } from "./QuestionFileSettings";
+import { QuestionItemFooter } from "./QuestionItemFooter";
+import { QuestionItemHeader } from "./QuestionItemHeader";
+import { QuestionOptionsList } from "./QuestionOptionsList";
+import { QuestionScaleSettings } from "./QuestionScaleSettings";
+import { useQuestionItem } from "./use-question-item";
+
+const textPreviewContent = "<p dir='rtl' style='text-align: right;'>الوصف</p>";
 
 export function QuestionItem({
   control,
@@ -41,64 +24,30 @@ export function QuestionItem({
   disableRemove,
   onDuplicate,
   onRemove,
+  setValue,
+  readOnly = false,
 }: QuestionItemProps) {
-  const textPreviewContent =
-    "<p dir='rtl' style='text-align: right;'>الوصف</p>";
-
-  const type = useWatch({
-    control,
-    name: `questions.${index}.type`,
-  });
-
   const {
-    fields: options,
-    append,
-    remove,
-    replace,
-  } = useFieldArray({
+    questionType,
+    options,
+    addOption,
+    removeOption,
+    shouldRenderOptions,
+    allowSpecificTypesValue,
+    fileDefaults,
+    scaleDefaults,
+    fileTypeOptions,
+    maxFileCountOptions,
+    maxFileSizeOptions,
+    scaleFromOptions,
+    scaleToOptions,
+    currentScaleSettings,
+  } = useQuestionItem({
     control,
-    name: `questions.${index}.options`,
+    index,
+    setValue,
+    readOnly,
   });
-
-  const shouldRenderOptions = [
-    "multiple_choice",
-    "select",
-    "checkboxes",
-  ].includes(type);
-
-  const optionsLength = options.length;
-
-  const previousTypeRef = useRef(type);
-
-  useEffect(() => {
-    if (previousTypeRef.current === type) {
-      return;
-    }
-
-    previousTypeRef.current = type;
-
-    if (shouldRenderOptions) {
-      replace([{ value: "" }, { value: "" }]);
-      return;
-    }
-
-    replace([]);
-  }, [replace, shouldRenderOptions, type]);
-
-  useEffect(() => {
-    if (!shouldRenderOptions) {
-      return;
-    }
-
-    if (optionsLength >= 2) {
-      return;
-    }
-
-    const missingOptions = 2 - optionsLength;
-    Array.from({ length: missingOptions }).forEach(() =>
-      append({ value: "" }, { shouldFocus: false })
-    );
-  }, [append, optionsLength, shouldRenderOptions]);
 
   return (
     <Box
@@ -117,140 +66,27 @@ export function QuestionItem({
           borderBottom="1px solid rgba(229, 231, 235, 1)"
           pb={2}
         >
-          <Controller
+          <QuestionItemHeader
             control={control}
-            name={`questions.${index}.question_name`}
-            defaultValue=""
-            render={({ field, fieldState }) => (
-              <Box width="100%">
-                <Input
-                  {...field}
-                  value={field.value ?? ""}
-                  fullWidth
-                  placeholder="صيغة السؤال"
-                  disableUnderline
-                  sx={{
-                    borderBottom: "none",
-                    fontWeight: "600",
-                    color: "rgba(22, 22, 22, 1)",
-                    "& input::placeholder": {
-                      color: "rgba(22, 22, 22, 1)",
-                      opacity: 1,
-                    },
-                  }}
-                />
-                {fieldState.error && (
-                  <FormHelperText
-                    sx={{ color: "error.main", textAlign: "right" }}
-                  >
-                    {fieldState.error.message}
-                  </FormHelperText>
-                )}
-              </Box>
-            )}
-          />
-
-          <Controller
-            control={control}
-            name={`questions.${index}.type`}
-            defaultValue="text"
-            render={({ field }) => (
-              <TextField
-                {...field}
-                select
-                sx={{
-                  width: 220,
-                }}
-              >
-                {questionTypes.map((questionType) => (
-                  <MenuItem key={questionType.value} value={questionType.value}>
-                    {questionType.label}
-                  </MenuItem>
-                ))}
-              </TextField>
-            )}
+            index={index}
+            questionTypes={questionTypes}
+            readOnly={readOnly}
           />
         </Stack>
 
         {shouldRenderOptions ? (
-          <Box>
-            <Stack spacing={1}>
-              {options.map((option, optionIndex) => (
-                <Stack
-                  key={option.id}
-                  direction="row"
-                  alignItems="center"
-                  spacing={1}
-                >
-                  {type === "multiple_choice" ? <Radio disabled /> : null}
-
-                  {type === "checkboxes" ? <Checkbox disabled /> : null}
-
-                  <Controller
-                    control={control}
-                    name={`questions.${index}.options.${optionIndex}.value`}
-                    defaultValue=""
-                    render={({ field, fieldState }) => (
-                      <Box width="100%">
-                        <Input
-                          {...field}
-                          value={field.value ?? ""}
-                          fullWidth
-                          placeholder={`الخيار ${optionIndex + 1}`}
-                          error={Boolean(fieldState.error)}
-                          disableUnderline
-                          sx={{
-                            borderBottom: "none",
-                            fontWeight: "600",
-                            color: "rgba(22, 22, 22, 1)",
-                            "& .MuiInputBase-input": {
-                              pb: 0,
-                            },
-                            "& input::placeholder": {
-                              color: "rgba(22, 22, 22, 1)",
-                              opacity: 1,
-                            },
-                          }}
-                        />
-                        {fieldState.error && (
-                          <FormHelperText
-                            sx={{ color: "error.main", textAlign: "right" }}
-                          >
-                            {fieldState.error.message}
-                          </FormHelperText>
-                        )}
-                      </Box>
-                    )}
-                  />
-
-                  <IconButton
-                    type="button"
-                    onClick={() => remove(optionIndex)}
-                    disabled={options.length <= 2}
-                  >
-                    <SvgColor
-                      width={20}
-                      src="/assets/images/icons/delete.svg"
-                    />
-                  </IconButton>
-                </Stack>
-              ))}
-            </Stack>
-
-            <Button
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-              }
-              sx={{ mt: 2 }}
-              type="button"
-              onClick={() => append({ value: "" }, { shouldFocus: false })}
-            >
-              إضافة خيار
-            </Button>
-          </Box>
+          <QuestionOptionsList
+            control={control}
+            index={index}
+            questionType={questionType}
+            options={options}
+            onAddOption={addOption}
+            onRemoveOption={removeOption}
+            readOnly={readOnly}
+          />
         ) : null}
 
-        {type === "text" ? (
+        {questionType === "paragraph" ? (
           <RichTextEditor
             initialContent={textPreviewContent}
             editable={false}
@@ -258,48 +94,83 @@ export function QuestionItem({
           />
         ) : null}
 
-        {type === "date" ? <DateInput isDisabled={true} /> : null}
+        {questionType === "file_upload" ? (
+          <QuestionFileSettings
+            control={control}
+            index={index}
+            allowSpecificTypesValue={allowSpecificTypesValue}
+            fileDefaults={fileDefaults}
+            fileTypeOptions={fileTypeOptions}
+            maxFileCountOptions={maxFileCountOptions}
+            maxFileSizeOptions={maxFileSizeOptions}
+            readOnly={readOnly}
+          />
+        ) : null}
 
-        {type === "time" ? (
+        {questionType === "linear_scale" ? (
+          <QuestionScaleSettings
+            control={control}
+            index={index}
+            scaleDefaults={scaleDefaults}
+            scaleFromOptions={scaleFromOptions}
+            scaleToOptions={scaleToOptions}
+            currentScaleSettings={currentScaleSettings}
+            readOnly={readOnly}
+          />
+        ) : null}
+
+        {questionType === "date" ? <DateInput isDisabled /> : null}
+
+        {questionType === "time" ? (
           <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>
-            <TimePicker disabled value={null} />
+            <TimePicker
+              disabled
+              value={null}
+              slots={{
+                openPickerIcon: () => (
+                  <SvgColor
+                    width={20}
+                    src="/assets/images/icons/timing.svg"
+                    color="rgba(22, 22, 22, 1)"
+                  />
+                ),
+              }}
+              slotProps={{
+                inputAdornment: { sx: { ml: 0, mr: 1 } },
+                openPickerButton: {
+                  sx: { p: 0, width: "20px", height: "20px" },
+                },
+                textField: {
+                  startAdornment: null,
+                  size: "small",
+                  fullWidth: true,
+                  variant: "outlined",
+                  sx: {
+                    minHeight: "40px",
+                    "&.Mui-focused .MuiPickersOutlinedInput-notchedOutline": {
+                      border: "1px solid #9DA4AE",
+                      borderBottom: "2px solid #0D121C",
+                    },
+                    "&:hover .MuiPickersOutlinedInput-notchedOutline": {
+                      border: "1px solid #9DA4AE",
+                      borderBottom: "2px solid #0D121C",
+                    },
+                  },
+                },
+              }}
+            />
           </LocalizationProvider>
         ) : null}
       </Stack>
 
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="end"
-        gap={2.5}
-        sx={{ mt: 3 }}
-      >
-        <Controller
-          control={control}
-          name={`questions.${index}.is_required`}
-          render={({ field }) => (
-            <FormControlLabel
-              sx={{ flexDirection: "row-reverse" }}
-              control={
-                <Switch
-                  {...field}
-                  checked={Boolean(field.value)}
-                  onChange={(event) => field.onChange(event.target.checked)}
-                />
-              }
-              label="متطلب"
-            />
-          )}
-        />
-
-        <IconButton type="button" onClick={onDuplicate}>
-          <SvgColor width={20} src="/assets/images/icons/copy.svg" />
-        </IconButton>
-
-        <IconButton type="button" onClick={onRemove} disabled={disableRemove}>
-          <SvgColor width={20} src="/assets/images/icons/delete.svg" />
-        </IconButton>
-      </Stack>
+      <QuestionItemFooter
+        control={control}
+        index={index}
+        disableRemove={disableRemove}
+        onDuplicate={onDuplicate}
+        onRemove={onRemove}
+        readOnly={readOnly}
+      />
     </Box>
   );
 }

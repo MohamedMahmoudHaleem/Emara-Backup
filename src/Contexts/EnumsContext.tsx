@@ -11,7 +11,14 @@ type TEnums = {
 
 export const enumsContext = createContext<TEnums>({
   isError: false,
-  enums: {},
+  enums: {
+    questionnaires: {
+      questions: {
+        type: [],
+        option_file_type: [],
+      },
+    },
+  },
   isLoading: false,
 });
 

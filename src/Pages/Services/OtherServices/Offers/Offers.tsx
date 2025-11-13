@@ -1,33 +1,99 @@
-import { Box, Grid } from "@mui/material";
+import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Box, Grid, Typography } from "@mui/material";
+
 import BreadCrumbs from "../../../../Components/BreadCrumbs";
 import CustomCard from "../../../../Components/CustomCard";
 import CustomPagination from "../../../../Components/CustomTable/CustomPagination";
 import TableTopBar from "../../../../Components/CustomTable/TableTopBar";
 import SectionTitle from "../../../../Components/SectionTitle";
+import useToaster from "@/utils/hooks/useSnackbar";
 import OffersCard from "./OffersCard";
+import { getOffersService } from "@/services/offers";
+import {
+  type OfferListItem,
+  type OffersIndexResponse,
+  type OffersMeta,
+} from "./offers.type";
 
-const offersCardData = [
+const statisticsConfig = [
   {
-    id: 1,
+    key: "total" as const,
     title: "إجمالي العروض",
     icon: "/assets/images/icons/offers.svg",
-    count: 20,
   },
   {
-    id: 2,
-    title: "متوسط التوفير ",
+    key: "discount" as const,
+    title: "متوسط الخصم",
     icon: "/assets/images/icons/averageOffer.svg",
-    count: 1,
   },
   {
-    id: 3,
+    key: "special" as const,
     title: "العروض المميزة",
     icon: "/assets/images/icons/specialOffers.svg",
-    count: 20,
   },
 ];
 
 export default function Offers() {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchText, setSearchText] = useState("");
+  const toast = useToaster();
+
+  const { data, isLoading, isFetching, isError } =
+    useQuery<OffersIndexResponse>({
+      queryKey: ["offers", currentPage, searchText],
+      queryFn: () =>
+        getOffersService({ page: currentPage, params: { q: searchText } }),
+      placeholderData: (previousData) => previousData,
+    });
+
+  const totalCount = data?.data?.counts?.total ?? 0;
+  const discountCount = data?.data?.counts?.discount ?? 0;
+  const specialCount = data?.data?.counts?.special ?? 0;
+
+  const offers = (data?.data?.offers as OfferListItem[] | undefined) ?? [];
+  const meta: OffersMeta = {
+    current_page: data?.meta?.current_page ?? 1,
+    last_page: data?.meta?.last_page ?? 1,
+    total: data?.meta?.total ?? offers.length,
+    per_page: data?.meta?.per_page ?? (offers.length || 1),
+  };
+
+  const cards = useMemo(
+    () =>
+      statisticsConfig.map((item) => {
+        const value =
+          item.key === "total"
+            ? totalCount
+            : item.key === "discount"
+            ? discountCount
+            : specialCount;
+
+        return {
+          ...item,
+          count: value,
+        };
+      }),
+    [totalCount, discountCount, specialCount]
+  );
+
+  useEffect(() => {
+    if (!isError) {
+      return;
+    }
+
+    toast.error({
+      title: "حدث خطأ ما",
+      msg: "تعذر تحميل العروض. حاول مرة أخرى.",
+    });
+  }, [isError, toast]);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const isTableLoading = isLoading || isFetching;
+
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -47,32 +113,53 @@ export default function Offers() {
         />
       </Box>
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {offersCardData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+        {cards.map((item) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.key}>
             <CustomCard
               count={item.count}
               title={item.title}
               icon={item.icon}
               settings
+              isLoading={isLoading && offers.length === 0}
             />
           </Grid>
         ))}
       </Grid>
-      <TableTopBar title="جميع العروض" hasSearch filters />
+      <TableTopBar
+        title="جميع العروض"
+        hasSearch
+        searchText={searchText}
+        setSearchText={setSearchText}
+        filters
+      />
       <Grid container spacing={2}>
-        {Array.from({ length: 9 }).map((_, index) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={index}>
-            <OffersCard />
+        {isTableLoading && offers.length === 0 ? (
+          <Grid size={{ xs: 12 }}>
+            <Typography sx={{ textAlign: "center", py: 4 }}>
+              جاري تحميل العروض...
+            </Typography>
           </Grid>
-        ))}
+        ) : offers.length === 0 ? (
+          <Grid size={{ xs: 12 }}>
+            <Typography sx={{ textAlign: "center", py: 4 }}>
+              لا توجد عروض متاحة حالياً.
+            </Typography>
+          </Grid>
+        ) : (
+          offers.map((offer) => (
+            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={offer.id}>
+              <OffersCard offer={offer} />
+            </Grid>
+          ))
+        )}
       </Grid>
 
       <CustomPagination
-        page={1}
-        totalPages={5}
-        totalItems={18}
-        itemsPerPage={10}
-        onPageChange={() => {}}
+        page={meta.current_page}
+        totalPages={meta.last_page}
+        totalItems={meta.total}
+        itemsPerPage={meta.per_page}
+        onPageChange={handlePageChange}
       />
     </Box>
   );
