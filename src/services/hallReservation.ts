@@ -1,0 +1,60 @@
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  putRequest,
+  TBody,
+} from "@utils/connection/network";
+
+const hallReservationAPI = "hall-reservation";
+
+export const getHallReservationService = async ({ page }: { page: number }) => {
+  const { data, meta } = await getRequest({
+    endPoint: hallReservationAPI,
+    query: { page },
+  });
+  return { ...data, meta };
+};
+
+export const createHallReservationService = async ({
+  sendData,
+}: {
+  sendData: TBody;
+}) => {
+  const data = await postRequest({
+    endPoint: hallReservationAPI,
+    body: sendData,
+  });
+  return data;
+};
+
+export const showHallReservationService = async ({ id }: { id: number }) => {
+  const data = await getRequest({
+    endPoint: hallReservationAPI,
+    params: id,
+  });
+  return data;
+};
+
+export const editHallReservationService = async ({
+  sendData,
+  id,
+}: {
+  sendData: TBody;
+  id: number;
+}) => {
+  const data = await putRequest({
+    endPoint: hallReservationAPI,
+    body: sendData,
+    params: id,
+  });
+  return data;
+};
+
+export const deleteHallReservationService = async ({ id }: { id: number }) => {
+  const data = await delRequest({
+    endPoint: hallReservationAPI,
+    params: id,
+  });
+  return data;
+};
