@@ -9,7 +9,8 @@ export type StatusType =
   | "presence"
   | "coming"
   | "pending"
-  | "approved"; // Add all your statuses
+  | "approved"
+  | "under_review"; // Add all your statuses
 
 interface StatusData {
   backgroundColor: string;
@@ -45,7 +46,7 @@ export default function StatusChip({
   color,
   backgroundColor,
 }: {
-  status: StatusType ;
+  status: StatusType;
   text?: string;
   color?: string;
   backgroundColor?: string;
@@ -56,7 +57,8 @@ export default function StatusChip({
         display: "flex",
         alignItems: "center",
         justifyContent: "right",
-        backgroundColor: backgroundColor || STATUS_DATA[status]?.backgroundColor,
+        backgroundColor:
+          backgroundColor || STATUS_DATA[status]?.backgroundColor,
         width: "fit-content",
         borderRadius: 50,
         px: 1,

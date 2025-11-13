@@ -1,4 +1,4 @@
-export function parseTimeStringToDateObj(timeStr: string): Date | undefined {
+export function parseTimeStringToDate(timeStr: string): Date | undefined {
   const match = timeStr.match(/^(\d{1,2}):(\d{2})(AM|PM)$/i);
   if (!match) return undefined;
 

@@ -1,0 +1,257 @@
+import {
+  deleteDeputyGovernorMeetingRequestService,
+  getDeputyGovernorMeetingsRequestService,
+} from "@/services/deputyGovernorMeetings";
+import { getArabicDate } from "@/utils/helpers/convertDate";
+import BreadCrumbs from "@Components/BreadCrumbs";
+import CustomCard from "@Components/CustomCard";
+import CustomTable from "@Components/CustomTable/CustomTable";
+import DeleteDialogue from "@Components/DeleteDialogue";
+import ExportAsButton from "@Components/ExportAsButton";
+import SectionTitle from "@Components/SectionTitle";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import useToaster from "@utils/hooks/useSnackbar";
+import { useState } from "react";
+import { TDeputyGovernorMeetingRequest } from "./deputyGovernorMeetings.type";
+import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/CreateDeputyGovernmentMeetingRequestModal";
+import EditDeputyGovernorMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/EditDeputyGoverMeetingRequestModel/EditDeputyGovernorMeetingRequestModal";
+
+const DeputyGovernorMeetingsCounts = {
+  total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
+  under_review: {
+    title: "الطلبات قيد المراجعة",
+    icon: "/assets/images/icons/reload.svg",
+  },
+  finished: {
+    title: "الطلبات المكتملة",
+    icon: "/assets/images/icons/correct-circle.svg",
+  },
+};
+
+export default function DeputyGovernorMeetings() {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const [openRequestModal, setOpenRequestModal] = useState<{
+    open: boolean;
+    request?: TDeputyGovernorMeetingRequest | null;
+    isEditing?: boolean;
+  }>({ open: false });
+  const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
+
+  const openDeputyGovernorMeetingsRequestModal = (
+    data?: TDeputyGovernorMeetingRequest,
+    isEditing?: boolean
+  ) => setOpenRequestModal({ open: true, request: data, isEditing });
+
+  const handleCloseModal = () => setOpenRequestModal({ open: false });
+
+  const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
+
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
+
+  const deleteDeputyGovernorMeetingsRequest = useMutation({
+    mutationFn: async () => {
+      if (openDeleteModal)
+        return await deleteDeputyGovernorMeetingRequestService({
+          id: openDeleteModal,
+        });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-deputyGovernorMeetings-request"] });
+      toast.success({
+        title: "تم الحذف بنجاح",
+        msg: "تم حذف طلب المقابلة.",
+      });
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getDeputyGovernorMeetingsRequestService({
+        page: currentPage,
+      }),
+    queryKey: ["get-deputyGovernorMeetings-request", currentPage],
+  });
+
+  return (
+    <Box>
+      <Box sx={{ mb: 4 }}>
+        <BreadCrumbs
+          crumbs={[
+            { name: "الرئيسية", path: "/" },
+            { name: "الخدمات" },
+            { name: "حدمات أخري" },
+            { name: "لقاء وكيل الإمارة" },
+          ]}
+        />
+      </Box>
+      <Box>
+        <SectionTitle
+          title="لقاء وكيل الإمارة"
+          description="يُمكنك معرفة اليوم المتاح هذا الشهر لإجراء لقاء مع وكيل الإمارة "
+          button={
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => openDeputyGovernorMeetingsRequestModal()}
+            >
+              طلب موعد مقابلة
+            </Button>
+          }
+        />
+        <Box mb={3} sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <Box
+            sx={{
+              width: "50px",
+              height: "50px",
+              borderRadius: "50%",
+              bgcolor: "#F9FAFB",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <SvgColor
+              width={28}
+              src="/assets/images/icons/calendar.svg"
+              color="#067647"
+            />
+          </Box>
+          <Box>
+            <Typography fontWeight={700} fontSize={18} mb={1}>
+              {getArabicDate()}
+            </Typography>
+            <Typography fontSize={14}>
+              يُمكنك حجز موعد للمقابلة في هذا اليوم
+            </Typography>
+          </Box>
+        </Box>
+      </Box>
+      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+        {Object.entries(DeputyGovernorMeetingsCounts).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
+            <CustomCard
+              count={data?.data?.counts?.[key] || "-"}
+              title={item.title}
+              icon={item.icon}
+              isLoading={isLoading}
+            />
+          </Grid>
+        ))}
+      </Grid>
+      <CustomTable
+        title="كشف طلبات لقاء وكيل الإمارة"
+        columns={[
+          { key: "id", label: "رقم الطلب" },
+          { key: "created_at.human", label: "تاريخ الطلب" },
+          { key: "employee_number", label: "رقم الموظف" },
+          { key: "job_title", label: "المسمي الوظيفي" },
+          { key: "interview_topic", label: "موضوع المقابلة" },
+          { key: "interview_started_at.human", label: "موعد المقابلة" },
+          { key: "status.label", label: "حالة الطلب" },
+          {
+            key: "actions",
+            label: "الإجراءات",
+            renderValue: (row) => (
+              <>
+                <IconButton
+                  onClick={() => {
+                    openDeputyGovernorMeetingsRequestModal(row);
+                  }}
+                  size="small"
+                >
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/eye.svg"
+                    color="black"
+                  />
+                </IconButton>
+                <IconButton
+                  onClick={() => {
+                    openDeputyGovernorMeetingsRequestModal(row, true);
+                  }}
+                  size="small"
+                >
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/edit.svg"
+                    color="black"
+                  />
+                </IconButton>
+                <IconButton
+                  onClick={() =>
+                    typeof row?.id === "number" && handleDeleteRequest(row?.id)
+                  }
+                  size="small"
+                >
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/delete.svg"
+                    color="black"
+                  />
+                </IconButton>
+              </>
+            ),
+          },
+        ]}
+        rows={data?.data?.governor_meetings || []}
+        isLoading={isLoading}
+        hasPagination
+        totalPagesCount={data?.meta?.last_page}
+        page={currentPage}
+        handlePageChange={setCurrentPage}
+        hasSearch
+        filters={"filters"}
+        buttons={
+          <>
+            <ExportAsButton />
+
+            <Button
+              sx={{
+                bgcolor: "#0D121C",
+                color: "#fff",
+                minWidth: "fit-content",
+              }}
+            >
+              <SvgColor
+                src="/assets/images/icons/download.svg"
+                color="#fff"
+                width={15.5}
+              />
+              تحميل كشف طلبات المقابلات
+            </Button>
+          </>
+        }
+      />
+      <CreateDeputyGovernmentMeetingRequestModal
+        open={openRequestModal?.open && !openRequestModal?.request}
+        onClose={handleCloseModal}
+      />
+      <EditDeputyGovernorMeetingRequestModal
+        open={
+          openRequestModal?.request?.id && openRequestModal
+            ? openRequestModal
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
+      <DeleteDialogue
+        open={!!openDeleteModal}
+        close={handleCloseDeleteModal}
+        title="حذف طلب لقاء وكيل الإمارة"
+        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={deleteDeputyGovernorMeetingsRequest.mutate}
+      />
+    </Box>
+  );
+}

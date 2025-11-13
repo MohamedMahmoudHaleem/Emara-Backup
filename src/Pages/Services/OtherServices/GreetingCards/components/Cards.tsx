@@ -1,5 +1,5 @@
 import SettingsButton from "@Components/SettingsButton";
-import StatusChip, { StatusType } from "@Components/StatusChip";
+import StatusChip from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
 import {
   Badge,
@@ -8,167 +8,57 @@ import {
   Grid,
   InputAdornment,
   Popover,
+  Skeleton,
   TextField,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
-type MeetingCard = {
+
+export interface Avatar {
+  id: number;
+  file_name: string;
+  name: string;
+  extension: string;
+  mime_type: string;
+  url: string;
+}
+
+export interface Recipient {
+  id: number;
+  name: string;
+  avatar: Avatar;
+}
+
+export interface OptionValue {
+  value: string;
+  label: string;
+}
+
+export interface GreetingCardActions {
+  is_deletable: boolean;
+}
+
+export interface GreetingCard {
   id: number;
   title: string;
-  status: StatusType;
-  coming: StatusType;
-  dec: string;
-  count: number | string;
-  date: string;
-  to: string;
-};
+  type: OptionValue;
+  template: OptionValue;
+  message: string;
+  is_public: boolean;
+  is_mailable: boolean;
+  status: OptionValue;
+  to: Recipient[];
+  from: Recipient | null;
+  actions: GreetingCardActions;
+}
 
-const MeetingsCardData: MeetingCard[] = [
-  {
-    id: 1,
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
+interface CardsProps {
+  data: GreetingCard[] | undefined;
+  isLoading: boolean;
+}
 
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 600,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-  },
-  {
-    id: 2,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
+export default function Cards({ data, isLoading }: CardsProps) { 
 
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 50,
-  },
-  {
-    id: 3,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 40,
-  },
-  {
-    id: 4,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: "1.5M",
-  },
-  {
-    id: 1,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 600,
-  },
-  {
-    id: 2,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 50,
-  },
-  {
-    id: 3,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 40,
-  },
-  {
-    id: 4,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: "1.5M",
-  },
-  {
-    id: 1,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 600,
-  },
-  {
-    id: 2,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 50,
-  },
-  {
-    id: 3,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 40,
-  },
-  {
-    id: 4,
-    date: " 14 أكتوبر، 2025",
-    to: "عامه",
-
-    title: "شهر رمضان المُبارك",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: "1.5M",
-  },
-];
-export default function Cards() {
   const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
     null
   );
@@ -272,7 +162,7 @@ export default function Cards() {
         </Box>
         {/* --------------------- */}
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-          {MeetingsCardData.map((item) => (
+          {isLoading ? <Skeleton variant="rectangular" width={100} height={100} /> : data?.map((item) => (
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
               <Box
                 sx={{
@@ -333,12 +223,12 @@ export default function Cards() {
                       fontWeight: "400",
                     }}
                   >
-                    {item.dec}
+                    {item.message}
                   </Typography>
                 </Box>
                 <Box sx={{ display: "flex", gap: ".5rem" }}>
-                  <StatusChip status={item.coming} />
-                  <StatusChip status={item.status} />
+                  <StatusChip status="normal" text={item.type.label} />
+                  <StatusChip status="normal" text={item.status.label} />
                 </Box>
 
                 <Box sx={{ display: "flex", gap: ".3rem" }}>
@@ -361,7 +251,7 @@ export default function Cards() {
                       width={12}
                       src="/assets/images/icons/calendar.svg"
                     />
-                    {item.date}
+                    {item.template.label}
                   </Typography>
                   <Typography
                     sx={{
@@ -382,7 +272,7 @@ export default function Cards() {
                       width={12}
                       src="/assets/images/icons/user.svg"
                     />
-                    إلى:{item.to}
+                    إلى: {item?.to?.length > 0 ? item?.to?.map((recipient) => recipient.name).join(", ") : "عامه"}
                   </Typography>
                 </Box>
               </Box>

@@ -3,7 +3,6 @@ import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { DateCalendar, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { ar } from "date-fns/locale";
 
 interface Task {
@@ -18,36 +17,67 @@ interface Task {
 }
 const leaves: Task[] = [
   {
-    title: "شهر رمضان المُبارك",
-    date: " 14 أكتوبر، 2025",
-    months: "ثلاثة أشهر مُتبقية",
-    suitable: "مناسبة دينية",
-    status: "approved",
-    color: "#085D3A",
-    bg: "#ECFDF3",
-    border: "#ABEFC6",
-  },
-  {
     title: "يوم التأسيس",
-    date: " 14 أكتوبر، 2025",
-    months: "ثلاثة أشهر مُتبقية",
-    suitable: "مناسبة دينية",
-    status: "underReview",
+    date: "22 فبراير، 2026",
+    months: "3 أشهر مُتبقية تقريباً",
+    suitable: "مناسبة وطنية تاريخية",
+    status: "under_review",
     color: "#93370D",
     bg: "#FFFAEB",
     border: "#93370d72",
   },
   {
-    title: "شهر رمضان المُبارك",
-    date: " 25 أغسطس، 2025",
-    months: "ثلاثة أشهر مُتبقية",
+    title: "يوم العلم",
+    date: "11 مارس، 2026",
+    months: "4 أشهر مُتبقية تقريباً",
+    suitable: "مناسبة وطنية",
+    status: "under_review",
+    color: "#006C35",
+    bg: "#E6FFEB",
+    border: "#006C3572",
+  },
+  {
+    title: "عيد الفطر",
+    date: "31 مارس – 3 أبريل، 2026",
+    months: "6–7 أشهر مُتبقية تقريباً",
     suitable: "مناسبة دينية",
-    status: "rejected",
-    color: "#912018",
-    bg: "#FEF3F2",
-    border: "#91201872",
+    status: "under_review",
+    color: "#D97706",
+    bg: "#FFF8EB",
+    border: "#D9770672",
+  },
+  {
+    title: "يوم عرفة",
+    date: "5 يونيو، 2026",
+    months: "9 أشهر مُتبقية تقريباً",
+    suitable: "مناسبة دينية",
+    status: "under_review",
+    color: "#1E40AF",
+    bg: "#EFF6FF",
+    border: "#1E40AF72",
+  },
+  {
+    title: "عيد الأضحى",
+    date: "6 – 8 يونيو، 2026",
+    months: "9 أشهر مُتبقية تقريباً",
+    suitable: "مناسبة دينية",
+    status: "under_review",
+    color: "#B91C1C",
+    bg: "#FFEBEB",
+    border: "#B91C1C72",
+  },
+  {
+    title: "اليوم الوطني السعودي",
+    date: "23 سبتمبر، 2026",
+    months: "≈11 أشهر مُتبقية",
+    suitable: "مناسبة وطنية",
+    status: "under_review",
+    color: "#0078D4",
+    bg: "#E8F4FF",
+    border: "#0078D472",
   },
 ];
+
 export default function UpcomingEvents() {
   return (
     <Box sx={{ my: 5 }}>
@@ -58,11 +88,7 @@ export default function UpcomingEvents() {
               dateAdapter={AdapterDateFns}
               adapterLocale={ar}
             >
-              <DemoContainer components={["DateCalendar", "DateCalendar"]}>
-                <DemoItem>
-                  <DateCalendar defaultValue={new Date("2022-04-17")} />
-                </DemoItem>
-              </DemoContainer>
+              <DateCalendar disabled={true} defaultValue={new Date()} />
             </LocalizationProvider>
           </Box>
         </Grid>
@@ -111,42 +137,11 @@ export default function UpcomingEvents() {
                   justifyContent: "center",
                 }}
               >
-                2
+                {leaves.length}
               </Typography>
             </Box>
-            {/* <Box
-                  sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}
-                >
-                  <Box
-                    sx={{
-                      width: "32px",
-                      height: "32px",
-                      border: "solid 1px #D2D6DB",
-                      borderRadius: "4px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <SvgColor src="/assets/images/icons/arrow.svg" width={12} />
-                  </Box>
-                  <Box
-                    sx={{
-                      transform: "rotate(180deg)",
-                      width: "32px",
-                      height: "32px",
-                      border: "solid 1px #D2D6DB",
-                      borderRadius: "4px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <SvgColor src="/assets/images/icons/arrow.svg" width={12} />
-                  </Box>
-                </Box> */}
           </Box>
-          <Grid container spacing={2} sx={{ mt: "1rem" }}>
+          <Grid container spacing={2} sx={{ mt: "1rem" }} height={300} overflow="auto" border={"solid 1px #E5E7EB"} p={"1rem"} borderRadius={"8px"}>
             {leaves.map((leave, index) => (
               <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
                 <Box
@@ -254,7 +249,6 @@ export default function UpcomingEvents() {
                     >
                       إرسال تهنئة
                     </Button>
-                    {/* <StatusChip status={leave.status} /> */}
                   </Box>
                 </Box>
               </Grid>
