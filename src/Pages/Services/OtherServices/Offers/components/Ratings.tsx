@@ -1,12 +1,16 @@
 import { Rating, Stack, Typography } from "@mui/material";
 import { SvgColor } from "../../../../../Components/SvgColor";
 
-type props = {
-  textDirection?: string;
-  //   style?: React.CSSProperties;
+type RatingsProps = {
+  textDirection?: "row" | "column";
+  value?: number;
 };
-export default function Ratings({ textDirection = "column" }: props) {
-  const ratingValue = 3.5;
+
+export default function Ratings({
+  textDirection = "column",
+  value = 0,
+}: RatingsProps) {
+  const ratingValue = Number.isFinite(value) ? value : 0;
   return (
     <Stack
       spacing={1}
@@ -16,7 +20,7 @@ export default function Ratings({ textDirection = "column" }: props) {
       <Rating
         sx={{ direction: "ltr", transform: "rotateY(180deg)" }}
         readOnly
-        value={4.5}
+        value={ratingValue}
         precision={0.5}
         slotProps={{ icon: { sx: { color: "#1B8354" } } }}
         icon={

@@ -1,9 +1,10 @@
 import { SvgColor } from "@Components/SvgColor";
 import TitleChip from "@Components/TitleChip";
 import { Box, Button, styled, Typography } from "@mui/material";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import OfferDetailsModal from "./OfferDetailsModal";
 import Ratings from "./components/Ratings";
+import { type OfferListItem } from "./offers.type";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",
@@ -15,15 +16,38 @@ const AttendingBox = styled(Box)(() => ({
   border: "1px solid #E5E7EB",
 }));
 
-export default function OffersCard() {
+type OffersCardProps = {
+  offer: OfferListItem;
+};
+
+export default function OffersCard({ offer }: OffersCardProps) {
   const [modalOpen, setModalOpen] = useState(false);
 
-  const handleOpenModal = () => setModalOpen(true);
+  const handleOpenModal = () => {
+    if (!isViewable) {
+      return;
+    }
+    setModalOpen(true);
+  };
   const handleCloseModal = () => setModalOpen(false);
+
+  const isViewable = Boolean(offer.actions?.is_viewable);
+
+  const offerDescription = useMemo(() => {
+    if (offer.description?.length > 120) {
+      return `${offer.description.slice(0, 117)}...`;
+    }
+
+    return offer.description;
+  }, [offer.description]);
 
   return (
     <>
-      <OfferDetailsModal open={modalOpen} onClose={handleCloseModal} />
+      <OfferDetailsModal
+        offerId={offer.id}
+        open={modalOpen}
+        onClose={handleCloseModal}
+      />
       <Box
         sx={{
           borderRadius: "16px",
@@ -40,39 +64,36 @@ export default function OffersCard() {
         >
           <TitleChip
             color="#912018"
-            title="خصم 20%"
+            title={`خصم ${offer.discount}%`}
             backgroundColor="#FEF3F2"
             dotted={false}
           />
           <Box sx={{ my: 2 }}>
-            <Typography fontWeight={700} variant="h6" mb={1}></Typography>
+            <Typography fontWeight={700} variant="h6" mb={1}>
+              {offer.title}
+            </Typography>
             <Typography fontWeight={400} variant="body1" mb={1}>
-              خصم 20% على جميع الوجبات السريعة والمشروبات
+              {offerDescription}
             </Typography>
           </Box>
           <Box sx={{ display: "flex", gap: 2, my: 2 }}>
             <AttendingBox>
               <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
               <Typography fontWeight={400} variant="subtitle2">
-                ساري حتى: 2025-11-11
-              </Typography>
-            </AttendingBox>
-            <AttendingBox>
-              <SvgColor src={`/assets/images/icons/location.svg`} width={14} />
-              <Typography fontWeight={400} variant="subtitle2">
-                الدمام
+                ساري حتى: {offer.expired_at?.human ?? "--"}
               </Typography>
             </AttendingBox>
           </Box>
-          <Ratings />
+          <Ratings value={offer.rate ?? 0} />
           <Button
             variant="contained"
             startIcon={<img src="/assets/images/icons/qrcode.svg" alt="" />}
             sx={{ mt: 2, maxWidth: "156px" }}
             fullWidth
             onClick={handleOpenModal}
+            disabled={!isViewable}
           >
-            استخدم العرض
+            {isViewable ? "استخدم العرض" : "العرض غير متاح"}
           </Button>
         </Box>
       </Box>
