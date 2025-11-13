@@ -1,4 +1,5 @@
 import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
+import CustomSelect from "@/Components/CustomSelect";
 import { useEnums } from "@/Contexts/EnumsContext";
 import { createGreetingCardService } from "@/services/greetingCards";
 import { getUsersService } from "@/services/users";
@@ -12,8 +13,6 @@ import {
   Checkbox,
   FormControl,
   Grid,
-  MenuItem,
-  Select,
   TextField,
   Typography,
 } from "@mui/material";
@@ -175,20 +174,8 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                 control={control}
                 render={({ field }) => (
                   <FormControl fullWidth error={!!errors.type}>
-                    <Select {...field} displayEmpty disabled={isPending}>
-                      {greetingCardEnum?.type.map((item: any) => (
-                        <MenuItem key={item.value} value={item.value}>
-                          {item.label}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                    {errors.type && (
-                      <Typography
-                        sx={{ color: "#d32f2f", fontSize: "0.75rem", mt: 0.5 }}
-                      >
-                        {errors.type.message}
-                      </Typography>
-                    )}
+                    <CustomSelect error={!!errors.type} {...field} options={greetingCardEnum?.type ?? []} displayEmpty disabled={isPending} />
+                   
                   </FormControl>
                 )}
               />
@@ -212,20 +199,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                 control={control}
                 render={({ field }) => (
                   <FormControl fullWidth error={!!errors.template}>
-                    <Select {...field} displayEmpty disabled={isPending}>
-                      {greetingCardEnum?.template.map((item: any) => (
-                        <MenuItem key={item.value} value={item.value}>
-                          {item.label}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                    {errors.template && (
-                      <Typography
-                        sx={{ color: "#d32f2f", fontSize: "0.75rem", mt: 0.5 }}
-                      >
-                        {errors.template.message}
-                      </Typography>
-                    )}
+                    <CustomSelect error={!!errors.template} {...field} options={greetingCardEnum?.template ?? []} displayEmpty disabled={isPending} />
                   </FormControl>
                 )}
               />
