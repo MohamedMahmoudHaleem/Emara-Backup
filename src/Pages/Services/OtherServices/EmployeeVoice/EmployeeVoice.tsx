@@ -1,46 +1,80 @@
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Box, Grid } from "@mui/material";
+
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomTabs from "@Components/CusotmTabs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
-import { SvgColor } from "@Components/SvgColor";
-import { Box, Button, Grid } from "@mui/material";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { getEmployeeVoiceCountsService } from "@/services/employeeVoice";
+
 import Complains from "./components/Complain/Complain";
 import Inquiries from "./components/Inquiries/Inquiries";
 import Suggestions from "./components/Suggestions/Suggestions";
 
-const myTabs = [
+const tabs = [
   { label: "الشكاوي", content: <Complains /> },
-  { label: "الإقتراحات و المبادرات", content: <Inquiries /> },
-  { label: "الإستفسارات", content: <Suggestions /> },
+  { label: "الإقتراحات و المبادرات", content: <Suggestions /> },
+  { label: "الإستفسارات", content: <Inquiries /> },
 ];
-const employeeVoiceData = [
+
+const cardsConfig = [
   {
-    id: "1",
+    key: "total" as const,
     title: "إجمالي الطلبات",
     icon: "/assets/images/icons/files.svg",
-    count: 100,
   },
   {
-    id: "2",
-    title: "شكوي ",
+    key: "complaints" as const,
+    title: "شكوى",
     icon: "/assets/images/icons/complain.svg",
-    count: 20,
   },
   {
-    id: "3",
+    key: "suggestions" as const,
     title: "اقتراح و مبادرة",
     icon: "/assets/images/icons/idea.svg",
-    count: 30,
   },
   {
-    id: "4",
+    key: "inquiries" as const,
     title: "استفسار",
     icon: "/assets/images/icons/nav/question.svg",
-    count: 15,
   },
 ];
 
+type EmployeeVoiceCountsResponse = {
+  counts: {
+    total: number;
+    complaints: number;
+    suggestions: number;
+    inquiries: number;
+  };
+};
+
 export default function EmployeeVoice() {
+  const toast = useToaster();
+
+  const { data, isLoading, isError } = useQuery<EmployeeVoiceCountsResponse>({
+    queryKey: ["employee-voice-counts"],
+    queryFn: getEmployeeVoiceCountsService,
+  });
+
+  useEffect(() => {
+    if (!isError) {
+      return;
+    }
+
+    toast.error({
+      title: "حدث خطأ ما",
+      msg: "تعذر تحميل إحصائيات صوت الموظف.",
+    });
+  }, [isError, toast]);
+
+  const cards = cardsConfig.map((card) => ({
+    ...card,
+    count: data?.counts?.[card.key] ?? 0,
+  }));
+
   return (
     <div>
       <Box sx={{ mb: 4 }}>
@@ -56,31 +90,21 @@ export default function EmployeeVoice() {
       <SectionTitle
         title="صوت الموظف"
         description="شاركنا آرائك ومقترحاتك واستفساراتك لتحسين بيئة العمل "
-        button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => {}}
-          >
-            طلب دعم فني جديد
-          </Button>
-        }
       />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {employeeVoiceData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
+        {cards.map((item) => (
+          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.key}>
             <CustomCard
               count={item.count}
               title={item.title}
               icon={item.icon}
               settings
+              isLoading={isLoading}
             />
           </Grid>
         ))}
       </Grid>
-      <CustomTabs tabs={myTabs} />
+      <CustomTabs tabs={tabs} />
     </div>
   );
 }

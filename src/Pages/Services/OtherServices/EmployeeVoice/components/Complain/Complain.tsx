@@ -1,42 +1,231 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Box, Button, IconButton } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
-import StatusChip from "@Components/StatusChip";
+import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
-import { Box, Button, IconButton } from "@mui/material";
 import useToaster from "@utils/hooks/useSnackbar";
-import { useState } from "react";
+
+import {
+  deleteEmployeeVoiceComplaintService,
+  getEmployeeVoiceComplaintsService,
+} from "@/services/employeeVoice";
+import ComplaintModal from "./CreateComplaintModal";
+import {
+  type ComplaintRecord,
+  type ComplaintsIndexResponse,
+} from "./complain.types";
+
+const statusValues: StatusType[] = [
+  "urgent",
+  "normal",
+  "under_review",
+  "pending",
+  "completed",
+  "approved",
+  "rejected",
+  "presence",
+  "coming",
+];
+
+function isKnownStatus(value?: string): value is StatusType {
+  if (!value) {
+    return false;
+  }
+
+  return statusValues.includes(value as StatusType);
+}
 
 export default function Complain() {
-  const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const toast = useToaster();
+  const queryClient = useQueryClient();
 
-  const handleDeleteRequest = () => {
-    setOpenDeleteModal(true);
-  };
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchText, setSearchText] = useState("");
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<"create" | "edit" | "view">(
+    "create"
+  );
+  const [selectedComplaintId, setSelectedComplaintId] = useState<number | null>(
+    null
+  );
+  const [selectedComplaintCanEdit, setSelectedComplaintCanEdit] =
+    useState(false);
+  const [deleteComplaintId, setDeleteComplaintId] = useState<number | null>(
+    null
+  );
 
-  const handleConfirmDelete = () => {
-    toast.success({
-      title: "تم الحذف بنجاح",
-      msg: "تم حذف طلب بطاقة العمل.",
+  const { data, isLoading, isFetching, isError } =
+    useQuery<ComplaintsIndexResponse>({
+      queryKey: ["employee-voice-complaints", currentPage, searchText],
+      queryFn: () =>
+        getEmployeeVoiceComplaintsService({
+          page: currentPage,
+          search: searchText || undefined,
+        }),
+      placeholderData: (previousData) => previousData,
     });
-    setOpenDeleteModal(false);
+
+  useEffect(() => {
+    if (!isError) {
+      return;
+    }
+
+    toast.error({
+      title: "حدث خطأ ما",
+      msg: "تعذر تحميل طلبات الشكاوى. حاول مرة أخرى.",
+    });
+  }, [isError, toast]);
+
+  const complaints = data?.data ?? [];
+  const meta = data?.meta;
+
+  const totalPages = meta?.last_page ?? 1;
+  const totalItems = meta?.total ?? complaints.length;
+  const perPage = meta?.per_page ?? (complaints.length || 10);
+
+  const deleteComplaint = useMutation({
+    mutationFn: async () => {
+      if (!deleteComplaintId) {
+        return;
+      }
+
+      return await deleteEmployeeVoiceComplaintService({
+        id: deleteComplaintId,
+      });
+    },
+    onSuccess: () => {
+      toast.success({
+        title: "تم الحذف بنجاح",
+        msg: "تم حذف الشكوى بنجاح.",
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["employee-voice-complaints"],
+      });
+      setDeleteComplaintId(null);
+    },
+    onError: () => {
+      toast.error({
+        title: "حدث خطأ ما",
+        msg: "تعذر حذف الشكوى. حاول مرة أخرى.",
+      });
+    },
+  });
+
+  const renderStatusChip = useCallback((value?: string, label?: string) => {
+    if (isKnownStatus(value)) {
+      return <StatusChip status={value} text={label} />;
+    }
+
+    return label ?? value ?? "-";
+  }, []);
+
+  const handleOpenModal = useCallback(
+    (mode: "create" | "edit" | "view", complaint?: ComplaintRecord) => {
+      setModalMode(mode);
+      setSelectedComplaintId(complaint?.id ?? null);
+      setSelectedComplaintCanEdit(Boolean(complaint?.actions?.is_editable));
+      setModalOpen(true);
+    },
+    []
+  );
+
+  const columns = useMemo(
+    () => [
+      { key: "id", label: "رقم الطلب" },
+      { key: "created_at.human", label: "تاريخ الطلب" },
+      { key: "title", label: "عنوان الشكوى" },
+      { key: "type.label", label: "نوع الشكوى" },
+      {
+        key: "priority.value",
+        label: "مستوى الأهمية",
+        renderValue: (row: Record<string, any>) => {
+          const complaint = row as ComplaintRecord;
+          return renderStatusChip(
+            complaint.priority?.value,
+            complaint.priority?.label
+          );
+        },
+      },
+      {
+        key: "status.value",
+        label: "حالة الطلب",
+        renderValue: (row: Record<string, any>) => {
+          const complaint = row as ComplaintRecord;
+          return renderStatusChip(
+            complaint.status?.value,
+            complaint.status?.label
+          );
+        },
+      },
+      {
+        key: "actions",
+        label: "الإجراءات",
+        renderValue: (row: Record<string, any>) => {
+          const complaint = row as ComplaintRecord;
+          return (
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              {complaint.actions?.is_viewable ? (
+                <IconButton
+                  onClick={() => handleOpenModal("view", complaint)}
+                  size="small"
+                >
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/eye.svg"
+                    color="black"
+                  />
+                </IconButton>
+              ) : null}
+              {complaint.actions?.is_editable ? (
+                <IconButton
+                  onClick={() => handleOpenModal("edit", complaint)}
+                  size="small"
+                >
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/edit.svg"
+                    color="black"
+                  />
+                </IconButton>
+              ) : null}
+
+              {complaint.actions?.is_deletable ? (
+                <IconButton
+                  onClick={() =>
+                    typeof complaint.id === "number" &&
+                    setDeleteComplaintId(complaint.id)
+                  }
+                  size="small"
+                >
+                  <SvgColor
+                    width={18}
+                    src="/assets/images/icons/delete.svg"
+                    color="#F04438"
+                  />
+                </IconButton>
+              ) : null}
+            </Box>
+          );
+        },
+      },
+    ],
+    [renderStatusChip, handleOpenModal]
+  );
+
+  const isTableLoading = isLoading || isFetching;
+
+  const handleSearchChange = (value: string) => {
+    setSearchText(value);
+    setCurrentPage(1);
   };
 
-  const handleCloseDeleteModal = () => {
-    setOpenDeleteModal(false);
-  };
   return (
     <Box>
-      <DeleteDialogue
-        open={openDeleteModal}
-        close={handleCloseDeleteModal}
-        title="حذف طلب الشكاوى"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
-        onDelete={handleConfirmDelete}
-      />
-
       <SectionTitle
         title="تقديم شكوى"
         description="يُمكنك إبلغنا عن أى مشكلة أو صعوبة تواجهك"
@@ -46,63 +235,27 @@ export default function Complain() {
             startIcon={
               <SvgColor width={20} src="/assets/images/icons/plus.svg" />
             }
-            onClick={() => {}}
+            onClick={() => handleOpenModal("create")}
           >
-            طلب شكوي جديد
+            طلب شكوى جديد
           </Button>
         }
       />
       <CustomTable
-        title="كشف طلبات الصيانة"
-        columns={[
-          { key: "orderNum", label: "رقم الطلب" },
-          { key: "orderDate", label: "تاريخ الطلب" },
-          { key: "complainType", label: "نوع الشكوى" },
-          { key: "importance", label: "مستوي الأهميه" },
-          { key: "status", label: "حالة الطلب" },
-          {
-            key: "actions",
-            label: "الإجراءات",
-            renderValue: () => (
-              <>
-                <IconButton onClick={() => {}}>
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/eye.svg"
-                    color="black"
-                  />
-                </IconButton>
-                <IconButton onClick={() => ({})}>
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/edit.svg"
-                    color="black"
-                  />
-                </IconButton>
-                <IconButton onClick={() => handleDeleteRequest()}>
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/delete.svg"
-                    color="#F04438"
-                  />
-                </IconButton>
-              </>
-            ),
-          },
-        ]}
-        rows={Array.from({ length: 10 }).map(() => ({
-          orderNum: "1333",
-          orderDate: "10 أكتوبر 2025",
-          complainType: "الموارد البشرية",
-          attachments: null,
-          importance: <StatusChip status="urgent" />,
-          status: <StatusChip status="under_review" />,
-        }))}
+        title="كشف طلبات الشكاوى"
+        columns={columns}
+        rows={complaints}
+        isLoading={isTableLoading}
         hasPagination
-        totalPagesCount={2}
-        page={1}
-        filters={"filters"}
+        totalPagesCount={totalPages}
+        totalItems={totalItems}
+        perPage={perPage}
+        page={currentPage}
+        handlePageChange={setCurrentPage}
         hasSearch
+        searchText={searchText}
+        setSearchText={handleSearchChange}
+        filters={"filters"}
         buttons={
           <>
             <ExportAsButton />
@@ -122,6 +275,27 @@ export default function Complain() {
             </Button>
           </>
         }
+      />
+      <ComplaintModal
+        open={modalOpen}
+        mode={modalMode}
+        complaintId={selectedComplaintId}
+        canEdit={selectedComplaintCanEdit}
+        onSwitchToEdit={() => setModalMode("edit")}
+        onClose={() => {
+          setModalOpen(false);
+          setModalMode("create");
+          setSelectedComplaintId(null);
+          setSelectedComplaintCanEdit(false);
+        }}
+      />
+      <DeleteDialogue
+        open={Boolean(deleteComplaintId)}
+        close={() => setDeleteComplaintId(null)}
+        title="حذف طلب الشكوى"
+        subtitle="هل أنت متأكد من أنك تريد حذف هذه الشكوى؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={deleteComplaint.mutateAsync}
+        loading={deleteComplaint.isPending}
       />
     </Box>
   );
