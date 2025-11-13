@@ -42,15 +42,15 @@ const PaginationButton = ({
           alignItems: "center",
           gap: 1,
           transition: "all 0.3s ease",
-          "&:hover svg": {
-            transform: "translateX(-4px)",
-          },
         }}
       >
         <SvgColor
           width={18}
-          src="/assets/images/icons/prevArrow.svg"
+          src="/assets/images/icons/nextArrow.svg"
           color="white"
+          style={{
+            transform: "rotate(180deg)",
+          }}
         />
         السابق
       </Button>
@@ -64,9 +64,6 @@ const PaginationButton = ({
           alignItems: "center",
           gap: 1,
           transition: "all 0.3s ease",
-          "&:hover svg": {
-            transform: "translateX(4px)",
-          },
         }}
       >
         التالي
