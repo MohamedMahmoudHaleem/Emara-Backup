@@ -10,7 +10,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 export default function Notifications() {
-  // const toast = useToaster();
   const [currentPage, setCurrentPage] = useState(1);
   const queryClient = useQueryClient();
   const { data: notificationsData, isLoading } = useQuery({
