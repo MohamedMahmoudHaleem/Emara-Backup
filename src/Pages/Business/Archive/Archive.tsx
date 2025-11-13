@@ -1,34 +1,87 @@
+import { getArchivesService, deleteArchiveService } from "@/services/archives";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
+import DeleteDialogue from "@Components/DeleteDialogue";
 import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import TitleChip from "@Components/TitleChip";
 import { Box, Button, Grid, IconButton } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import useToaster from "@utils/hooks/useSnackbar";
+import { useState } from "react";
+import { TArchiveRequest } from "./archive.types";
+import CreateArchiveModal from "./components/CreateArchiveModal";
+import EditArchiveRequestModal from "./components/EditArchiveModal/EditArchiveRequestModal";
 
-const ArchiveData = [
-  {
-    id: 1,
+const archiveCounts = {
+  total: {
     title: "إجمالي الملفات",
     icon: "/assets/images/icons/file.svg",
-    count: 20,
   },
-  {
-    id: 2,
+  archived: {
     title: "الملفات المؤرشفة",
     icon: "/assets/images/icons/archived.svg",
-    count: 1,
   },
-  {
-    id: 3,
+  unarchived: {
     title: "الملفات الغير المؤرشفة",
     icon: "/assets/images/icons/unArchive.svg",
-    count: 20,
   },
-];
+};
 
 export default function Archive() {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const [openRequestModal, setOpenRequestModal] = useState<{
+    open: boolean;
+    request?: TArchiveRequest | null;
+    isEditing?: boolean;
+  }>({ open: false });
+  const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
+
+  const openArchiveRequestModal = (
+    data?: TArchiveRequest,
+    isEditing?: boolean
+  ) => setOpenRequestModal({ open: true, request: data, isEditing });
+  const handleCloseModal = () => setOpenRequestModal({ open: false });
+
+  const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
+
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
+
+  const deleteArchiveRequest = useMutation({
+    mutationFn: async () => {
+      if (openDeleteModal)
+        return await deleteArchiveService({
+          id: openDeleteModal,
+        });
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-archives"] });
+      toast.success({
+        title: "تم تحديث الطلب بنجاح",
+        msg: "تم حذف ملف من الأرشيف.",
+      });
+
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getArchivesService({
+        page: currentPage,
+      }),
+    queryKey: ["get-archives", currentPage],
+  });
+
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -40,83 +93,127 @@ export default function Archive() {
           ]}
         />
       </Box>
-      <Box>
-        <SectionTitle
-          title="الأرشفة"
-          description="نظام أرشفة وإدارة الوثائق والمستندات الرسمية"
-          button={
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/upload.svg" />
-              }
-            >
-              أرشفة ملف جديد
-            </Button>
-          }
-        />
-      </Box>
+      <SectionTitle
+        title="الأرشفة"
+        description="نظام أرشفة وإدارة الوثائق والمستندات الرسمية"
+        button={
+          <Button
+            variant="contained"
+            startIcon={
+              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+            }
+            onClick={() => openArchiveRequestModal()}
+          >
+            أرشفة ملف جديد
+          </Button>
+        }
+      />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {ArchiveData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+        {Object.entries(archiveCounts).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={item.count}
+              count={data?.data?.counts?.[key]}
               title={item.title}
               icon={item.icon}
               settings
+              isLoading={isLoading}
             />
           </Grid>
         ))}
       </Grid>
       <CustomTable
-        title="الملفات"
+        title="كشف الملفات"
         columns={[
-          { key: "fileTitle", label: "عنوان الرسالة" },
-          { key: "size", label: "نص الرسالة" },
-          { key: "archivedType", label: "اسم المُرسل" },
-          { key: "date", label: "تاريخ الإرسال" },
-          { key: "status", label: "الحالة" },
+          { key: "id", label: "رقم الملف" },
+          { key: "archived_at.human", label: "تاريخ الأرشفة" },
+          { key: "file_name", label: "اسم الملف" },
+          { key: "type.label", label: "نوع الأرشفة" },
+          { key: "size.human", label: "الحجم" },
+          { key: "status.label", label: "الحالة" },
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: () => (
-              <>
-                <IconButton onClick={() => {}}>
-                  <img src="/assets/images/icons/eye.svg" alt="" />
-                </IconButton>
-                <IconButton onClick={() => {}}>
-                  <img src="/assets/images/icons/delete.svg" alt="" />
-                </IconButton>
-                <IconButton onClick={() => {}}>
-                  <img src="/assets/images/icons/download.svg" alt="" />
-                </IconButton>
-              </>
+            renderValue: (row) => (
+              <Box sx={{ display: "flex", gap: 1 }}>
+                {row.actions?.is_viewable && (
+                  <IconButton onClick={() => openArchiveRequestModal(row)}>
+                    <img src="/assets/images/icons/eye.svg" alt="عرض" />
+                  </IconButton>
+                )}
+                {row.actions?.is_deletable && (
+                  <IconButton
+                    onClick={() =>
+                      typeof row?.id === "number" &&
+                      handleDeleteRequest(row?.id)
+                    }
+                  >
+                    <img src="/assets/images/icons/delete.svg" alt="حذف" />
+                  </IconButton>
+                )}
+                {row.attachment?.url && (
+                  <IconButton
+                    component="a"
+                    href={row.attachment.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                  >
+                    <img src="/assets/images/icons/download.svg" alt="تحميل" />
+                  </IconButton>
+                )}
+              </Box>
             ),
           },
         ]}
-        rows={Array.from({ length: 10 }).map(() => ({
-          fileTitle: "تقرير الأداء السنوي2025.PDF",
-          size: "3.0MB",
-          archivedType: "تقارير سنوية",
-          date: "10 أكتوبر، 2025",
-          status: (
-            <TitleChip
-              title="غير مؤرشف"
-              color="#2E7D32"
-              backgroundColor="#ECFDF3"
-            />
-          ),
-        }))}
+        rows={data?.data?.archives || []}
+        isLoading={isLoading}
         hasPagination
-        totalPagesCount={30}
-        page={1}
+        totalPagesCount={data?.meta?.last_page}
+        handlePageChange={setCurrentPage}
+        page={currentPage}
         filters={"filters"}
         hasSearch
         buttons={
           <>
             <ExportAsButton />
+            <Button
+              sx={{
+                bgcolor: "#0D121C",
+                color: "#fff",
+                minWidth: "fit-content",
+              }}
+            >
+              <SvgColor
+                src="/assets/images/icons/download.svg"
+                color="#fff"
+                width={15.5}
+              />
+              تحميل كشف الأرشفة
+            </Button>
           </>
         }
+      />
+
+      <CreateArchiveModal
+        open={openRequestModal?.open && !openRequestModal?.request}
+        onClose={handleCloseModal}
+      />
+
+      <EditArchiveRequestModal
+        open={
+          openRequestModal?.request?.id && openRequestModal
+            ? openRequestModal
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
+
+      <DeleteDialogue
+        open={!!openDeleteModal}
+        close={handleCloseDeleteModal}
+        title="حذف ملف من الأرشيف"
+        subtitle="هل أنت متأكد من أنك تريد حذف هذا الملف؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={deleteArchiveRequest.mutate}
       />
     </Box>
   );
