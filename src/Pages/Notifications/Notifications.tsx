@@ -1,3 +1,4 @@
+import CustomToolTip from "@/Components/CustomToolTip";
 import {
   getNotificationsData,
   toggleReadStatus,
@@ -68,18 +69,20 @@ export default function Notifications() {
             label: "الإجراءات",
             renderValue: (row) => (
               <Box sx={{ display: "flex", gap: 1 }}>
-                <IconButton
-                  onClick={() => handleToggle(row?.id, row?.is_read)}
-                  size="small"
-                >
-                  <SvgColor
-                    src={`/assets/images/icons/${
-                      row?.is_read ? "eye" : "eye-off"
-                    }.svg`}
-                    color="#000"
-                    width={20}
-                  />
-                </IconButton>
+                <CustomToolTip>
+                  <IconButton
+                    onClick={() => handleToggle(row?.id, row?.is_read)}
+                    size="small"
+                  >
+                    <SvgColor
+                      src={`/assets/images/icons/${
+                        row?.is_read ? "eye" : "eye-off"
+                      }.svg`}
+                      color="#000"
+                      width={20}
+                    />
+                  </IconButton>
+                </CustomToolTip>
               </Box>
             ),
           },
