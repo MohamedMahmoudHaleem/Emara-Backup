@@ -1,5 +1,5 @@
 import { Box, IconButton, Stack, Tooltip } from "@mui/material";
-import { Control, FieldArrayWithId } from "react-hook-form";
+import { Control, FieldArrayWithId, UseFormSetValue } from "react-hook-form";
 
 import { QuestionItem } from "./QuestionItem";
 import { SvgColor } from "@/Components/SvgColor";
@@ -16,6 +16,7 @@ type QuestionsBuilderProps = {
   onAddQuestion: () => void;
   onDuplicateQuestion: (index: number) => void;
   onRemoveQuestion: (index: number) => void;
+  setValue: UseFormSetValue<any>;
 };
 
 export function QuestionsBuilder({
@@ -25,6 +26,7 @@ export function QuestionsBuilder({
   onAddQuestion,
   onDuplicateQuestion,
   onRemoveQuestion,
+  setValue,
 }: QuestionsBuilderProps) {
   return (
     <Box mt={4}>
@@ -38,6 +40,7 @@ export function QuestionsBuilder({
             onDuplicate={() => onDuplicateQuestion(index)}
             onRemove={() => onRemoveQuestion(index)}
             disableRemove={questions.length === 1}
+            setValue={setValue}
           />
         ))}
       </Stack>

@@ -7,24 +7,85 @@ import { SvgColor } from "@/Components/SvgColor";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import StatusChip, { StatusType } from "@/Components/StatusChip";
 import ExportAsButton from "@/Components/ExportAsButton";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  deleteQuestionnaireService,
+  getQuestionnairesService,
+} from "@/services/questionnaires";
+import { IQuestionnaire } from "./questionnaires.type";
+import useToaster from "@/utils/hooks/useSnackbar";
+import DeleteDialogue from "@/Components/DeleteDialogue";
 
 const countCards = {
-  downloads: {
+  total: {
     title: "إجمالي الطلبات",
     icon: "/assets/images/icons/files.svg",
   },
-  latest: {
+  under_review: {
     title: "الطلبات قيد المراجعة",
     icon: "/assets/images/icons/reload.svg",
   },
-  most_used: {
+  completed: {
     title: "الطلبات المكتملة",
     icon: "/assets/images/icons/check-circle.svg",
   },
 };
 
 export default function Questionnaires() {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [openDeleteModal, setOpenDeleteModal] = useState(false);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  const toast = useToaster();
+
+  const handleDeleteRequest = (id: number) => {
+    setOpenDeleteModal(true);
+    setDeleteId(id);
+  };
+
+  const handleConfirmDelete = () => {
+    deleteQuestionnaire.mutateAsync(deleteId as number);
+  };
+
+  const handleCloseDeleteModal = () => {
+    setOpenDeleteModal(false);
+    setDeleteId(null);
+  };
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getQuestionnairesService({
+        page: currentPage,
+      }),
+    queryKey: ["get-questionnaires", currentPage],
+  });
+
+  const deleteQuestionnaire = useMutation({
+    mutationFn: async (id: number) => {
+      return await deleteQuestionnaireService({ id });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-questionnaires"] });
+      toast.success({
+        title: "تم الحذف بنجاح",
+        msg: "تم حذف الإستبيان بنجاح.",
+      });
+      setOpenDeleteModal(false);
+      setDeleteId(null);
+    },
+    onError: () => {
+      toast.error({
+        title: "حدث خطأ ما",
+        msg: "حدث خطأ ما أثناء حذف الإستبيان.",
+      });
+      setOpenDeleteModal(false);
+      setDeleteId(null);
+    },
+  });
   return (
     <>
       <Box>
@@ -57,97 +118,130 @@ export default function Questionnaires() {
         />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-          {Object.entries(countCards).map(([, item]) => (
+          {Object.entries(countCards).map(([key, item]) => (
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
               <CustomCard
-                count={Math.floor(Math.random() * 100)}
+                count={data?.data?.counts?.[key]}
                 title={item.title}
                 icon={item.icon}
                 settings
-                isLoading={false}
+                isLoading={isLoading}
               />
             </Grid>
           ))}
         </Grid>
       </Box>
-      <Box>
-        <CustomTable
-          title="كشف طلبات الإستبيانات"
-          columns={[
-            { key: "orderNum", label: "رقم الطلب" },
-            { key: "orderDate", label: "تاريخ الطلب" },
-            { key: "questionTitle", label: "عنوان الإستبيان" },
-            { key: "status", label: "حالة الطلب" },
-            {
-              key: "actions",
-              label: "الإجراءات",
-              renderValue: () => (
-                <>
-                  <IconButton onClick={() => {}}>
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/eye.svg"
-                      color="black"
-                    />
-                  </IconButton>
-                  <IconButton onClick={() => {}}>
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/edit.svg"
-                      color="black"
-                    />
-                  </IconButton>
-                  <IconButton onClick={() => {}}>
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/delete.svg"
-                      color="black"
-                    />
-                  </IconButton>
-                </>
-              ),
-            },
-          ]}
-          rows={Array.from({ length: 10 }).map(() => ({
-            orderNum: "1333",
-            orderDate: "10 أكتوبر 2025",
-            questionTitle: "استبيان رضا الموظفين عن بيئة العمل",
-            status: (
-              <StatusChip
-                status={
-                  ["normal", "underReview", "approved", "rejected"][
-                    Math.floor(Math.random() * 4)
-                  ] as StatusType
-                }
-              />
-            ),
-          }))}
-          hasPagination
-          totalPagesCount={2}
-          page={1}
-          filters={"filters"}
-          hasSearch
-          buttons={
-            <>
-              <ExportAsButton />
-              <Button
-                sx={{
-                  bgcolor: "#0D121C",
-                  color: "#fff",
-                  minWidth: "fit-content",
-                }}
-              >
-                <SvgColor
-                  src="/assets/images/icons/download.svg"
-                  color="#fff"
-                  width={15.5}
-                />
-                تحميل كشف طلبات الإستبيانات
-              </Button>
-            </>
-          }
-        />
-      </Box>
+      {!isLoading && data?.data?.questionnaires?.length > 0 && (
+        <Box>
+          <CustomTable
+            title="كشف طلبات الإستبيانات"
+            columns={[
+              { key: "id", label: "رقم الطلب" },
+              { key: "created_at", label: "تاريخ الطلب" },
+              { key: "title", label: "عنوان الإستبيان" },
+              { key: "status", label: "حالة الإستبيان" },
+              {
+                key: "actions",
+                label: "الإجراءات",
+                renderValue: (row: any) => {
+                  const canView = row.actions?.is_viewable;
+                  const canEdit = row.actions?.is_editable;
+                  const canDelete = row.actions?.is_deletable;
+
+                  return (
+                    <>
+                      {canView ? (
+                        <IconButton type="button" onClick={() => {}}>
+                          <SvgColor
+                            width={18}
+                            src="/assets/images/icons/eye.svg"
+                            color="black"
+                          />
+                        </IconButton>
+                      ) : null}
+                      {canEdit ? (
+                        <IconButton
+                          type="button"
+                          onClick={() =>
+                            navigate(
+                              `/services/other-services/questionnaires/${row.id}/edit`
+                            )
+                          }
+                        >
+                          <SvgColor
+                            width={18}
+                            src="/assets/images/icons/edit.svg"
+                            color="black"
+                          />
+                        </IconButton>
+                      ) : null}
+                      {canDelete ? (
+                        <IconButton
+                          type="button"
+                          onClick={() => handleDeleteRequest(row?.id)}
+                        >
+                          <SvgColor
+                            width={18}
+                            src="/assets/images/icons/delete.svg"
+                            color="black"
+                          />
+                        </IconButton>
+                      ) : null}
+                    </>
+                  );
+                },
+              },
+            ]}
+            rows={data?.data?.questionnaires?.map(
+              (questionnaire: IQuestionnaire) => ({
+                id: questionnaire.id,
+                created_at: questionnaire.created_at.human,
+                title: questionnaire.title,
+                status: (
+                  <StatusChip
+                    status={questionnaire?.status?.value as StatusType}
+                  />
+                ),
+                statusValue: questionnaire.status?.value,
+                actions: questionnaire.actions,
+              })
+            )}
+            hasPagination
+            page={1}
+            handlePageChange={setCurrentPage}
+            totalPagesCount={data?.meta?.last_page}
+            filters={"filters"}
+            hasSearch
+            buttons={
+              <>
+                <ExportAsButton />
+                <Button
+                  sx={{
+                    bgcolor: "#0D121C",
+                    color: "#fff",
+                    minWidth: "fit-content",
+                  }}
+                >
+                  <SvgColor
+                    src="/assets/images/icons/download.svg"
+                    color="#fff"
+                    width={15.5}
+                  />
+                  تحميل كشف طلبات الإستبيانات
+                </Button>
+              </>
+            }
+          />
+        </Box>
+      )}
+
+      <DeleteDialogue
+        open={openDeleteModal}
+        close={handleCloseDeleteModal}
+        title="حذف الإستبيان"
+        subtitle="هل أنت متأكد من حذف هذا الإستبيان؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه."
+        onDelete={handleConfirmDelete}
+      />
     </>
   );
 }
