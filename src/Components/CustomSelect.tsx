@@ -4,7 +4,6 @@ import {
   CircularProgress,
   FormControl,
   FormHelperText,
-  InputLabel,
   MenuItem,
   Select,
   SelectProps,
@@ -64,16 +63,18 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
     return (
       <>
         {label && (
-          <InputLabel style={{ marginBottom: 8 }}>
-            <Typography variant="body2" color="text.primary">
-              {required && !disabled && (
-                <Typography component="span" color="error" ml={0.5}>
-                  *
-                </Typography>
-              )}
-              {label}
-            </Typography>
-          </InputLabel>
+          <Typography
+            style={{ marginBottom: 8 }}
+            variant="body2"
+            color="text.primary"
+          >
+            {required && !disabled && (
+              <Typography component="span" color="error" ml={0.5}>
+                *
+              </Typography>
+            )}
+            {label}
+          </Typography>
         )}
         <FormControl error={error} sx={{ width: 1 }} disabled={isDisabled}>
           <Select
@@ -99,7 +100,7 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
                 <em>{"لا شيء"}</em>
               </MenuItem>
             )}
-            {placeholder && (
+            {placeholder && !value && (
               <MenuItem value="">
                 <em style={{ color: "#9e9e9e" }}>{placeholder}</em>
               </MenuItem>
