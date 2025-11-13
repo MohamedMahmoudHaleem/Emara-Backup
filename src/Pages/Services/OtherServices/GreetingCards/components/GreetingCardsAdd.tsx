@@ -1,8 +1,11 @@
 import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
-import { getUsersService } from "@/services/users";
+import { useEnums } from "@/Contexts/EnumsContext";
 import { createGreetingCardService } from "@/services/greetingCards";
-import CustomModal from "@Components/CustomModal";
+import { getUsersService } from "@/services/users";
+import { TObject } from "@/utils/connection/network";
 import useToaster from "@/utils/hooks/useSnackbar";
+import CustomModal from "@Components/CustomModal";
+import { yupResolver } from "@hookform/resolvers/yup";
 import {
   Box,
   Button,
@@ -17,9 +20,6 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { TObject } from "@/utils/connection/network";
-import { useEnums } from "@/Contexts/EnumsContext";
 
 const schema = yup.object({
   title: yup.string().required("عنوان البطاقة مطلوب"),
@@ -217,7 +217,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                         <MenuItem key={item.value} value={item.value}>
                           {item.label}
                         </MenuItem>
-                      ))}{" "}
+                      ))}
                     </Select>
                     {errors.template && (
                       <Typography
