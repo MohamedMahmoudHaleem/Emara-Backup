@@ -5,10 +5,11 @@ import { SvgColor } from "@/Components/SvgColor";
 import { getMeetingsService } from "@/services/meetings";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import AnnualCalendar from "./components/AnnualCalendar";
+import CreateMeetingModal from "./components/MeetingForms/CreateMeetingModal";
+import ShowMeetingModal from "./components/MeetingForms/ShowMeeting/ShowMeetingModal";
 import Meetings from "./components/Meetings";
-import NewSocialAddition from "./components/MeetingForms/NewSocialAddition";
 
 const meetingsCount = {
   total: {
@@ -30,29 +31,27 @@ const meetingsCount = {
 };
 
 export default function CalendarMeetings() {
-  const [newVacation, setAddNewVacation] = useState(false);
-  const [editMeeting, setEditMeeting] = useState<any>(null);
-  const closeAddNewVacation = useCallback(() => {
-    setAddNewVacation(false);
-    setEditMeeting(null);
-  }, []);
-  const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
+  const [meetingModalOpen, setOpenMeetingModal] = useState<{
+    open: boolean;
+    meeting?: any;
+    isEditing?: boolean;
+  }>({ open: false });
+
+  const openMeetingModal = (data?: any, isEditing?: boolean) =>
+    setOpenMeetingModal({ open: true, meeting: data, isEditing });
+
+  const handleCloseModal = () => setOpenMeetingModal({ open: false });
 
   const { data, isLoading } = useQuery({
     queryFn: async () => getMeetingsService(),
     queryKey: ["get-meetings"],
   });
-  console.log(data);
 
   const { counts, meetings, scheduled } = data || {};
 
   if (isLoading) {
     return <Typography>جاري تحميل البيانات...</Typography>;
   }
-  const openEditMeetingForm = (meeting: any) => {
-    setEditMeeting(meeting);
-    setAddNewVacation(true);
-  };
 
   return (
     <Box>
@@ -71,7 +70,7 @@ export default function CalendarMeetings() {
         description="إدارة المواعيد والاجتماعات الخاصة بك"
         button={
           <Button
-            onClick={openAddNewVacation}
+            onClick={() => openMeetingModal()}
             variant="contained"
             startIcon={
               <SvgColor width={20} src="/assets/images/icons/plus.svg" />
@@ -95,13 +94,22 @@ export default function CalendarMeetings() {
         ))}
       </Grid>
 
-      <NewSocialAddition
-        open={newVacation || !!editMeeting}
-        onClose={closeAddNewVacation}
-        meetingData={editMeeting}
+      <CreateMeetingModal
+        open={meetingModalOpen?.open && !meetingModalOpen?.meeting}
+        onClose={handleCloseModal}
       />
+
+      <ShowMeetingModal
+        open={
+          meetingModalOpen?.meeting?.id && meetingModalOpen
+            ? meetingModalOpen
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
+
       <AnnualCalendar scheduled={scheduled} />
-      <Meetings meetings={meetings} setEditMeeting={openEditMeetingForm} />
+      <Meetings meetings={meetings} openMeetingModal={openMeetingModal} />
     </Box>
   );
 }

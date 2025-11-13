@@ -23,11 +23,13 @@ interface Meeting {
 }
 interface AnnualCalendarProps {
   meetings: Meeting[];
-  setEditMeeting?: (meeting: Meeting) => void; 
+  openMeetingModal?: (meeting: Meeting, isEditing?: boolean) => void;
 }
 
-
-export default function Meetings({ meetings, setEditMeeting = () => {}  }: AnnualCalendarProps) {
+export default function Meetings({
+  meetings,
+  openMeetingModal = () => {},
+}: AnnualCalendarProps) {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const [deleteOpen, setDeleteOpen] = useState<number>();
@@ -78,7 +80,9 @@ export default function Meetings({ meetings, setEditMeeting = () => {}  }: Annua
                 display: "flex",
                 flexDirection: "column",
                 gap: "1.2rem",
+                cursor: "pointer",
               }}
+              onClick={() => openMeetingModal(item)}
             >
               <Box
                 sx={{
@@ -107,16 +111,16 @@ export default function Meetings({ meetings, setEditMeeting = () => {}  }: Annua
                 </Box>
                 <SettingsButton
                   menuItems={[
-                     {
-      label: "تعديل",
-      icon: "/assets/images/icons/edit.svg",
-      onClick: () => setEditMeeting(item), 
-    },
+                    {
+                      label: "تعديل",
+                      icon: "/assets/images/icons/edit.svg",
+                      onClick: () => openMeetingModal(item, true),
+                    },
                     {
                       label: "إلغاء الإجتماع",
                       icon: "/assets/images/icons/delete.svg",
                       color: "#B54708",
-                      onClick: ()=>openDelete(item?.id),
+                      onClick: () => openDelete(item?.id),
                     },
                   ]}
                 />

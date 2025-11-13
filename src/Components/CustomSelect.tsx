@@ -34,6 +34,8 @@ type SelectInputProps = {
   loading?: boolean;
   allowNone?: boolean;
   isDisabled?: boolean;
+  placeholder?: string;
+  required?: boolean;
 } & Omit<SelectProps, "value" | "onChange" | "defaultValue">;
 
 const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
@@ -53,17 +55,26 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
       loading,
       allowNone,
       disabled = false,
+      placeholder,
+      required,
       ...props
     },
     ref
   ) => {
     return (
       <>
-        <InputLabel style={{ marginBottom: 8 }}>
-          <Typography variant="body2" color="text.primary">
-            {label}
-          </Typography>
-        </InputLabel>
+        {label && (
+          <InputLabel style={{ marginBottom: 8 }}>
+            <Typography variant="body2" color="text.primary">
+              {required && !disabled && (
+                <Typography component="span" color="error" ml={0.5}>
+                  *
+                </Typography>
+              )}
+              {label}
+            </Typography>
+          </InputLabel>
+        )}
         <FormControl error={error} sx={{ width: 1 }} disabled={isDisabled}>
           <Select
             size="small"
@@ -80,11 +91,17 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
             disabled={isDisabled}
             MenuProps={{ sx: { maxHeight: "350px" } }}
             inputProps={{ ...props?.inputProps, readOnly: disabled }}
+            displayEmpty={!!placeholder}
             {...props}
           >
             {allowNone && (
               <MenuItem value="">
                 <em>{"لا شيء"}</em>
+              </MenuItem>
+            )}
+            {placeholder && (
+              <MenuItem value="">
+                <em style={{ color: "#9e9e9e" }}>{placeholder}</em>
               </MenuItem>
             )}
             {options?.map((option) => (

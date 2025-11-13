@@ -17,6 +17,7 @@ type Props = Omit<TimePickerProps<any>, "value" | "onChange"> & {
   error?: boolean;
   value?: Date | null;
   onChange?: (value: Date | null) => void;
+  placeholder?: string;
 };
 
 export default forwardRef(function TimeInput(
@@ -29,7 +30,7 @@ export default forwardRef(function TimeInput(
     error,
     value,
     onChange,
-    name,
+    placeholder,
     ...props
   }: Props,
   ref: Ref<HTMLInputElement> | undefined
@@ -50,7 +51,6 @@ export default forwardRef(function TimeInput(
       <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>
         <TimePicker
           {...props}
-          name={`time/${name}`}
           ref={ref}
           readOnly={disabled}
           disabled={isDisabled}
@@ -71,6 +71,7 @@ export default forwardRef(function TimeInput(
             openPickerButton: { sx: { p: 0, width: 20, height: 20 } },
             textField: {
               helperText,
+              placeholder,
               error,
               size: "small",
               fullWidth: true,

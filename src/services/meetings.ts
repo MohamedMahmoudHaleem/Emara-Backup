@@ -1,14 +1,21 @@
 import { delRequest, getRequest, postRequest, putRequest, TBody } from "@/utils/connection/network";
 
-const MeetingsApi = "meetings";
+const meetingsApi = "meetings";
+
+export const showMeetingService = async ({ id }: { id: string }) => {
+  const data = await getRequest({
+    endPoint: meetingsApi,
+    params: id,
+  });
+  return data;
+};
 
 export const getMeetingsService = async () => {
   const { data, meta } = await getRequest({
-    endPoint: MeetingsApi,
+    endPoint: meetingsApi,
   });
   return { ...data, meta };
 };
-
 
 export const createMeetingsService = async ({
   sendData,
@@ -16,7 +23,7 @@ export const createMeetingsService = async ({
   sendData: TBody;
 }) => {
   const data = await postRequest({
-    endPoint: MeetingsApi,
+    endPoint: meetingsApi,
     body: sendData,
   });
   return data;
@@ -30,21 +37,16 @@ export const editMeetingsRequestService = async ({
   id: string;
 }) => {
   const data = await putRequest({
-    endPoint: MeetingsApi,
+    endPoint: meetingsApi,
     body: sendData,
     params: id,
   });
   return data;
 };
 
-
-export const deleteMeetingsRequestService = async ({
-  id,
-}: {
-  id: number;
-}) => {
+export const deleteMeetingsRequestService = async ({ id }: { id: number }) => {
   const data = await delRequest({
-    endPoint: MeetingsApi,
+    endPoint: meetingsApi,
     params: id,
   });
   return data;
@@ -52,12 +54,3 @@ export const deleteMeetingsRequestService = async ({
 
 
 
-
-const usersMeetingsApi = "users";
-
-export const getUsersMeetingsService = async () => {
-  const data = await getRequest({
-    endPoint: usersMeetingsApi,
-  });
-  return data;
-};

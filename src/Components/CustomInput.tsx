@@ -25,16 +25,18 @@ export default forwardRef(function CustomInput(
 ) {
   return (
     <>
-      <InputLabel style={{ marginBottom: 8 }}>
-        <Typography variant="body2" color="text.primary">
-          {required && !disabled && (
-            <Typography component="span" color="error" ml={0.5}>
-              *
-            </Typography>
-          )}
-          {label}
-        </Typography>
-      </InputLabel>
+      {label && (
+        <InputLabel style={{ marginBottom: 8 }}>
+          <Typography variant="body2" color="text.primary">
+            {required && !disabled && (
+              <Typography component="span" color="error" ml={0.5}>
+                *
+              </Typography>
+            )}
+            {label}
+          </Typography>
+        </InputLabel>
+      )}
       <TextField
         ref={ref}
         variant={variant}

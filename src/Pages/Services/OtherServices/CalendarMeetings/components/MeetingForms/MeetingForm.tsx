@@ -1,43 +1,41 @@
 import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
+import CustomInput from "@/Components/CustomInput";
+import CustomSelect from "@/Components/CustomSelect";
 import DateInput from "@/Components/DateInput";
 import TimeInput from "@/Components/TimeInput";
 import { useEnums } from "@/Contexts/EnumsContext";
 import { getUsersService } from "@/services/users";
-import {
-  Box,
-  Button,
-  FormControl,
-  Grid,
-  MenuItem,
-  Select,
-  TextField,
-  Typography,
-} from "@mui/material";
-import { Controller } from "react-hook-form";
+import { Box, Button, FormControl, Grid } from "@mui/material";
+import { Controller, useFormContext } from "react-hook-form";
 
-type Props = { onClose: () => void };
+type Props = { onClose: () => void; btnClick?: () => void; btnText?: string };
 
-export default function MeetingForm({ onClose }: Props) {
+export default function MeetingForm({
+  onClose,
+  btnClick,
+  btnText = "إرسال",
+}: Props) {
   const {
     enums: {
       meetings: { type, duration, reminder },
     },
   } = useEnums();
 
+  const { control, watch } = useFormContext();
+
+  const selectedType = watch("type");
+
   return (
     <>
       <Grid container spacing={3} sx={{ py: "1rem" }}>
-        {/* عنوان الاجتماع */}
         <Grid size={{ md: 12 }}>
-          <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 500 }}>
-            عنوان الاجتماع
-          </Typography>
           <Controller
             name="title"
             control={control}
             render={({ field }) => (
-              <TextField
+              <CustomInput
                 {...field}
+                label="عنوان الاجتماع"
                 fullWidth
                 placeholder="اجتماع متابعة المشاريع"
               />
@@ -45,32 +43,24 @@ export default function MeetingForm({ onClose }: Props) {
           />
         </Grid>
 
-        {/* طريقة عقد الاجتماع */}
         <Grid size={{ md: 12 }}>
-          <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 500 }}>
-            طريقة عقد الاجتماع
-          </Typography>
           <Controller
             name="type"
             control={control}
             render={({ field }) => (
               <FormControl fullWidth>
-                <Select {...field} displayEmpty>
-                  <MenuItem value="">
-                    <em style={{ color: "#9e9e9e" }}>اختر طريقة الاجتماع</em>
-                  </MenuItem>
-                  {meetingTypes.map((option: any) => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
+                <CustomSelect
+                  {...field}
+                  label="طريقة عقد الاجتماع"
+                  displayEmpty
+                  options={type}
+                  placeholder="اختر طريقة الاجتماع"
+                />
               </FormControl>
             )}
           />
         </Grid>
 
-        {/* التاريخ */}
         <Grid size={{ md: 12 }}>
           <Controller
             name="scheduled_date"
@@ -81,7 +71,6 @@ export default function MeetingForm({ onClose }: Props) {
           />
         </Grid>
 
-        {/* الوقت */}
         <Grid size={{ md: 12 }}>
           <Controller
             name="scheduled_time"
@@ -97,72 +86,58 @@ export default function MeetingForm({ onClose }: Props) {
           />
         </Grid>
 
-        {/* مدة الاجتماع */}
         <Grid size={{ md: 12 }}>
-          <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 500 }}>
-            مدة الاجتماع
-          </Typography>
           <Controller
             name="duration"
             control={control}
             render={({ field }) => (
               <FormControl fullWidth>
-                <Select {...field} displayEmpty>
-                  <MenuItem value="">
-                    <em style={{ color: "#9e9e9e" }}>اختر المدة</em>
-                  </MenuItem>
-                  {meetingDurations.map((option: any) => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
+                <CustomSelect
+                  {...field}
+                  displayEmpty
+                  options={duration}
+                  placeholder="اختر المدة"
+                  label="مدة الاجتماع"
+                />
               </FormControl>
             )}
           />
         </Grid>
 
-        {/* مكان الاجتماع */}
         {(selectedType === "offline" || selectedType === "hybrid") && (
           <Grid size={{ md: 12 }}>
-            <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 500 }}>
-              مكان الاجتماع
-            </Typography>
             <Controller
               name="location"
               control={control}
               render={({ field }) => (
-                <TextField
+                <CustomInput
                   {...field}
                   fullWidth
                   placeholder="قاعة الاجتماعات - غرفة B-12"
+                  label="مكان الاجتماع"
                 />
               )}
             />
           </Grid>
         )}
 
-        {/* رابط الاجتماع */}
         {(selectedType === "online" || selectedType === "hybrid") && (
           <Grid size={{ md: 12 }}>
-            <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 500 }}>
-              رابط الاجتماع
-            </Typography>
             <Controller
               name="meeting_link"
               control={control}
               render={({ field }) => (
-                <TextField
+                <CustomInput
                   {...field}
                   fullWidth
                   placeholder="https://meeting-link.com"
+                  label="رابط الاجتماع"
                 />
               )}
             />
           </Grid>
         )}
 
-        {/* المشاركون */}
         <Grid size={{ md: 12 }}>
           <Controller
             name="user_ids"
@@ -181,91 +156,63 @@ export default function MeetingForm({ onClose }: Props) {
           />
         </Grid>
 
-        {/* التذكير */}
         <Grid size={{ md: 12 }}>
-          <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 500 }}>
-            تذكير بالاجتماع
-          </Typography>
           <Controller
             name="reminder"
             control={control}
             render={({ field }) => (
               <FormControl fullWidth>
-                <Select {...field} displayEmpty>
-                  <MenuItem value="">
-                    <em style={{ color: "#9e9e9e" }}>اختر وقت التذكير</em>
-                  </MenuItem>
-                  {meetingReminders.map((option: any) => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
+                <CustomSelect
+                  {...field}
+                  displayEmpty
+                  options={reminder}
+                  placeholder="اختر وقت التذكير"
+                  label="تذكير بالاجتماع"
+                />
               </FormControl>
             )}
           />
         </Grid>
 
-        {/* الوصف */}
         <Grid size={{ md: 12 }}>
-          <Typography sx={{ mb: 1, fontSize: "14px", fontWeight: 500 }}>
-            وصف الاجتماع
-          </Typography>
           <Controller
             name="description"
             control={control}
             render={({ field }) => (
-              <TextField
+              <CustomInput
                 {...field}
                 fullWidth
                 multiline
                 rows={3}
                 placeholder="هذا النص هو مثال لوصف الاجتماع..."
+                label="وصف الاجتماع"
               />
             )}
           />
         </Grid>
-
-        {/* أزرار الإرسال والإغلاق */}
-        <Grid size={{ md: 12 }}>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              gap: "1rem",
-              mt: "1rem",
-            }}
-          >
-            <Button
-              type="submit"
-              variant="contained"
-              sx={{
-                minWidth: "150px",
-                bgcolor: "#007F4E",
-                "&:hover": { bgcolor: "#00673F" },
-                textTransform: "none",
-                width: "100%",
-              }}
-            >
-              {mode === "add" ? "إضافة" : "تعديل"}
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={onClose}
-              sx={{
-                minWidth: "150px",
-                borderColor: "#D0D5DD",
-                color: "#000",
-                fontWeight: 500,
-                textTransform: "none",
-                width: "100%",
-              }}
-            >
-              إغلاق
-            </Button>
-          </Box>
-        </Grid>
       </Grid>
+      <Box sx={{ display: "flex", gap: 2, mt: 3 }}>
+        {btnClick ? (
+          <Button
+            type="button"
+            variant="contained"
+            fullWidth
+            onClick={btnClick}
+            key="btn"
+          >
+            {btnText}
+          </Button>
+        ) : (
+          <Button type="submit" variant="contained" fullWidth>
+            {btnText}
+          </Button>
+        )}
+        {onClose && (
+          <Button onClick={onClose} variant="outlined" fullWidth>
+            إغلاق
+          </Button>
+        )}
+      </Box>
     </>
   );
 }
