@@ -1,7 +1,7 @@
 import { editWorkCardRequestService } from "@/services/workCard";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import { formatDate } from "@/utils/helpers/formatDate";
+import { formatDateServer } from "@/utils/helpers/formatDateServer";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -61,7 +61,7 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: formatDate(request?.hired_at),
+      hired_at: formatDateServer(request?.hired_at),
       type: request?.type?.value || "",
       description: request?.description || "",
       attachments: request?.attachments || [],

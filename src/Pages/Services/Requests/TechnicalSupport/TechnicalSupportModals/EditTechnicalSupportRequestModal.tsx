@@ -1,10 +1,10 @@
-import { formatDate } from "@/services/formatDate";
 import {
   editTechnicalSupportRequestService,
   showTechnicalSupportRequestService,
 } from "@/services/technicalSupport";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { formatDateServer } from "@/utils/helpers/formatDateServer";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -95,7 +95,7 @@ export default function EditTechnicalSupportRequestModal({
       employee_name: request?.employee_name || "",
       employee_number: request?.employee_number || "",
       job_title: request?.job_title || "",
-      hired_at: formatDate(request?.hired_at),
+      hired_at: formatDateServer(request?.hired_at),
       location: request?.location || "",
       phone: request?.phone || "",
       type: request?.type?.value || "",

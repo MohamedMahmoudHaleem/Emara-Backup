@@ -52,7 +52,6 @@ export function formatTimeAgo(dateString: string | Date): string {
   return "الآن";
 }
 
-
 export function getFormattedDateTime(dateString: string): string {
   const now = new Date(dateString);
 
@@ -67,7 +66,11 @@ export function getFormattedDateTime(dateString: string): string {
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 }
 
-export function getArabicDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("ar-EG", { day: "2-digit", month: "long", year: "numeric" });
+export function getArabicDate(dateString?: string): string {
+  const date = new Date(dateString || new Date());
+  return date.toLocaleDateString("ar-EG", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
 }

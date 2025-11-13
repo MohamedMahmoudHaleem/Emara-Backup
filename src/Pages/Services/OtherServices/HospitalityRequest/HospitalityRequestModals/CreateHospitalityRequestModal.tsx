@@ -1,5 +1,5 @@
 import { SvgColor } from "@/Components/SvgColor";
-import { createHospitalityRequestService } from "@/services/HospitalityRequest";
+import { createHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import CustomModal from "@Components/CustomModal";
@@ -8,7 +8,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { THospitalityRequest } from "../HospitalityRequest.type";
+import { THospitalityRequest } from "../hospitalityRequest.type";
 import HospitalityRequestForm from "./HospitalityRequestForm";
 
 type Props = {
@@ -19,19 +19,10 @@ type Props = {
 };
 
 const schema = yup.object({
-  hospitality_date: yup
-    .string()
-    .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
-    .required("تاريخ الضيافة مطلوب"),
-
-  hospitality_time: yup
-    .string()
-    .matches(
-      /^(1[0-2]|[1-9]):[0-5][0-9](AM|PM)$/i,
-      "تنسيق الوقت يجب أن يكون h:mmAM/PM مثل 2:30PM أو 9:00AM"
-    )
-    .required("وقت الضيافة مطلوب"),
-
+  reserved_at: yup.object({
+    date: yup.date().required("تاريخ الضيافة مطلوب"),
+    time: yup.date().required("وقت الضيافة مطلوب"),
+  }),
   number_of_people: yup
     .number()
     .typeError("عدد الأشخاص يجب أن يكون رقماً")
@@ -55,9 +46,7 @@ export default function CreateHospitalityRequestModal({
     resolver: yupResolver(schema),
   });
   const { handleSubmit, reset } = methods;
-  const onSubmit = handleSubmit((data) => {
-    addHospitalityRequest.mutate(data);
-  });
+  const onSubmit = handleSubmit((data) => addHospitalityRequest.mutate(data));
 
   const addHospitalityRequest = useMutation({
     mutationFn: async (submitData: TObject) => {

@@ -32,7 +32,7 @@ const leaves: Task[] = [
     date: " 14 أكتوبر، 2025",
     hour: "11:00AM",
     minutes: "30 دقيقة تذكير ",
-    status: "underReview",
+    status: "under_review",
     color: "#93370D",
     bg: "#FFFAEB",
     border: "#93370d72",

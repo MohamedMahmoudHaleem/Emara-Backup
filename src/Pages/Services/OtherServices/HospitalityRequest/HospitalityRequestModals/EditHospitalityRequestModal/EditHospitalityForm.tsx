@@ -1,53 +1,36 @@
-import { editHospitalityRequestService } from "@/services/HospitalityRequest";
+import { editHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import { formatDate } from "@/utils/helpers/formatDate";
+import { parseTimeStringToDate } from "@/utils/helpers/TimeFormatting/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { THospitalityRequest } from "../../HospitalityRequest.type";
+import { THospitalityRequest } from "../../hospitalityRequest.type";
 import HospitalityRequestForm from "../HospitalityRequestForm";
 
 const schema = yup.object({
-  hospitality_date: yup
-    .string()
-    .nullable()
-    .test("date-format", "تنسيق التاريخ يجب أن يكون YYYY-MM-DD", (value) => {
-      if (!value || value === "") return true;
-      return /^\d{4}-\d{2}-\d{2}$/.test(value);
-    })
-    .optional(),
-
-  hospitality_time: yup
-    .string()
-    .nullable()
-    .test(
-      "time-format",
-      "تنسيق الوقت يجب أن يكون h:mmAM/PM مثل 2:30PM أو 9:00AM",
-      (value) => {
-        if (!value || value === "") return true;
-        return /^(1[0-2]|[1-9]):[0-5][0-9](AM|PM)$/i.test(value);
-      }
-    )
-    .optional(),
+  reserved_at: yup.object({
+    date: yup.date().optional(),
+    time: yup.date().optional(),
+  }),
 
   number_of_people: yup
     .mixed()
     .test("is-valid-number", "عدد الأشخاص يجب أن يكون رقماً", (value) => {
-      if (value === undefined || value === null || value === "") return true;
+      if (!value) return true;
       const num = typeof value === "number" ? value : Number(value);
       return !isNaN(num);
     })
     .test("is-integer", "عدد الأشخاص يجب أن يكون رقم صحيح", (value) => {
-      if (value === undefined || value === null || value === "") return true;
+      if (!value) return true;
       const num = typeof value === "number" ? value : Number(value);
       return Number.isInteger(num);
     })
     .test("min-value", "يجب أن يكون عدد الأشخاص على الأقل 1", (value) => {
-      if (value === undefined || value === null || value === "") return true;
+      if (!value) return true;
       const num = typeof value === "number" ? value : Number(value);
       return num >= 1;
     })
@@ -78,8 +61,14 @@ export default function EditHospitalityForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      hospitality_date: formatDate(request?.date) || "",
-      hospitality_time: request?.time || "",
+      reserved_at: {
+        date: request?.reserved_at?.date
+          ? new Date(request.reserved_at.date)
+          : undefined,
+        time: request?.reserved_at?.time
+          ? parseTimeStringToDate(request.reserved_at.time)
+          : undefined,
+      },
       number_of_people: request?.number_of_people || undefined,
       reason_for_hospitality: request?.reason_for_hospitality || "",
     },
@@ -87,9 +76,7 @@ export default function EditHospitalityForm({
   });
 
   const { handleSubmit } = methods;
-  const onSubmit = handleSubmit((data) => {
-    editHospitalityRequest.mutate(data);
-  });
+  const onSubmit = handleSubmit((data) => editHospitalityRequest.mutate(data));
 
   const editHospitalityRequest = useMutation({
     mutationFn: (submitData: TObject) => {
@@ -109,6 +96,9 @@ export default function EditHospitalityForm({
         queryClient.invalidateQueries({
           queryKey: ["get-hospitality-request"],
         });
+        queryClient.invalidateQueries({
+          queryKey: ["show-hospitality-request", request?.id],
+        });
         toast.success({
           title: "تم التعديل بنجاح",
           msg: "تم تعديل الطلب بنجاح",
@@ -124,15 +114,15 @@ export default function EditHospitalityForm({
   });
 
   return (
-      <FormProvider {...methods}>
-        <form onSubmit={onSubmit}>
-          <HospitalityRequestForm
-            onClose={onClose}
-            {...(!isEditing
-              ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
-              : { btnText: "حفظ التغييرات" })}
-          />
-        </form>
-      </FormProvider>
+    <FormProvider {...methods}>
+      <form onSubmit={onSubmit}>
+        <HospitalityRequestForm
+          onClose={onClose}
+          {...(!isEditing
+            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            : { btnText: "حفظ التغييرات" })}
+        />
+      </form>
+    </FormProvider>
   );
 }

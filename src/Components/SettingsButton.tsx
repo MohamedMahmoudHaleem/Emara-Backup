@@ -49,6 +49,13 @@ export default function SettingsButton({ menuItems, btnSx }: Props) {
           root: {
             "aria-labelledby": "applications-button",
           },
+          backdrop: {
+            onClick: (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              handleClose();
+            },
+          },
         }}
         anchorOrigin={{
           vertical: "bottom",

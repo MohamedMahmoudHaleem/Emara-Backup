@@ -32,16 +32,18 @@ export default forwardRef(function DateInput(
 ) {
   return (
     <>
-      <InputLabel style={{ marginBottom: 8 }}>
-        <Typography variant="body2" color="text.primary">
-          {required && (
-            <Typography component="span" color="error" ml={0.5}>
-              *
-            </Typography>
-          )}
-          {label}
-        </Typography>
-      </InputLabel>
+      {label && (
+        <InputLabel style={{ marginBottom: 8 }}>
+          <Typography variant="body2" color="text.primary">
+            {required && (
+              <Typography component="span" color="error" ml={0.5}>
+                *
+              </Typography>
+            )}
+            {label}
+          </Typography>
+        </InputLabel>
+      )}
       <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>
         <DatePicker
           ref={ref}

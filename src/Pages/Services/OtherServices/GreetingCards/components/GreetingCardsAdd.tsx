@@ -1,39 +1,92 @@
+import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
+import CustomSelect from "@/Components/CustomSelect";
+import { useEnums } from "@/Contexts/EnumsContext";
+import { createGreetingCardService } from "@/services/greetingCards";
+import { getUsersService } from "@/services/users";
+import { TObject } from "@/utils/connection/network";
+import useToaster from "@/utils/hooks/useSnackbar";
 import CustomModal from "@Components/CustomModal";
+import { yupResolver } from "@hookform/resolvers/yup";
 import {
-  Autocomplete,
   Box,
   Button,
   Checkbox,
   FormControl,
   Grid,
-  MenuItem,
-  Select,
   TextField,
   Typography,
 } from "@mui/material";
-import type { SelectChangeEvent } from "@mui/material/Select";
-import React, { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Controller, FormProvider, useForm } from "react-hook-form";
+import * as yup from "yup";
 
-const top100Films = [
-  { title: "محمد سالم ", year: 1111 },
-  { title: "محمد سالم ", year: 1111 },
-  { title: "محمد سالم ", year: 1111 },
-  { title: "محمد سالم ", year: 1111 },
-];
+const schema = yup.object({
+  title: yup.string().required("عنوان البطاقة مطلوب"),
+  user_ids: yup
+    .array()
+    .of(yup.number().required())
+    .min(1, "يرجى اختيار مستلم واحد على الأقل")
+    .required("المستلمون مطلوبون"),
+  type: yup.string().required("نوع البطاقة مطلوب"),
+  template: yup.string().required("نوع القالب مطلوب"),
+  message: yup.string().required("الرسالة مطلوبة"),
+  is_public: yup.boolean(),
+  is_mailable: yup.boolean(),
+});
+
 type Props = { open: boolean; onClose: () => void };
 
 export default function GreetingCardsAdd({ open, onClose }: Props) {
-  const [leaveType, setLeaveType] = useState("");
-  const [receiveSalary, setReceiveSalary] = useState(false);
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+  const { enums } = useEnums();
+  const greetingCardEnum = enums?.greeting_cards ?? [];
 
-  const handleChangeLeaveType = (event: SelectChangeEvent) => {
-    setLeaveType(event.target.value as string);
-  };
+  const methods = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      title: "",
+      user_ids: [],
+      type: "",
+      template: "",
+      message: "",
+      is_public: false,
+      is_mailable: false,
+    },
+  });
 
-  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setReceiveSalary(event.target.checked);
-  };
+  const {
+    handleSubmit,
+    reset,
+    control,
+    formState: { errors },
+  } = methods;
 
+  const { mutate, isPending } = useMutation({
+    mutationFn: (submitData: TObject) => {
+      return createGreetingCardService({ sendData: submitData });
+    },
+    onSuccess: (data) => {
+      if (data?.code === 200) {
+        queryClient.invalidateQueries({ queryKey: ["greeting-card"] });
+        toast.success({
+          title: "تم إرسال الطلب بنجاح",
+          msg: "تم إنشاء بطاقة تهنئة جديدة.",
+        });
+        reset();
+        onClose();
+      } else {
+        toast.error({ msg: data?.message || "حدث خطأ ما" });
+      }
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
+  const onSubmit = handleSubmit((data) => {
+    mutate(data);
+  });
   return (
     <CustomModal
       open={open}
@@ -41,235 +94,227 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
       title="إرسال بطاقة تهنئة"
       icon={<img src="/assets/images/icons/gift-card.svg" alt="" />}
     >
-      <Grid container spacing={3} sx={{ py: "1rem" }}>
-        <Grid size={{ md: 12, lg: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            عنوان البطاقة
-          </Typography>
-          <TextField fullWidth placeholder="مبروك التكريم" variant="outlined" />
-        </Grid>
-        <Grid size={{ md: 12, lg: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            المُرسل إليه
-          </Typography>
-          <Autocomplete
-            multiple
-            id="tags-outlined"
-            options={top100Films}
-            getOptionLabel={(option) => option.title}
-            defaultValue={[top100Films[0]]}
-            filterSelectedOptions
-            renderInput={(params) => (
-              <TextField {...params} placeholder="Favorites" />
-            )}
-          />
-        </Grid>
+      <FormProvider {...methods}>
+        <form onSubmit={onSubmit}>
+          <Grid container spacing={3} sx={{ py: "1rem" }}>
+            <Grid size={12}>
+              <Typography
+                component="label"
+                sx={{
+                  display: "block",
+                  mb: 1,
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  color: "#161616",
+                }}
+              >
+                عنوان البطاقة
+              </Typography>
+              <Controller
+                name="title"
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    {...field}
+                    fullWidth
+                    placeholder="مبروك التكريم"
+                    variant="outlined"
+                    disabled={isPending}
+                    error={!!errors.title}
+                    helperText={errors.title?.message}
+                  />
+                )}
+              />
+            </Grid>
+            <Grid size={12}>
+              <Typography
+                component="label"
+                sx={{
+                  display: "block",
+                  mb: 1,
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  color: "#161616",
+                }}
+              >
+                المُرسل إليه
+              </Typography>
+              <Controller
+                name="user_ids"
+                control={control}
+                render={({ field }) => (
+                  <AsyncAutoComplete
+                    {...field}
+                    fetchItems={getUsersService}
+                    getOptionLabel={(option: any) => option.name}
+                    multiple={true}
+                    isDisabled={isPending}
+                    error={!!errors.user_ids}
+                    helperText={errors.user_ids?.message}
+                  />
+                )}
+              />
+            </Grid>
 
-        <Grid size={{ md: 12, lg: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            نوع البطاقة
-          </Typography>
-          <FormControl fullWidth>
-            <Select
-              value={leaveType}
-              onChange={handleChangeLeaveType}
-              displayEmpty
-            >
-              <MenuItem value="">
-                <em style={{ color: "#9e9e9e" }}>اختر نوع البطاقة </em>
-              </MenuItem>
-              <MenuItem value="annual">شهر رمضان </MenuItem>
-              <MenuItem value="summer"> عيد الفطر المبارك </MenuItem>
-              <MenuItem value="winter">عيد الأضحى المبارك</MenuItem>
-            </Select>
-          </FormControl>
-        </Grid>
+            <Grid size={12}>
+              <Typography
+                component="label"
+                sx={{
+                  display: "block",
+                  mb: 1,
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  color: "#161616",
+                }}
+              >
+                نوع البطاقة
+              </Typography>
+              <Controller
+                name="type"
+                control={control}
+                render={({ field }) => (
+                  <FormControl fullWidth error={!!errors.type}>
+                    <CustomSelect error={!!errors.type} {...field} options={greetingCardEnum?.type ?? []} displayEmpty disabled={isPending} />
+                   
+                  </FormControl>
+                )}
+              />
+            </Grid>
 
-        <Grid size={{ md: 12, lg: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            نوع القالب
-          </Typography>
-          <FormControl fullWidth>
-            <Select
-              value={leaveType}
-              onChange={handleChangeLeaveType}
-              displayEmpty
-            >
-              <MenuItem value="">
-                <em style={{ color: "#9e9e9e" }}>اختر نوع القالب </em>
-              </MenuItem>
-              <MenuItem value="annual"> قالب أزرق - مناسبة دينية</MenuItem>
-              <MenuItem value="summer"> قالب أخضر - مناسبة وطنية</MenuItem>
-            </Select>
-          </FormControl>
-        </Grid>
+            <Grid size={12}>
+              <Typography
+                component="label"
+                sx={{
+                  display: "block",
+                  mb: 1,
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  color: "#161616",
+                }}
+              >
+                نوع القالب
+              </Typography>
+              <Controller
+                name="template"
+                control={control}
+                render={({ field }) => (
+                  <FormControl fullWidth error={!!errors.template}>
+                    <CustomSelect error={!!errors.template} {...field} options={greetingCardEnum?.template ?? []} displayEmpty disabled={isPending} />
+                  </FormControl>
+                )}
+              />
+            </Grid>
 
-        {/* سبب الإجازة */}
-        <Grid size={{ md: 12 }}>
-          <Typography
-            component="label"
-            sx={{
-              display: "block",
-              mb: 1,
-              fontSize: "14px",
-              fontWeight: 500,
-              color: "#161616",
-            }}
-          >
-            وصف الاجتماع
-          </Typography>
-          <TextField
-            fullWidth
-            placeholder=" وصف الاجتماع "
-            multiline
-            rows={3}
-            variant="outlined"
-          />
-        </Grid>
+            <Grid size={12}>
+              <Typography
+                component="label"
+                sx={{
+                  display: "block",
+                  mb: 1,
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  color: "#161616",
+                }}
+              >
+                الرسالة
+              </Typography>
+              <Controller
+                name="message"
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    {...field}
+                    fullWidth
+                    placeholder="اكتب رسالتك هنا"
+                    multiline
+                    rows={3}
+                    variant="outlined"
+                    disabled={isPending}
+                    error={!!errors.message}
+                    helperText={errors.message?.message}
+                  />
+                )}
+              />
+            </Grid>
 
-        <Grid size={{ md: 12 }}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-            <Checkbox checked={receiveSalary} onChange={handleCheckboxChange} />
-            <Typography sx={{ fontSize: "14px", color: "#161616" }}>
-              جعل البطاقة عامة
-            </Typography>
-          </Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-            <Checkbox checked={receiveSalary} onChange={handleCheckboxChange} />
-            <Typography sx={{ fontSize: "14px", color: "#161616" }}>
-              إرسال نسخة عبر البريد الإلكتروني
-            </Typography>
-          </Box>
-        </Grid>
-
-        {/* رفع المرفقات */}
-        {/* <Grid size={{ md: 12 }}>
-          <Box
-            sx={{
-              border: "1px dashed #D2D6DB",
-              borderRadius: "8px",
-              p: "1.5rem",
-            }}
-          >
-            <Typography sx={{ fontWeight: 500, mb: ".5rem" }}>
-              رفع المرفقات
-            </Typography>
-            <Typography sx={{ fontSize: "13px", color: "#555", mb: "1rem" }}>
-              الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ
-              المدعومة .pdf و .png و .jpg
-            </Typography>
-            <Button
-              variant="contained"
-              component="label"
-              sx={{
-                bgcolor: "#101828",
-                "&:hover": { bgcolor: "#000" },
-                textTransform: "none",
-                px: "2rem",
-              }}
-            >
-              تصفح للملفات
-              <input type="file" hidden accept=".pdf,.jpg,.png" />
-            </Button>
-          </Box>
-        </Grid>
-
-        <Grid size={{ md: 12 }}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-            <Box sx={{ width: "50px", height: "50px", borderRadius: "100px" }}>
-              {
-                <img
-                  src="/assets/images/Image.svg"
-                  style={{ width: "100%", height: "100%" }}
-                  alt=""
+            <Grid size={12}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
+                <Controller
+                  name="is_public"
+                  control={control}
+                  render={({ field }) => (
+                    <Checkbox
+                      {...field}
+                      checked={field.value}
+                      disabled={isPending}
+                    />
+                  )}
                 />
-              }
-            </Box>
-            <Box sx={{ textAlign: "center" }}>
-              <Typography sx={{ fontWeight: 600, fontSize: "16px" }}>
-                سعد ياسر الدوسري
-              </Typography>
-              <Typography sx={{ fontSize: "13px", color: "#666" }}>
-                المدير المباشر
-              </Typography>
-            </Box>
-          </Box>
-        </Grid> */}
+                <Typography sx={{ fontSize: "14px", color: "#161616" }}>
+                  جعل البطاقة عامة
+                </Typography>
+              </Box>
+              <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
+                <Controller
+                  name="is_mailable"
+                  control={control}
+                  render={({ field }) => (
+                    <Checkbox
+                      {...field}
+                      checked={field.value}
+                      disabled={isPending}
+                    />
+                  )}
+                />
+                <Typography sx={{ fontSize: "14px", color: "#161616" }}>
+                  إرسال نسخة عبر البريد الإلكتروني
+                </Typography>
+              </Box>
+            </Grid>
 
-        <Grid size={{ md: 12 }}>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              gap: "1rem",
-              mt: "1rem",
-            }}
-          >
-            <Button
-              variant="contained"
-              sx={{
-                minWidth: "150px",
-                bgcolor: "#007F4E",
-                "&:hover": { bgcolor: "#00673F" },
-                textTransform: "none",
-                width: "100%",
-              }}
-            >
-              إرسال
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={onClose}
-              sx={{
-                minWidth: "150px",
-                borderColor: "#D0D5DD",
-                color: "#000",
-                fontWeight: 500,
-                textTransform: "none",
-                width: "100%",
-              }}
-            >
-              إغلاق
-            </Button>
-          </Box>
-        </Grid>
-      </Grid>
+            <Grid size={{ md: 12 }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  gap: "1rem",
+                  mt: "1rem",
+                }}
+              >
+                <Button
+                  type="submit"
+                  variant="contained"
+                  disabled={isPending}
+                  sx={{
+                    minWidth: "150px",
+                    bgcolor: "#007F4E",
+                    "&:hover": { bgcolor: "#00673F" },
+                    textTransform: "none",
+                    width: "100%",
+                  }}
+                >
+                  {isPending ? "جاري الإرسال..." : "إرسال"}
+                </Button>
+                <Button
+                  variant="outlined"
+                  onClick={onClose}
+                  disabled={isPending}
+                  sx={{
+                    minWidth: "150px",
+                    borderColor: "#D0D5DD",
+                    color: "#000",
+                    fontWeight: 500,
+                    textTransform: "none",
+                    width: "100%",
+                  }}
+                >
+                  إغلاق
+                </Button>
+              </Box>
+            </Grid>
+          </Grid>
+        </form>
+      </FormProvider>
     </CustomModal>
   );
 }

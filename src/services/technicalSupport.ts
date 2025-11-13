@@ -13,11 +13,11 @@ export const getTechnicalSupportRequestsService = async ({
 }: {
   page: number;
 }) => {
-  const data = await getRequest({
+  const { data, meta } = await getRequest({
     endPoint: technicalSupportApi,
     query: { page },
   });
-  return data;
+  return { ...data, meta };
 };
 
 export const createTechnicalSupportRequestService = async ({

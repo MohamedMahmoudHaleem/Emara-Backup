@@ -1,22 +1,10 @@
 import CustomInput from "@/Components/CustomInput";
-import { SvgColor } from "@/Components/SvgColor";
-import { parseTimeString } from "@/utils/helpers/parseTimeString";
+import DateInput from "@/Components/DateInput";
+import TimeInput from "@/Components/TimeInput";
 import { Box, Button, Grid, Typography } from "@mui/material";
-import { LocalizationProvider, TimePicker } from "@mui/x-date-pickers";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { ar } from "date-fns/locale";
 import { Controller, useFormContext } from "react-hook-form";
-import { THospitalityRequestForm } from "../HospitalityRequest.type";
+import { THospitalityRequestForm } from "../hospitalityRequest.type";
 
-const TimerIcon = () => {
-  return (
-    <SvgColor
-      src="/public/assets/images/icons/timing.svg"
-      width={18}
-      color="black"
-    />
-  );
-};
 interface Props {
   btnText?: string;
   onClose?: () => void;
@@ -29,85 +17,45 @@ export default function HospitalityRequestForm({
 }: Props) {
   const {
     control,
-    register,    
     formState: { errors },
   } = useFormContext<THospitalityRequestForm>();
   return (
     <>
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Box>
-            <Typography variant="body2">
-              تاريخ الضيافة <span style={{ color: "red" }}>*</span>
-            </Typography>
-            <CustomInput
-              fullWidth
-              type="date"
-              {...register("hospitality_date")}
-              helperText={errors?.hospitality_date?.message}
-              error={!!errors?.hospitality_date?.message}
-            />
-          </Box>
+        <Grid size={{ xs: 12 }}>
+          <Controller
+            name="reserved_at.date"
+            control={control}
+            render={({ field }) => (
+              <DateInput
+                {...field}
+                label="تاريخ الضيافة"
+                required
+                helperText={errors.reserved_at?.date?.message}
+                error={!!errors.reserved_at?.date}
+                sx={{ width: "fullWidth" }}
+              />
+            )}
+          />
         </Grid>
 
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Box>
-            <Typography variant="body2">
-              وقت الضيافة <span style={{ color: "red" }}>*</span>
-            </Typography>
-            <Controller
-              name="hospitality_time"
-              control={control}
-              render={({ field: { value, onChange, ...field } }) => {
-                const dateValue = value ? parseTimeString(value) : null;
-                return (
-                  <LocalizationProvider
-                    dateAdapter={AdapterDateFns}
-                    adapterLocale={ar}
-                  >
-                    <TimePicker
-                      {...field}
-                      ampm={true}
-                      value={dateValue}
-                      onChange={(newValue) => {
-                        if (
-                          newValue &&
-                          newValue instanceof Date &&
-                          !isNaN(newValue.getTime())
-                        ) {
-                          const hours = newValue.getHours();
-                          const minutes = newValue.getMinutes();
-                          const period = hours >= 12 ? "PM" : "AM";
-                          const displayHours = hours % 12 || 12;
-                          const displayMinutes = minutes
-                            .toString()
-                            .padStart(2, "0");
-                          onChange(
-                            `${displayHours}:${displayMinutes}${period}`
-                          );
-                        } else {
-                          onChange("");
-                        }
-                      }}
-                      slots={{
-                        openPickerIcon: TimerIcon,
-                      }}
-                      slotProps={{
-                        textField: {
-                          fullWidth: true,
-                          helperText: errors?.hospitality_time?.message,
-                          error: !!errors?.hospitality_time?.message,
-                        },
-                      }}
-                    />
-                  </LocalizationProvider>
-                );
-              }}
-            />
-          </Box>
+        <Grid size={{ xs: 12 }}>
+          <Controller
+            name="reserved_at.time"
+            control={control}
+            render={({ field }) => (
+              <TimeInput
+                {...field}
+                label="وقت الضيافة"
+                required
+                helperText={errors?.reserved_at?.time?.message}
+                error={!!errors?.reserved_at?.time}
+              />
+            )}
+          />
         </Grid>
 
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid size={{ xs: 12 }}>
           <Box>
             <Typography variant="body2">
               عدد الأشخاص <span style={{ color: "red" }}>*</span>

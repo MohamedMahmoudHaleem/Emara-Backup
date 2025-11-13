@@ -1,8 +1,8 @@
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
-const EmirateRepresentativeMeeting = lazy(
-  () => import("./EmirateRepresentativeMeeting/EmirateRepresentativeMeeting")
+const DeputyGovernorMeetings = lazy(
+  () => import("./DeputyGovernorMeetings/DeputyGovernorMeetings")
 );
 const MediaCoverage = lazy(() => import("./MediaCoverage/MediaCoverage"));
 const ClinicAppointments = lazy(
@@ -27,11 +27,24 @@ const RequestHallReservation = lazy(
 const HospitalityRequest = lazy(
   () => import("./HospitalityRequest/HospitalityRequest")
 );
+const Questionnaires = lazy(
+  () => import("./Questionnaires/Questionnaires.tsx")
+);
+const CreateQuestionnaire = lazy(
+  () => import("./Questionnaires/CreateQuestionnaire/CreateQuestionnaire")
+);
+const EditQuestionnaire = lazy(
+  () => import("./Questionnaires/[id]/EditQuestionnaire/EditQuestionnaire")
+);
+const ViewQuestionnaire = lazy(
+  () => import("./Questionnaires/[id]/ViewQuestionnaire/ViewQuestionnaire")
+);
+
 const RequestsRouter = () => {
   return useRoutes([
     {
       path: "representative-meeting",
-      element: <EmirateRepresentativeMeeting />,
+      element: <DeputyGovernorMeetings />,
     },
     {
       path: "clinic-appointments",
@@ -44,6 +57,22 @@ const RequestsRouter = () => {
     {
       path: "calendar-meetings",
       element: <CalendarMeetings />,
+    },
+    {
+      path: "questionnaires",
+      element: <Questionnaires />,
+    },
+    {
+      path: "questionnaires/create",
+      element: <CreateQuestionnaire />,
+    },
+    {
+      path: "questionnaires/:id",
+      element: <ViewQuestionnaire />,
+    },
+    {
+      path: "questionnaires/:id/edit",
+      element: <EditQuestionnaire />,
     },
     {
       path: "emirate-models",

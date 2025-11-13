@@ -2,7 +2,7 @@ import BreadCrumbs from "@/Components/BreadCrumbs";
 import {
   deleteHospitalityRequestService,
   getHospitalityRequestsService,
-} from "@/services/HospitalityRequest";
+} from "@/services/hospitalityRequest";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
@@ -13,7 +13,7 @@ import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
-import { THospitalityRequest } from "./HospitalityRequest.type";
+import { THospitalityRequest } from "./hospitalityRequest.type";
 import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHospitalityRequestModal";
 import EditHospitalityRequestModal from "./HospitalityRequestModals/EditHospitalityRequestModal/EditHospitalityRequestModal";
 
@@ -77,7 +77,6 @@ export default function HospitalityRequest() {
         page: currentPage,
       }),
     queryKey: ["get-hospitality-request", currentPage],
-    
   });
 
   return (
@@ -125,7 +124,7 @@ export default function HospitalityRequest() {
           { key: "id", label: "رقم الطلب" },
           { key: "created_at.human", label: "تاريخ الطلب" },
           { key: "reserved_at.human", label: "تاريخ الضيافة" },
-          { key: "time", label: "وقت الضيافة" },
+          { key: "reserved_at.time", label: "وقت الضيافة" },
           { key: "number_of_people", label: "عدد الاشخاص" },
           { key: "status.label", label: "حالة الطلب" },
           {

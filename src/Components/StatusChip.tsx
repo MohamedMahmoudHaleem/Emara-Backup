@@ -2,14 +2,15 @@ import { Box, Typography } from "@mui/material";
 
 export type StatusType =
   | "urgent"
-  | "underReview"
+  | "under_review"
   | "completed"
   | "rejected"
   | "normal"
   | "presence"
   | "coming"
   | "pending"
-  | "approved"; // Add all your statuses
+  | "approved"
+  | "under_review"; // Add all your statuses
 
 interface StatusData {
   backgroundColor: string;
@@ -18,7 +19,7 @@ interface StatusData {
 
 const STATUS_DATA: Record<StatusType, StatusData> = {
   urgent: { backgroundColor: "#EFF8FF", color: "#1849A9" },
-  underReview: { backgroundColor: "#FFFAEB", color: "#93370D" },
+  under_review: { backgroundColor: "#FFFAEB", color: "#93370D" },
   pending: { backgroundColor: "#FFF4E6", color: "#FF9800" },
   completed: { backgroundColor: "#ECFDF3", color: "#085D3A" },
   approved: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
@@ -29,7 +30,7 @@ const STATUS_DATA: Record<StatusType, StatusData> = {
 };
 const STATUS_LOCALIZATION = {
   urgent: "عاجلة",
-  underReview: "قيد المراجعة",
+  under_review: "قيد المراجعة",
   pending: "قيد التنفيذ",
   completed: "مكتمل",
   approved: "معتمد",
@@ -45,7 +46,7 @@ export default function StatusChip({
   color,
   backgroundColor,
 }: {
-  status: StatusType ;
+  status: StatusType;
   text?: string;
   color?: string;
   backgroundColor?: string;
@@ -56,7 +57,8 @@ export default function StatusChip({
         display: "flex",
         alignItems: "center",
         justifyContent: "right",
-        backgroundColor: backgroundColor || STATUS_DATA[status]?.backgroundColor,
+        backgroundColor:
+          backgroundColor || STATUS_DATA[status]?.backgroundColor,
         width: "fit-content",
         borderRadius: 50,
         px: 1,
