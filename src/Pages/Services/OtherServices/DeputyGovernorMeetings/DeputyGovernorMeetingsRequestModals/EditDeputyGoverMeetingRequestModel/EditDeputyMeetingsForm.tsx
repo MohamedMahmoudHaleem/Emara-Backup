@@ -24,15 +24,9 @@ const schema = yup.object({
 
   phone: yup.string().max(255, "رقم الهاتف طويل جداً").optional(),
 
-  interview_started_at: yup.object({
-    date: yup.date().optional(),
-    time: yup.date().optional(),
-  }),
+  interview_started_at: yup.date().optional(),
 
-  interview_ended_at: yup.object({
-    date: yup.date().optional(),
-    time: yup.date().optional(),
-  }),
+  interview_ended_at: yup.date().optional(),
 
   interview_topic: yup.string().max(255, "موضوع المقابلة طويل جداً").optional(),
 
@@ -85,22 +79,12 @@ export default function EditDeputyMeetingsForm({
       hired_at: request?.hired_at?.string
         ? new Date(request.hired_at.string)
         : undefined,
-      interview_started_at: {
-        date: request?.interview_started_at?.date
-          ? new Date(request.interview_started_at.date)
-          : undefined,
-        time: request?.interview_started_at?.time
-          ? parseTimeStringToDate(request.interview_started_at.time)
-          : undefined,
-      },
-      interview_ended_at: {
-        date: request?.interview_ended_at?.date
-          ? new Date(request.interview_ended_at.date)
-          : undefined,
-        time: request?.interview_ended_at?.time
-          ? parseTimeStringToDate(request.interview_ended_at.time)
-          : undefined,
-      },
+      interview_started_at: request?.interview_started_at?.time
+        ? parseTimeStringToDate(request.interview_started_at.time)
+        : undefined,
+      interview_ended_at: request?.interview_ended_at?.time
+        ? parseTimeStringToDate(request.interview_ended_at.time)
+        : undefined,
       attachments: undefined,
       deleted_attachment_ids: [],
     },
