@@ -2,8 +2,8 @@ import { format } from "date-fns";
 import { formatTimeString } from "./TimeFormatting/formatTimeString";
 
 export const appendFormData = (formData: FormData, key: string, value: any) => {
-  if (key.includes("time") && value instanceof Date) {
-    formData.append(key, formatTimeString(value)); // Handle Time
+  if (key.includes("time/") && value instanceof Date) {
+    formData.append(key.split("time/")[1], formatTimeString(value)); // Handle Time
   } else if (value instanceof Date) {
     formData.append(key, format(value, "yyyy-MM-dd")); // Handle Date
   } else if (

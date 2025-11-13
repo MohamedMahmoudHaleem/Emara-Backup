@@ -29,6 +29,7 @@ export default forwardRef(function TimeInput(
     error,
     value,
     onChange,
+    name,
     ...props
   }: Props,
   ref: Ref<HTMLInputElement> | undefined
@@ -49,6 +50,7 @@ export default forwardRef(function TimeInput(
       <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>
         <TimePicker
           {...props}
+          name={`time/${name}`}
           ref={ref}
           readOnly={disabled}
           disabled={isDisabled}
