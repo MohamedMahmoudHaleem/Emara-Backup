@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import AnnualCalendar from "./components/AnnualCalendar";
 import Meetings from "./components/Meetings";
-import NewSocialAddition from "./components/NewSocialAddition";
+import NewSocialAddition from "./components/MeetingForms/NewSocialAddition";
 
 const meetingsCount = {
   total: {
