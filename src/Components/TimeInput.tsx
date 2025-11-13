@@ -7,14 +7,13 @@ import {
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { ar } from "date-fns/locale";
 import { forwardRef, type Ref } from "react";
-import { FieldError } from "react-hook-form";
 import { ObjectSchema } from "yup";
 
 type Props = Omit<TimePickerProps<any>, "value" | "onChange"> & {
   isDisabled?: boolean;
   schema?: ObjectSchema<any>;
   required?: boolean;
-  helperText?: string | FieldError;
+  helperText?: string;
   error?: boolean;
   value?: Date | null;
   onChange?: (value: Date | null) => void;
@@ -69,11 +68,7 @@ export default forwardRef(function TimeInput(
             inputAdornment: { sx: { ml: 0, mr: 1 } },
             openPickerButton: { sx: { p: 0, width: 20, height: 20 } },
             textField: {
-              //hot fix but will remove later
-              helperText:
-                typeof helperText === "string"
-                  ? helperText
-                  : helperText?.message,
+              helperText,
               error,
               size: "small",
               fullWidth: true,

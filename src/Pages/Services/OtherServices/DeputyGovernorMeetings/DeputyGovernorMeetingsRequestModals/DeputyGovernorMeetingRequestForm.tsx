@@ -23,9 +23,6 @@ export default function DeputyGovernorMeetingRequestForm({
     setValue,
     watch,
   } = useFormContext<TDeputyGovernorMeetingRequestForm>();
-  console.log("✌️ ~ DeputyGovernorMeetingRequestForm ~ errors:", errors);
-console.log(watch("interview_started_at"));
-console.log(watch("hired_at"));
 
   return (
     <>
