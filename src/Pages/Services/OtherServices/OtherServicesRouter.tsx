@@ -27,6 +27,11 @@ const RequestHallReservation = lazy(
 const HospitalityRequest = lazy(
   () => import("./HospitalityRequest/HospitalityRequest")
 );
+const Questionnaires = lazy(() => import("./Questionnaires/Questionnaires"));
+const CreateQuestionnaire = lazy(
+  () => import("./Questionnaires/CreateQuestionnaire/CreateQuestionnaire")
+);
+
 const RequestsRouter = () => {
   return useRoutes([
     {
@@ -44,6 +49,14 @@ const RequestsRouter = () => {
     {
       path: "calendar-meetings",
       element: <CalendarMeetings />,
+    },
+    {
+      path: "questionnaires",
+      element: <Questionnaires />,
+    },
+    {
+      path: "questionnaires/create",
+      element: <CreateQuestionnaire />,
     },
     {
       path: "emirate-models",

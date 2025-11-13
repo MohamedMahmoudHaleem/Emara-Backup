@@ -3,7 +3,7 @@ import DateInput from "@/Components/DateInput";
 import TimeInput from "@/Components/TimeInput";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
-import { THospitalityRequestForm } from "../HospitalityRequest.type";
+import { THospitalityRequestForm } from "../hospitalityRequest.type";
 
 interface Props {
   btnText?: string;

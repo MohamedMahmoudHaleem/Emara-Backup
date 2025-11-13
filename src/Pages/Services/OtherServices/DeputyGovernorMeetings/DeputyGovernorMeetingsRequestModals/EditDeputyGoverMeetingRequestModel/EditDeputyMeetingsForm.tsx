@@ -1,7 +1,7 @@
 import { editDeputyGovernorMeetingRequestService } from "@/services/deputyGovernorMeetings";
-import { parseTimeStringToDateObj } from "@/services/TimeFormating/parseTimeStringToDateObj";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { parseTimeStringToDate } from "@/utils/helpers/TimeFormatting/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -12,32 +12,17 @@ import { TDeputyGovernorMeetingRequest } from "../../deputyGovernorMeetings.type
 import DeputyGovernorMeetingRequestForm from "../DeputyGovernorMeetingRequestForm";
 
 const schema = yup.object({
-  employee_name: yup
-    .string()
-    .max(255, "اسم الموظف طويل جداً")
-    .optional(),
+  employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
 
-  employee_number: yup
-    .string()
-    .max(255, "رقم الموظف طويل جداً")
-    .optional(),
+  employee_number: yup.string().max(255, "رقم الموظف طويل جداً").optional(),
 
-  job_title: yup
-    .string()
-    .max(255, "المسمى الوظيفي طويل جداً")
-    .optional(),
+  job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
 
   hired_at: yup.date().optional(),
 
-  location: yup
-    .string()
-    .max(255, "العنوان طويل جداً")
-    .optional(),
+  location: yup.string().max(255, "العنوان طويل جداً").optional(),
 
-  phone: yup
-    .string()
-    .max(255, "رقم الهاتف طويل جداً")
-    .optional(),
+  phone: yup.string().max(255, "رقم الهاتف طويل جداً").optional(),
 
   interview_started_at: yup.object({
     date: yup.date().optional(),
@@ -49,15 +34,9 @@ const schema = yup.object({
     time: yup.date().optional(),
   }),
 
-  interview_topic: yup
-    .string()
-    .max(255, "موضوع المقابلة طويل جداً")
-    .optional(),
+  interview_topic: yup.string().max(255, "موضوع المقابلة طويل جداً").optional(),
 
-  interview_reason: yup
-    .string()
-    .max(255, "سبب المقابلة طويل جداً")
-    .optional(),
+  interview_reason: yup.string().max(255, "سبب المقابلة طويل جداً").optional(),
 
   attachments: yup
     .array(
@@ -111,7 +90,7 @@ export default function EditDeputyMeetingsForm({
           ? new Date(request.interview_started_at.date)
           : undefined,
         time: request?.interview_started_at?.time
-          ? parseTimeStringToDateObj(request.interview_started_at.time)
+          ? parseTimeStringToDate(request.interview_started_at.time)
           : undefined,
       },
       interview_ended_at: {
@@ -119,7 +98,7 @@ export default function EditDeputyMeetingsForm({
           ? new Date(request.interview_ended_at.date)
           : undefined,
         time: request?.interview_ended_at?.time
-          ? parseTimeStringToDateObj(request.interview_ended_at.time)
+          ? parseTimeStringToDate(request.interview_ended_at.time)
           : undefined,
       },
       attachments: undefined,
@@ -129,7 +108,9 @@ export default function EditDeputyMeetingsForm({
   });
 
   const { handleSubmit } = methods;
-  const onSubmit = handleSubmit((data) => editDeputyGovernorMeetingRequest.mutate(data));
+  const onSubmit = handleSubmit((data) =>
+    editDeputyGovernorMeetingRequest.mutate(data)
+  );
 
   const editDeputyGovernorMeetingRequest = useMutation({
     mutationFn: (submitData: TObject) => {
@@ -176,4 +157,3 @@ export default function EditDeputyMeetingsForm({
     </FormProvider>
   );
 }
-

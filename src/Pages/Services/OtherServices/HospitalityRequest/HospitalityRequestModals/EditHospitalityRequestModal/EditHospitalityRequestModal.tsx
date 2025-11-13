@@ -1,10 +1,10 @@
 import CustomModal from "@/Components/CustomModal";
 import Loader from "@/Components/Loader";
 import { SvgColor } from "@/Components/SvgColor";
-import { showHospitalityRequestService } from "@/services/HospitalityRequest";
+import { showHospitalityRequestService } from "@/services/hospitalityRequest";
 import { Box, Chip, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import { THospitalityRequest } from "../../HospitalityRequest.type";
+import { THospitalityRequest } from "../../hospitalityRequest.type";
 import EditHospitalityForm from "./EditHospitalityForm";
 
 type Props = {
@@ -20,7 +20,7 @@ export default function EditHospitalityRequestModal({ open, onClose }: Props) {
     queryFn: () =>
       open?.request?.id &&
       showHospitalityRequestService({ id: open?.request?.id }),
-    queryKey: ["get-hospitality-request", open?.request?.id],
+    queryKey: ["show-hospitality-request", open?.request?.id],
     enabled: !!open?.request?.id,
   });
   const request = data?.data;
