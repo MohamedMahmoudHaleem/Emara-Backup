@@ -1,31 +1,39 @@
+import {
+  getNotificationsData,
+  toggleReadStatus,
+} from "@/services/notifications";
 import CustomTable from "@Components/CustomTable/CustomTable";
-import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, IconButton, Typography } from "@mui/material";
-import useToaster from "@utils/hooks/useSnackbar";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 export default function Notifications() {
-  const [openDeleteModal, setOpenDeleteModal] = useState(false);
-  const toast = useToaster();
+  // const toast = useToaster();
+  const [currentPage, setCurrentPage] = useState(1);
+  const queryClient = useQueryClient();
+  const { data: notificationsData, isLoading } = useQuery({
+    queryFn: async () =>
+      getNotificationsData({
+        page: currentPage,
+      }),
+    queryKey: ["get-getNotificationsData", currentPage],
+  });
+  console.log(
+    "✌️ ~ Notifications ~ notificationsData:",
+    notificationsData?.data
+  );
+  const { mutate: toggle } = useMutation({
+    mutationFn: toggleReadStatus,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["get-getNotificationsData", currentPage],
+      });
+    },
+  });
 
-  const handleDeleteRequest = () => {
-    setOpenDeleteModal(true);
-  };
-
-  const handleConfirmDelete = () => {
-    // Static delete functionality - no integration yet
-    toast.success({
-      title: "تم الحذف بنجاح",
-      msg: "تم حذف طلب بطاقة العمل.",
-    });
-    setOpenDeleteModal(false);
-  };
-
-  const handleCloseDeleteModal = () => {
-    setOpenDeleteModal(false);
-  };
+  const handleToggle = (id: string, isRead: boolean) => toggle({ id, isRead });
 
   return (
     <div>
@@ -38,7 +46,7 @@ export default function Notifications() {
         title="كل الإشعارات"
         columns={[
           {
-            key: "notification",
+            key: "message",
             label: "الإشعار",
             renderValue: (row) => (
               <Typography
@@ -50,20 +58,25 @@ export default function Notifications() {
                   textOverflow: "ellipsis",
                 }}
               >
-                {row.notification as string}
+                {row.message as string}
               </Typography>
             ),
           },
-          { key: "date", label: "التاريخ", nowrap: true },
+          { key: "created_at.human", label: "التاريخ", nowrap: true },
 
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: () => (
+            renderValue: (row) => (
               <Box sx={{ display: "flex", gap: 1 }}>
-                <IconButton onClick={() => handleDeleteRequest()} size="small">
+                <IconButton
+                  onClick={() => handleToggle(row?.id, row?.is_read)}
+                  size="small"
+                >
                   <SvgColor
-                    src="/assets/images/icons/delete.svg"
+                    src={`/assets/images/icons/${
+                      row?.is_read ? "eye" : "eye-off"
+                    }.svg`}
                     color="#000"
                     width={20}
                   />
@@ -72,47 +85,14 @@ export default function Notifications() {
             ),
           },
         ]}
-        rows={[
-          {
-            id: "1",
-            notification: "تم رفض طلب بطاقة العمل رقم 4444",
-            date: "01 أكتوبر، 2024",
-          },
-          {
-            id: "2",
-            notification: "تم قبول طلب إستبدال بطاقة عمل - أحمد العتيبي",
-            date: "15 سبتمبر، 2024",
-          },
-          {
-            id: "3",
-            notification: "تم إصدار بطاقة عمل جديدة - محمد النعيمي",
-            date: "10 سبتمبر، 2024",
-          },
-          {
-            id: "4",
-            notification: "طلب جديد: إصدار بطاقة عمل - سارة أحمد",
-            date: "05 سبتمبر، 2024",
-          },
-          {
-            id: "5",
-            notification:
-              " تم تحديث حالة طلب بطاقة العمل رقم 1234 تم تحديث حالة طلب بطاقة العمل رقم 1234  تم تحديث حالة طلب بطاقة العمل رقم 1234  تم تحديث حالة طلب بطاقة العمل رقم 1234 تم تحديث حالة طلب بطاقة العمل رقم 1234تم تحديث حالة طلب بطاقة العمل رقم 1234",
-            date: "01 سبتمبر، 2024",
-          },
-        ]}
+        rows={notificationsData?.data || []}
+        isLoading={isLoading}
         hasPagination={true}
-        totalPagesCount={2}
-        page={1}
+        totalPagesCount={notificationsData?.meta?.last_page}
+        page={currentPage}
+        handlePageChange={setCurrentPage}
         hasSearch
         filters={"filters"}
-      />
-
-      <DeleteDialogue
-        open={openDeleteModal}
-        close={handleCloseDeleteModal}
-        title="حذف طلب بطاقة عمل"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
-        onDelete={handleConfirmDelete}
       />
     </div>
   );
