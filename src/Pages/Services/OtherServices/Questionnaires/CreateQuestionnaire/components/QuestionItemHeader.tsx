@@ -7,6 +7,7 @@ export function QuestionItemHeader({
   control,
   index,
   questionTypes,
+  readOnly = false,
 }: QuestionItemHeaderProps) {
   return (
     <>
@@ -22,6 +23,7 @@ export function QuestionItemHeader({
               fullWidth
               placeholder="صيغة السؤال"
               disableUnderline
+              disabled={readOnly}
               sx={{
                 borderBottom: "none",
                 fontWeight: "600",
@@ -49,6 +51,7 @@ export function QuestionItemHeader({
           <TextField
             {...field}
             select
+            disabled={readOnly}
             sx={{
               width: 220,
             }}

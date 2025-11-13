@@ -6,9 +6,10 @@ import { Box, Button, Stack, Typography } from "@mui/material";
 import MainInformation from "./components/MainInformation";
 import { QuestionsBuilder } from "./components/QuestionsBuilder";
 import { useQuestionnaireForm } from "./use-questionnaire-form";
+import StatusChip, { StatusType } from "@/Components/StatusChip";
 
 type CreateQuestionnaireProps = {
-  mode?: "create" | "edit";
+  mode?: "create" | "edit" | "view";
   questionnaireId?: number;
 };
 
@@ -33,6 +34,9 @@ export default function CreateQuestionnaire({
     isDetailsLoading,
     isDetailsMissing,
     isSubmitting,
+    isEditMode,
+    isReadOnly,
+    data,
   } = useQuestionnaireForm({ mode, questionnaireId });
 
   return (
@@ -41,7 +45,36 @@ export default function CreateQuestionnaire({
         <BreadCrumbs crumbs={crumbs} />
       </Box>
 
-      <SectionTitle title={pageTitle} description={pageDescription} />
+      <Stack gap={1} mb={4}>
+        <SectionTitle
+          title={pageTitle}
+          description={isReadOnly ? undefined : pageDescription}
+          sx={{ mb: 0 }}
+        />
+
+        {(isEditMode || isReadOnly) && (
+          <>
+            {data?.data?.status?.value ? (
+              <StatusChip status={data?.data?.status?.value as StatusType} />
+            ) : null}
+
+            <Typography
+              sx={{ fontSize: 14 }}
+              component="span"
+              color="text.secondary"
+            >
+              رقم الطلب: #{data?.data?.id ?? "--"}
+            </Typography>
+            <Typography
+              sx={{ fontSize: 14 }}
+              component="span"
+              color="text.secondary"
+            >
+              تاريخ الطلب: {data?.data?.created_at?.human ?? "--"}
+            </Typography>
+          </>
+        )}
+      </Stack>
 
       {isDetailsLoading ? (
         <Loader sx={{ mt: 6 }} />
@@ -50,8 +83,8 @@ export default function CreateQuestionnaire({
           لم يتم العثور على بيانات الإستبيان.
         </Typography>
       ) : (
-        <form onSubmit={handleFormSubmit}>
-          <MainInformation control={control} />
+        <form onSubmit={isReadOnly ? undefined : handleFormSubmit}>
+          <MainInformation control={control} readOnly={isReadOnly} />
 
           <QuestionsBuilder
             control={control}
@@ -61,21 +94,24 @@ export default function CreateQuestionnaire({
             onDuplicateQuestion={handleDuplicateQuestion}
             onRemoveQuestion={handleRemoveQuestion}
             setValue={setValue}
+            readOnly={isReadOnly}
           />
 
-          <Stack direction="row" spacing={2} gap={2} sx={{ mt: 4 }}>
-            <Button variant="contained" type="submit" disabled={isSubmitting}>
-              {submitLabel}
-            </Button>
-            <Button
-              variant="outlined"
-              type="button"
-              onClick={handleReset}
-              disabled={isSubmitting}
-            >
-              إلغاء
-            </Button>
-          </Stack>
+          {isReadOnly ? null : (
+            <Stack direction="row" spacing={2} gap={2} sx={{ mt: 4 }}>
+              <Button variant="contained" type="submit" disabled={isSubmitting}>
+                {submitLabel}
+              </Button>
+              <Button
+                variant="outlined"
+                type="button"
+                onClick={handleReset}
+                disabled={isSubmitting}
+              >
+                إلغاء
+              </Button>
+            </Stack>
+          )}
         </form>
       )}
     </Box>

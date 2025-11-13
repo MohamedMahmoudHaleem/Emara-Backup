@@ -10,6 +10,7 @@ export function QuestionScaleSettings({
   scaleFromOptions,
   scaleToOptions,
   currentScaleSettings,
+  readOnly = false,
 }: QuestionScaleSettingsProps) {
   return (
     <Stack spacing={2}>
@@ -35,6 +36,7 @@ export function QuestionScaleSettings({
               fullWidth
               error={Boolean(fieldState.error)}
               helperText={fieldState.error?.message}
+              disabled={readOnly}
               sx={{ width: "220px" }}
             >
               {scaleFromOptions.map((option) => (
@@ -70,6 +72,7 @@ export function QuestionScaleSettings({
                 fullWidth
                 error={Boolean(fieldState.error)}
                 helperText={fieldState.error?.message}
+                disabled={readOnly}
                 sx={{ width: "220px" }}
               >
                 {scaleToOptions

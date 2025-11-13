@@ -25,6 +25,7 @@ export function QuestionItem({
   onDuplicate,
   onRemove,
   setValue,
+  readOnly = false,
 }: QuestionItemProps) {
   const {
     questionType,
@@ -45,6 +46,7 @@ export function QuestionItem({
     control,
     index,
     setValue,
+    readOnly,
   });
 
   return (
@@ -68,6 +70,7 @@ export function QuestionItem({
             control={control}
             index={index}
             questionTypes={questionTypes}
+            readOnly={readOnly}
           />
         </Stack>
 
@@ -79,6 +82,7 @@ export function QuestionItem({
             options={options}
             onAddOption={addOption}
             onRemoveOption={removeOption}
+            readOnly={readOnly}
           />
         ) : null}
 
@@ -99,6 +103,7 @@ export function QuestionItem({
             fileTypeOptions={fileTypeOptions}
             maxFileCountOptions={maxFileCountOptions}
             maxFileSizeOptions={maxFileSizeOptions}
+            readOnly={readOnly}
           />
         ) : null}
 
@@ -110,6 +115,7 @@ export function QuestionItem({
             scaleFromOptions={scaleFromOptions}
             scaleToOptions={scaleToOptions}
             currentScaleSettings={currentScaleSettings}
+            readOnly={readOnly}
           />
         ) : null}
 
@@ -165,6 +171,7 @@ export function QuestionItem({
         disableRemove={disableRemove}
         onDuplicate={onDuplicate}
         onRemove={onRemove}
+        readOnly={readOnly}
       />
     </Box>
   );

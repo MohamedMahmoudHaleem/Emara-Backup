@@ -11,6 +11,7 @@ export function QuestionItemFooter({
   disableRemove,
   onDuplicate,
   onRemove,
+  readOnly = false,
 }: QuestionItemFooterProps) {
   return (
     <Stack
@@ -26,11 +27,13 @@ export function QuestionItemFooter({
         render={({ field }) => (
           <FormControlLabel
             sx={{ flexDirection: "row-reverse" }}
+            disabled={readOnly}
             control={
               <Switch
                 {...field}
                 checked={Boolean(field.value)}
                 onChange={(event) => field.onChange(event.target.checked)}
+                disabled={readOnly}
               />
             }
             label="متطلب"
@@ -38,13 +41,17 @@ export function QuestionItemFooter({
         )}
       />
 
-      <IconButton type="button" onClick={onDuplicate}>
-        <SvgColor width={20} src="/assets/images/icons/copy.svg" />
-      </IconButton>
+      {readOnly ? null : (
+        <>
+          <IconButton type="button" onClick={onDuplicate}>
+            <SvgColor width={20} src="/assets/images/icons/copy.svg" />
+          </IconButton>
 
-      <IconButton type="button" onClick={onRemove} disabled={disableRemove}>
-        <SvgColor width={20} src="/assets/images/icons/delete.svg" />
-      </IconButton>
+          <IconButton type="button" onClick={onRemove} disabled={disableRemove}>
+            <SvgColor width={20} src="/assets/images/icons/delete.svg" />
+          </IconButton>
+        </>
+      )}
     </Stack>
   );
 }

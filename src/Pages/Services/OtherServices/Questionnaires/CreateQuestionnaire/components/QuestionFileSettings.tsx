@@ -22,6 +22,7 @@ export function QuestionFileSettings({
   fileTypeOptions,
   maxFileCountOptions,
   maxFileSizeOptions,
+  readOnly = false,
 }: QuestionFileSettingsProps) {
   return (
     <Stack spacing={2}>
@@ -38,11 +39,13 @@ export function QuestionFileSettings({
                 justifyContent: "flex-end",
                 width: "fit-content",
               }}
+              disabled={readOnly}
               control={
                 <Switch
                   {...field}
                   checked={Boolean(field.value)}
                   onChange={(event) => field.onChange(event.target.checked)}
+                  disabled={readOnly}
                 />
               }
               label=""
@@ -67,6 +70,7 @@ export function QuestionFileSettings({
                       <FormControlLabel
                         sx={{ mr: 0, gap: 1.5 }}
                         key={option.value}
+                        disabled={readOnly}
                         control={
                           <Checkbox
                             checked={checked}
@@ -126,6 +130,7 @@ export function QuestionFileSettings({
                 fullWidth
                 error={Boolean(fieldState.error)}
                 helperText={fieldState.error?.message}
+                disabled={readOnly}
                 sx={{ width: "220px" }}
               >
                 {maxFileCountOptions.map((count) => (
@@ -157,6 +162,7 @@ export function QuestionFileSettings({
                 fullWidth
                 error={Boolean(fieldState.error)}
                 helperText={fieldState.error?.message}
+                disabled={readOnly}
                 sx={{ width: "220px" }}
               >
                 {maxFileSizeOptions.map((size) => (

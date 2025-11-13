@@ -25,9 +25,10 @@ import {
   mapQuestionsToPayload,
 } from './questionnaire-form.constants'
 import { questionnaireFormSchema } from './questionnaire-form.schema'
+import { yupResolver } from '@hookform/resolvers/yup'
 
 type UseQuestionnaireFormArgs = {
-  mode?: 'create' | 'edit'
+  mode?: 'create' | 'edit' | 'view'
   questionnaireId?: number
 }
 
@@ -36,6 +37,8 @@ export function useQuestionnaireForm({
   questionnaireId,
 }: UseQuestionnaireFormArgs) {
   const isEditMode = mode === 'edit'
+  const isViewMode = mode === 'view'
+  const isReadOnly = mode === 'view'
   const navigate = useNavigate()
   const toast = useToaster()
   const queryClient = useQueryClient()
@@ -49,7 +52,7 @@ export function useQuestionnaireForm({
     queryKey: ['questionnaire-details', questionnaireId],
     queryFn: () =>
       getQuestionnaireDetailsService({ id: questionnaireId as number }),
-    enabled: isEditMode && Boolean(questionnaireId),
+    enabled: (isEditMode || isViewMode) && Boolean(questionnaireId),
   })
 
   const questionnaireDetails = questionnaireDetailsResponse?.data
@@ -66,17 +69,20 @@ export function useQuestionnaireForm({
   }, [isDetailsError, toast])
 
   const editInitialValues = useMemo(() => {
-    if (!isEditMode || !questionnaireDetails) {
+    if ((!isEditMode && !isViewMode) || !questionnaireDetails) {
       return undefined
     }
 
     return mapQuestionnaireDetailsToFormValues(questionnaireDetails)
-  }, [isEditMode, questionnaireDetails])
+  }, [isEditMode, isViewMode, questionnaireDetails])
 
   const createModeDefaults = useMemo(getFormDefaultValues, [])
   const formDefaultValues = useMemo(
-    () => (isEditMode && editInitialValues ? editInitialValues : createModeDefaults),
-    [createModeDefaults, editInitialValues, isEditMode],
+    () =>
+      (isEditMode || isViewMode) && editInitialValues
+        ? editInitialValues
+        : createModeDefaults,
+    [createModeDefaults, editInitialValues, isEditMode, isViewMode],
   )
 
   const {
@@ -86,16 +92,15 @@ export function useQuestionnaireForm({
     watch,
     setValue,
   } = useForm<CreateQuestionnaireFormValues>({
-    // @ts-expect-error - TODO: fix this
-    resolver: questionnaireFormSchema,
+    resolver: yupResolver(questionnaireFormSchema),
     defaultValues: formDefaultValues,
   })
 
   useEffect(() => {
-    if (isEditMode && editInitialValues) {
+    if ((isEditMode || isViewMode) && editInitialValues) {
       reset(editInitialValues)
     }
-  }, [editInitialValues, isEditMode, reset])
+  }, [editInitialValues, isEditMode, isViewMode, reset])
 
   const {
     fields: questions,
@@ -103,7 +108,6 @@ export function useQuestionnaireForm({
     remove,
     insert,
   } = useFieldArray<CreateQuestionnaireFormValues, 'questions'>({
-    // @ts-expect-error - TODO: fix this
     control,
     name: 'questions',
   })
@@ -148,10 +152,18 @@ export function useQuestionnaireForm({
   })
 
   const handleAddQuestion = () => {
+    if (isReadOnly) {
+      return
+    }
+
     append(createDefaultQuestion())
   }
 
   const handleDuplicateQuestion = (index: number) => {
+    if (isReadOnly) {
+      return
+    }
+
     const values = watch('questions') ?? []
     const question = values[index]
 
@@ -195,6 +207,10 @@ export function useQuestionnaireForm({
   }
 
   const handleRemoveQuestion = (index: number) => {
+    if (isReadOnly) {
+      return
+    }
+
     if (questions.length === 1) {
       return
     }
@@ -203,6 +219,10 @@ export function useQuestionnaireForm({
   }
 
   const handleFormSubmit = handleSubmit((formValues) => {
+    if (isReadOnly) {
+      return
+    }
+
     const originalQuestionIds =
       questionnaireDetails?.questions
         ?.map((item) => item.id)
@@ -210,7 +230,7 @@ export function useQuestionnaireForm({
 
     const currentQuestionIds = formValues.questions
       .map((question: QuestionFormValue) => question.id)
-      .filter((id: number): id is number => typeof id === 'number')
+      .filter((id): id is number => typeof id === 'number')
 
     const removedQuestionIds = isEditMode
       ? originalQuestionIds.filter(
@@ -233,6 +253,10 @@ export function useQuestionnaireForm({
   })
 
   const handleReset = () => {
+    if (isReadOnly) {
+      return
+    }
+
     if (isEditMode) {
       if (editInitialValues) {
         reset(editInitialValues)
@@ -244,10 +268,16 @@ export function useQuestionnaireForm({
     questionnaireMutation.reset()
   }
 
-  const pageTitle = isEditMode ? 'تعديل الإستبيان' : 'طلب إستبيان جديد'
-  const pageDescription = isEditMode
-    ? 'قم بتعديل تفاصيل الإستبيان الخاصة بك'
-    : 'أنشىء الإستبيان الخاصة بك'
+  const pageTitle = isViewMode
+    ? 'عرض طلب الإستبيان'
+    : isEditMode
+      ? 'تعديل الإستبيان'
+      : 'طلب إستبيان جديد'
+  const pageDescription = isViewMode
+    ? 'عرض تفاصيل الإستبيان الخاصة بك'
+    : isEditMode
+      ? 'قم بتعديل تفاصيل الإستبيان الخاصة بك'
+      : 'أنشىء الإستبيان الخاصة بك'
   const submitLabel = isEditMode ? 'تعديل' : 'إرسال'
   const crumbs = [
     { name: 'الرئيسية', path: '/' },
@@ -261,15 +291,17 @@ export function useQuestionnaireForm({
   ]
 
   const isDetailsLoading =
-    isEditMode && (isLoadingDetails || isFetchingDetails)
+    (isEditMode || isViewMode) && (isLoadingDetails || isFetchingDetails)
   const isDetailsMissing =
-    isEditMode &&
+    (isEditMode || isViewMode) &&
     !isDetailsLoading &&
     !isDetailsError &&
     (!questionnaireId || !questionnaireDetails)
 
   return {
     isEditMode,
+    isViewMode,
+    isReadOnly,
     control,
     questions,
     setValue,
@@ -284,8 +316,8 @@ export function useQuestionnaireForm({
     submitLabel,
     isDetailsLoading,
     isDetailsMissing,
-    isSubmitting: questionnaireMutation.isPending,
+    isSubmitting: isReadOnly ? false : questionnaireMutation.isPending,
     questionTypes: QUESTION_TYPES,
+    data: questionnaireDetailsResponse,
   }
 }
-

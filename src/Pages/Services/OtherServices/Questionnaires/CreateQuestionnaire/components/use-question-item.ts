@@ -13,6 +13,7 @@ export function useQuestionItem({
   control,
   index,
   setValue,
+  readOnly = false,
 }: UseQuestionItemArgs): UseQuestionItemResult {
   const { enums } = useEnums()
 
@@ -107,6 +108,10 @@ export function useQuestionItem({
   )
 
   useEffect(() => {
+    if (readOnly) {
+      return
+    }
+
     if (previousTypeRef.current === questionType) {
       return
     }
@@ -161,6 +166,7 @@ export function useQuestionItem({
       )
     }
   }, [
+    readOnly,
     fileDefaults,
     scaleDefaults,
     currentFileSettings,
@@ -172,6 +178,10 @@ export function useQuestionItem({
   ])
 
   useEffect(() => {
+    if (readOnly) {
+      return
+    }
+
     if (!shouldRenderOptions) {
       return
     }
@@ -184,9 +194,13 @@ export function useQuestionItem({
     Array.from({ length: missingOptions }).forEach(() => {
       append({ value: '' }, { shouldFocus: false })
     })
-  }, [append, options, shouldRenderOptions])
+  }, [append, options, shouldRenderOptions, readOnly])
 
   useEffect(() => {
+    if (readOnly) {
+      return
+    }
+
     if (questionType !== 'file_upload') {
       return
     }
@@ -199,9 +213,13 @@ export function useQuestionItem({
       shouldDirty: false,
       shouldValidate: true,
     })
-  }, [allowSpecificTypesValue, index, questionType, setValue])
+  }, [allowSpecificTypesValue, index, questionType, readOnly, setValue])
 
   useEffect(() => {
+    if (readOnly) {
+      return
+    }
+
     if (questionType !== 'linear_scale') {
       return
     }
@@ -217,6 +235,7 @@ export function useQuestionItem({
       })
     }
   }, [
+    readOnly,
     index,
     questionType,
     scaleDefaults.from,
@@ -226,10 +245,18 @@ export function useQuestionItem({
   ])
 
   const addOption = () => {
+    if (readOnly) {
+      return
+    }
+
     append({ value: '' }, { shouldFocus: false })
   }
 
   const removeOption = (optionIndex: number) => {
+    if (readOnly) {
+      return
+    }
+
     remove(optionIndex)
   }
 

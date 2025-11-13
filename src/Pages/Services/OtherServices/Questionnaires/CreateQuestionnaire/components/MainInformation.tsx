@@ -5,8 +5,10 @@ import { Control, Controller } from "react-hook-form";
 
 export default function MainInformation({
   control,
+  readOnly = false,
 }: {
   control: Control<any>;
+  readOnly?: boolean;
 }) {
   return (
     <Box
@@ -26,6 +28,7 @@ export default function MainInformation({
               placeholder="اسم الإستبيان"
               fullWidth
               disableUnderline
+              disabled={readOnly}
               sx={{
                 borderBottom: "1px solid rgba(229, 231, 235, 1)",
                 fontWeight: "600",
@@ -55,6 +58,7 @@ export default function MainInformation({
               initialContent="<p dir='rtl' style='text-align: right;'>الوصف العام للإستبيان</p>"
               onChange={field.onChange}
               minHeight={120}
+              editable={!readOnly}
             />
             {fieldState.error && (
               <FormHelperText sx={{ color: "error.main", textAlign: "right" }}>

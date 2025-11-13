@@ -22,11 +22,12 @@ export function QuestionOptionsList({
   options,
   onAddOption,
   onRemoveOption,
+  readOnly = false,
 }: QuestionOptionsListProps) {
   const canRemoveOption = options.length > MIN_OPTIONS;
 
   const handleRemoveOption = (optionIndex: number) => {
-    if (!canRemoveOption) {
+    if (!canRemoveOption || readOnly) {
       return;
     }
 
@@ -46,7 +47,9 @@ export function QuestionOptionsList({
             alignItems="center"
             spacing={1}
           >
-            {questionType === "multiple_choice" ? <Radio disabled /> : null}
+            {questionType === "multiple_choice" ? (
+              <Radio disabled />
+            ) : null}
             {questionType === "checkboxes" ? <Checkbox disabled /> : null}
 
             <Controller
@@ -62,6 +65,7 @@ export function QuestionOptionsList({
                     placeholder={`الخيار ${optionIndex + 1}`}
                     error={Boolean(fieldState.error)}
                     disableUnderline
+                    disabled={readOnly}
                     sx={{
                       borderBottom: "none",
                       fontWeight: "600",
@@ -86,25 +90,29 @@ export function QuestionOptionsList({
               )}
             />
 
-            <IconButton
-              type="button"
-              onClick={() => handleRemoveOption(optionIndex)}
-              disabled={!canRemoveOption}
-            >
-              <SvgColor width={20} src="/assets/images/icons/delete.svg" />
-            </IconButton>
+            {readOnly ? null : (
+              <IconButton
+                type="button"
+                onClick={() => handleRemoveOption(optionIndex)}
+                disabled={!canRemoveOption}
+              >
+                <SvgColor width={20} src="/assets/images/icons/delete.svg" />
+              </IconButton>
+            )}
           </Stack>
         )
       )}
 
-      <Button
-        startIcon={<SvgColor width={20} src="/assets/images/icons/plus.svg" />}
-        sx={{ mt: 2 }}
-        type="button"
-        onClick={() => onAddOption()}
-      >
-        إضافة خيار
-      </Button>
+      {readOnly ? null : (
+        <Button
+          startIcon={<SvgColor width={20} src="/assets/images/icons/plus.svg" />}
+          sx={{ mt: 2 }}
+          type="button"
+          onClick={() => onAddOption()}
+        >
+          إضافة خيار
+        </Button>
+      )}
     </Stack>
   );
 }

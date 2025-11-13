@@ -36,6 +36,9 @@ const CreateQuestionnaire = lazy(
 const EditQuestionnaire = lazy(
   () => import("./Questionnaires/[id]/EditQuestionnaire/EditQuestionnaire")
 );
+const ViewQuestionnaire = lazy(
+  () => import("./Questionnaires/[id]/ViewQuestionnaire/ViewQuestionnaire")
+);
 
 const RequestsRouter = () => {
   return useRoutes([
@@ -62,6 +65,10 @@ const RequestsRouter = () => {
     {
       path: "questionnaires/create",
       element: <CreateQuestionnaire />,
+    },
+    {
+      path: "questionnaires/:id",
+      element: <ViewQuestionnaire />,
     },
     {
       path: "questionnaires/:id/edit",

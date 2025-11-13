@@ -151,7 +151,14 @@ export default function Questionnaires() {
                   return (
                     <>
                       {canView ? (
-                        <IconButton type="button" onClick={() => {}}>
+                        <IconButton
+                          type="button"
+                          onClick={() =>
+                            navigate(
+                              `/services/other-services/questionnaires/${row.id}`
+                            )
+                          }
+                        >
                           <SvgColor
                             width={18}
                             src="/assets/images/icons/eye.svg"

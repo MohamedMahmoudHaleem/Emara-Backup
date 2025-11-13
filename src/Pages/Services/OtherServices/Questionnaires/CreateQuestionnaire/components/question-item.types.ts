@@ -13,12 +13,14 @@ export type QuestionItemProps = {
   onDuplicate: () => void
   onRemove: () => void
   setValue: UseFormSetValue<any>
+  readOnly?: boolean
 }
 
 export type UseQuestionItemArgs = {
   control: Control<any>
   index: number
   setValue: UseFormSetValue<any>
+  readOnly?: boolean
 }
 
 export type QuestionFileDefaults = {
@@ -54,6 +56,7 @@ export type QuestionItemHeaderProps = {
   control: Control<any>
   index: number
   questionTypes: QuestionTypeOption[]
+  readOnly?: boolean
 }
 
 export type QuestionOptionsListProps = {
@@ -63,6 +66,7 @@ export type QuestionOptionsListProps = {
   options: FieldArrayWithId<any, 'questions', 'id'>[]
   onAddOption: () => void
   onRemoveOption: (optionIndex: number) => void
+  readOnly?: boolean
 }
 
 export type QuestionFileSettingsProps = {
@@ -73,6 +77,7 @@ export type QuestionFileSettingsProps = {
   fileTypeOptions: Array<{ value: string; label: string }>
   maxFileCountOptions: number[]
   maxFileSizeOptions: Array<{ label: string; value: number }>
+  readOnly?: boolean
 }
 
 export type QuestionScaleSettingsProps = {
@@ -82,6 +87,7 @@ export type QuestionScaleSettingsProps = {
   scaleFromOptions: number[]
   scaleToOptions: number[]
   currentScaleSettings?: { from?: number; to?: number }
+  readOnly?: boolean
 }
 
 export type QuestionItemFooterProps = {
@@ -90,5 +96,6 @@ export type QuestionItemFooterProps = {
   disableRemove: boolean
   onDuplicate: () => void
   onRemove: () => void
+  readOnly?: boolean
 }
 
