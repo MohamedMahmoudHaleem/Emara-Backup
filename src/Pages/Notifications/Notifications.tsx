@@ -69,7 +69,11 @@ export default function Notifications() {
             label: "الإجراءات",
             renderValue: (row) => (
               <Box sx={{ display: "flex", gap: 1 }}>
-                <CustomToolTip>
+                <CustomToolTip
+                  title={`${
+                    row?.is_read ? "تحديد كمقروء" : "غير تحديد كغير مقروء"
+                  }`}
+                >
                   <IconButton
                     onClick={() => handleToggle(row?.id, row?.is_read)}
                     size="small"
