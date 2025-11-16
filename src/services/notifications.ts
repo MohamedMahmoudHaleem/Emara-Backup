@@ -17,5 +17,6 @@ export const toggleReadStatus = async ({
   isRead: boolean;
 }) =>
   putRequest({
-    endPoint: `${notificationApi}/${id}/${isRead ? "unread" : "read"}`,
+    endPoint: notificationApi,
+    params: id + (isRead ? "/unread" : "/read"),
   });

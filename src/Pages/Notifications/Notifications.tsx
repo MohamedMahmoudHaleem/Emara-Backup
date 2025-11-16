@@ -11,8 +11,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 export default function Notifications() {
-  const [currentPage, setCurrentPage] = useState(1);
   const queryClient = useQueryClient();
+  const [currentPage, setCurrentPage] = useState(1);
+
   const { data: notificationsData, isLoading } = useQuery({
     queryFn: async () =>
       getNotificationsData({
@@ -20,10 +21,7 @@ export default function Notifications() {
       }),
     queryKey: ["get-getNotificationsData", currentPage],
   });
-  console.log(
-    "✌️ ~ Notifications ~ notificationsData:",
-    notificationsData?.data
-  );
+
   const { mutate: toggle } = useMutation({
     mutationFn: toggleReadStatus,
     onSuccess: () => {
@@ -71,7 +69,7 @@ export default function Notifications() {
               <Box sx={{ display: "flex", gap: 1 }}>
                 <CustomToolTip
                   title={`${
-                    row?.is_read ? "تحديد كمقروء" : "غير تحديد كغير مقروء"
+                    row?.is_read ? "تحديد كمقروء" : "تحديد كغير مقروء"
                   }`}
                 >
                   <IconButton
