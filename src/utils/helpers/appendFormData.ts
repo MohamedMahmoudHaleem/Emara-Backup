@@ -2,10 +2,7 @@ import { format } from "date-fns";
 
 export const appendFormData = (formData: FormData, key: string, value: any) => {
   if (value instanceof Date) {
-    formData.append(
-      key,
-      format(value, "yyyy-MM-dd HH:mm:ss").toLocaleUpperCase()
-    ); // Handle Date
+    formData.append(key, format(value, "yyyy-MM-dd HH:mm:ss")); // Handle Date
   } else if (
     value &&
     typeof value === "object" &&
