@@ -39,12 +39,12 @@ export default forwardRef(function TimeInput(
     <>
       <InputLabel sx={{ mb: 1 }}>
         <Typography variant="body2" color="text.primary">
-          {label}
           {required && (
             <Typography component="span" color="error" ml={0.5}>
               *
             </Typography>
           )}
+          {label}
         </Typography>
       </InputLabel>
 
