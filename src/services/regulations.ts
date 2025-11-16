@@ -25,7 +25,6 @@ export const getGuidelineDownloadUrl = (id: number) => {
 export const downloadGuidelineService = async ({ id }: { id: number }) => {
   return await getRequest({
     endPoint: `${regulationsApi}/guidelines/${id}/download`,
-    // @ts-expect-error runtime config passed to network helper
-    responseType: "blob",
-  })
+    options: { responseType: "blob" },
+  });
 }
