@@ -71,9 +71,9 @@ export default function EditMediaCoverageForm({
   });
 
   const { handleSubmit } = methods;
-  const onSubmit = handleSubmit((data) => editHospitalityRequest.mutate(data));
+  const onSubmit = handleSubmit((data) => mutate(data));
 
-  const editHospitalityRequest = useMutation({
+  const { mutate } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 

@@ -1,0 +1,22 @@
+import { IDateTime } from "@/types/dateTime.type";
+
+export interface IHallReservation {
+  id: number;
+  hall_name: string;
+  reserved_at: IDateTime;
+  people_count: number;
+  reason: string;
+  status: {
+    label: string;
+    value: string;
+  };
+  created_at: IDateTime;
+}
+
+export interface IHallReservationForm {
+  hall_name: string;
+  date: Date;
+  time: Date;
+  people_count: number;
+  reason: string;
+}

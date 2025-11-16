@@ -29,7 +29,7 @@ export const createMediaCoverageService = async ({
 };
 
 export const showMediaCoverageService = async ({ id }: { id: number }) => {
-  const data = await getRequest({
+  const { data } = await getRequest({
     endPoint: mediaApi,
     params: id,
   });

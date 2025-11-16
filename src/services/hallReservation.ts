@@ -6,7 +6,7 @@ import {
   TBody,
 } from "@utils/connection/network";
 
-const hallReservationAPI = "hall-reservation";
+const hallReservationAPI = "hall-reservation-requests";
 
 export const getHallReservationService = async ({ page }: { page: number }) => {
   const { data, meta } = await getRequest({
@@ -29,7 +29,7 @@ export const createHallReservationService = async ({
 };
 
 export const showHallReservationService = async ({ id }: { id: number }) => {
-  const data = await getRequest({
+  const { data } = await getRequest({
     endPoint: hallReservationAPI,
     params: id,
   });

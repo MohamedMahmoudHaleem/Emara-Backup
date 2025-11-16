@@ -22,7 +22,7 @@ const CalendarMeetings = lazy(
   () => import("./CalendarMeetings/CalendarMeetings")
 );
 const RequestHallReservation = lazy(
-  () => import("./RequestHallReservation/RequestHallReservation")
+  () => import("./HallReservation/HallReservation.tsx")
 );
 const HospitalityRequest = lazy(
   () => import("./HospitalityRequest/HospitalityRequest")

@@ -1,7 +1,7 @@
 import CustomInput from "@/Components/CustomInput";
 import DateInput from "@/Components/DateInput";
 import TimeInput from "@/Components/TimeInput";
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { TMediaCoverageForm } from "../mediaCoverage.type";
 
@@ -29,7 +29,7 @@ export default function HospitalityRequestForm({
             render={({ field }) => (
               <DateInput
                 {...field}
-                label="تاريخ الضيافة"
+                label="تاريخ التغطية"
                 required
                 helperText={errors.coverage_date?.message}
                 error={!!errors.coverage_date}
@@ -46,7 +46,7 @@ export default function HospitalityRequestForm({
             render={({ field }) => (
               <TimeInput
                 {...field}
-                label="وقت الضيافة"
+                label="وقت التغطية"
                 required
                 helperText={errors?.coverage_time?.message}
                 error={!!errors?.coverage_time}
@@ -56,47 +56,40 @@ export default function HospitalityRequestForm({
         </Grid>
 
         <Grid size={{ xs: 12 }}>
-          <Box>
-            <Typography variant="body2">
-              عدد الأشخاص <span style={{ color: "red" }}>*</span>
-            </Typography>
-            <Controller
-              name="number_of_people"
-              control={control}
-              render={({ field }) => (
-                <CustomInput
-                  type="number"
-                  fullWidth
-                  {...field}
-                  helperText={errors?.number_of_people?.message}
-                  error={!!errors?.number_of_people?.message}
-                />
-              )}
-            />
-          </Box>
+          <Controller
+            name="number_of_people"
+            control={control}
+            render={({ field }) => (
+              <CustomInput
+                type="number"
+                label="عدد الأشخاص"
+                required
+                fullWidth
+                {...field}
+                helperText={errors?.number_of_people?.message}
+                error={!!errors?.number_of_people?.message}
+              />
+            )}
+          />
         </Grid>
 
         <Grid size={{ xs: 12 }}>
-          <Box>
-            <Typography variant="body2">
-              سبب الضيافة <span style={{ color: "red" }}>*</span>
-            </Typography>
-            <Controller
-              name="reason_for_coverage"
-              control={control}
-              render={({ field }) => (
-                <CustomInput
-                  fullWidth
-                  placeholder="هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة|"
-                  rows={4}
-                  multiline
-                  {...field}
-                  helperText={errors?.reason_for_coverage?.message}
-                  error={!!errors?.reason_for_coverage?.message}
-                />
-              )}
-            />
-          </Box>
+          <Controller
+            name="reason_for_coverage"
+            control={control}
+            render={({ field }) => (
+              <CustomInput
+                fullWidth
+                label="سبب التغطية"
+                required
+                rows={4}
+                multiline
+                {...field}
+                helperText={errors?.reason_for_coverage?.message}
+                error={!!errors?.reason_for_coverage?.message}
+              />
+            )}
+          />
         </Grid>
       </Grid>
 

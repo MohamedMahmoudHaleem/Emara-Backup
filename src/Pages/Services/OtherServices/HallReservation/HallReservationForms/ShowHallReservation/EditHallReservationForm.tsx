@@ -1,0 +1,109 @@
+import { editHallReservationService } from "@/services/hallReservation";
+import { TObject } from "@/utils/connection/network";
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import { parseTimeStringToDate } from "@/utils/helpers/TimeFormatting/parseTimeStringToDate";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import useToaster from "@utils/hooks/useSnackbar";
+import { useState } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import * as yup from "yup";
+import { IHallReservation } from "../../types/hallReservation.type";
+import HallReservationForm from "./../HallReservationForm";
+
+const schema = yup.object({
+  hall_name: yup.string().required("اسم القاعة مطلوب"),
+  date: yup.date().optional(),
+  time: yup.date().optional(),
+  reason: yup
+    .string()
+    .max(255, "سبب الحجز طويل جداً")
+    .required("سبب الحجز مطلوب"),
+  people_count: yup
+    .number()
+    .typeError("عدد الأشخاص يجب أن يكون رقماً")
+    .integer("عدد الأشخاص يجب أن يكون رقم صحيح")
+    .min(1, "يجب أن يكون عدد الأشخاص على الأقل 1")
+    .optional(),
+});
+
+type Props = {
+  onClose: () => void;
+  request?: IHallReservation | null;
+  editing?: boolean;
+};
+export default function EditHallReservationForm({
+  onClose,
+  editing,
+  request,
+}: Props) {
+  const queryClient = useQueryClient();
+  const toast = useToaster();
+
+  const [isEditing, setIsEditing] = useState(editing);
+
+  const methods = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      hall_name: request?.hall_name || "",
+      date: request?.reserved_at?.string
+        ? new Date(request?.reserved_at?.string)
+        : undefined,
+      time: parseTimeStringToDate(request?.reserved_at?.time),
+      reason: request?.reason || "",
+      people_count: request?.people_count,
+    },
+    disabled: !isEditing,
+  });
+
+  const { handleSubmit } = methods;
+  const onSubmit = handleSubmit((data) => mutate(data));
+
+  const { mutate } = useMutation({
+    mutationFn: async (submitData: TObject) => {
+      const formData = new FormData();
+
+      Object.entries(submitData).forEach(([key, value]) => {
+        appendFormData(formData, key, value);
+      });
+      if (request?.id)
+        return await editHallReservationService({
+          sendData: formData,
+          id: request?.id,
+        });
+    },
+    onSuccess: (data) => {
+      if (data?.code === 200) {
+        queryClient.invalidateQueries({
+          queryKey: ["get-hall-reservation"],
+        });
+        queryClient.invalidateQueries({
+          queryKey: ["show-hall-reservation", request?.id],
+        });
+        toast.success({
+          title: "تم تحديث الطلب بنجاح",
+          msg: "تم تحديث طلب حجز القاعة.",
+        });
+        onClose();
+      } else {
+        toast.error(data?.message);
+      }
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
+  return (
+    <FormProvider {...methods}>
+      <form onSubmit={onSubmit}>
+        <HallReservationForm
+          onClose={onClose}
+          {...(!isEditing
+            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            : { btnText: "حفظ التغييرات" })}
+        />
+      </form>
+    </FormProvider>
+  );
+}
