@@ -9,6 +9,7 @@ import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TextMessageModal from "./TextMessageModal";
+import { ITextMessage } from "./message.type";
 
 const messagesCount = {
   total: {
@@ -26,11 +27,11 @@ const messagesCount = {
 };
 
 export default function TextMessages() {
-  const [selectedMessage, setSelectedMessage] = useState<any>(null);
+  const [selectedMessage, setSelectedMessage] = useState<ITextMessage>();
   const [currentPage, setCurrentPage] = useState(1);
 
   const openMessage = useCallback((row: any) => setSelectedMessage(row), []);
-  const closeMessage = useCallback(() => setSelectedMessage(null), []);
+  const closeMessage = useCallback(() => setSelectedMessage(undefined), []);
 
   const { data, isLoading } = useQuery({
     queryFn: async () => getTextMessagesService({ page: currentPage }),
