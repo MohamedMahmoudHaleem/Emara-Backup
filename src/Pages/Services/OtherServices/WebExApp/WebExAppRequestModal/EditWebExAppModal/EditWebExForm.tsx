@@ -1,7 +1,7 @@
 import { editWebExRequestService } from "@/services/webEx";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import { parseTimeStringToDate } from "@/utils/helpers/TimeFormatting/parseTimeStringToDate";
+import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
