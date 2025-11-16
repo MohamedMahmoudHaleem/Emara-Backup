@@ -2,18 +2,15 @@ import CustomModal from "@/Components/CustomModal";
 import { SvgColor } from "@/Components/SvgColor/SvgColor";
 import TitleChip from "@/Components/TitleChip";
 import { Box, Typography } from "@mui/material";
+import { ITextMessage } from "./message.type";
 
 type Props = {
   open: boolean;
   onClose: () => void;
-  message: any; 
+  message?: ITextMessage;
 };
 
 export default function TextMessageModal({ open, onClose, message }: Props) {
-  if (!message) return null;
-
-  const { title, sender_name, created_at, body } = message;
-
   return (
     <CustomModal
       open={open}
@@ -23,14 +20,16 @@ export default function TextMessageModal({ open, onClose, message }: Props) {
     >
       <Box sx={{ display: "flex", flexDirection: "column", m: 2 }}>
         <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>
-          {title}
+          {message?.title}
         </Typography>
 
-        <TitleChip
-          color="#1849A9"
-          title={sender_name}
-          backgroundColor="#EFF8FF"
-        />
+        {message?.sender_name && (
+          <TitleChip
+            color="#1849A9"
+            title={message?.sender_name}
+            backgroundColor="#EFF8FF"
+          />
+        )}
 
         <Box
           sx={{
@@ -44,14 +43,14 @@ export default function TextMessageModal({ open, onClose, message }: Props) {
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <SvgColor src="/assets/images/icons/calendar.svg" />
             <Typography variant="button">
-              {created_at?.date || "-"}
+              {message?.created_at?.date || "-"}
             </Typography>
           </Box>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <SvgColor src="/assets/images/icons/timing.svg" />
             <Typography variant="button">
-              {created_at?.time || "-"}
+              {message?.created_at?.time || "-"}
             </Typography>
           </Box>
         </Box>
@@ -66,7 +65,7 @@ export default function TextMessageModal({ open, onClose, message }: Props) {
           fontSize: "0.95rem",
         }}
       >
-        {body}
+        {message?.body}
       </Typography>
     </CustomModal>
   );
