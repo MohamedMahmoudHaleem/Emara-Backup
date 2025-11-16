@@ -6,7 +6,6 @@ import Evidences from "./components/Evidences";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getGuidelinesService } from "@/services/regulations";
-import { getRequest } from "@/utils/connection/network";
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 
 export default function EmirateEvidences() {
@@ -45,21 +44,6 @@ export default function EmirateEvidences() {
     return (data as any)?.data?.regulations ?? [];
   }, [data]);
 
-  const handleDownload = async (id: number) => {
-    try {
-      const blob = await getRequest({
-        endPoint: "regulations/guidelines",
-        params: `${id}/download`,
-        options: { responseType: "blob" },
-      });
-      const blobUrl = window.URL.createObjectURL(blob as Blob);
-      window.open(blobUrl, "_blank");
-      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 100);
-    } catch {
-      console.error("حدث خطأ أثناء تحميل النموذج");
-    }
-  };
-
   return (
     <>
       <Box>
@@ -92,11 +76,7 @@ export default function EmirateEvidences() {
           ))}
         </Grid>
 
-        <Evidences
-          items={items}
-          isLoading={isLoading}
-          onDownload={handleDownload}
-        />
+        <Evidences items={items} isLoading={isLoading} />
 
         <CustomPagination
           page={page}

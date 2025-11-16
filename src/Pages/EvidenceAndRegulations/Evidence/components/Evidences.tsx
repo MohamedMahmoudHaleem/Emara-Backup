@@ -5,10 +5,9 @@ import { GuidelineCard } from "./GuidelineCard";
 type Props = {
   items: any[];
   isLoading: boolean;
-  onDownload: (id: number) => void;
 };
 
-export default function Evidences({ items, isLoading, onDownload }: Props) {
+export default function Evidences({ items, isLoading }: Props) {
   const cards = items;
 
   return (
@@ -29,14 +28,7 @@ export default function Evidences({ items, isLoading, onDownload }: Props) {
             </Typography>
           </Grid>
         ) : (
-          cards.map((item: any) => (
-            <GuidelineCard
-              key={item.id}
-              item={item}
-              isDownloadable={item.actions?.is_downloadable}
-              onDownload={onDownload}
-            />
-          ))
+          cards.map((item: any) => <GuidelineCard key={item.id} item={item} />)
         )}
       </Grid>
     </Box>

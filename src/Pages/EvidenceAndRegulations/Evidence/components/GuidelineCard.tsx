@@ -1,18 +1,35 @@
+import { downloadFile } from "@/services/downloadFile";
+import { downloadModelService } from "@/services/regulations";
+import useToaster from "@/utils/hooks/useSnackbar";
 import SettingsButton from "@Components/SettingsButton";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid, Typography } from "@mui/material";
+import { useMutation } from "@tanstack/react-query";
 
 type Props = {
   item: any;
-  onDownload: (id: number) => void;
-  isDownloadable?: boolean;
 };
 
-export function GuidelineCard({
-  item,
-  onDownload,
-  isDownloadable = true,
-}: Props) {
+export function GuidelineCard({ item }: Props) {
+  const toast = useToaster();
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () =>
+      await downloadFile({
+        service: () => downloadModelService({ id: item?.id }),
+        name: item.attachment.file_name,
+      }),
+    onSuccess: () => {
+      toast.success({
+        title: "تحميل الأدلة",
+        msg: "تم تحميل الأدلة بنجاح",
+      });
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
   return (
     <Grid size={{ xs: 12, md: 6, lg: 4 }}>
       <Box
@@ -141,8 +158,8 @@ export function GuidelineCard({
           startIcon={
             <SvgColor width={20} src="/assets/images/icons/download.svg" />
           }
-          onClick={() => onDownload(item.id)}
-          disabled={!isDownloadable}
+          onClick={() => mutate()}
+          disabled={isPending}
         >
           تحميل النموذج
         </Button>

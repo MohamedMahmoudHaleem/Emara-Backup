@@ -18,14 +18,38 @@ export const getGuidelinesService = async ({
   })
 }
 
-export const getGuidelineDownloadUrl = (id: number) => {
-  return `${regulationsApi}/guidelines/${id}/download`
+
+export const downloadModelService = async ({ id }: { id: number }) => {
+  const data = await getRequest({
+    endPoint: `${regulationsApi}/guidelines`,
+    params: id + "/download",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
+
+// Decisions
+export const getDecisionsService = async ({
+  page = 1,
+  q,
+}: {
+  page?: number
+  q?: string
+}) => {
+  return await getRequest({
+    endPoint: `${regulationsApi}/decisions`,
+    query: {
+      page,
+      ...(q ? { q } : {}),
+    },
+  })
 }
 
-export const downloadGuidelineService = async ({ id }: { id: number }) => {
-  return await getRequest({
-    endPoint: `${regulationsApi}/guidelines/${id}/download`,
-    // @ts-expect-error runtime config passed to network helper
-    responseType: "blob",
-  })
+export const downloadDecisionService = async ({ id }: { id: number }) => {
+  const data = await getRequest({
+    endPoint: `${regulationsApi}/decisions`,
+    params: id + "/download",
+    options: { responseType: "blob" },
+  });
+  return data;
 }
