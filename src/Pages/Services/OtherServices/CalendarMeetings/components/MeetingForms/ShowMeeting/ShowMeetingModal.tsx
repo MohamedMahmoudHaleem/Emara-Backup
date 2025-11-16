@@ -3,38 +3,42 @@ import Loader from "@/Components/Loader";
 import { showMeetingService } from "@/services/meetings";
 import { useQuery } from "@tanstack/react-query";
 import EditMeetingForm from "./EditMeetingForm";
+import { Meeting } from "../../types/meeting";
 
 type Props = {
   open: {
     open: boolean;
-    meeting?: any;
+    meeting?: Meeting;
     isEditing?: boolean;
   };
   onClose: () => void;
 };
+
 export default function ShowMeetingModal({ open, onClose }: Props) {
+  const meetingId = open?.meeting?.id;
+
   const { data, isLoading } = useQuery({
-    queryFn: () =>
-      open?.meeting?.id && showMeetingService({ id: open?.meeting?.id }),
-    queryKey: ["show-meeting", open?.meeting?.id],
-    enabled: !!open?.meeting?.id,
+    queryFn: () => showMeetingService({ id: String(meetingId)  }),
+    queryKey: ["show-meeting", meetingId],
+    enabled: Boolean(meetingId),
   });
-  const meeting = data?.data;
+
+  const meeting = data?.data as Meeting;
 
   return (
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title={"تعديل الاجتماع"}
-      icon={<img src="/assets/images/icons/file.svg" alt="" />}
+      title="تعديل الاجتماع"
+      icon={<img src="/assets/images/icons/file.svg" alt="file" />}
     >
       {isLoading ? (
         <Loader />
       ) : (
-        <EditMeetingForm
-          meetingData={meeting}
-          editing={open?.isEditing}
-          onClose={onClose}
+        <EditMeetingForm 
+          meetingData={meeting} 
+          editing={open?.isEditing} 
+          onClose={onClose} 
         />
       )}
     </CustomModal>

@@ -10,6 +10,19 @@ import AnnualCalendar from "./components/AnnualCalendar";
 import CreateMeetingModal from "./components/MeetingForms/CreateMeetingModal";
 import ShowMeetingModal from "./components/MeetingForms/ShowMeeting/ShowMeetingModal";
 import Meetings from "./components/Meetings";
+import { Meeting } from "./components/types/meeting";
+
+interface MeetingsResponse {
+  counts: Record<string, number>;
+  meetings: Meeting[];
+  scheduled: any[];
+}
+
+interface MeetingModalState {
+  open: boolean;
+  meeting?: Meeting;
+  isEditing?: boolean;
+}
 
 const meetingsCount = {
   total: {
@@ -31,22 +44,19 @@ const meetingsCount = {
 };
 
 export default function CalendarMeetings() {
-  const [meetingModalOpen, setOpenMeetingModal] = useState<{
-    open: boolean;
-    meeting?: any;
-    isEditing?: boolean;
-  }>({ open: false });
+  const [meetingModalOpen, setOpenMeetingModal] = useState<MeetingModalState>({
+    open: false,
+  });
 
   const openMeetingModal = (data?: any, isEditing?: boolean) =>
     setOpenMeetingModal({ open: true, meeting: data, isEditing });
 
   const handleCloseModal = () => setOpenMeetingModal({ open: false });
 
-  const { data, isLoading } = useQuery({
-    queryFn: async () => getMeetingsService(),
+  const { data, isLoading } = useQuery<MeetingsResponse>({
+    queryFn: getMeetingsService,
     queryKey: ["get-meetings"],
   });
-
   const { counts, meetings, scheduled } = data || {};
 
   if (isLoading) {
@@ -108,8 +118,8 @@ export default function CalendarMeetings() {
         onClose={handleCloseModal}
       />
 
-      <AnnualCalendar scheduled={scheduled} />
-      <Meetings meetings={meetings} openMeetingModal={openMeetingModal} />
+      <AnnualCalendar scheduled={scheduled || []} />
+      <Meetings meetings={meetings || []} openMeetingModal={openMeetingModal} />
     </Box>
   );
 }
