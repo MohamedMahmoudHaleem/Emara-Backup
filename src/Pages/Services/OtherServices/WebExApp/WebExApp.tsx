@@ -1,34 +1,79 @@
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import {
+  deleteWebExRequestService,
+  getWebExRequestService,
+} from "@/services/webEx";
+import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import TitleChip from "@Components/TitleChip";
 import { Box, Button, Grid, IconButton } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import CreateWebAppRequestModal from "./WebExAppRequestModal/CreateWebAppRequestModal";
+import EditWebExModal from "./WebExAppRequestModal/EditWebExAppModal/EditWebExModal";
+import { TWebExAppMeetingRequest } from "./WebExAppTypes";
 
-const WebExAppData = [
-  {
-    id: 1,
+const WebExAppDataCounts = {
+  total: {
     title: "إجمالي الطلبات ",
     icon: "/assets/images/icons/files.svg",
-    count: 100,
   },
-  {
-    id: 2,
+  under_review: {
     title: "الطلبات قيد المراجعة",
     icon: "/assets/images/icons/reload.svg",
-    count: 1,
   },
-  {
-    id: 3,
+  completed: {
     title: "الطلبات المكتملة",
     icon: "/assets/images/icons/correct-circle.svg",
-    count: 20,
   },
-];
+};
 
 export default function WebExApp() {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+  const [openRequestModal, setOpenRequestModal] = useState<{
+    open: boolean;
+    request?: TWebExAppMeetingRequest | null;
+    isEditing?: boolean;
+  }>({ open: false });
+  const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
+
+  const openWebExRequestModal = (
+    data?: TWebExAppMeetingRequest,
+    isEditing?: boolean
+  ) => setOpenRequestModal({ open: true, request: data, isEditing });
+
+  const handleCloseModal = () => setOpenRequestModal({ open: false });
+
+  const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
+
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
+
+  const deleteWebExAppMeetingRequest = useMutation({
+    mutationFn: async () => {
+      if (openDeleteModal)
+        return await deleteWebExRequestService({ id: openDeleteModal });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
+      toast.success({ msg: "تم حذف الطلب بنجاح" });
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ في حذف الطلب" });
+    },
+  });
+  const [currentPage, setCurrentPage] = useState(1);
+  const { data, isLoading } = useQuery({
+    queryFn: () => getWebExRequestService({ page: currentPage }),
+    queryKey: ["get-webEx-request", currentPage],
+  });
+  const { counts, webex_meetings, meta } = data ?? {};
+
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -51,6 +96,7 @@ export default function WebExApp() {
               startIcon={
                 <SvgColor width={20} src="/assets/images/icons/plus.svg" />
               }
+              onClick={() => openWebExRequestModal()}
             >
               طلب رابط الاجتماع
             </Button>
@@ -58,13 +104,13 @@ export default function WebExApp() {
         />
       </Box>
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {WebExAppData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+        {Object.entries(WebExAppDataCounts).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={item.count}
+              count={counts && counts[key]}
               title={item.title}
               icon={item.icon}
-              settings
+              isLoading={isLoading}
             />
           </Grid>
         ))}
@@ -72,47 +118,66 @@ export default function WebExApp() {
       <CustomTable
         title="الرسائل"
         columns={[
-          { key: "requestNum", label: "رقم الطلب" },
-          { key: "orderDate ", label: "تاريخ الطلب" },
-          { key: "meetingTitle", label: "عنوان الاجتماع" },
-          { key: "meetingDate ", label: "تاريخ الاجتماع" },
-          { key: "meetingTime ", label: "وقت الاجتماع" },
-          { key: "status", label: "حالة الطلب" },
+          { key: "id", label: "رقم الطلب" },
+          { key: "created_at.date", label: "تاريخ الطلب" },
+          { key: "title", label: "عنوان الاجتماع" },
+          { key: "meeting_at.date", label: "تاريخ الاجتماع" },
+          { key: "meeting_at.time", label: "وقت الاجتماع" },
+          { key: "status.label", label: "حالة الطلب" },
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: () => (
+            renderValue: (row) => (
               <>
-                <IconButton onClick={() => {}}>
-                  <img src="/assets/images/icons/eye.svg" alt="" />
-                </IconButton>
-                <IconButton onClick={() => {}}>
-                  <img src="/assets/images/icons/delete.svg" alt="" />
-                </IconButton>
-                <IconButton onClick={() => {}}>
-                  <img src="/assets/images/icons/download.svg" alt="" />
-                </IconButton>
+                {row?.actions?.is_viewable && (
+                  <IconButton
+                    onClick={() => {
+                      openWebExRequestModal(row);
+                    }}
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/eye.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
+                {row?.actions?.is_editable && (
+                  <IconButton
+                    onClick={() =>
+                      typeof row?.id === "number" &&
+                      handleDeleteRequest(row?.id)
+                    }
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/delete.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
+                {row?.actions?.is_deletable && (
+                  <IconButton
+                    onClick={() => {
+                      openWebExRequestModal(row, true);
+                    }}
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/edit.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
               </>
             ),
           },
         ]}
-        rows={Array.from({ length: 10 }).map(() => ({
-          requestNum: "تذكير بموعد الاجتماع الشهري",
-          orderDate: "10 أكتوبر، 2025",
-          meetingTitle: "اجتماع متابعة المشاريع",
-          meetingDate: "25 أكتوبر، 2025",
-          meetingTime: "9:00 AM",
-          status: (
-            <TitleChip
-              title="قيد المراجعة"
-              color="#93370D"
-              backgroundColor="#FFFAEB"
-            />
-          ),
-        }))}
+        rows={webex_meetings || []}
         hasPagination
-        totalPagesCount={30}
-        page={1}
+        totalPagesCount={meta?.last_page}
+        page={currentPage}
+        handlePageChange={setCurrentPage}
         filters={"filters"}
         hasSearch
         buttons={
@@ -136,6 +201,25 @@ export default function WebExApp() {
             </Button>
           </>
         }
+      />
+      <CreateWebAppRequestModal
+        open={openRequestModal?.open && !openRequestModal?.request}
+        onClose={handleCloseModal}
+      />
+      <EditWebExModal
+        open={
+          openRequestModal?.request?.id && openRequestModal
+            ? openRequestModal
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
+      <DeleteDialogue
+        open={!!openDeleteModal}
+        close={handleCloseDeleteModal}
+        title="حذف طلب اجتماع WebEx"
+        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={deleteWebExAppMeetingRequest.mutate}
       />
     </Box>
   );
