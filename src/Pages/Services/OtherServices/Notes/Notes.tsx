@@ -1,33 +1,40 @@
+import { getNotesService } from "@/services/notes";
+import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomPagination from "@Components/CustomTable/CustomPagination";
 import TableTopBar from "@Components/CustomTable/TableTopBar";
 import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import NoteCard from "./NoteCard";
+import { TNoteRequest } from "./note.type";
 
-const workCardData = [
-  {
-    id: 1,
+const NotesCounts = {
+  total: {
     title: "إجمالي الملاحظات",
     icon: "/assets/images/icons/note.svg",
-    count: 8,
   },
-  {
-    id: 2,
+  pinned: {
     title: "الملاحظات المفضلة",
     icon: "/assets/images/icons/calendar.svg",
-    count: 1,
   },
-  {
-    id: 3,
+  favorite: {
     title: "الملاحظات المثبتة",
     icon: "/assets/images/icons/reload.svg",
-    count: 5,
   },
-];
+};
 
 export default function ShareFiles() {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+  const [currentPage, setCurrentPage] = useState(1);
+  const { data, isLoading } = useQuery({
+    queryFn: async () => getNotesService({ page: currentPage }),
+    queryKey: ["notes", currentPage],
+  });
+  const { counts, notes, meta } = data || {};
   return (
     <>
       <BreadCrumbs
@@ -54,10 +61,10 @@ export default function ShareFiles() {
       />
 
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        {workCardData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+        {Object.entries(NotesCounts).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={item.count}
+              count={counts && counts[key]}
               title={item.title}
               icon={item.icon}
             />
@@ -68,19 +75,19 @@ export default function ShareFiles() {
       <TableTopBar title="جميع الملاحظات" hasSearch filters />
 
       <Grid container spacing={2}>
-        {Array.from({ length: 9 }).map((_, index) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={index}>
-            <NoteCard />
+        {notes?.map((note: TNoteRequest) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={note.id}>
+            <NoteCard note={note} />
           </Grid>
         ))}
       </Grid>
 
       <CustomPagination
-        page={1}
-        totalPages={5}
-        totalItems={18}
-        itemsPerPage={10}
-        onPageChange={() => {}}
+        page={currentPage}
+        totalPages={meta?.last_page}
+        totalItems={meta?.total}
+        itemsPerPage={12}
+        onPageChange={setCurrentPage}
       />
     </>
   );

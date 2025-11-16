@@ -1,7 +1,9 @@
+import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import SettingsButton from "@Components/SettingsButton";
 import StatusChip from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, styled, Typography } from "@mui/material";
+import { TNoteRequest } from "./note.type";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",
@@ -12,8 +14,17 @@ const AttendingBox = styled(Box)(() => ({
   width: "fit-content",
   border: "1px solid #E5E7EB",
 }));
-
-export default function NoteCard() {
+const BoxStyled = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "right",
+  width: "fit-content",
+  gap: 2,
+}));
+type NoteCardProps = {
+  note: TNoteRequest;
+};
+export default function NoteCard({ note }: NoteCardProps) {
   return (
     <Box sx={{ borderRadius: "16px", p: 2, backgroundColor: "bg.secondary" }}>
       <Box
@@ -47,21 +58,45 @@ export default function NoteCard() {
       </Box>
 
       <Typography fontWeight={700} variant="h6" mb={1}>
-        ملاحظات اجتماع متابعة المشاريع
+        {note?.title}
       </Typography>
-      <Typography>
-        هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة
-      </Typography>
+      <Typography>{note.description}</Typography>
       <Box sx={{ display: "flex", my: 3 }}>
-        <StatusChip status="normal" text="عمل" />
+        <StatusChip status="normal" text={note?.type?.label} />
       </Box>
 
-      <AttendingBox>
-        <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
-        <Typography fontWeight={500} variant="caption">
-          10 أكتوبر، 2025
-        </Typography>
-      </AttendingBox>
+      <BoxStyled>
+        <AttendingBox>
+          <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
+          <Typography fontWeight={500} variant="caption">
+            {getArabicDate(note?.created_at?.date)}
+          </Typography>
+        </AttendingBox>
+        {note?.is_favorite && (
+          <AttendingBox
+            sx={{ backgroundColor: `#FFFAEB`, borderColor: "#FEDF89" }}
+          >
+            <BoxStyled>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1,
+                }}
+              >
+                <SvgColor
+                  src={`/assets/images/icons/Astar.svg`}
+                  width={14}
+                  color="#93370D"
+                />
+                <Typography fontWeight={500} variant="caption" color="#93370D">
+                  مفضلة
+                </Typography>
+              </Box>
+            </BoxStyled>
+          </AttendingBox>
+        )}
+      </BoxStyled>
     </Box>
   );
 }
