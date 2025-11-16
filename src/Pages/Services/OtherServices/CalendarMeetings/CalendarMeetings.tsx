@@ -1,9 +1,10 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
+import Loader from "@/Components/Loader";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
 import { getMeetingsService } from "@/services/meetings";
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Button, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import AnnualCalendar from "./components/AnnualCalendar";
@@ -60,7 +61,7 @@ export default function CalendarMeetings() {
   const { counts, meetings, scheduled } = data || {};
 
   if (isLoading) {
-    return <Typography>جاري تحميل البيانات...</Typography>;
+    return <Loader />;
   }
 
   return (
