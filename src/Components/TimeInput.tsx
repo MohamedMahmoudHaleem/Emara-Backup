@@ -37,16 +37,18 @@ export default forwardRef(function TimeInput(
 ) {
   return (
     <>
-      <InputLabel sx={{ mb: 1 }}>
-        <Typography variant="body2" color="text.primary">
-          {required && (
-            <Typography component="span" color="error" ml={0.5}>
-              *
-            </Typography>
-          )}
-          {label}
-        </Typography>
-      </InputLabel>
+      {label && (
+        <InputLabel sx={{ mb: 1 }}>
+          <Typography variant="body2" color="text.primary">
+            {required && (
+              <Typography component="span" color="error" ml={0.5}>
+                *
+              </Typography>
+            )}
+            {label}
+          </Typography>
+        </InputLabel>
+      )}
 
       <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>
         <TimePicker

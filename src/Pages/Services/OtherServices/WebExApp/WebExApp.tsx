@@ -127,7 +127,7 @@ export default function WebExApp() {
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: (row) => (
+            renderValue: (row: any) => (
               <>
                 {row?.actions?.is_viewable && (
                   <IconButton
