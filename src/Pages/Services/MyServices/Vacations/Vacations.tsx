@@ -12,7 +12,7 @@ import {
 import VacationsCard from "./Components/VacationsCard";
 
 import { getLeavesService, getScheduleLeavesService } from "@/services/leaves";
-import { getArabicDate } from "@/utils/helpers/convertDate";
+import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import StatusChip from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor/SvgColor";

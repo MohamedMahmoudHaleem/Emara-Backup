@@ -60,7 +60,6 @@ export default function ShareFiles() {
               count={item.count}
               title={item.title}
               icon={item.icon}
-              settings
             />
           </Grid>
         ))}

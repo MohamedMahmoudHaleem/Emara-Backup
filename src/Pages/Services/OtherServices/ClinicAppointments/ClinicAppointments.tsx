@@ -8,8 +8,7 @@ import StatusChip from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
 import useToaster from "@utils/hooks/useSnackbar";
-import { useState } from "react";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import ClinicAppointmentRequestModal from "./ClinicAppointmentRequestModal";
 
 const CLINIC_STATS = [
@@ -159,7 +158,6 @@ export default function ClinicAppointments() {
               count={item.count}
               title={item.title}
               icon={item.icon}
-              settings
             />
           </Grid>
         ))}

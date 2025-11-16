@@ -9,7 +9,7 @@ import * as yup from "yup";
 
 import { editMeetingsRequestService } from "@/services/meetings";
 import { IUser } from "@/types/user.type";
-import { parseTimeStringToDate } from "@/utils/helpers/TimeFormatting/parseTimeStringToDate";
+import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import MeetingForm from "../MeetingForm";
 
 type Props = {

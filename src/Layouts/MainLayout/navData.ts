@@ -98,11 +98,10 @@ export const navData: NavItem[] = [
     path: "/evidence-regulations",
     children: [
       { label: "الادلة الارشادية", path: "/evidence" },
-      // { label: "القرارات", path: "" },
-      // { label: "التعاميم", path: "" },
-      // { label: "السياسات", path: "" },
-      // { label: "القواعد", path: "" },
-      { label: "التعاميم", path: "/general" },
+      { label: "القرارات", path: "/decisions" },
+      { label: "التعاميم", path: "/circulars" },
+      { label: "السياسات", path: "/policies" },
+      { label: "القواعد", path: "/rules" },
     ],
   },
 ];

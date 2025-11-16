@@ -1,20 +1,20 @@
-import { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Box, Grid, Typography } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
 
+import { getOffersService } from "@/services/offers";
+import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "../../../../Components/BreadCrumbs";
 import CustomCard from "../../../../Components/CustomCard";
 import CustomPagination from "../../../../Components/CustomTable/CustomPagination";
 import TableTopBar from "../../../../Components/CustomTable/TableTopBar";
 import SectionTitle from "../../../../Components/SectionTitle";
-import useToaster from "@/utils/hooks/useSnackbar";
-import OffersCard from "./OffersCard";
-import { getOffersService } from "@/services/offers";
 import {
   type OfferListItem,
   type OffersIndexResponse,
   type OffersMeta,
 } from "./offers.type";
+import OffersCard from "./OffersCard";
 
 const statisticsConfig = [
   {
@@ -119,7 +119,6 @@ export default function Offers() {
               count={item.count}
               title={item.title}
               icon={item.icon}
-              settings
               isLoading={isLoading && offers.length === 0}
             />
           </Grid>

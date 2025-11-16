@@ -69,7 +69,6 @@ export default function TelephoneDirectory() {
               count={item.count}
               title={item.title}
               icon={item.icon}
-              settings
             />
           </Grid>
         ))}

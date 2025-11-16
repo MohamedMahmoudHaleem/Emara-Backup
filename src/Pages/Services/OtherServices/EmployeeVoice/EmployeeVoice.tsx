@@ -1,13 +1,13 @@
-import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Box, Grid } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 
+import { getEmployeeVoiceCountsService } from "@/services/employeeVoice";
+import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomTabs from "@Components/CusotmTabs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
-import useToaster from "@/utils/hooks/useSnackbar";
-import { getEmployeeVoiceCountsService } from "@/services/employeeVoice";
 
 import Complains from "./components/Complain/Complain";
 import Inquiries from "./components/Inquiries/Inquiries";
@@ -98,7 +98,6 @@ export default function EmployeeVoice() {
               count={item.count}
               title={item.title}
               icon={item.icon}
-              settings
               isLoading={isLoading}
             />
           </Grid>
