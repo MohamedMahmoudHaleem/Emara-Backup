@@ -1,0 +1,169 @@
+import { downloadFile } from "@/services/downloadFile";
+import { downloadModelService } from "@/services/regulations";
+import useToaster from "@/utils/hooks/useSnackbar";
+import SettingsButton from "@Components/SettingsButton";
+import { SvgColor } from "@Components/SvgColor";
+import { Box, Button, Grid, Typography } from "@mui/material";
+import { useMutation } from "@tanstack/react-query";
+
+type Props = {
+  item: any;
+};
+
+export function GuidelineCard({ item }: Props) {
+  const toast = useToaster();
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () =>
+      await downloadFile({
+        service: () => downloadModelService({ id: item?.id }),
+        name: item.attachment.file_name,
+      }),
+    onSuccess: () => {
+      toast.success({
+        title: "تحميل الأدلة",
+        msg: "تم تحميل الأدلة بنجاح",
+      });
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+  return (
+    <Grid size={{ xs: 12, md: 6, lg: 4 }}>
+      <Box
+        sx={{
+          bgcolor: "#F9FAFB",
+          p: "16px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "1.2rem",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <Box
+            sx={{
+              width: 32,
+              height: 32,
+              borderRadius: 4,
+              backgroundColor: "white",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              boxSizing: "content-box",
+            }}
+          >
+            <SvgColor
+              color="#067647"
+              width={22}
+              src="/assets/images/icons/news.svg"
+            />
+          </Box>
+          <SettingsButton menuItems={[{ label: "Edit" }]} />
+        </Box>
+
+        <Box sx={{ display: "flex", flexDirection: "column", gap: ".5rem" }}>
+          <Typography
+            sx={{ color: "#1F2A37", fontSize: "18px", fontWeight: "700" }}
+          >
+            {item.title}
+          </Typography>
+          {item.type?.label ? (
+            <Typography
+              sx={{ color: "#1F2A37", fontSize: "14px", fontWeight: "400" }}
+            >
+              {item.type?.label}
+            </Typography>
+          ) : null}
+        </Box>
+
+        <Box sx={{ display: "flex", gap: ".3rem" }}>
+          <Typography
+            sx={{
+              fontSize: "12px",
+              color: "#1F2A37",
+              fontWeight: "400",
+              display: "flex",
+              alignItems: "center",
+              gap: ".2rem",
+              mt: ".4rem",
+              border: "solid 1px #E5E7EB",
+              borderRadius: "4px",
+              p: "2px 4px",
+            }}
+          >
+            <SvgColor
+              color="#000"
+              width={12}
+              src="/assets/images/icons/calendar.svg"
+            />
+            {item.created_at?.human}
+          </Typography>
+          {item.is_most_used ? (
+            <Typography
+              sx={{
+                fontSize: "12px",
+                color: "#1F2A37",
+                fontWeight: "400",
+                display: "flex",
+                alignItems: "center",
+                gap: ".2rem",
+                mt: ".4rem",
+                border: "solid 1px #E5E7EB",
+                borderRadius: "4px",
+                p: "2px 4px",
+              }}
+            >
+              <SvgColor
+                color="#000"
+                width={12}
+                src="/assets/images/icons/Astar.svg"
+              />
+              الأكثر استخدامًا
+            </Typography>
+          ) : null}
+          <Typography
+            sx={{
+              fontSize: "12px",
+              color: "#1F2A37",
+              fontWeight: "400",
+              display: "flex",
+              alignItems: "center",
+              gap: ".2rem",
+              mt: ".4rem",
+              border: "solid 1px #E5E7EB",
+              borderRadius: "4px",
+              p: "2px 4px",
+            }}
+          >
+            <SvgColor
+              color="#000"
+              width={12}
+              src="/assets/images/icons/document.svg"
+            />
+            {item.downloads_count ?? 0}
+          </Typography>
+        </Box>
+
+        <Button
+          style={{ width: "max-content" }}
+          variant="contained"
+          startIcon={
+            <SvgColor width={20} src="/assets/images/icons/download.svg" />
+          }
+          onClick={() => mutate()}
+          disabled={isPending}
+        >
+          تحميل النموذج
+        </Button>
+      </Box>
+    </Grid>
+  );
+}
