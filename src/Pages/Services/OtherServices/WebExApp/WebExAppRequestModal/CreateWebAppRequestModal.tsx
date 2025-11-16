@@ -1,0 +1,72 @@
+import CustomModal from "@/Components/CustomModal";
+import { SvgColor } from "@/Components/SvgColor";
+import { createWebExRequestService } from "@/services/webEx";
+import { TObject } from "@/utils/connection/network";
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { FormProvider, useForm } from "react-hook-form";
+import * as yup from "yup";
+import WebExAppRequestForm from "./WebExAppRequestForm";
+
+const schema = yup.object({
+  title: yup.string().required("عنوان الاستفسار مطلوب"),
+  date: yup.date().required("تاريخ الاستفسار مطلوب"),
+  time: yup.date().required("وقت الاستفسار مطلوب"),
+});
+type Props = {
+  open: boolean;
+  onClose: () => void;
+};
+export default function CreateWebAppRequestModal({ open, onClose }: Props) {
+  const toast = useToaster();
+  const queyClient = useQueryClient();
+  const methods = useForm({
+    resolver: yupResolver(schema),
+  });
+  const { handleSubmit, reset } = methods;
+
+  const onSubmit = handleSubmit((data) => {
+    addWebAppMeetingRequest.mutate(data);
+  });
+  const addWebAppMeetingRequest = useMutation({
+    mutationFn: (submitData: TObject) => {
+      const formData = new FormData();
+      Object.entries(submitData).forEach(([key, value]) => {
+        appendFormData(formData, key, value);
+      });
+      return createWebExRequestService({ sendData: formData });
+    },
+    onSuccess: (data) => {
+      if (data?.code === 200) {
+        queyClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
+        toast.success({
+          title: "تم ارسال الطلب بنجاح",
+          msg: "تم انشاء طلب جديد",
+        });
+        reset();
+        onClose();
+      } else {
+        toast.error({
+          title: "حدث خطأ",
+          msg: data?.message,
+        });
+      }
+    },
+  });
+  return (
+    <CustomModal
+      open={open}
+      onClose={onClose}
+      title={"طلب موعد مقابلة"}
+      icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
+    >
+      <FormProvider {...methods}>
+        <form onSubmit={onSubmit}>
+          <WebExAppRequestForm onClose={onClose} />
+        </form>
+      </FormProvider>
+    </CustomModal>
+  );
+}
