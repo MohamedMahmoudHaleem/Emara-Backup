@@ -68,7 +68,6 @@ export default function FacilitatingResources() {
               count={item.count}
               title={item.title}
               icon={item.icon}
-              settings
             />
           </Grid>
         ))}

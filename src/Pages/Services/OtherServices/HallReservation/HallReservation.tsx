@@ -140,7 +140,6 @@ export default function HallReservation() {
               count={counts?.[key]}
               title={item.title}
               icon={item.icon}
-              settings
               isLoading={isLoading}
             />
           </Grid>

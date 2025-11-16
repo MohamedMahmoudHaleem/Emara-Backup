@@ -80,7 +80,6 @@ export default function TextMessages() {
               count={counts?.[key]}
               title={item.title}
               icon={item.icon}
-              settings
             />
           </Grid>
         ))}

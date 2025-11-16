@@ -119,7 +119,6 @@ export default function Maintenance() {
               count={data?.data?.counts[key]}
               title={item.title}
               icon={item.icon}
-              settings
               isLoading={isLoading}
             />
           </Grid>
@@ -221,7 +220,6 @@ export default function Maintenance() {
         subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteMaintenanceRequest.mutate}
       />
-      
     </Box>
   );
 }

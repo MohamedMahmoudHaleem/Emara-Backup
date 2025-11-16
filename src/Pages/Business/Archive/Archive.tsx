@@ -1,4 +1,4 @@
-import { getArchivesService, deleteArchiveService } from "@/services/archives";
+import { deleteArchiveService, getArchivesService } from "@/services/archives";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -115,7 +115,6 @@ export default function Archive() {
               count={data?.data?.counts?.[key]}
               title={item.title}
               icon={item.icon}
-              settings
               isLoading={isLoading}
             />
           </Grid>

@@ -112,7 +112,6 @@ export default function TechnicalSupport() {
               count={count && count[key]}
               title={item.title}
               icon={item.icon}
-              settings
               isLoading={isLoading}
             />
           </Grid>
