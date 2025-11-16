@@ -1,13 +1,6 @@
-import {
-  Badge,
-  Box,
-  Button,
-  InputAdornment,
-  Popover,
-  TextField,
-  Typography,
-} from "@mui/material";
-import React, { useState } from "react";
+import { Box, InputAdornment, TextField, Typography } from "@mui/material";
+import React from "react";
+import FilterButton from "./FilterButton/FilterButton";
 
 type Props = {
   title?: string;
@@ -30,19 +23,6 @@ export default function TableTopBar({
   filters,
   buttons = null,
 }: Props) {
-  const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
-    null
-  );
-  const filterOpen = Boolean(filterAnchorEl);
-
-  const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setFilterAnchorEl(event.currentTarget);
-  };
-
-  const handleFilterClose = () => {
-    setFilterAnchorEl(null);
-  };
-
   return (
     <Box
       position={"relative"}
@@ -80,61 +60,7 @@ export default function TableTopBar({
             sx={{ width: 1, maxWidth: "320px" }}
           />
         )}
-        {filters && (
-          <Box sx={{ display: "flex", gap: 1 }}>
-            <Badge color="error" variant="dot" invisible={!isFiltered}>
-              <Button
-                sx={{
-                  borderColor: "border.main",
-                  width: "40px",
-                  height: "40px",
-                  minWidth: "unset",
-                }}
-                variant="outlined"
-                onClick={handleFilterClick}
-              >
-                <img src="/assets/images/icons/table/filter.svg" alt="" />
-              </Button>
-            </Badge>
-
-            <Popover
-              open={filterOpen}
-              anchorEl={filterAnchorEl}
-              onClose={handleFilterClose}
-              anchorOrigin={{
-                vertical: "bottom",
-                horizontal: "left",
-              }}
-              slotProps={{
-                paper: {
-                  elevation: 1,
-                  sx: {
-                    borderRadius: "0.75rem",
-                  },
-                },
-              }}
-            >
-              <div style={{ padding: 16, minWidth: 200 }}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    marginBottom: 8,
-                  }}
-                >
-                  <strong>filters</strong>
-                  {resetFilters && (
-                    <Button size="small" onClick={resetFilters}>
-                      reset
-                    </Button>
-                  )}
-                </div>
-                {filters}
-              </div>
-            </Popover>
-          </Box>
-        )}
+        {filters && <FilterButton {...{ isFiltered, resetFilters, filters }} />}
         {buttons}
       </Box>
     </Box>

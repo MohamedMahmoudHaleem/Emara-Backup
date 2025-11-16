@@ -1,3 +1,4 @@
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import { changeTaskStatusService } from "@/services/tasks";
 import useToaster from "@/utils/hooks/useSnackbar";
 import {
@@ -15,16 +16,7 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import {
-  Badge,
-  Box,
-  Button,
-  InputAdornment,
-  Popover,
-  TextField,
-} from "@mui/material";
 import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { ITasks } from "../types/tasks.type";
@@ -46,19 +38,6 @@ const DndTasks = ({
   const [prevBoard, setPrevBoard] = useState<ITasks>();
 
   const [activeTaskId, setActiveTaskId] = useState<null | string>(null);
-
-  const [filterAnchorEl, setFilterAnchorEl] = useState<null | HTMLElement>(
-    null
-  );
-  const filterOpen = Boolean(filterAnchorEl);
-
-  const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setFilterAnchorEl(event.currentTarget);
-  };
-
-  const handleFilterClose = () => {
-    setFilterAnchorEl(null);
-  };
 
   const { mutate } = useMutation({
     mutationFn: async ({
@@ -204,85 +183,12 @@ const DndTasks = ({
 
   return (
     <>
-      <Box
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 20,
-        }}
-      >
-        <Typography fontWeight={700} variant="h6">
-          إدارة المهام
-        </Typography>
-
-        <Box style={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <TextField
-            size="small"
-            placeholder={`بحث ...`}
-            // value={searchText}
-            // onChange={(e) => setSearchText?.(e.target.value)}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <img src="/assets/images/icons/search.svg" alt="" />
-                  </InputAdornment>
-                ),
-              },
-            }}
-            sx={{ width: 1, maxWidth: "320px" }}
-          />
-
-          {/* FilterList icon */}
-          <Badge color="error" variant="dot" invisible={true}>
-            <Button
-              sx={{
-                borderColor: "border.main",
-                width: "40px",
-                height: "40px",
-                minWidth: "unset",
-              }}
-              variant="outlined"
-              onClick={handleFilterClick}
-            >
-              <img src="/assets/images/icons/table/filter.svg" alt="" />
-            </Button>
-          </Badge>
-
-          {/* filter menu */}
-          <Popover
-            open={filterOpen}
-            anchorEl={filterAnchorEl}
-            onClose={handleFilterClose}
-            anchorOrigin={{
-              vertical: "bottom",
-              horizontal: "left",
-            }}
-            PaperProps={{
-              elevation: 1,
-              sx: {
-                borderRadius: "0.75rem",
-              },
-            }}
-          >
-            <div style={{ padding: 16, minWidth: 200 }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: 8,
-                }}
-              >
-                <strong>filters</strong>
-                <Button size="small">reset</Button>
-              </div>
-              {/* {filters} */}
-            </div>
-          </Popover>
-        </Box>
-      </Box>
+      <TableTopBar
+        filters
+        hasSearch
+        title="إدارة المهام"
+        resetFilters={() => {}}
+      />
 
       <DndContext
         sensors={sensors}
