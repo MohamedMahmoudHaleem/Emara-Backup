@@ -1,54 +1,54 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomCard from "@Components/CustomCard";
-import CustomTable from "@Components/CustomTable/CustomTable";
-import ExportAsButton from "@Components/ExportAsButton";
-import SectionTitle from "@Components/SectionTitle";
-import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, Button, Grid, IconButton } from "@mui/material";
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomCard from "@/Components/CustomCard";
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import ExportAsButton from "@/Components/ExportAsButton";
+import SectionTitle from "@/Components/SectionTitle";
+import { SvgColor } from "@/Components/SvgColor";
+import { getTextMessagesService } from "@/services/textMessages";
+import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TextMessageModal from "./TextMessageModal";
+import { ITextMessage } from "./message.type";
 
-const workCardData = [
-  {
-    id: 1,
+const messagesCount = {
+  total: {
     title: "إجمالي الرسائل",
     icon: "/assets/images/icons/chat.svg",
-    count: 20,
   },
-  {
-    id: 2,
+  read: {
     title: "الرسائل المقروءة",
     icon: "/assets/images/icons/card.svg",
-    count: 1,
   },
-  {
-    id: 3,
+  unread: {
     title: "الرسائل الغير المقروءة",
     icon: "/assets/images/icons/reload.svg",
-    count: 20,
   },
-  // {
-  //   id: 3,
-  //   title: "الرسائل الغير المقروءة",
-  //   icon: "/assets/images/icons/reload.svg",
-  //   count: 20,
-  // },
-  // {
-  //   id: 3,
-  //   title: "الرسائل الغير المقروءة",
-  //   icon: "/assets/images/icons/reload.svg",
-  //   count: 20,
-  // },
-];
+};
 
 export default function TextMessages() {
-  const [messageOpen, setMessageOpen] = useState(false);
-  const openMessage = useCallback(() => setMessageOpen(true), []);
-  const closeMessage = useCallback(() => setMessageOpen(false), []);
+  const [selectedMessage, setSelectedMessage] = useState<ITextMessage>();
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const openMessage = useCallback((row: any) => setSelectedMessage(row), []);
+  const closeMessage = useCallback(() => setSelectedMessage(undefined), []);
+
+  const { data, isLoading } = useQuery({
+    queryFn: async () => getTextMessagesService({ page: currentPage }),
+    queryKey: ["get-text-messages", currentPage],
+  });
+
+  const { counts, text_messages, meta } = data || {};
+
   return (
     <Box>
+      <TextMessageModal
+        open={!!selectedMessage}
+        onClose={closeMessage}
+        message={selectedMessage}
+      />
+
       <Box sx={{ mb: 4 }}>
-        <TextMessageModal open={messageOpen} onClose={closeMessage} />
         <BreadCrumbs
           crumbs={[
             { name: "الرئيسية", path: "/" },
@@ -57,27 +57,27 @@ export default function TextMessages() {
           ]}
         />
       </Box>
-      <Box>
-        <SectionTitle
-          title="الرسائل النصية"
-          description="الرسائل النصية المُستلمة "
-          button={
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-              }
-            >
-              طلب مورد جديد
-            </Button>
-          }
-        />
-      </Box>
+
+      <SectionTitle
+        title="الرسائل النصية"
+        description="الرسائل النصية المُستلمة"
+        button={
+          <Button
+            variant="contained"
+            startIcon={
+              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+            }
+          >
+            طلب مورد جديد
+          </Button>
+        }
+      />
+
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {workCardData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+        {Object.entries(messagesCount).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={item.count}
+              count={counts?.[key]}
               title={item.title}
               icon={item.icon}
               settings
@@ -85,34 +85,50 @@ export default function TextMessages() {
           </Grid>
         ))}
       </Grid>
+
       <CustomTable
         title="الرسائل"
+        isLoading={isLoading}
         columns={[
-          { key: "messageTitle", label: "عنوان الرسالة" },
-          { key: "message", label: "نص الرسالة" },
-          { key: "sender", label: "اسم المُرسل" },
-          { key: "sendingDate", label: "تاريخ الإرسال" },
+          { key: "title", label: "عنوان الرسالة" },
+          {
+            key: "body",
+            label: "نص الرسالة",
+            renderValue: (row) => (
+              <Typography
+                sx={{
+                  WebkitLineClamp: 1,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
+                  wordBreak: "break-word",
+                  whiteSpace: "pre-line",
+                }}
+              >
+                {row.body}
+              </Typography>
+            ),
+          },
+          { key: "sender_name", label: "اسم المُرسل" },
+          { key: "created_at.date", label: "تاريخ الإرسال" },
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: () => (
-              <IconButton onClick={openMessage}>
-                <img src="/assets/images/icons/eye.svg" alt="" />
+            renderValue: (row) => (
+              <IconButton onClick={() => openMessage(row)}>
+                <img src={`/assets/images/icons/eye.svg`} alt="" />
               </IconButton>
             ),
           },
         ]}
-        rows={Array.from({ length: 10 }).map(() => ({
-          messageTitle: "تذكير بموعد الاجتماع الشهري",
-          message: "تذكير بموعد الاجتماع الشهري",
-          sender: "الموارد البشرية",
-          sendingDate: "10 أكتوبر، 2025",
-        }))}
+        rows={text_messages}
         hasPagination
-        totalPagesCount={30}
-        page={1}
-        filters={"filters"}
+        totalPagesCount={meta?.last_page}
+        page={currentPage}
+        handlePageChange={setCurrentPage}
         hasSearch
+        filters={"filters"}
         buttons={
           <>
             <ExportAsButton />

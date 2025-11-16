@@ -36,7 +36,7 @@ export default function Salaries() {
     setNewsOpen(true);
   }, []);
 
-  // 🟩 جلب قائمة المرتبات (monthly)
+
   const { data, isLoading } = useQuery({
     queryFn: async () => getSalariesService({ page: currentPage }),
     queryKey: ["get-salaries", currentPage],
@@ -44,7 +44,6 @@ export default function Salaries() {
 
   const main = data?.data?.main;
 
-  // ✅ تحويل بيانات الـ API إلى Rows جاهزة للجدول
   const rows =
     data?.data?.monthly?.map((item: any) => ({
       id: item.id,
@@ -267,7 +266,7 @@ export default function Salaries() {
                     color="#fff"
                     width={15.5}
                   />
-                  تحميل كشف الراتب
+                  تحميل كشف الراتب 
                 </Button>
               </>
             }
