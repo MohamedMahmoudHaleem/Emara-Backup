@@ -1,15 +1,29 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
+import Loader from "@/Components/Loader";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
 import { getMeetingsService } from "@/services/meetings";
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Button, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import AnnualCalendar from "./components/AnnualCalendar";
 import CreateMeetingModal from "./components/MeetingForms/CreateMeetingModal";
 import ShowMeetingModal from "./components/MeetingForms/ShowMeeting/ShowMeetingModal";
 import Meetings from "./components/Meetings";
+import { Meeting } from "./components/types/meeting";
+
+interface MeetingsResponse {
+  counts: Record<string, number>;
+  meetings: Meeting[];
+  scheduled: any[];
+}
+
+interface MeetingModalState {
+  open: boolean;
+  meeting?: Meeting;
+  isEditing?: boolean;
+}
 
 const meetingsCount = {
   total: {
@@ -31,26 +45,23 @@ const meetingsCount = {
 };
 
 export default function CalendarMeetings() {
-  const [meetingModalOpen, setOpenMeetingModal] = useState<{
-    open: boolean;
-    meeting?: any;
-    isEditing?: boolean;
-  }>({ open: false });
+  const [meetingModalOpen, setOpenMeetingModal] = useState<MeetingModalState>({
+    open: false,
+  });
 
   const openMeetingModal = (data?: any, isEditing?: boolean) =>
     setOpenMeetingModal({ open: true, meeting: data, isEditing });
 
   const handleCloseModal = () => setOpenMeetingModal({ open: false });
 
-  const { data, isLoading } = useQuery({
-    queryFn: async () => getMeetingsService(),
+  const { data, isLoading } = useQuery<MeetingsResponse>({
+    queryFn: getMeetingsService,
     queryKey: ["get-meetings"],
   });
-
   const { counts, meetings, scheduled } = data || {};
 
   if (isLoading) {
-    return <Typography>جاري تحميل البيانات...</Typography>;
+    return <Loader />;
   }
 
   return (
@@ -108,8 +119,8 @@ export default function CalendarMeetings() {
         onClose={handleCloseModal}
       />
 
-      <AnnualCalendar scheduled={scheduled} />
-      <Meetings meetings={meetings} openMeetingModal={openMeetingModal} />
+      <AnnualCalendar scheduled={scheduled || []} />
+      <Meetings meetings={meetings || []} openMeetingModal={openMeetingModal} />
     </Box>
   );
 }

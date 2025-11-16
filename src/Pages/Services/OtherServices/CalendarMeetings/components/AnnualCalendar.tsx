@@ -5,22 +5,7 @@ import { DateCalendar, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { ar } from "date-fns/locale";
-
-interface Option {
-  value: string;
-  label: string;
-}
-
-interface Meeting {
-  id?: number;
-  title: string;
-  scheduled_date: string;
-  scheduled_time: string;
-  duration?: Option;
-  type?: Option;
-  reminder?: Option;
-  status: Option & { value: "todo" | "upcoming" | "done" };
-}
+import { Meeting } from "./types/meeting";
 
 interface AnnualCalendarProps {
   scheduled: Meeting[];

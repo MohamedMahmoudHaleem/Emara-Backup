@@ -8,19 +8,10 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Grid, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
+import { Meeting } from "./types/meeting";
 
-interface Meeting {
-  id: number;
-  title: string;
-  description: string;
-  scheduled_date: string;
-  scheduled_time: string;
-  reminder?: { value: string; label: string };
-  status: { value: string; label: StatusType };
-  type: { value: string; label: StatusType };
-  duration?: { value: string; label: string };
-  location?: string;
-}
+
+
 interface AnnualCalendarProps {
   meetings: Meeting[];
   openMeetingModal?: (meeting: Meeting, isEditing?: boolean) => void;
