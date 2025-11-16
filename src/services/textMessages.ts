@@ -1,24 +1,19 @@
-import { delRequest, getRequest, postRequest, putRequest, TBody } from "@/utils/connection/network";
+import { getRequest } from "@/utils/connection/network";
 
 const TextMessagesApi = "text-messages";
 
-
-
-
-
-
-
-export const getTextMessagesService = async () => {
+export const getTextMessagesService = async ({ page }: { page: number }) => {
   const { data, meta } = await getRequest({
     endPoint: TextMessagesApi,
+    query: { page },
   });
   return { ...data, meta };
 };
 
-
 export const getTextMessagesDetailsService = async (id: number) => {
   const data = await getRequest({
-    endPoint: `${TextMessagesApi}/${id}`,
+    endPoint: TextMessagesApi,
+    params: id,
   });
   return data;
 };

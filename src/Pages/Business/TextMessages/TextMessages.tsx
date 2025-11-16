@@ -1,80 +1,52 @@
-import { Box, Button, Grid, IconButton } from "@mui/material";
-import { useCallback, useState } from "react";
-import TextMessageModal from "./TextMessageModal";
 import BreadCrumbs from "@/Components/BreadCrumbs";
-import SectionTitle from "@/Components/SectionTitle";
 import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportAsButton from "@/Components/ExportAsButton";
+import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
-import { useQuery } from "@tanstack/react-query";
 import { getTextMessagesService } from "@/services/textMessages";
+import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
+import { useCallback, useState } from "react";
+import TextMessageModal from "./TextMessageModal";
+
+const messagesCount = {
+  total: {
+    title: "إجمالي الرسائل",
+    icon: "/assets/images/icons/chat.svg",
+  },
+  read: {
+    title: "الرسائل المقروءة",
+    icon: "/assets/images/icons/card.svg",
+  },
+  unread: {
+    title: "الرسائل الغير المقروءة",
+    icon: "/assets/images/icons/reload.svg",
+  },
+};
 
 export default function TextMessages() {
-  const [messageOpen, setMessageOpen] = useState(false);
   const [selectedMessage, setSelectedMessage] = useState<any>(null);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const openMessage = useCallback((row: any) => {
-    setSelectedMessage(row);
-    setMessageOpen(true);
-  }, []);
+  const openMessage = useCallback((row: any) => setSelectedMessage(row), []);
+  const closeMessage = useCallback(() => setSelectedMessage(null), []);
 
-  const closeMessage = useCallback(() => {
-    setMessageOpen(false);
-    setSelectedMessage(null);
-  }, []);
-
-  // 🔹 جلب البيانات من الـ API
   const { data, isLoading } = useQuery({
     queryFn: async () => getTextMessagesService({ page: currentPage }),
     queryKey: ["get-text-messages", currentPage],
   });
 
-  const messages = data?.text_messages || [];
-
-  const rows =
-    messages.map((item: any) => ({
-      id: item.id,
-      messageTitle: item.title,
-      message: item.body.length > 70 ? item.body.slice(0, 70) + "..." : item.body,
-      sender: item.sender_name,
-      sendingDate: item.created_at?.date || "-", // "منذ ساعتين" مثلاً
-      isViewable: item.actions?.is_viewable ?? false,
-      fullData: item,
-    })) || [];
-
-  const workCardData = [
-    {
-      id: 1,
-      title: "إجمالي الرسائل",
-      icon: "/assets/images/icons/chat.svg",
-      count: data?.counts?.total || 0,
-    },
-    {
-      id: 2,
-      title: "الرسائل المقروءة",
-      icon: "/assets/images/icons/card.svg",
-      count: data?.counts?.read || 0,
-    },
-    {
-      id: 3,
-      title: "الرسائل الغير المقروءة",
-      icon: "/assets/images/icons/reload.svg",
-      count: data?.counts?.unread || 0,
-    },
-  ];
+  const { counts, text_messages, meta } = data || {};
 
   return (
     <Box>
-      {/* 🔹 المودال */}
       <TextMessageModal
-        open={messageOpen}
+        open={!!selectedMessage}
         onClose={closeMessage}
         message={selectedMessage}
       />
 
-      {/* 🔹 البريـدكرمب */}
       <Box sx={{ mb: 4 }}>
         <BreadCrumbs
           crumbs={[
@@ -85,7 +57,6 @@ export default function TextMessages() {
         />
       </Box>
 
-      {/* 🔹 العنوان */}
       <SectionTitle
         title="الرسائل النصية"
         description="الرسائل النصية المُستلمة"
@@ -101,12 +72,11 @@ export default function TextMessages() {
         }
       />
 
-      {/* 🔹 الكروت الإحصائية */}
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {workCardData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+        {Object.entries(messagesCount).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={item.count}
+              count={counts?.[key]}
               title={item.title}
               icon={item.icon}
               settings
@@ -115,37 +85,45 @@ export default function TextMessages() {
         ))}
       </Grid>
 
-      {/* 🔹 الجدول */}
       <CustomTable
         title="الرسائل"
         isLoading={isLoading}
         columns={[
-          { key: "messageTitle", label: "عنوان الرسالة" },
-          { key: "message", label: "نص الرسالة" },
-          { key: "sender", label: "اسم المُرسل" },
-          { key: "sendingDate", label: "تاريخ الإرسال" },
+          { key: "title", label: "عنوان الرسالة" },
+          {
+            key: "body",
+            label: "نص الرسالة",
+            renderValue: (row) => (
+              <Typography
+                sx={{
+                  WebkitLineClamp: 1,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
+                  wordBreak: "break-word",
+                  whiteSpace: "pre-line",
+                }}
+              >
+                {row.body}
+              </Typography>
+            ),
+          },
+          { key: "sender_name", label: "اسم المُرسل" },
+          { key: "created_at.date", label: "تاريخ الإرسال" },
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: (row) =>
-              row.isViewable ? (
-                <IconButton onClick={() => openMessage(row.fullData)}>
-                  <img src="/assets/images/icons/eye.svg" alt="" />
-                </IconButton>
-              ) : (
-                <IconButton disabled>
-                  <img
-                    src="/assets/images/icons/eye-off.svg"
-                    alt=""
-                    style={{ opacity: 0.5 }}
-                  />
-                </IconButton>
-              ),
+            renderValue: (row) => (
+              <IconButton onClick={() => openMessage(row)}>
+                <img src={`/assets/images/icons/eye.svg`} alt="" />
+              </IconButton>
+            ),
           },
         ]}
-        rows={rows}
+        rows={text_messages}
         hasPagination
-        totalPagesCount={data?.meta?.last_page || 1}
+        totalPagesCount={meta?.last_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
