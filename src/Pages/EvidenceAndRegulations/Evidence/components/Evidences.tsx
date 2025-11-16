@@ -1,323 +1,35 @@
-import SettingsButton from "@Components/SettingsButton";
-import StatusChip, { StatusType } from "@Components/StatusChip";
-import { SvgColor } from "@Components/SvgColor";
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import TableTopBar from "../../../../Components/CustomTable/TableTopBar";
+import { GuidelineCard } from "./GuidelineCard";
 
-type EvidenceCard = {
-  id: number;
-  title: string;
-  status: StatusType;
-  coming: StatusType;
-  dec: string;
-  count: number | string;
-  date: string;
-  mostUsed: string;
-  PDF: string;
+type Props = {
+  items: any[];
+  isLoading: boolean;
 };
 
-const EvidencesCardData: EvidenceCard[] = [
-  {
-    id: 1,
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
+export default function Evidences({ items, isLoading }: Props) {
+  const cards = items;
 
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 600,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-  },
-  {
-    id: 2,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 50,
-  },
-  {
-    id: 3,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 40,
-  },
-  {
-    id: 4,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: "1.5M",
-  },
-  {
-    id: 5,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 600,
-  },
-  {
-    id: 6,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 50,
-  },
-  {
-    id: 7,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 40,
-  },
-  {
-    id: 8,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: "1.5M",
-  },
-  {
-    id: 9,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 600,
-  },
-  {
-    id: 10,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 50,
-  },
-  {
-    id: 11,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: 40,
-  },
-  {
-    id: 12,
-    date: " 14 أكتوبر، 2025",
-    mostUsed: "الأكثر استخدامًا",
-    PDF: "PDF",
-    title: "نموذج إجازة طارئة",
-    status: "presence",
-    coming: "coming",
-
-    dec: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-    count: "1.5M",
-  },
-];
-
-export default function Evidences() {
   return (
     <Box>
       <TableTopBar title="النماذج" hasSearch filters />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-        {EvidencesCardData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
-            <Box
-              sx={{
-                bgcolor: "#F9FAFB",
-                p: "16px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "1.2rem",
-              }}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <Box
-                  sx={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 4,
-                    backgroundColor: "white",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    boxSizing: "content-box",
-                  }}
-                >
-                  <SvgColor
-                    color="#067647"
-                    width={22}
-                    src="/assets/images/icons/news.svg"
-                  />
-                </Box>
-                <SettingsButton menuItems={[{ label: "Edit" }]} />
-              </Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: ".5rem",
-                }}
-              >
-                <Typography
-                  sx={{
-                    color: "#1F2A37",
-                    fontSize: "18px",
-                    fontWeight: "700",
-                  }}
-                >
-                  {item.title}
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "#1F2A37",
-                    fontSize: "16px",
-                    fontWeight: "400",
-                  }}
-                >
-                  {item.dec}
-                </Typography>
-              </Box>
-              <Box sx={{ display: "flex", gap: ".5rem" }}>
-                <StatusChip status={item.status} />
-              </Box>
-
-              <Box sx={{ display: "flex", gap: ".3rem" }}>
-                <Typography
-                  sx={{
-                    fontSize: "12px",
-                    color: "#1F2A37",
-                    fontWeight: "400",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".2rem",
-                    mt: ".4rem",
-                    border: "solid 1px #E5E7EB",
-                    borderRadius: "4px",
-                    p: "2px 4px",
-                  }}
-                >
-                  <SvgColor
-                    color="#000"
-                    width={12}
-                    src="/assets/images/icons/calendar.svg"
-                  />
-                  {item.date}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "12px",
-                    color: "#1F2A37",
-                    fontWeight: "400",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".2rem",
-                    mt: ".4rem",
-                    border: "solid 1px #E5E7EB",
-                    borderRadius: "4px",
-                    p: "2px 4px",
-                  }}
-                >
-                  <SvgColor
-                    color="#000"
-                    width={12}
-                    src="/assets/images/icons/Astar.svg"
-                  />
-                  {item.mostUsed}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "12px",
-                    color: "#1F2A37",
-                    fontWeight: "400",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".2rem",
-                    mt: ".4rem",
-                    border: "solid 1px #E5E7EB",
-                    borderRadius: "4px",
-                    p: "2px 4px",
-                  }}
-                >
-                  <SvgColor
-                    color="#000"
-                    width={12}
-                    src="/assets/images/icons/document.svg"
-                  />
-                  {item.PDF}
-                </Typography>
-              </Box>
-
-              <Button
-                style={{ width: "max-content" }}
-                variant="contained"
-                startIcon={
-                  <SvgColor
-                    width={20}
-                    src="/assets/images/icons/download.svg"
-                  />
-                }
-              >
-                تحميل النموذج
-              </Button>
-            </Box>
+        {isLoading && cards.length === 0 ? (
+          Array.from({ length: 6 }).map((_, idx) => (
+            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={idx}>
+              <Box sx={{ bgcolor: "#F9FAFB", p: "16px", height: 180 }} />
+            </Grid>
+          ))
+        ) : cards.length === 0 ? (
+          <Grid size={{ xs: 12 }}>
+            <Typography sx={{ textAlign: "center", color: "#6C737F" }}>
+              لا توجد أدلة
+            </Typography>
           </Grid>
-        ))}
+        ) : (
+          cards.map((item: any) => <GuidelineCard key={item.id} item={item} />)
+        )}
       </Grid>
     </Box>
   );
