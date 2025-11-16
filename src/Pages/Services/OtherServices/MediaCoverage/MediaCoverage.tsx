@@ -44,7 +44,7 @@ export default function MediaCoverage() {
   }>({ open: false });
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
-  const openMediaCoverageModal = (data?: any, isEditing?: boolean) =>
+  const openMediaCoverageModal = (data?: TMediaCoverage, isEditing?: boolean) =>
     setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
@@ -174,7 +174,7 @@ export default function MediaCoverage() {
               {
                 key: "actions",
                 label: "الإجراءات",
-                renderValue: (row) => (
+                renderValue: (row: any) => (
                   <>
                     <IconButton onClick={() => openMediaCoverageModal(row)}>
                       <SvgColor

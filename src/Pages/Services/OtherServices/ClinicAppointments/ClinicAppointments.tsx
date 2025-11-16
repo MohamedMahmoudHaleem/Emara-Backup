@@ -1,127 +1,108 @@
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import StatusChip from "@/Components/StatusChip";
+import { deleteClinicService, getClinicService } from "@/services/clinic";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
-import DeleteDialogue from "@Components/DeleteDialogue";
 import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
-import StatusChip from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
-import { ReactNode, useState } from "react";
-import ClinicAppointmentRequestModal from "./ClinicAppointmentRequestModal";
+import { useState } from "react";
+import CreateClinicRequestModal from "./ClinicForms/CreateClinicRequestModal";
+import ShowClinicRequestModal from "./ClinicForms/ShowClinic/ShowClinicRequestModal";
+import { IClinic } from "./types/clinic.type";
 
-const CLINIC_STATS = [
-  {
-    id: 1,
+const clinicCounts = {
+  total: {
     title: "إجمالي الطلبات",
     icon: "/assets/images/icons/files.svg",
-    count: 30,
   },
-  {
-    id: 2,
+  under_review: {
     title: "الطلبات قيد المراجعة",
     icon: "/assets/images/icons/reload.svg",
-    count: 1,
   },
-  {
-    id: 3,
+  completed: {
     title: "الطلبات المكتملة",
     icon: "/assets/images/icons/correct-circle.svg",
-    count: 29,
   },
-];
-
-interface ClinicAppointmentData {
-  id: string;
-  requestNumber: string;
-  created_at: string;
-  appointment_date: string;
-  appointment_time: string;
-  reason?: string;
-  status: string;
-}
-
-interface ClinicRow {
-  id: string;
-  created_at: string;
-  appointment_date: string;
-  appointment_time: string;
-  status: ReactNode;
-}
+};
 
 export default function ClinicAppointments() {
-  const [openRequestModal, setOpenRequestModal] = useState(false);
-  const [openViewModal, setOpenViewModal] = useState(false);
-  const [openDeleteModal, setOpenDeleteModal] = useState(false);
-  const [editData, setEditData] = useState<ClinicAppointmentData | null>(null);
-  const [viewData, setViewData] = useState<ClinicAppointmentData | null>(null);
-  const [isEditMode, setIsEditMode] = useState(false);
   const toast = useToaster();
+  const queryClient = useQueryClient();
 
-  const handleCreateRequest = () => {
-    setEditData(null);
-    setIsEditMode(false);
-    setOpenRequestModal(true);
-  };
+  const [currentPage, setCurrentPage] = useState(1);
+  const [deleteModalOpen, setOpenDeleteModal] = useState<number | null>(null);
 
-  const handleEditRequest = (data: ClinicAppointmentData) => {
-    setEditData(data);
-    setIsEditMode(true);
-    setOpenRequestModal(true);
-  };
+  const [requestModalOpen, setRequestModalOpen] = useState<{
+    open: boolean;
+    request?: IClinic | null;
+    isEditing?: boolean;
+  }>({ open: false });
 
-  const handleViewRequest = (data: ClinicAppointmentData) => {
-    setViewData(data);
-    setOpenViewModal(true);
-  };
+  const openClinicModal = (data?: IClinic, isEditing?: boolean) =>
+    setRequestModalOpen({ open: true, request: data, isEditing });
 
-  const handleCloseModal = () => {
-    setOpenRequestModal(false);
-    setEditData(null);
-    setIsEditMode(false);
-  };
+  const handleCloseModal = () => setRequestModalOpen({ open: false });
 
-  const handleCloseViewModal = () => {
-    setOpenViewModal(false);
-    setViewData(null);
-  };
+  const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
-  const handleDeleteRequest = () => setOpenDeleteModal(true);
-  const handleConfirmDelete = () => {
-    toast.success({ title: "تم الحذف بنجاح", msg: "تم حذف طلب حجز الموعد." });
-    setOpenDeleteModal(false);
-  };
-  const handleCloseDeleteModal = () => setOpenDeleteModal(false);
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
 
-  // Sample data with full details
-  const sampleData: ClinicAppointmentData[] = Array.from({ length: 10 }).map(
-    (_, i) => ({
-      id: `44${40 + i}`,
-      requestNumber: `#44${40 + i}`,
-      created_at: "10 أكتوبر 2025",
-      appointment_date: "2025-11-28",
-      appointment_time: "09:00",
-      reason: "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة",
-      status: i === 0 ? "قيد المراجعة" : "مكتمل",
-    })
-  );
+  const deleteClinic = useMutation({
+    mutationFn: async () => {
+      if (deleteModalOpen)
+        return await deleteClinicService({ id: deleteModalOpen });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-clinic"] });
+      toast.success({
+        title: "تم الحذف بنجاح",
+        msg: "تم حذف طلب حجز القاعة.",
+      });
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
 
-  const rows: ClinicRow[] = sampleData.map((item) => ({
-    id: item.requestNumber,
-    created_at: item.created_at,
-    appointment_date: "28 نوفمبر 2025",
-    appointment_time: "9:00 AM",
-    status:
-      item.status === "قيد المراجعة" ? (
-        <StatusChip status="pending" />
-      ) : (
-        <StatusChip status="completed" />
-      ),
-  }));
+  const { data, isLoading } = useQuery({
+    queryFn: async () =>
+      getClinicService({
+        page: currentPage,
+      }),
+    queryKey: ["get-clinic", currentPage],
+  });
+
+  const { counts, clinic_requests, meta } = data || {};
 
   return (
-    <Box>
+    <>
+      <CreateClinicRequestModal
+        open={requestModalOpen?.open && !requestModalOpen?.request}
+        onClose={handleCloseModal}
+      />
+      <ShowClinicRequestModal
+        open={
+          requestModalOpen?.request?.id && requestModalOpen
+            ? requestModalOpen
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
+
+      <DeleteDialogue
+        open={!!deleteModalOpen}
+        close={handleCloseDeleteModal}
+        title="حذف طلب حجز موعد"
+        subtitle="هل أنت متأكد من حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={deleteClinic.mutate}
+      />
+
       <Box sx={{ mb: 4 }}>
         <BreadCrumbs
           crumbs={[
@@ -143,7 +124,7 @@ export default function ClinicAppointments() {
               startIcon={
                 <SvgColor width={20} src="/assets/images/icons/plus.svg" />
               }
-              onClick={handleCreateRequest}
+              onClick={() => openClinicModal()}
             >
               طلب حجز موعد
             </Button>
@@ -152,47 +133,54 @@ export default function ClinicAppointments() {
       </Box>
 
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {CLINIC_STATS.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+        {Object.entries(clinicCounts).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={item.count}
+              count={counts?.[key]}
               title={item.title}
               icon={item.icon}
+              isLoading={isLoading}
             />
           </Grid>
         ))}
       </Grid>
 
       <CustomTable
+        isLoading={isLoading}
         title="كشف طلبات حجز موعد"
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at", label: "تاريخ الطلب" },
-          { key: "appointment_date", label: "تاريخ حجز الموعد" },
-          { key: "appointment_time", label: "وقت حجز الموعد" },
-          { key: "status", label: "حالة الطلب" },
+          { key: "created_at.date", label: "تاريخ الطلب" },
+          { key: "reserved_at.date", label: "تاريخ حجز الموعد" },
+          { key: "reserved_at.time", label: "وقت حجز الموعد" },
+          {
+            key: "status.value",
+            label: "حالة الطلب",
+            renderValue: (row) => {
+              return <StatusChip status={row?.status?.value} />;
+            },
+          },
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: (_row: Record<string, unknown>, index?: number) => {
-              const fullData = sampleData[index || 0];
+            renderValue: (row: any) => {
               return (
                 <>
-                  <IconButton onClick={() => handleViewRequest(fullData)}>
+                  <IconButton onClick={() => openClinicModal(row)}>
                     <SvgColor
                       width={18}
                       src="/assets/images/icons/eye.svg"
                       color="black"
                     />
                   </IconButton>
-                  <IconButton onClick={() => handleEditRequest(fullData)}>
+                  <IconButton onClick={() => openClinicModal(row, true)}>
                     <SvgColor
                       width={18}
                       src="/assets/images/icons/edit.svg"
                       color="black"
                     />
                   </IconButton>
-                  <IconButton onClick={handleDeleteRequest}>
+                  <IconButton onClick={() => handleDeleteRequest(row?.id)}>
                     <SvgColor
                       width={18}
                       src="/assets/images/icons/delete.svg"
@@ -204,10 +192,11 @@ export default function ClinicAppointments() {
             },
           },
         ]}
-        rows={rows}
+        rows={clinic_requests || []}
         hasPagination
-        totalPagesCount={30}
-        page={1}
+        totalPagesCount={meta?.last_page}
+        page={currentPage}
+        handlePageChange={setCurrentPage}
         filters={"filters"}
         hasSearch
         buttons={
@@ -230,29 +219,6 @@ export default function ClinicAppointments() {
           </>
         }
       />
-
-      <ClinicAppointmentRequestModal
-        open={openRequestModal}
-        onClose={handleCloseModal}
-        data={editData}
-        isEdit={isEditMode}
-      />
-
-      <ClinicAppointmentRequestModal
-        open={openViewModal}
-        onClose={handleCloseViewModal}
-        data={viewData}
-        isEdit={false}
-        isViewOnly
-      />
-
-      <DeleteDialogue
-        open={openDeleteModal}
-        close={handleCloseDeleteModal}
-        title="حذف طلب حجز موعد"
-        subtitle="هل أنت متأكد من حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
-        onDelete={handleConfirmDelete}
-      />
-    </Box>
+    </>
   );
 }

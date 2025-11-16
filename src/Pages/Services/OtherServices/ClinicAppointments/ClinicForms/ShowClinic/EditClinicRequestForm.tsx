@@ -1,0 +1,101 @@
+import { editClinicService } from "@/services/clinic";
+import { TObject } from "@/utils/connection/network";
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import useToaster from "@utils/hooks/useSnackbar";
+import { useState } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import * as yup from "yup";
+import { IClinic } from "../../types/clinic.type";
+import ClinicForm from "../ClinicForm";
+
+const schema = yup.object({
+  date: yup.date().optional(),
+  time: yup.date().optional(),
+  reason: yup
+    .string()
+    .max(255, "سبب الحجز طويل جداً")
+    .required("سبب الحجز مطلوب"),
+});
+
+type Props = {
+  onClose: () => void;
+  request?: IClinic | null;
+  editing?: boolean;
+};
+
+export default function EditClinicRequestForm({
+  onClose,
+  editing,
+  request,
+}: Props) {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const [isEditing, setIsEditing] = useState(editing);
+
+  const methods = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      date: request?.reserved_at?.string
+        ? new Date(request?.reserved_at?.string)
+        : undefined,
+      time: parseTimeStringToDate(request?.reserved_at?.time),
+      reason: request?.reason || "",
+    },
+    disabled: !isEditing,
+  });
+
+  const { handleSubmit } = methods;
+  const onSubmit = handleSubmit((data) => mutate(data));
+
+  const { mutate } = useMutation({
+    mutationFn: async (submitData: TObject) => {
+      const formData = new FormData();
+
+      Object.entries(submitData).forEach(([key, value]) => {
+        appendFormData(formData, key, value);
+      });
+      if (request?.id)
+        return await editClinicService({
+          sendData: formData,
+          id: request?.id,
+        });
+    },
+    onSuccess: (data) => {
+      if (data?.code === 200) {
+        queryClient.invalidateQueries({
+          queryKey: ["get-clinic"],
+        });
+        queryClient.invalidateQueries({
+          queryKey: ["show-clinic", request?.id],
+        });
+        toast.success({
+          title: "تم تحديث الطلب بنجاح",
+          msg: "تم تحديث طلب حجز الموعد.",
+        });
+        onClose();
+      } else {
+        toast.error(data?.message);
+      }
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
+  return (
+    <FormProvider {...methods}>
+      <form onSubmit={onSubmit}>
+        <ClinicForm
+          onClose={onClose}
+          {...(!isEditing
+            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            : { btnText: "حفظ التغييرات" })}
+        />
+      </form>
+    </FormProvider>
+  );
+}

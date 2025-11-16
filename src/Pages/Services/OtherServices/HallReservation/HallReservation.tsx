@@ -46,8 +46,10 @@ export default function HallReservation() {
     isEditing?: boolean;
   }>({ open: false });
 
-  const openHallReservationModal = (data?: any, isEditing?: boolean) =>
-    setOpenRequestModal({ open: true, request: data, isEditing });
+  const openHallReservationModal = (
+    data?: IHallReservation,
+    isEditing?: boolean
+  ) => setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
@@ -55,13 +57,13 @@ export default function HallReservation() {
 
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
 
-  const deleteMediaCoverage = useMutation({
+  const deleteHallReservation = useMutation({
     mutationFn: async () => {
       if (deleteModalOpen)
         return await deleteHallReservationService({ id: deleteModalOpen });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["get-media-coverage"] });
+      queryClient.invalidateQueries({ queryKey: ["get-hall-reservation"] });
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف طلب حجز القاعة.",
@@ -103,7 +105,7 @@ export default function HallReservation() {
         close={handleCloseDeleteModal}
         title="حذف طلب حجز القاعة"
         subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
-        onDelete={deleteMediaCoverage.mutate}
+        onDelete={deleteHallReservation.mutate}
       />
 
       <Box sx={{ mb: 4 }}>

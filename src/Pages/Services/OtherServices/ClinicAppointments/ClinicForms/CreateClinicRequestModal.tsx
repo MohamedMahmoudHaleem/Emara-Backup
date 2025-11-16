@@ -1,0 +1,83 @@
+import { createClinicService } from "@/services/clinic";
+import { TObject } from "@/utils/connection/network";
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import CustomModal from "@Components/CustomModal";
+import { SvgColor } from "@Components/SvgColor";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import useToaster from "@utils/hooks/useSnackbar";
+import { FormProvider, useForm } from "react-hook-form";
+import * as yup from "yup";
+import ClinicForm from "./ClinicForm";
+
+const schema = yup.object({
+  date: yup.date().required("تاريخ الحجز مطلوب"),
+  time: yup.date().required("وقت الحجز مطلوب"),
+  reason: yup
+    .string()
+    .max(255, "سبب الحجز طويل جداً")
+    .required("سبب الحجز مطلوب"),
+});
+
+type Props = {
+  open: boolean;
+  onClose: () => void;
+};
+
+export default function CreateClinicRequestModal({ open, onClose }: Props) {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const methods = useForm({
+    resolver: yupResolver(schema),
+  });
+
+  const { handleSubmit, reset } = methods;
+
+  const onSubmit = handleSubmit((data) => addMediaCoverage.mutate(data));
+
+  const addMediaCoverage = useMutation({
+    mutationFn: async (submitData: TObject) => {
+      const formData = new FormData();
+
+      Object.entries(submitData).forEach(([key, value]) => {
+        appendFormData(formData, key, value);
+      });
+
+      return createClinicService({ sendData: formData });
+    },
+    onSuccess: (data) => {
+      if (data?.code === 200) {
+        queryClient.invalidateQueries({
+          queryKey: ["get-hall-reservation"],
+        });
+        reset();
+        toast.success({
+          title: "تم إرسال الطلب بنجاح",
+          msg: "تم إنشاء طلب حجز موعد.",
+        });
+        onClose();
+      } else {
+        toast.error(data?.message);
+      }
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ ما" });
+    },
+  });
+
+  return (
+    <CustomModal
+      open={open}
+      onClose={onClose}
+      title={"طلب حجز موعد جديد"}
+      icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
+    >
+      <FormProvider {...methods}>
+        <form onSubmit={onSubmit}>
+          <ClinicForm onClose={onClose} />
+        </form>
+      </FormProvider>
+    </CustomModal>
+  );
+}

@@ -8,10 +8,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import {
-  IHallReservation,
-  IHallReservationForm,
-} from "../types/hallReservation.type";
+import { IHallReservationForm } from "../types/hallReservation.type";
 import HallReservationForm from "./HallReservationForm";
 
 const schema = yup.object({
@@ -33,7 +30,6 @@ const schema = yup.object({
 type Props = {
   open: boolean;
   onClose: () => void;
-  data?: IHallReservation | null;
 };
 
 export default function CreateHallReservationModal({ open, onClose }: Props) {
@@ -87,7 +83,7 @@ export default function CreateHallReservationModal({ open, onClose }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <HallReservationForm />
+          <HallReservationForm onClose={onClose} />
         </form>
       </FormProvider>
     </CustomModal>

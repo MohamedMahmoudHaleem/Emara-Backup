@@ -55,22 +55,19 @@ export default function HallReservationForm({
         </Grid>
 
         <Grid size={12}>
-          <Box>
-            <Typography variant="body2" sx={{ mb: 1 }}></Typography>
-            <Controller
-              name="time"
-              control={control}
-              render={({ field }) => (
-                <TimeInput
-                  {...field}
-                  label="وقت حجز القاعة"
-                  required
-                  helperText={errors?.time?.message}
-                  error={!!errors?.time}
-                />
-              )}
-            />
-          </Box>
+          <Controller
+            name="time"
+            control={control}
+            render={({ field }) => (
+              <TimeInput
+                {...field}
+                label="وقت حجز القاعة"
+                required
+                helperText={errors?.time?.message}
+                error={!!errors?.time}
+              />
+            )}
+          />
         </Grid>
 
         <Grid size={12}>
