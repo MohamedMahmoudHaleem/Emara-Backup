@@ -1,7 +1,7 @@
 import { editHallReservationService } from "@/services/hallReservation";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import { parseTimeStringToDate } from "@/utils/helpers/TimeFormatting/parseTimeStringToDate";
+import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";

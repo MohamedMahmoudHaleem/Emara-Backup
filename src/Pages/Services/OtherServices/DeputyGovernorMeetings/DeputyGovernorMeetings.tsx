@@ -2,7 +2,7 @@ import {
   deleteDeputyGovernorMeetingRequestService,
   getDeputyGovernorMeetingsRequestService,
 } from "@/services/deputyGovernorMeetings";
-import { getArabicDate } from "@/utils/helpers/convertDate";
+import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
