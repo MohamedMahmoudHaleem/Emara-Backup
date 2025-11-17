@@ -1,6 +1,6 @@
 import BreadCrumbs from "@Components/BreadCrumbs";
 import SectionTitle from "@Components/SectionTitle";
-import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { SvgColor } from "@Components/SvgColor";
 import { Box, Card, CardActionArea, Grid, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
 
