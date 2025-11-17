@@ -400,11 +400,6 @@ export default function Vacations() {
             hasSearch
             filters={[
               { name: "days_count", label: "مدة الإجازة", type: "number" },
-              {
-                name: "started_at",
-                label: "تاريخ بداية الإجازة",
-                type: "date",
-              },
             ]}
             setFiltersValue={setFilters}
             filtersValue={filters}
