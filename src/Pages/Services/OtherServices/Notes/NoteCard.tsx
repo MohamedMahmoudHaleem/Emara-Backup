@@ -46,15 +46,20 @@ export default function NoteCard({ note }: NoteCardProps) {
           <img src="/assets/images/icons/notes/note.svg" alt="" />
         </Box>
 
-        <SettingsButton
-          menuItems={[
-            {
-              label: "حذف الملف",
-              icon: "/assets/images/icons/delete.svg",
-              color: "#B54708",
-            },
-          ]}
-        />
+        <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+          {note?.is_pinned && (
+            <SvgColor src={`/assets/images/icons/filled-pin.svg`} width={14} />
+          )}
+          <SettingsButton
+            menuItems={[
+              {
+                label: "حذف الملف",
+                icon: "/assets/images/icons/delete.svg",
+                color: "#B54708",
+              },
+            ]}
+          />
+        </Box>
       </Box>
 
       <Typography fontWeight={700} variant="h6" mb={1}>
