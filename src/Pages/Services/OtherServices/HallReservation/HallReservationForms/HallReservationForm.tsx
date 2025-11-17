@@ -39,15 +39,15 @@ export default function HallReservationForm({
 
         <Grid size={12}>
           <Controller
-            name="date"
+            name="reserved_at.date"
             control={control}
             render={({ field }) => (
               <DateInput
                 {...field}
                 label="تاريخ حجز القاعة"
                 required
-                helperText={errors.date?.message}
-                error={!!errors.date}
+                helperText={errors.reserved_at?.date?.message}
+                error={!!errors.reserved_at?.date}
                 sx={{ width: "fullWidth" }}
               />
             )}
@@ -56,15 +56,15 @@ export default function HallReservationForm({
 
         <Grid size={12}>
           <Controller
-            name="time"
+            name="reserved_at.time"
             control={control}
             render={({ field }) => (
               <TimeInput
                 {...field}
                 label="وقت حجز القاعة"
                 required
-                helperText={errors?.time?.message}
-                error={!!errors?.time}
+                helperText={errors?.reserved_at?.time?.message}
+                error={!!errors?.reserved_at?.time}
               />
             )}
           />

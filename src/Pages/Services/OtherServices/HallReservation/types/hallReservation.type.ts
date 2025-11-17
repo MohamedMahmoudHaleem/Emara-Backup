@@ -15,8 +15,10 @@ export interface IHallReservation {
 
 export interface IHallReservationForm {
   hall_name: string;
-  date: Date;
-  time: Date;
+  reserved_at: {
+    date: Date;
+    time: Date;
+  };
   people_count: number;
   reason: string;
 }
