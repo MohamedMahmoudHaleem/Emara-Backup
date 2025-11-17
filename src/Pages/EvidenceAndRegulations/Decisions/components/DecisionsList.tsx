@@ -1,5 +1,5 @@
-import { Box, Grid, Typography } from "@mui/material";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import { Box, Grid, Typography } from "@mui/material";
 import { DecisionCard } from "./DecisionCard";
 
 type Props = {
@@ -12,7 +12,7 @@ export default function DecisionsList({ items, isLoading }: Props) {
 
   return (
     <Box>
-      <TableTopBar title="القرارات" hasSearch filters />
+      <TableTopBar title="القرارات" hasSearch filters={[]} />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {isLoading && cards.length === 0 ? (

@@ -183,12 +183,7 @@ const DndTasks = ({
 
   return (
     <>
-      <TableTopBar
-        filters
-        hasSearch
-        title="إدارة المهام"
-        resetFilters={() => {}}
-      />
+      <TableTopBar filters={[]} hasSearch title="إدارة المهام" />
 
       <DndContext
         sensors={sensors}

@@ -65,7 +65,7 @@ export default function ShareFiles() {
         ))}
       </Grid>
 
-      <TableTopBar title="جميع الملاحظات" hasSearch filters />
+      <TableTopBar title="جميع الملاحظات" hasSearch filters={[]} />
 
       <Grid container spacing={2}>
         {Array.from({ length: 9 }).map((_, index) => (
