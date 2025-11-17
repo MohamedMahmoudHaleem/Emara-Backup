@@ -67,10 +67,9 @@ export default function EditArchiveForm({ request, editing, onClose }: Props) {
       file_name: request?.file_name || "",
       type: request?.type?.value || "",
       status: request?.status?.value || "",
-      archived_at: formatDateServer(request?.archived_at),
+      archived_at: request?.archived_at?.string || "",
       description: request?.description || "",
-      // Todo: ts interface for the form @Mojanad
-      attachment: request?.attachment || (null as any),
+      attachment: request?.attachment,
     },
     disabled: !isEditing,
   });
@@ -127,4 +126,3 @@ export default function EditArchiveForm({ request, editing, onClose }: Props) {
     </FormProvider>
   );
 }
-
