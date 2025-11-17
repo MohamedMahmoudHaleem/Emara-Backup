@@ -1,10 +1,13 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomTabs from "@/Components/CustomTabs";
+import Loader from "@/Components/Loader";
+import { useSettings } from "@/Contexts/SettingsContext";
 import { Box, Typography } from "@mui/material";
-import PersonalAccount from "./components/PersonalAccount";
-import Notifications from "./components/Notifications";
-import Security from "./components/Security";
 import Appearance from "./components/Appearance";
-import CustomTabs from "@/Components/CusotmTabs";
+import Notifications from "./components/Notifications";
+import PersonalAccount from "./components/PersonalAccount";
+import Security from "./components/Security";
+import { EditSettingsContextProvider } from "./context/EditSettingsContext";
 
 const myTabs = [
   { label: "الحساب الشخصي", content: <PersonalAccount /> },
@@ -13,18 +16,14 @@ const myTabs = [
   { label: "المظهر", content: <Appearance /> },
 ];
 
-
-
-// ✅ المكون الرئيسي
 export default function EmployeeProfile() {
-
+  const { isLoading } = useSettings();
 
   return (
     <>
       <BreadCrumbs
         crumbs={[{ name: "الرئيسية", path: "/" }, { name: "الإعدادات" }]}
       />
-
       <Box sx={{ mt: "2rem" }}>
         <Typography
           component="h1"
@@ -45,14 +44,14 @@ export default function EmployeeProfile() {
             mt: ".2rem",
           }}
         >
-          إدارة حسابك وتفضيلاتك الشخصية{" "}
+          إدارة حسابك وتفضيلاتك الشخصية
         </Typography>
       </Box>
 
-      {/* ----------------------------------- */}
-
       <Box sx={{ width: "100%", mt: "2rem" }}>
-        <CustomTabs tabs={myTabs} />
+        <EditSettingsContextProvider>
+          {isLoading ? <Loader /> : <CustomTabs tabs={myTabs} />}
+        </EditSettingsContextProvider>
       </Box>
     </>
   );

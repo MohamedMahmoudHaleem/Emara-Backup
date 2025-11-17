@@ -1,14 +1,13 @@
-import {
-  Box,
-  Typography,
-  Slider,
-  Switch,
-} from "@mui/material";
-import { useState } from "react";
 import { SvgColor } from "@/Components/SvgColor";
+import { Box, Slider, Switch, Typography } from "@mui/material";
+import { useState } from "react";
+import { useEditSettings } from "../context/EditSettingsContext";
 
 export default function Appearance() {
-  const [fontSize, setFontSize] = useState(16);
+  const { settings, updateSettings, isUpdating } = useEditSettings();
+  const [fontSize, setFontSize] = useState(
+    settings?.["appearance.font_size"] ?? 16
+  );
 
   const dashboardItems = [
     "عرض إحصائيات الإجازات",
@@ -22,7 +21,6 @@ export default function Appearance() {
 
   return (
     <Box>
-      {/* قسم المظهر العام */}
       <Box sx={{ mb: 4 }}>
         <Typography
           component="h1"
@@ -39,7 +37,6 @@ export default function Appearance() {
           قم بتخصيص مظهر لوحة التحكم حسب تفضيلاتك
         </Typography>
 
-        {/* حجم الخط */}
         <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
           <Box
             sx={{
@@ -74,15 +71,21 @@ export default function Appearance() {
           <Typography variant="body2" sx={{ color: "#161616" }}>
             حجم الخط
           </Typography>
-
-          {/* ✅ السلايدر */}
           <Box sx={{ my: ".8rem" }}>
             <Slider
               value={fontSize}
-              onChange={(_, newValue) => setFontSize(newValue as number)}
+              disabled={isUpdating}
+              onChangeCommitted={(_, v) => {
+                updateSettings({
+                  key: "appearance.font_size",
+                  value: v,
+                });
+              }}
+              onChange={(_, newValue) => setFontSize(newValue)}
               min={12}
               max={24}
               step={1}
+              valueLabelDisplay="auto"
               sx={{
                 color: "#067647",
                 "& .MuiSlider-thumb": {
@@ -92,7 +95,6 @@ export default function Appearance() {
               }}
             />
           </Box>
-
           <Typography
             variant="body2"
             sx={{
@@ -107,12 +109,10 @@ export default function Appearance() {
               color="#384250"
               src="/assets/images/icons/info-circle.svg"
             />
-            الحجم الإفتراضي ({fontSize}px)
+            الحجم الإفتراضي (16px)
           </Typography>
         </Box>
 
-        {/* ========================================================== */}
-        {/* تخصيص لوحة التحكم */}
         <Box sx={{ mt: 3 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
             <Box
@@ -157,7 +157,6 @@ export default function Appearance() {
             </Box>
           </Box>
 
-          {/* ✅ القائمة مع السويتشات */}
           <Box
             sx={{
               my: 2,
@@ -168,18 +167,12 @@ export default function Appearance() {
             }}
           >
             {dashboardItems.map((item, index) => (
-              <Box
-                key={index}
-                sx={{
-                  display: "contents", // للحفاظ على توزيع النص والسويتش بشكل أفقي
-                }}
-              >
+              <Box key={index} sx={{ display: "contents" }}>
                 <Typography
                   sx={{
                     fontSize: "15px",
                     color: "#161616",
                     fontWeight: "500",
-                    textAlign: "right",
                   }}
                 >
                   {item}
