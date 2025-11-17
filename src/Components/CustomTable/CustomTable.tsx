@@ -124,10 +124,9 @@ export default function CustomTable({
                   sx={{
                     pt: 1.5,
                     display: column?.hidden ? "none" : "",
-                    borderLeft:
+                    borderRight:
                       columns?.length - 1 !== index ? "1px solid" : "",
                     borderColor: "border.main",
-                    textAlign: "right",
                   }}
                 >
                   {column?.sortable ? (
@@ -173,7 +172,7 @@ export default function CustomTable({
                           sx={{
                             py: 1.5,
                             display: column?.hidden ? "none" : "",
-                            textAlign: "right",
+
                             borderBottom:
                               rows?.length - 1 !== index
                                 ? ""

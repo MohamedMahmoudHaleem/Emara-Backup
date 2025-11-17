@@ -27,7 +27,6 @@ const theme = createTheme({
   typography: {
     allVariants: {
       fontFamily: `IBM Plex Sans Arabic`,
-      textAlign: "right",
     },
     h6: {
       fontSize: "18px",

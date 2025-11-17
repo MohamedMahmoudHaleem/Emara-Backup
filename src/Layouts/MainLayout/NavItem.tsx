@@ -14,7 +14,7 @@ export const SelectIndicator = styled("div")(() => ({
   backgroundColor: "#9DA4AE",
   borderRadius: "9999px",
   position: "absolute",
-  right: 0,
+  left: 0,
 }));
 
 export default function NavItem({ label, icon, path }: NavItem) {

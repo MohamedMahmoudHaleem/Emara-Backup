@@ -66,7 +66,6 @@ export default function TelephoneDirectoryModal({
                         color: "#666",
                         fontSize: "0.875rem",
                         mb: 0.5,
-                        textAlign: "right",
                       }}
                     >
                       {label}
@@ -78,7 +77,7 @@ export default function TelephoneDirectoryModal({
                         fontWeight: 700,
                         fontSize: "1.15rem",
                         color: "#000",
-                        textAlign: "right",
+
                         display: "flex",
                         alignItems: "center",
                       }}

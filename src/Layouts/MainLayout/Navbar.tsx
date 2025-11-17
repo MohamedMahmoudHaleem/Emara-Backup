@@ -34,7 +34,7 @@ export default function Navbar({ handleDrawerToggle }: Props) {
               aria-label="open drawer"
               edge="start"
               onClick={handleDrawerToggle}
-              sx={{ ml: 1, display: { md: "none" } }}
+              sx={{ mr: 1, display: { md: "none" } }}
               size="small"
             >
               <img width={22} src="/assets/images/icons/menu.svg" alt="" />

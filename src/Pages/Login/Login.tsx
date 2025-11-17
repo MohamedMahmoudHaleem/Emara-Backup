@@ -139,7 +139,7 @@ export default function Login() {
           sx={{ mb: 3, mt: 2 }}
         >
           <FormControlLabel
-            control={<Checkbox defaultChecked sx={{ p: 0, ml: 1 }} />}
+            control={<Checkbox defaultChecked sx={{ p: 0, mr: 1 }} />}
             label="تذكرني"
             style={{ margin: 0 }}
           />

@@ -43,7 +43,7 @@ export default function MainLayout({ children }: Props) {
         elevation={0}
         sx={{
           width: { md: `calc(100% - ${drawerWidth}px)` },
-          mr: { md: `${drawerWidth}px` },
+          ml: { md: `${drawerWidth}px` },
         }}
       >
         <Toolbar>
@@ -72,17 +72,12 @@ export default function MainLayout({ children }: Props) {
             root: {
               keepMounted: true,
             },
-            transition: {
-              direction: "left",
-            },
           }}
-          anchor="right"
         >
           <DrawerContent />
         </Drawer>
         <Drawer
           variant="permanent"
-          anchor="right"
           sx={{
             display: { xs: "none", md: "block" },
             "& .MuiDrawer-paper": {

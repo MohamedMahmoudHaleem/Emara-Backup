@@ -1,4 +1,3 @@
-"use client";
 import { getEnumsService } from "@/services/enums";
 import { useQuery } from "@tanstack/react-query";
 import { createContext, useContext } from "react";
@@ -33,7 +32,7 @@ export const EnumsContextProvider = ({
   children: React.ReactNode;
 }) => {
   const { data, isError, isFetching } = useQuery({
-    queryKey: ["showProfile"],
+    queryKey: ["get-enums"],
     queryFn: getEnumsService,
     retry: false,
   });

@@ -117,7 +117,7 @@ export default function FiltersDynamicForm({
                         control={
                           <Checkbox
                             checked={value?.[name]}
-                            sx={{ p: 0, ml: 1 }}
+                            sx={{ p: 0, mr: 1 }}
                           />
                         }
                         label={label}

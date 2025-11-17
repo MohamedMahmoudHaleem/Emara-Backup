@@ -5,7 +5,7 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Slider, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import StatusLinearProgress from "../../DndTasks/components/TaskItem/StatusLinearProgress";
@@ -91,6 +91,17 @@ export default function ShowTask({ onClose, task, editing }: Props) {
   const onSubmit = handleSubmit((data) => {
     mutate(data);
   });
+
+  const sliderColor = useMemo(
+    () =>
+      ({
+        todo: "#1570EF",
+        in_progress: "#DBA102",
+        done: "#079455",
+      }[task?.status?.value]),
+    [task?.status?.value]
+  );
+
   return (
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
@@ -105,7 +116,7 @@ export default function ShowTask({ onClose, task, editing }: Props) {
               name="completion_percentage"
               control={control}
               render={({ field }) => (
-                <Box width={1} sx={{ pl: 1 }}>
+                <Box width={1} sx={{ pr: 1 }}>
                   <Box
                     sx={{
                       display: "flex",
@@ -116,16 +127,7 @@ export default function ShowTask({ onClose, task, editing }: Props) {
                     <Typography color="text.secondary" variant="caption">
                       إنجاز المهمة
                     </Typography>
-                    <Typography
-                      variant="caption"
-                      color={
-                        {
-                          todo: "#1570EF",
-                          in_progress: "#DBA102",
-                          done: "#079455",
-                        }[task?.status?.value]
-                      }
-                    >
+                    <Typography variant="caption" color={sliderColor}>
                       {field?.value}%
                     </Typography>
                   </Box>
@@ -147,11 +149,8 @@ export default function ShowTask({ onClose, task, editing }: Props) {
                         width: 1,
                         "& .MuiSlider-track": {
                           height: 8,
-                          backgroundColor: {
-                            todo: "#1570EF",
-                            in_progress: "#DBA102",
-                            done: "#079455",
-                          }[task?.status?.value],
+                          backgroundColor: sliderColor,
+                          border: sliderColor,
                         },
                         "& .MuiSlider-rail": {
                           height: 8,

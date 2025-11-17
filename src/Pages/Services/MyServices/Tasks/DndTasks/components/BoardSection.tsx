@@ -47,7 +47,7 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
               width: 14,
               height: 14,
               borderRadius: "50%",
-              ml: 1,
+              mr: 1,
             }}
           />
           <Typography>{BOARD_SECTIONS[title]}</Typography>
