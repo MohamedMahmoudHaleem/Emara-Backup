@@ -1,8 +1,5 @@
 import CustomInput from "@/Components/CustomInput";
-import {
-  editMobileNumberService,
-  getPersonalDataService,
-} from "@/services/personalData";
+import { editProfileService, getProfileService } from "@/services/profile";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, CircularProgress, Grid, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,7 +12,7 @@ export default function PersonalData() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["get-personal-data"],
     queryFn: async () => {
-      const res = await getPersonalDataService();
+      const res = await getProfileService();
       return res?.data || {};
     },
   });
@@ -31,7 +28,7 @@ export default function PersonalData() {
     mutationFn: async () => {
       const formData = new FormData();
       formData.append("phone", phone);
-      return await editMobileNumberService({
+      return await editProfileService({
         sendData: formData,
       });
     },

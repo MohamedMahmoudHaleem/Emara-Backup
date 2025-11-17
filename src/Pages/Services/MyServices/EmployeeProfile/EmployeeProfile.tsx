@@ -1,5 +1,5 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
-import CustomTabs from "@/Components/CusotmTabs";
+import CustomTabs from "@/Components/CustomTabs";
 import { Box } from "@mui/material";
 import DefinitionEmployee from "./Components/DefinitionEmployee/DefinitionEmployee";
 import EmployeeProfileData from "./Components/EmployeeProfileData";

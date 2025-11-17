@@ -2,10 +2,10 @@ import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
+import CustomTabs from "@/Components/CustomTabs";
 import { getEmployeeVoiceCountsService } from "@/services/employeeVoice";
 import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomTabs from "@Components/CusotmTabs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 
