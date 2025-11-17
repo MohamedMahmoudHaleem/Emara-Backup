@@ -85,7 +85,7 @@ export default function Governorate() {
         handlePageChange={setCurrentPage}
         page={currentPage}
         hasSearch
-        filters={"filters"}
+        filters={[]}
       />
     </div>
   );

@@ -170,7 +170,7 @@ export default function Archive() {
         totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
-        filters={"filters"}
+        filters={[]}
         hasSearch
         buttons={
           <>

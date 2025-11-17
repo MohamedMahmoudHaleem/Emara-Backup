@@ -12,6 +12,7 @@ import {
 import VacationsCard from "./Components/VacationsCard";
 
 import { getLeavesService, getScheduleLeavesService } from "@/services/leaves";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import StatusChip from "@Components/StatusChip";
@@ -28,6 +29,7 @@ export default function Vacations() {
   const [currentSchedulePage, setCurrentSchedulePage] = useState(1);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [residence, setResidence] = useState("");
+  const [filters, setFilters] = useState<Record<string, any>>();
 
   const formattedDate = selectedDate
     ?.toLocaleDateString("en-GB", {
@@ -47,8 +49,9 @@ export default function Vacations() {
     queryFn: async () =>
       getLeavesService({
         page: currentPage,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-leaves", currentPage],
+    queryKey: ["get-leaves", currentPage, filters],
   });
 
   const { data: scheduledLeavesData } = useQuery({
@@ -395,7 +398,16 @@ export default function Vacations() {
             page={currentPage}
             handlePageChange={setCurrentPage}
             hasSearch
-            filters={"filters"}
+            filters={[
+              { name: "days_count", label: "مدة الإجازة", type: "number" },
+              {
+                name: "started_at",
+                label: "تاريخ بداية الإجازة",
+                type: "date",
+              },
+            ]}
+            setFiltersValue={setFilters}
+            filtersValue={filters}
             buttons={
               <>
                 <FormControl fullWidth>

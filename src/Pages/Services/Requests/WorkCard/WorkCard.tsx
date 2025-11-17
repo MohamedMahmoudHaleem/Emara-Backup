@@ -171,7 +171,7 @@ export default function WorkCard() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-        filters={"filters"}
+        filters={[]}
         buttons={
           <>
             <ExportAsButton />

@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import { type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 import CustomPagination from "./CustomPagination";
+import { IFilter } from "./FilterButton/types/filter.type";
 import TableTopBar from "./TableTopBar";
 
 interface IColumn {
@@ -45,9 +46,11 @@ type Props = {
   hasSearch?: boolean;
   searchText?: string;
   setSearchText?: (value: string) => void;
-  filters?: React.ReactNode;
-  isFiltered?: boolean;
-  resetFilters?: () => void;
+  filters?: IFilter[];
+  filtersValue?: Record<string, any>;
+  setFiltersValue?: React.Dispatch<
+    React.SetStateAction<Record<string, any> | undefined>
+  >;
   handleClickRow?: (
     row: any
   ) =>
@@ -73,8 +76,8 @@ export default function CustomTable({
   searchText = "",
   setSearchText,
   filters,
-  isFiltered = false,
-  resetFilters,
+  filtersValue,
+  setFiltersValue,
   handleClickRow,
   sort,
   setSort,
@@ -99,8 +102,8 @@ export default function CustomTable({
         searchText={searchText}
         setSearchText={setSearchText}
         filters={filters}
-        isFiltered={isFiltered}
-        resetFilters={resetFilters}
+        filtersValue={filtersValue}
+        setFiltersValue={setFiltersValue}
         buttons={buttons}
       />
       <TableContainer
@@ -175,7 +178,7 @@ export default function CustomTable({
                               rows?.length - 1 !== index
                                 ? ""
                                 : "none !important",
-                                whiteSpace: column.nowrap ? "nowrap" : "wrap"
+                            whiteSpace: column.nowrap ? "nowrap" : "wrap",
                           }}
                         >
                           {column?.renderValue?.(row) ||

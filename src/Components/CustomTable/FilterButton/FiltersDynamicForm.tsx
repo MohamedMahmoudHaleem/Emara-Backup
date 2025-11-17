@@ -1,0 +1,182 @@
+import CustomInput from "@/Components/CustomInput";
+import CustomSelect from "@/Components/CustomSelect";
+import DateTimeInput from "@/Components/DateTimeInput";
+import Ratings from "@/Pages/Services/OtherServices/Offers/components/Ratings";
+import {
+  Box,
+  Button,
+  Checkbox,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Radio,
+  RadioGroup,
+  Stack,
+} from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import { IFilter } from "./types/filter.type";
+
+type Props = {
+  filters: IFilter[];
+  value?: Record<string, any>;
+  setValue: React.Dispatch<
+    React.SetStateAction<Record<string, any> | undefined>
+  >;
+  onClose?: () => void;
+};
+
+export default function FiltersDynamicForm({
+  filters,
+  value,
+  setValue,
+  onClose,
+}: Props) {
+  const { control, handleSubmit, reset } = useForm({
+    defaultValues: { ...value },
+  });
+  const onSubmit = handleSubmit((data) => {
+    setValue(data);
+    onClose?.();
+  });
+  const handleClose = () => {
+    reset(value);
+    onClose?.();
+  };
+
+  return (
+    <form onSubmit={onSubmit}>
+      <Stack spacing={2}>
+        {filters?.map(({ label, type, name, options }) => (
+          <Box>
+            {
+              {
+                text: (
+                  <Controller
+                    name={name}
+                    control={control}
+                    render={({ field }) => (
+                      <CustomInput
+                        {...field}
+                        label={label}
+                        fullWidth
+                        placeholder={label}
+                      />
+                    )}
+                  />
+                ),
+
+                number: (
+                  <Controller
+                    name={name}
+                    control={control}
+                    render={({ field }) => (
+                      <CustomInput
+                        {...field}
+                        label={label}
+                        fullWidth
+                        placeholder={label}
+                        type="number"
+                      />
+                    )}
+                  />
+                ),
+
+                date: (
+                  <Controller
+                    name={name}
+                    control={control}
+                    render={({ field }) => (
+                      <DateTimeInput {...field} label={label} />
+                    )}
+                  />
+                ),
+
+                select: options && (
+                  <Controller
+                    name={name}
+                    control={control}
+                    render={({ field }) => (
+                      <CustomSelect
+                        {...field}
+                        label={label}
+                        displayEmpty
+                        options={options}
+                        placeholder={label}
+                      />
+                    )}
+                  />
+                ),
+
+                checkbox: (
+                  <Controller
+                    name={name}
+                    control={control}
+                    render={({ field }) => (
+                      <FormControlLabel
+                        {...field}
+                        control={
+                          <Checkbox
+                            checked={value?.[name]}
+                            sx={{ p: 0, ml: 1 }}
+                          />
+                        }
+                        label={label}
+                        style={{ margin: 0 }}
+                      />
+                    )}
+                  />
+                ),
+
+                rate: (
+                  <Controller
+                    name={name}
+                    control={control}
+                    render={({ field }) => (
+                      <FormControl {...field}>
+                        <FormLabel id="rate-label">{label}</FormLabel>
+                        <RadioGroup aria-labelledby="rate-label" name={name}>
+                          {[1, 2, 3, 4, 5].map((value) => (
+                            <FormControlLabel
+                              value={value}
+                              control={<Radio />}
+                              label={<Ratings value={value} />}
+                            />
+                          ))}
+                        </RadioGroup>
+                      </FormControl>
+                    )}
+                  />
+                ),
+              }[type ?? "text"]
+            }
+          </Box>
+        ))}
+
+        <Button
+          startIcon={<img src="/assets/images/icons/close.svg" />}
+          size="small"
+          onClick={() => {
+            reset();
+            setValue(undefined);
+          }}
+          color="inherit"
+          sx={{ width: "fit-content" }}
+        >
+          مسح الفلتر
+        </Button>
+      </Stack>
+
+      <Box sx={{ display: "flex", gap: 2, mt: 3 }}>
+        <Button type="submit" variant="contained" fullWidth>
+          عرض النتائج
+        </Button>
+
+        {onClose && (
+          <Button onClick={handleClose} variant="outlined" fullWidth>
+            إغلاق
+          </Button>
+        )}
+      </Box>
+    </form>
+  );
+}

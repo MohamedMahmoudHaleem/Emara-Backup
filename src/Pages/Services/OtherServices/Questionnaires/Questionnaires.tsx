@@ -3,20 +3,20 @@ import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Box, Button, Grid, IconButton } from "@mui/material";
 
-import { SvgColor } from "@/Components/SvgColor";
 import CustomTable from "@/Components/CustomTable/CustomTable";
-import StatusChip, { StatusType } from "@/Components/StatusChip";
+import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportAsButton from "@/Components/ExportAsButton";
-import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import StatusChip, { StatusType } from "@/Components/StatusChip";
+import { SvgColor } from "@/Components/SvgColor";
 import {
   deleteQuestionnaireService,
   getQuestionnairesService,
 } from "@/services/questionnaires";
-import { IQuestionnaire } from "./questionnaires.type";
 import useToaster from "@/utils/hooks/useSnackbar";
-import DeleteDialogue from "@/Components/DeleteDialogue";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { IQuestionnaire } from "./questionnaires.type";
 
 const countCards = {
   total: {
@@ -217,7 +217,7 @@ export default function Questionnaires() {
             page={1}
             handlePageChange={setCurrentPage}
             totalPagesCount={data?.meta?.last_page}
-            filters={"filters"}
+            filters={[]}
             hasSearch
             buttons={
               <>

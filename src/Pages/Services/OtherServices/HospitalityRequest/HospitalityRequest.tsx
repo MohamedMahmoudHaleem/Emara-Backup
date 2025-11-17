@@ -175,7 +175,7 @@ export default function HospitalityRequest() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-        filters={"filters"}
+        filters={[]}
         buttons={
           <>
             <ExportAsButton />

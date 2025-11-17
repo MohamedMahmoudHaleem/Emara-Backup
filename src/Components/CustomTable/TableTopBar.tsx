@@ -1,15 +1,18 @@
 import { Box, InputAdornment, TextField, Typography } from "@mui/material";
 import React from "react";
 import FilterButton from "./FilterButton/FilterButton";
+import { IFilter } from "./FilterButton/types/filter.type";
 
 type Props = {
   title?: string;
   hasSearch?: boolean;
   searchText?: string;
   setSearchText?: (value: string) => void;
-  filters?: React.ReactNode;
-  isFiltered?: boolean;
-  resetFilters?: () => void;
+  filters?: IFilter[];
+  filtersValue?: Record<string, any>;
+  setFiltersValue?: React.Dispatch<
+    React.SetStateAction<Record<string, any> | undefined>
+  >;
   buttons?: React.ReactNode;
 };
 
@@ -18,9 +21,9 @@ export default function TableTopBar({
   hasSearch,
   searchText,
   setSearchText,
-  isFiltered,
-  resetFilters,
   filters,
+  filtersValue,
+  setFiltersValue,
   buttons = null,
 }: Props) {
   return (
@@ -60,7 +63,13 @@ export default function TableTopBar({
             sx={{ width: 1, maxWidth: "320px" }}
           />
         )}
-        {filters && <FilterButton {...{ isFiltered, resetFilters, filters }} />}
+        {filters && (
+          <FilterButton
+            filters={filters}
+            value={filtersValue}
+            setValue={setFiltersValue}
+          />
+        )}
         {buttons}
       </Box>
     </Box>

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
 import { Box, Button, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
@@ -16,8 +16,8 @@ import {
 } from "@/services/employeeVoice";
 import CreateInquiryModal from "./CreateInquiryModal";
 import {
-  type InquiryRecord,
   type InquiriesIndexResponse,
+  type InquiryRecord,
 } from "./inquiries.types";
 
 const statusValues: StatusType[] = [
@@ -238,7 +238,7 @@ export default function Inquiries() {
         hasSearch
         searchText={searchText}
         setSearchText={handleSearchChange}
-        filters={"filters"}
+        filters={[]}
         buttons={
           <>
             <ExportAsButton />
