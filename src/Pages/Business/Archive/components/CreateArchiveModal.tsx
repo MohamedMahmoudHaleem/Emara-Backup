@@ -35,16 +35,11 @@ const schema = yup.object({
     .string()
     .required("حالة الملف مطلوبة")
     .oneOf(["archived", "unarchived"], "حالة الملف غير صالحة"),
-
   archived_at: yup
-    .string()
-    .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
-    .required("التاريخ مطلوب"),
+    .date()
+    .required("تاريخ الأرشفة مطلوب"),
 
-  description: yup
-    .string()
-    .max(1000, "الوصف طويل جداً")
-    .required("الوصف مطلوب"),
+  description: yup.string().max(1000, "الوصف طويل جداً").optional(),
 
   attachment: yup
     .mixed()
@@ -79,9 +74,11 @@ export default function CreateArchiveModal({ open, onClose }: Props) {
 
   const addArchiveRequest = useMutation({
     mutationFn: (submitData: TObject) => {
+
+      
       const formData = new FormData();
 
-      Object.entries(submitData).forEach(([key, value]) => {
+      Object.entries(submitData).forEach(([key, value]) => {   
         appendFormData(formData, key, value);
       });
 
