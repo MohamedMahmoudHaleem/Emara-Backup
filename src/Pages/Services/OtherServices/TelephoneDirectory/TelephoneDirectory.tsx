@@ -1,16 +1,16 @@
 import { Box, Button, Grid, IconButton } from "@mui/material";
-import { useCallback, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useCallback, useState } from "react";
 
-import TelephoneDirectoryModal from "./TelephoneDirectoryModal";
 import { getTelephoneDirectoryService } from "@/services/telephoneDirectory";
+import TelephoneDirectoryModal from "./TelephoneDirectoryModal";
 
 import BreadCrumbs from "@/Components/BreadCrumbs";
-import SectionTitle from "@/Components/SectionTitle";
-import { SvgColor } from "@/Components/SvgColor";
 import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportAsButton from "@/Components/ExportAsButton";
+import SectionTitle from "@/Components/SectionTitle";
+import { SvgColor } from "@/Components/SvgColor";
 
 // Types
 interface Contact {
@@ -40,14 +40,28 @@ interface TelephoneDirectoryResponse {
 }
 
 const workCardData = [
-  { key: "total", title: "إجمالي الموظفين", icon: "/assets/images/icons/users.svg" },
-  { key: "latest_employees", title: "الموظفون المضافون مؤخرًا", icon: "/assets/images/icons/addUser.svg" },
-  { key: "management", title: "إجمالي الإدارات", icon: "/assets/images/icons/nav/building.svg" },
+  {
+    key: "total",
+    title: "إجمالي الموظفين",
+    icon: "/assets/images/icons/users.svg",
+  },
+  {
+    key: "latest_employees",
+    title: "الموظفون المضافون مؤخرًا",
+    icon: "/assets/images/icons/addUser.svg",
+  },
+  {
+    key: "management",
+    title: "إجمالي الإدارات",
+    icon: "/assets/images/icons/nav/building.svg",
+  },
 ];
 
 export default function TelephoneDirectory() {
   const [messageOpen, setMessageOpen] = useState(false);
-  const [selectedEmployeeId, setSelectedEmployeeId] = useState<string | number | null>(null);
+  const [selectedEmployeeId, setSelectedEmployeeId] = useState<
+    string | number | null
+  >(null);
   const [currentPage, setCurrentPage] = useState(1);
 
   const openMessage = useCallback(() => setMessageOpen(true), []);
@@ -61,15 +75,6 @@ export default function TelephoneDirectory() {
   const counts = data?.counts ?? {};
   const contacts = data?.contacts ?? [];
   const meta = data?.meta;
-
-  const rows = contacts.map((c) => ({
-    employeeName: c.employee_name,
-    employeeTitle: c.job_title,
-    employeeId: c.id,
-    employeePhone: c.phone,
-    employeeEmail: c.email,
-    employeeDepartment: c.department ?? "—",
-  }));
 
   return (
     <Box>
@@ -95,7 +100,7 @@ export default function TelephoneDirectory() {
 
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
         {workCardData.map((item) => (
-          <Grid size={{ xs: 12, md: 6,lg:4 }} key={item.key}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.key}>
             <CustomCard
               count={counts[item.key as keyof Counts] ?? 0}
               title={item.title}
@@ -111,12 +116,12 @@ export default function TelephoneDirectory() {
         handlePageChange={setCurrentPage}
         title="دليل الموظفين"
         columns={[
-          { key: "employeeName", label: "اسم الموظف" },
-          { key: "employeeTitle", label: "المسمى الوظيفي" },
-          { key: "employeeId", label: "رقم الموظف" },
-          { key: "employeePhone", label: "رقم الهاتف" },
-          { key: "employeeEmail", label: "البريد الإلكتروني" },
-          { key: "employeeDepartment", label: "الإدارة" },
+          { key: "employee_name", label: "اسم الموظف" },
+          { key: "job_title", label: "المسمى الوظيفي" },
+          { key: "id", label: "رقم الموظف" },
+          { key: "phone", label: "رقم الهاتف" },
+          { key: "email", label: "البريد الإلكتروني" },
+          { key: "department", label: "الإدارة" },
           {
             key: "actions",
             label: "الإجراءات",
@@ -132,7 +137,7 @@ export default function TelephoneDirectory() {
             ),
           },
         ]}
-        rows={rows}
+        rows={contacts}
         hasPagination
         totalPagesCount={meta?.last_page ?? 1}
         page={meta?.current_page ?? 1}
@@ -141,8 +146,18 @@ export default function TelephoneDirectory() {
           <>
             <ExportAsButton />
             <Button
-              sx={{ bgcolor: "#0D121C", color: "#fff", minWidth: "fit-content" }}
-              startIcon={<SvgColor src="/assets/images/icons/download.svg" color="#fff" width={16} />}
+              sx={{
+                bgcolor: "#0D121C",
+                color: "#fff",
+                minWidth: "fit-content",
+              }}
+              startIcon={
+                <SvgColor
+                  src="/assets/images/icons/download.svg"
+                  color="#fff"
+                  width={16}
+                />
+              }
             >
               تحميل كشف دليل الموظفين
             </Button>

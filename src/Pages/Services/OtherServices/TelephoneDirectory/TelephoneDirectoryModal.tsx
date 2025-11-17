@@ -1,9 +1,9 @@
-import { Box, Grid, IconButton, Typography, Snackbar, Alert } from "@mui/material";
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import CustomModal from "@/Components/CustomModal";
-import { getTelephoneDirectoryDetailsService } from "@/services/telephoneDirectory";
 import { SvgColor } from "@/Components/SvgColor";
+import { getTelephoneDirectoryDetailsService } from "@/services/telephoneDirectory";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { Box, Grid, IconButton, Typography } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 
 type Props = {
   open: boolean;
@@ -16,21 +16,16 @@ export default function TelephoneDirectoryModal({
   onClose,
   employeeId,
 }: Props) {
+  const toast = useToaster();
   const { data, isLoading } = useQuery({
     enabled: open && Boolean(employeeId),
     queryFn: () => getTelephoneDirectoryDetailsService(employeeId!),
     queryKey: ["telephone-directory-details", employeeId],
   });
 
-  const [snackbarOpen, setSnackbarOpen] = useState(false);
-
   const handleCopy = (text: string) => {
     navigator.clipboard.writeText(text);
-    setSnackbarOpen(true);
-  };
-
-  const handleCloseSnackbar = () => {
-    setSnackbarOpen(false);
+    toast.success({ msg: "تم نسخ النص بنجاح!" });
   };
 
   const employeeDetails = [
@@ -112,17 +107,6 @@ export default function TelephoneDirectoryModal({
           </Box>
         )}
       </CustomModal>
-
-      <Snackbar
-        open={snackbarOpen}
-        autoHideDuration={2000}
-        onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-      >
-        <Alert severity="success" variant="filled">
-          تم نسخ النص بنجاح!
-        </Alert>
-      </Snackbar>
     </>
   );
 }
