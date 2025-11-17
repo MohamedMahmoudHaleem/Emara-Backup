@@ -85,7 +85,12 @@ export default function Notes() {
       <Grid container spacing={2}>
         {notes?.map((note: TNoteRequest) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={note.id}>
-            <NoteCard note={note} />
+            <NoteCard
+              note={note}
+              openRequestModal={openRequestModal}
+              handleCloseModal={handleCloseModal}
+              openNotesModal={openNotesModal}
+            />
           </Grid>
         ))}
       </Grid>

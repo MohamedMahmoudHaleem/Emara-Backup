@@ -9,6 +9,7 @@ import { Box, styled, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { TNoteRequest } from "./note.type";
+import EditNotesModal from "./NotesModal/EditNotesModal/EditNotesModal";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",
@@ -28,8 +29,16 @@ const BoxStyled = styled(Box)(() => ({
 }));
 type NoteCardProps = {
   note: TNoteRequest;
+  openRequestModal: any;
+  handleCloseModal: any;
+  openNotesModal: any;
 };
-export default function NoteCard({ note }: NoteCardProps) {
+export default function NoteCard({
+  note,
+  openRequestModal,
+  handleCloseModal,
+  openNotesModal,
+}: NoteCardProps) {
   const toast = useToaster();
   const queryClient = useQueryClient();
 
@@ -97,7 +106,20 @@ export default function NoteCard({ note }: NoteCardProps) {
             <SettingsButton
               menuItems={[
                 {
-                  label: "حذف الملف",
+                  label: "عرض الملاحظة",
+                  icon: "/assets/images/icons/eye.svg",
+                  color: "gray",
+                  onClick: () => openNotesModal(note),
+                },
+                {
+                  label: "تعديل الملاحظة",
+                  icon: "/assets/images/icons/edit.svg",
+                  color: "black",
+                  onClick: () => openNotesModal(note, true),
+                },
+
+                {
+                  label: "حذف الملاحظة",
                   icon: "/assets/images/icons/delete.svg",
                   color: "#B54708",
                   onClick: () => handleDeleteRequest(note?.id),
@@ -151,6 +173,14 @@ export default function NoteCard({ note }: NoteCardProps) {
             </AttendingBox>
           )}
         </BoxStyled>
+        <EditNotesModal
+          open={
+            openRequestModal?.request?.id && openRequestModal
+              ? openRequestModal
+              : { open: false }
+          }
+          onClose={handleCloseModal}
+        />
       </Box>
     </>
   );

@@ -25,6 +25,7 @@ export default function CreateNotesForm({
     control,
     formState: { errors },
   } = useFormContext<INotesForm>();
+
   console.log("✌️ ~ CreateNotesForm ~ errors:", errors);
   return (
     <>
@@ -86,6 +87,7 @@ export default function CreateNotesForm({
         <Grid size={{ xs: 12, md: 2 }}>
           <Controller
             name="is_favorite"
+            defaultValue={false}
             control={control}
             render={({ field }) => (
               <FormControl error={!!errors.is_favorite} component="fieldset">
@@ -101,7 +103,7 @@ export default function CreateNotesForm({
                   style={{ margin: 0 }}
                 />
                 {errors.is_favorite && (
-                  <FormHelperText>{errors.is_favorite.message}</FormHelperText>
+                  <FormHelperText>{errors?.is_favorite.message}</FormHelperText>
                 )}
               </FormControl>
             )}
@@ -110,6 +112,7 @@ export default function CreateNotesForm({
         <Grid size={{ xs: 12, md: 2 }}>
           <Controller
             name="is_pinned"
+            defaultValue={false}
             control={control}
             render={({ field }) => (
               <FormControl error={!!errors.is_pinned} component="fieldset">

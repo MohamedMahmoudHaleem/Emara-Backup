@@ -6,6 +6,7 @@ import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { request } from "http";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import CreateNotesModalForm from "./CreateNotesModalForm";
@@ -21,8 +22,8 @@ const schema = yup.object({
     .trim()
     .required("مطلوب")
     .oneOf(["work", "tasks", "suggestion"], "invalid_type"),
-  is_pinned: yup.boolean().required("مطلوب"),
-  is_favorite: yup.boolean().required("مطلوب"),
+  is_pinned: yup.boolean().optional(),
+  is_favorite: yup.boolean().optional(),
 });
 export default function CreateNotesModal({ open, onClose }: props) {
   const toast = useToaster();
@@ -67,8 +68,9 @@ export default function CreateNotesModal({ open, onClose }: props) {
     <CustomModal
       open={open}
       onClose={onClose}
-      title={"طلب ضيافة جديد"}
+      title={"إضافة ملاحظة جديدة"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
+      titleAside={request?.title}
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
