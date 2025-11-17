@@ -63,7 +63,7 @@ export default forwardRef(function TimeInput(
             openPickerIcon: () => (
               <img
                 width={"100%"}
-                src="/public/assets/images/icons/timing.svg"
+                src="/assets/images/icons/timing.svg"
                 alt="time icon"
               />
             ),
