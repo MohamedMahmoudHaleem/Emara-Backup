@@ -1,9 +1,16 @@
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
-import { Box, Button, Checkbox, FormControlLabel, Grid } from "@mui/material";
+import {
+  Box,
+  Button,
+  Checkbox,
+  FormControl,
+  FormControlLabel,
+  FormHelperText,
+  Grid,
+} from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { INotesForm } from "../note.type";
-
 interface Props {
   btnText?: string;
   onClose?: () => void;
@@ -76,20 +83,54 @@ export default function CreateNotesForm({
             )}
           />
         </Grid>
-        <FormControlLabel
-          control={
-            <Checkbox defaultChecked sx={{ p: 0, ml: 1 }} name="is_favorite" />
-          }
-          label="مفضلة"
-          style={{ margin: 0 }}
-        />
-        <FormControlLabel
-          control={
-            <Checkbox defaultChecked sx={{ p: 0, ml: 1 }} name="is_pinned" />
-          }
-          label="مثبتة"
-          style={{ margin: 0 }}
-        />
+        <Grid size={{ xs: 12, md: 2 }}>
+          <Controller
+            name="is_favorite"
+            control={control}
+            render={({ field }) => (
+              <FormControl error={!!errors.is_favorite} component="fieldset">
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      {...field}
+                      checked={!!field.value}
+                      sx={{ p: 0, ml: 1 }}
+                    />
+                  }
+                  label="مفضلة"
+                  style={{ margin: 0 }}
+                />
+                {errors.is_favorite && (
+                  <FormHelperText>{errors.is_favorite.message}</FormHelperText>
+                )}
+              </FormControl>
+            )}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, md: 2 }}>
+          <Controller
+            name="is_pinned"
+            control={control}
+            render={({ field }) => (
+              <FormControl error={!!errors.is_pinned} component="fieldset">
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      {...field}
+                      checked={!!field.value}
+                      sx={{ p: 0, ml: 1 }}
+                    />
+                  }
+                  label="مثبتة"
+                  style={{ margin: 0 }}
+                />
+                {errors.is_pinned && (
+                  <FormHelperText>{errors.is_pinned.message}</FormHelperText>
+                )}
+              </FormControl>
+            )}
+          />
+        </Grid>
       </Grid>
       <Box sx={{ display: "flex", gap: 2, mt: 3 }}>
         {btnClick ? (
