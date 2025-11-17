@@ -1,0 +1,118 @@
+import CustomInput from "@/Components/CustomInput";
+import CustomSelect from "@/Components/CustomSelect";
+import { Box, Button, Checkbox, FormControlLabel, Grid } from "@mui/material";
+import { Controller, useFormContext } from "react-hook-form";
+import { INotesForm } from "../note.type";
+
+interface Props {
+  btnText?: string;
+  onClose?: () => void;
+  btnClick?: () => void;
+}
+export default function CreateNotesForm({
+  onClose,
+  btnClick,
+  btnText = "إرسال",
+}: Props) {
+  const {
+    control,
+    formState: { errors },
+  } = useFormContext<INotesForm>();
+  console.log("✌️ ~ CreateNotesForm ~ errors:", errors);
+  return (
+    <>
+      <Grid container spacing={2}>
+        <Grid size={{ xs: 12 }}>
+          <Controller
+            name="title"
+            control={control}
+            render={({ field }) => (
+              <CustomInput
+                required
+                fullWidth
+                label="عنوان الملاحظة"
+                {...field}
+                helperText={errors?.title?.message}
+                error={!!errors?.title}
+              />
+            )}
+          />
+        </Grid>
+        <Grid size={{ xs: 12 }}>
+          <Controller
+            name="type"
+            control={control}
+            render={({ field }) => (
+              <CustomSelect
+                {...field}
+                label="نوع الملاحظة"
+                options={[
+                  { label: "عمل", value: "work" },
+                  { label: "مهام", value: "tasks" },
+                  { label: "اقتراح", value: "suggestion" },
+                  { label: "أخرى", value: "other" },
+                ]}
+                helperText={errors?.type?.message}
+                error={!!errors?.type}
+              />
+            )}
+          />
+        </Grid>
+        <Grid size={{ xs: 12 }}>
+          <Controller
+            name="description"
+            control={control}
+            render={({ field }) => (
+              <CustomInput
+                fullWidth
+                label="وصف الملاحظة"
+                required
+                rows={4}
+                multiline
+                {...field}
+                helperText={errors?.description?.message}
+                error={!!errors?.description}
+              />
+            )}
+          />
+        </Grid>
+        <FormControlLabel
+          control={
+            <Checkbox defaultChecked sx={{ p: 0, ml: 1 }} name="is_favorite" />
+          }
+          label="مفضلة"
+          style={{ margin: 0 }}
+        />
+        <FormControlLabel
+          control={
+            <Checkbox defaultChecked sx={{ p: 0, ml: 1 }} name="is_pinned" />
+          }
+          label="مثبتة"
+          style={{ margin: 0 }}
+        />
+      </Grid>
+      <Box sx={{ display: "flex", gap: 2, mt: 3 }}>
+        {btnClick ? (
+          <Button
+            type="button"
+            variant="contained"
+            fullWidth
+            onClick={btnClick}
+            key="btn"
+          >
+            {btnText}
+          </Button>
+        ) : (
+          <Button type="submit" variant="contained" fullWidth>
+            {btnText}
+          </Button>
+        )}
+        {onClose && (
+          <Button onClick={onClose} variant="outlined" fullWidth>
+            إغلاق
+          </Button>
+        )}
+      </Box>
+    </>
+  );
+}

@@ -1,15 +1,15 @@
 import { getNotesService } from "@/services/notes";
-import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomPagination from "@Components/CustomTable/CustomPagination";
 import TableTopBar from "@Components/CustomTable/TableTopBar";
 import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import NoteCard from "./NoteCard";
 import { TNoteRequest } from "./note.type";
+import NoteCard from "./NoteCard";
+import CreateNotesModal from "./NotesModal/CreateNotesModal";
 
 const NotesCounts = {
   total: {
@@ -26,13 +26,20 @@ const NotesCounts = {
   },
 };
 
-export default function ShareFiles() {
-  const toast = useToaster();
-  const queryClient = useQueryClient();
+export default function Notes() {
+  const [openRequestModal, setOpenRequestModal] = useState<{
+    open: boolean;
+    request?: TNoteRequest | null;
+    isEditing?: boolean;
+  }>({ open: false });
+  const openNotesModal = (data?: TNoteRequest, isEditing?: boolean) =>
+    setOpenRequestModal({ open: true, request: data, isEditing });
+
+  const handleCloseModal = () => setOpenRequestModal({ open: false });
   const [currentPage, setCurrentPage] = useState(1);
-  const { data, isLoading } = useQuery({
-    queryFn: async () => getNotesService({ page: currentPage }),
-    queryKey: ["notes", currentPage],
+  const { data } = useQuery({
+    queryFn: () => getNotesService({ page: currentPage }),
+    queryKey: ["get-notes", currentPage],
   });
   const { counts, notes, meta } = data || {};
   return (
@@ -53,6 +60,7 @@ export default function ShareFiles() {
           <Button
             startIcon={<img src="/assets/images/icons/plus.svg" />}
             variant="contained"
+            onClick={() => openNotesModal()}
           >
             إضافة ملاحظة جديدة
           </Button>
@@ -81,7 +89,10 @@ export default function ShareFiles() {
           </Grid>
         ))}
       </Grid>
-
+      <CreateNotesModal
+        open={openRequestModal?.open && !openRequestModal?.request}
+        onClose={handleCloseModal}
+      />
       <CustomPagination
         page={currentPage}
         totalPages={meta?.last_page}
