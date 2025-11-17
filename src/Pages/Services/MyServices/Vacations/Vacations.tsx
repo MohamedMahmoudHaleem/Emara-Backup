@@ -63,13 +63,7 @@ export default function Vacations() {
   });
 
   const candidateBalance = useMemo(() => {
-    return (
-      leavesData?.data?.balance ??
-      leavesData?.data?.balances ??
-      leavesData?.data?.leave_balance ??
-      leavesData?.data?.leaves_balance ??
-      {}
-    );
+    return leavesData?.data?.balances ?? {};
   }, [leavesData]);
 
   return (
