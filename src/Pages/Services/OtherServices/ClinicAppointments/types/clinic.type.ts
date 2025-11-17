@@ -12,7 +12,9 @@ export interface IClinic {
 }
 
 export interface IClinicForm {
-  date: Date;
-  time: Date;
+  reserved_at: {
+    date: Date;
+    time: Date;
+  };
   reason: string;
 }

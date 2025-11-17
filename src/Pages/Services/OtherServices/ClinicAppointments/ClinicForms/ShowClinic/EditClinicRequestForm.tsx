@@ -12,8 +12,10 @@ import { IClinic } from "../../types/clinic.type";
 import ClinicForm from "../ClinicForm";
 
 const schema = yup.object({
-  date: yup.date().optional(),
-  time: yup.date().optional(),
+  reserved_at: yup.object({
+    date: yup.date().optional(),
+    time: yup.date().optional(),
+  }),
   reason: yup
     .string()
     .max(255, "سبب الحجز طويل جداً")
@@ -39,10 +41,12 @@ export default function EditClinicRequestForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      date: request?.reserved_at?.string
-        ? new Date(request?.reserved_at?.string)
-        : undefined,
-      time: parseTimeStringToDate(request?.reserved_at?.time),
+      reserved_at: {
+        date: request?.reserved_at?.string
+          ? new Date(request?.reserved_at?.string)
+          : undefined,
+        time: parseTimeStringToDate(request?.reserved_at?.time),
+      },
       reason: request?.reason || "",
     },
     disabled: !isEditing,
