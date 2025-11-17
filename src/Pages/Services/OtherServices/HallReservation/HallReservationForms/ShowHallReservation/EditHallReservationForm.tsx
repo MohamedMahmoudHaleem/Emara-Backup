@@ -13,8 +13,10 @@ import HallReservationForm from "./../HallReservationForm";
 
 const schema = yup.object({
   hall_name: yup.string().required("اسم القاعة مطلوب"),
-  date: yup.date().optional(),
-  time: yup.date().optional(),
+  reserved_at: yup.object({
+    date: yup.date().optional(),
+    time: yup.date().optional(),
+  }),
   reason: yup
     .string()
     .max(255, "سبب الحجز طويل جداً")
@@ -46,10 +48,12 @@ export default function EditHallReservationForm({
     resolver: yupResolver(schema),
     defaultValues: {
       hall_name: request?.hall_name || "",
-      date: request?.reserved_at?.string
-        ? new Date(request?.reserved_at?.string)
-        : undefined,
-      time: parseTimeStringToDate(request?.reserved_at?.time),
+      reserved_at: {
+        date: request?.reserved_at?.string
+          ? new Date(request?.reserved_at?.string)
+          : undefined,
+        time: parseTimeStringToDate(request?.reserved_at?.time),
+      },
       reason: request?.reason || "",
       people_count: request?.people_count,
     },

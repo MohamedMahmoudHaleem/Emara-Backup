@@ -96,7 +96,7 @@ export default function Notifications() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-        filters={"filters"}
+        filters={[]}
       />
     </div>
   );

@@ -4,6 +4,7 @@ import FileInput from "@/Components/FileInput/FileInput";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { TArchiveRequestForm } from "../archive.types";
+import DateInput from "@/Components/DateInput";
 
 interface Props {
   btnText?: string;
@@ -43,11 +44,11 @@ export default function ArchiveRequestForm({
             name="archived_at"
             control={control}
             render={({ field }) => (
-              <CustomInput
-                type="date"
-                fullWidth
-                label="التاريخ"
+              <DateInput
                 {...field}
+                value={field.value ? new Date(field.value) : null}
+                label="تاريخ الأرشفة"
+                required
                 helperText={errors?.archived_at?.message}
                 error={!!errors?.archived_at?.message}
               />

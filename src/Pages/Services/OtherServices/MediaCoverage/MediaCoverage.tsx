@@ -208,7 +208,7 @@ export default function MediaCoverage() {
             totalPagesCount={meta?.last_page}
             page={currentPage}
             handlePageChange={setCurrentPage}
-            filters={"filters"}
+            filters={[]}
             hasSearch
             buttons={
               <>

@@ -124,7 +124,7 @@ export default function FacilitatingResources() {
         hasPagination
         totalPagesCount={30}
         page={1}
-        filters={"filters"}
+        filters={[]}
         hasSearch
         buttons={
           <>

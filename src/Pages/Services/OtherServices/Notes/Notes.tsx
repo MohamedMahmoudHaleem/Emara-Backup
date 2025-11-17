@@ -80,7 +80,7 @@ export default function Notes() {
         ))}
       </Grid>
 
-      <TableTopBar title="جميع الملاحظات" hasSearch filters />
+      <TableTopBar title="جميع الملاحظات" hasSearch filters={[]} />
 
       <Grid container spacing={2}>
         {notes?.map((note: TNoteRequest) => (

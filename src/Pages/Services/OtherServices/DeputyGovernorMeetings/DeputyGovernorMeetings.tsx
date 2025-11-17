@@ -211,7 +211,7 @@ export default function DeputyGovernorMeetings() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-        filters={"filters"}
+        filters={[]}
         buttons={
           <>
             <ExportAsButton />

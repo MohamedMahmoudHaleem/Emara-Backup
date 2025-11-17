@@ -3,10 +3,16 @@ import { getRequest } from "@utils/connection/network";
 const leavesApi = "leaves";
 const scheduleLeavesApi = "leaves/scheduled";
 
-export const getLeavesService = async ({ page }: { page?: number }) => {
+export const getLeavesService = async ({
+  page,
+  filters,
+}: {
+  page?: number;
+  filters?: Record<string, any>;
+}) => {
   const data = await getRequest({
     endPoint: leavesApi,
-    query: page ? { page } : undefined,
+    query: { page, ...filters },
   });
   return data;
 };

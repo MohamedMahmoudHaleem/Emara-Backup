@@ -11,8 +11,10 @@ import * as yup from "yup";
 import ClinicForm from "./ClinicForm";
 
 const schema = yup.object({
-  date: yup.date().required("تاريخ الحجز مطلوب"),
-  time: yup.date().required("وقت الحجز مطلوب"),
+  reserved_at: yup.object({
+    date: yup.date().required("تاريخ الحجز مطلوب"),
+    time: yup.date().required("وقت الحجز مطلوب"),
+  }),
   reason: yup
     .string()
     .max(255, "سبب الحجز طويل جداً")

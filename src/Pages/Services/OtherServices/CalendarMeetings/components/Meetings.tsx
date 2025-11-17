@@ -59,7 +59,7 @@ export default function Meetings({
         close={closeDelete}
         loading={isPending}
       />
-      <TableTopBar title="الاجتماعات" hasSearch filters />
+      <TableTopBar title="الاجتماعات" hasSearch filters={[]} />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {meetings.map((item) => (

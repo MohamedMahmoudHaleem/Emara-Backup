@@ -178,7 +178,7 @@ export default function WebExApp() {
         totalPagesCount={meta?.last_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
-        filters={"filters"}
+        filters={[]}
         hasSearch
         buttons={
           <>

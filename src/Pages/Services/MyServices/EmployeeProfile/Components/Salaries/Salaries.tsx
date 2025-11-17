@@ -230,7 +230,7 @@ export default function Salaries() {
             totalPagesCount={data?.meta?.last_page}
             page={currentPage}
             hasSearch
-            filters={"filters"}
+            filters={[]}
             buttons={
               <>
                 <FormControl fullWidth>
@@ -266,7 +266,7 @@ export default function Salaries() {
                     color="#fff"
                     width={15.5}
                   />
-                  تحميل كشف الراتب 
+                  تحميل كشف الراتب
                 </Button>
               </>
             }

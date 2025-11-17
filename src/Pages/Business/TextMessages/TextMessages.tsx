@@ -127,7 +127,7 @@ export default function TextMessages() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-        filters={"filters"}
+        filters={[]}
         buttons={
           <>
             <ExportAsButton />

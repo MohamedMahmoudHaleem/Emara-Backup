@@ -129,7 +129,7 @@ export default function Offers() {
         hasSearch
         searchText={searchText}
         setSearchText={setSearchText}
-        filters
+        filters={[]}
       />
       <Grid container spacing={2}>
         {isTableLoading && offers.length === 0 ? (

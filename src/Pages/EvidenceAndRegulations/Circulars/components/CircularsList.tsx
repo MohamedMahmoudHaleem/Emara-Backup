@@ -12,7 +12,7 @@ export default function CircularsList({ items, isLoading }: Props) {
 
   return (
     <Box>
-      <TableTopBar title="التعاميم" hasSearch filters />
+      <TableTopBar title="التعاميم" hasSearch filters={[]} />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {isLoading && cards.length === 0 ? (

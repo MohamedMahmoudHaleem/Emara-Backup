@@ -1,25 +1,29 @@
 import { Badge, Box, Button } from "@mui/material";
 import { useCallback, useState } from "react";
 import FilterModal from "./FilterModal";
+import FiltersDynamicForm from "./FiltersDynamicForm";
+import { IFilter } from "./types/filter.type";
 
 type Props = {
-  filters?: React.ReactNode;
-  isFiltered?: boolean;
-  resetFilters?: () => void;
+  filters?: IFilter[];
+  value?: Record<string, any>;
+  setValue?: React.Dispatch<
+    React.SetStateAction<Record<string, any> | undefined>
+  >;
 };
 
-export default function FilterButton({
-  isFiltered,
-  resetFilters,
-  filters,
-}: Props) {
+export default function FilterButton({ value, setValue, filters }: Props) {
   const [filterOpen, setFilterOpen] = useState<boolean>(false);
   const handleFilterClick = useCallback(() => setFilterOpen(true), []);
   const handleFilterClose = useCallback(() => setFilterOpen(false), []);
 
   return (
     <Box sx={{ display: "flex", gap: 1 }}>
-      <Badge color="error" variant="dot" invisible={!isFiltered}>
+      <Badge
+        color="error"
+        variant="dot"
+        invisible={!(value && Object.values(value)?.some((v) => v))}
+      >
         <Button
           sx={{
             borderColor: "border.main",
@@ -34,12 +38,15 @@ export default function FilterButton({
         </Button>
       </Badge>
 
-      <FilterModal
-        open={filterOpen}
-        onClose={handleFilterClose}
-        resetFilters={resetFilters}
-      >
-        {filters}
+      <FilterModal open={filterOpen} onClose={handleFilterClose}>
+        {filters && setValue && (
+          <FiltersDynamicForm
+            filters={filters}
+            value={value}
+            setValue={setValue}
+            onClose={handleFilterClose}
+          />
+        )}
       </FilterModal>
     </Box>
   );

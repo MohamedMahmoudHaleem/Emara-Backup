@@ -1,0 +1,31 @@
+import { getRequest } from "@/utils/connection/network";
+
+const telephoneDirectoryApi = "contacts";
+
+export const getTelephoneDirectoryService = async ({
+  page,
+}: {
+  page: number;
+}) => {
+  const { data, meta } = await getRequest({
+    endPoint: telephoneDirectoryApi,
+    query: { page },
+  });
+
+  return {
+    counts: data?.counts ?? {},
+    contacts: data?.contacts ?? [],
+    meta: meta ?? {},
+  };
+};
+
+export const getTelephoneDirectoryDetailsService = async (
+  id: number | string
+) => {
+  const { data } = await getRequest({
+    endPoint: telephoneDirectoryApi,
+    params: id,
+  });
+
+  return data ?? null;
+};

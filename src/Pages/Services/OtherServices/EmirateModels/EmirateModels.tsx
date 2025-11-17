@@ -74,7 +74,7 @@ export default function EmirateModels() {
           ))}
         </Grid>
 
-        <TableTopBar title="النماذج" hasSearch filters />
+        <TableTopBar title="النماذج" hasSearch filters={[]} />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {data?.data?.emirate_forms.map((model: IEmirateModel) => (

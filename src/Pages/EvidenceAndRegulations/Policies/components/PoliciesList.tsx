@@ -1,5 +1,5 @@
-import { Box, Grid, Typography } from "@mui/material";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import { Box, Grid, Typography } from "@mui/material";
 import { PolicyCard } from "./PolicyCard";
 
 type Props = {
@@ -12,7 +12,7 @@ export default function PoliciesList({ items, isLoading }: Props) {
 
   return (
     <Box>
-      <TableTopBar title="السياسات" hasSearch filters />
+      <TableTopBar title="السياسات" hasSearch filters={[]} />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {isLoading && cards.length === 0 ? (
@@ -34,5 +34,3 @@ export default function PoliciesList({ items, isLoading }: Props) {
     </Box>
   );
 }
-
-
