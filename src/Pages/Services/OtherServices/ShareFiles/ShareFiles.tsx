@@ -1,11 +1,49 @@
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomPagination from "@Components/CustomTable/CustomPagination";
 import TableTopBar from "@Components/CustomTable/TableTopBar";
 import SectionTitle from "@Components/SectionTitle";
 import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
 import FileCard from "./FileCard";
+import { getShareFilesService } from "@/services/shareFiles";
+import { type ShareFilesResponse } from "./shareFiles.types";
+import UploadFileModal from "./components/UploadFileModal";
+import useToaster from "@/utils/hooks/useSnackbar";
 
 export default function ShareFiles() {
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [uploadModalOpen, setUploadModalOpen] = useState(false);
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const { data, isLoading, isError } = useQuery<ShareFilesResponse>({
+    queryKey: ["share-files", page, search],
+    queryFn: () => getShareFilesService({ page, search }),
+  });
+
+  useEffect(() => {
+    if (isError) {
+      toast.error({
+        title: "حدث خطأ ما",
+        msg: "تعذر تحميل الملفات.",
+      });
+    }
+  }, [isError, toast]);
+
+  const files = data?.data ?? [];
+  const meta = data?.meta;
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setPage(1);
+  };
+
   return (
     <>
       <BreadCrumbs
@@ -24,6 +62,7 @@ export default function ShareFiles() {
           <Button
             startIcon={<img src="/assets/images/icons/upload.svg" />}
             variant="contained"
+            onClick={() => setUploadModalOpen(true)}
           >
             رفع ملف جديد
           </Button>
@@ -73,22 +112,55 @@ export default function ShareFiles() {
         </Box>
       </Box>
 
-      <TableTopBar title="الملفات" hasSearch filters />
+      <TableTopBar
+        title="الملفات"
+        hasSearch
+        searchText={search}
+        setSearchText={handleSearchChange}
+      />
 
       <Grid container spacing={2}>
-        {Array.from({ length: 9 }).map((_, index) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={index}>
-            <FileCard />
+        {isLoading ? (
+          <Grid size={{ xs: 12 }}>
+            <Typography sx={{ textAlign: "center", py: 4 }}>
+              جاري التحميل...
+            </Typography>
           </Grid>
-        ))}
+        ) : files.length === 0 ? (
+          <Grid size={{ xs: 12 }}>
+            <Typography sx={{ textAlign: "center", py: 4 }}>
+              لا توجد ملفات
+            </Typography>
+          </Grid>
+        ) : (
+          files.map((file) => (
+            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={file.id}>
+              <FileCard
+                file={file}
+                onRefetch={() => {
+                  queryClient.invalidateQueries({
+                    queryKey: ["share-files"],
+                  });
+                }}
+              />
+            </Grid>
+          ))
+        )}
       </Grid>
 
-      <CustomPagination
-        page={1}
-        totalPages={5}
-        totalItems={18}
-        itemsPerPage={10}
-        onPageChange={() => {}}
+      {meta && (
+        <CustomPagination
+          page={meta.current_page}
+          totalPages={meta.last_page}
+          totalItems={meta.total}
+          itemsPerPage={meta.per_page}
+          onPageChange={handlePageChange}
+        />
+      )}
+
+      <UploadFileModal
+        open={uploadModalOpen}
+        onClose={() => setUploadModalOpen(false)}
       />
     </>
   );
