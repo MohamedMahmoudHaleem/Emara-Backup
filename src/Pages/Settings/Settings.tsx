@@ -4,7 +4,7 @@ import Loader from "@/Components/Loader";
 import { useSettings } from "@/Contexts/SettingsContext";
 import { Box, Typography } from "@mui/material";
 import Appearance from "./components/Appearance";
-import Notifications from "./components/Notifications";
+import Notifications from "./components/Notifications/Notifications";
 import PersonalAccount from "./components/PersonalAccount";
 import Security from "./components/Security";
 import { EditSettingsContextProvider } from "./context/EditSettingsContext";
