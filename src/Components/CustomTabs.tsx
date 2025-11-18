@@ -61,7 +61,17 @@ export default function CustomTabs({
 
   return (
     <Box sx={{ width: "100%" }}>
-      <Box sx={{ borderBottom: 2, borderColor: "divider" }}>
+      <Box position="relative">
+        <Box
+          sx={{
+            borderBottom: 3,
+            borderColor: "divider",
+            position: "absolute",
+            bottom: 0,
+            width: 1,
+            borderRadius: "9999px",
+          }}
+        />
         <Tabs
           variant="scrollable"
           scrollButtons="auto"
@@ -75,12 +85,20 @@ export default function CustomTabs({
               justifyContent: "space-between",
             },
           }}
+          slotProps={{
+            indicator: { sx: { height: 3, borderRadius: "9999px" } },
+          }}
         >
           {tabs?.map((tab, index) => (
             <Tab
               key={index}
               label={tab?.label}
               disabled={tab?.disabled}
+              sx={{
+                color: "#384250",
+                fontWeight: 500,
+                "&.Mui-selected": { fontWeight: 700, color: "text.primary" },
+              }}
               {...a11yProps(index)}
             />
           ))}
