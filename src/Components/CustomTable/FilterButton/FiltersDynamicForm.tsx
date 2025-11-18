@@ -1,6 +1,8 @@
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
+import DateInput from "@/Components/DateInput";
 import DateTimeInput from "@/Components/DateTimeInput";
+import TimeInput from "@/Components/TimeInput";
 import Ratings from "@/Pages/Services/OtherServices/Offers/components/Ratings";
 import {
   Box,
@@ -9,9 +11,11 @@ import {
   FormControl,
   FormControlLabel,
   FormLabel,
+  Grid,
   Radio,
   RadioGroup,
   Stack,
+  Typography,
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { IFilter } from "./types/filter.type";
@@ -46,7 +50,7 @@ export default function FiltersDynamicForm({
   return (
     <form onSubmit={onSubmit}>
       <Stack spacing={2}>
-        {filters?.map(({ label, type, name, options }) => (
+        {filters?.map(({ label, type, name, options, children }) => (
           <Box>
             {
               {
@@ -146,6 +150,73 @@ export default function FiltersDynamicForm({
                       </FormControl>
                     )}
                   />
+                ),
+
+                "time-range": (
+                  <Grid container spacing={2}>
+                    <Typography
+                      style={{ marginBottom: 8 }}
+                      variant="body2"
+                      color="text.primary"
+                    >
+                      {label}
+                    </Typography>
+                    {children?.map((child) => (
+                      <Grid size={{ xs: 12, md: 6 }}>
+                        <Controller
+                          name={child?.name}
+                          control={control}
+                          render={({ field }) => (
+                            <TimeInput {...field} label={child?.label} />
+                          )}
+                        />
+                      </Grid>
+                    ))}
+                  </Grid>
+                ),
+                "date-range": (
+                  <Grid container spacing={2}>
+                    <Typography
+                      style={{ marginBottom: 8 }}
+                      variant="body2"
+                      color="text.primary"
+                    >
+                      {label}
+                    </Typography>
+                    {children?.map((child) => (
+                      <Grid size={{ xs: 12, md: 6 }}>
+                        <Controller
+                          name={child?.name}
+                          control={control}
+                          render={({ field }) => (
+                            <DateInput {...field} label={child?.label} />
+                          )}
+                        />
+                      </Grid>
+                    ))}
+                  </Grid>
+                ),
+                "date-time-range": (
+                  <Grid container spacing={2}>
+                    <Typography
+                      style={{ marginBottom: 8 }}
+                      variant="body2"
+                      color="text.primary"
+                    >
+                      {label}
+                    </Typography>
+                    {children?.map((child) => (
+                      <Grid size={{ xs: 12, md: 6 }}>
+                        <Controller
+                          name={child?.name}
+                          control={control}
+                          render={({ field }) => (
+                            <DateTimeInput {...field} label={child?.label} />
+                          )}
+                        />
+                      </Grid>
+                    ))}
+                  </Grid>
                 ),
               }[type ?? "text"]
             }
