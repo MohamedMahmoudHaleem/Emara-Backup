@@ -165,15 +165,6 @@ const getTheme = (fontSize?: number) =>
           },
         },
       },
-      MuiDateField: {
-        defaultProps: {
-          slotProps: {
-            textField: {
-              sx: {},
-            },
-          },
-        },
-      },
     },
   });
 

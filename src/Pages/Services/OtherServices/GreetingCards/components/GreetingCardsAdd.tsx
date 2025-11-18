@@ -1,4 +1,5 @@
 import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
+import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
 import { useEnums } from "@/Contexts/EnumsContext";
 import { createGreetingCardService } from "@/services/greetingCards";
@@ -119,7 +120,6 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                     fullWidth
                     placeholder="مبروك التكريم"
                     variant="outlined"
-                    disabled={isPending}
                     error={!!errors.title}
                     helperText={errors.title?.message}
                   />
@@ -127,28 +127,16 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
               />
             </Grid>
             <Grid size={12}>
-              <Typography
-                component="label"
-                sx={{
-                  display: "block",
-                  mb: 1,
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  color: "#161616",
-                }}
-              >
-                المُرسل إليه
-              </Typography>
               <Controller
                 name="user_ids"
                 control={control}
                 render={({ field }) => (
                   <AsyncAutoComplete
                     {...field}
+                    label="المُرسل إليه"
                     fetchItems={getUsersService}
                     getOptionLabel={(option: any) => option.name}
                     multiple={true}
-                    isDisabled={isPending}
                     error={!!errors.user_ids}
                     helperText={errors.user_ids?.message}
                   />
@@ -157,79 +145,53 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
             </Grid>
 
             <Grid size={12}>
-              <Typography
-                component="label"
-                sx={{
-                  display: "block",
-                  mb: 1,
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  color: "#161616",
-                }}
-              >
-                نوع البطاقة
-              </Typography>
               <Controller
                 name="type"
                 control={control}
                 render={({ field }) => (
                   <FormControl fullWidth error={!!errors.type}>
-                    <CustomSelect error={!!errors.type} {...field} options={greetingCardEnum?.type ?? []} displayEmpty disabled={isPending} />
-                   
+                    <CustomSelect
+                      label="نوع البطاقة"
+                      error={!!errors.type}
+                      {...field}
+                      options={greetingCardEnum?.type ?? []}
+                      displayEmpty
+                    />
                   </FormControl>
                 )}
               />
             </Grid>
 
             <Grid size={12}>
-              <Typography
-                component="label"
-                sx={{
-                  display: "block",
-                  mb: 1,
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  color: "#161616",
-                }}
-              >
-                نوع القالب
-              </Typography>
               <Controller
                 name="template"
                 control={control}
                 render={({ field }) => (
                   <FormControl fullWidth error={!!errors.template}>
-                    <CustomSelect error={!!errors.template} {...field} options={greetingCardEnum?.template ?? []} displayEmpty disabled={isPending} />
+                    <CustomSelect
+                      label="نوع القالب"
+                      error={!!errors.template}
+                      {...field}
+                      options={greetingCardEnum?.template ?? []}
+                      displayEmpty
+                    />
                   </FormControl>
                 )}
               />
             </Grid>
 
             <Grid size={12}>
-              <Typography
-                component="label"
-                sx={{
-                  display: "block",
-                  mb: 1,
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  color: "#161616",
-                }}
-              >
-                الرسالة
-              </Typography>
               <Controller
                 name="message"
                 control={control}
                 render={({ field }) => (
-                  <TextField
+                  <CustomInput
+                    label="الرسالة"
                     {...field}
                     fullWidth
                     placeholder="اكتب رسالتك هنا"
                     multiline
                     rows={3}
-                    variant="outlined"
-                    disabled={isPending}
                     error={!!errors.message}
                     helperText={errors.message?.message}
                   />
@@ -243,11 +205,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                   name="is_public"
                   control={control}
                   render={({ field }) => (
-                    <Checkbox
-                      {...field}
-                      checked={field.value}
-                      disabled={isPending}
-                    />
+                    <Checkbox {...field} checked={field.value} />
                   )}
                 />
                 <Typography sx={{ fontSize: "14px", color: "#161616" }}>
@@ -259,11 +217,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                   name="is_mailable"
                   control={control}
                   render={({ field }) => (
-                    <Checkbox
-                      {...field}
-                      checked={field.value}
-                      disabled={isPending}
-                    />
+                    <Checkbox {...field} checked={field.value} />
                   )}
                 />
                 <Typography sx={{ fontSize: "14px", color: "#161616" }}>
@@ -284,7 +238,6 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                 <Button
                   type="submit"
                   variant="contained"
-                  disabled={isPending}
                   sx={{
                     minWidth: "150px",
                     bgcolor: "#007F4E",
@@ -292,13 +245,13 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                     textTransform: "none",
                     width: "100%",
                   }}
+                  loading={isPending}
                 >
                   {isPending ? "جاري الإرسال..." : "إرسال"}
                 </Button>
                 <Button
                   variant="outlined"
                   onClick={onClose}
-                  disabled={isPending}
                   sx={{
                     minWidth: "150px",
                     borderColor: "#D0D5DD",

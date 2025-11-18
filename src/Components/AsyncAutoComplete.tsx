@@ -49,7 +49,6 @@ export type AsyncAutocompleteProps<
   multiple?: Multiple;
   enableSearch?: boolean;
   placeholder?: string;
-  /** Field onChange — receives only id(s), not the full option object(s) */
   onChange?: (
     value: Multiple extends true ? (string | number)[] : string | number | ""
   ) => void;
@@ -227,23 +226,30 @@ export function AsyncAutoComplete<
               placeholder={placeholder}
               error={error}
               helperText={helperText}
-              InputProps={{
-                ...params.InputProps,
-                endAdornment: (
-                  <>
-                    {isFetching ? (
-                      <CircularProgress color="inherit" size={20} />
-                    ) : null}
-                    {params.InputProps.endAdornment}
-                  </>
-                ),
+              slotProps={{
+                input: {
+                  ...params.InputProps,
+                  endAdornment: (
+                    <>
+                      {isFetching ? (
+                        <CircularProgress color="inherit" size={20} />
+                      ) : null}
+                      {params.InputProps.endAdornment}
+                    </>
+                  ),
+                },
               }}
             />
           )}
-          ListboxProps={{
-            style: { maxHeight: 300, overflow: "auto" },
-            ref: (ref: any) => {
-              if (ref) observerRef.current = ref;
+          slotProps={{
+            listbox: {
+              style: {
+                maxHeight: 300,
+                overflow: "auto",
+              },
+              ref: (ref: any) => {
+                if (ref) observerRef.current = ref;
+              },
             },
           }}
           noOptionsText={

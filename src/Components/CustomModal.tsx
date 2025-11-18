@@ -25,7 +25,7 @@ interface CustomModalProps {
 const modalStyle: SxProps = {
   p: 3,
   borderRadius: "16px",
-  boxShadow: "0px 5px 20px 0pxrgba(148, 148, 148, 0.4)",
+  boxShadow: "0px 5px 20px 0px rgba(148, 148, 148, 0.4)",
   width: 1,
 };
 
@@ -124,7 +124,6 @@ const CustomModal: React.FC<CustomModalProps> = ({
           >
             {isLoading ? (
               <>
-                {" "}
                 <Skeleton height={60} />
                 <Box sx={{ display: "flex", gap: 2 }}>
                   <Skeleton height={60} width={"100%"} />
