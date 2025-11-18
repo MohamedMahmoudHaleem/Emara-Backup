@@ -28,21 +28,25 @@ const NotesCounts = {
 };
 
 export default function Notes() {
+  const [currentPage, setCurrentPage] = useState(1);
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
     request?: TNote | null;
     isEditing?: boolean;
   }>({ open: false });
+
   const openNotesModal = (data?: TNote, isEditing?: boolean) =>
     setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
-  const [currentPage, setCurrentPage] = useState(1);
+
   const { data } = useQuery({
     queryFn: () => getNotesService({ page: currentPage }),
     queryKey: ["get-notes", currentPage],
   });
+
   const { counts, notes, meta } = data || {};
+  
   return (
     <>
       <BreadCrumbs

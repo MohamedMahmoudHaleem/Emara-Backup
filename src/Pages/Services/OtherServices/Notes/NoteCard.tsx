@@ -105,12 +105,6 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
             )}
             <SettingsButton
               menuItems={[
-                // {
-                //   label: "عرض الملاحظة",
-                //   icon: "/assets/images/icons/eye.svg",
-                //   color: "gray",
-                //   ,
-                // },
                 {
                   label: "تعديل الملاحظة",
                   icon: "/assets/images/icons/edit.svg",
