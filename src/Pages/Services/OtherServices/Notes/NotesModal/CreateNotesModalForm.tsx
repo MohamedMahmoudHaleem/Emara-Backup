@@ -26,7 +26,6 @@ export default function CreateNotesForm({
     formState: { errors },
   } = useFormContext<INotesForm>();
 
-  console.log("✌️ ~ CreateNotesForm ~ errors:", errors);
   return (
     <>
       <Grid container spacing={2}>
