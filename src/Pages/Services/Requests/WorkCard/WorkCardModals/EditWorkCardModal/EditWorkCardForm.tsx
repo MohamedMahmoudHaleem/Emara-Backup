@@ -84,8 +84,9 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
         }
         appendFormData(formData, key, value);
       });
+
       return editWorkCardRequestService({
-        sendData: submitData,
+        sendData: formData,
         id: request?.id || "",
       });
     },
