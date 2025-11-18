@@ -10,6 +10,7 @@ import { useState } from "react";
 import { TNoteRequest } from "./note.type";
 import NoteCard from "./NoteCard";
 import CreateNotesModal from "./NotesModal/CreateNotesModal";
+import EditNotesModal from "./NotesModal/EditNotesModal/EditNotesModal";
 
 const NotesCounts = {
   total: {
@@ -85,17 +86,20 @@ export default function Notes() {
       <Grid container spacing={2}>
         {notes?.map((note: TNoteRequest) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={note.id}>
-            <NoteCard
-              note={note}
-              openRequestModal={openRequestModal}
-              handleCloseModal={handleCloseModal}
-              openNotesModal={openNotesModal}
-            />
+            <NoteCard note={note} openNotesModal={openNotesModal} />
           </Grid>
         ))}
       </Grid>
       <CreateNotesModal
         open={openRequestModal?.open && !openRequestModal?.request}
+        onClose={handleCloseModal}
+      />
+      <EditNotesModal
+        open={
+          openRequestModal?.request?.id && openRequestModal
+            ? openRequestModal
+            : { open: false }
+        }
         onClose={handleCloseModal}
       />
       <CustomPagination

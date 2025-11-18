@@ -9,7 +9,6 @@ import { Box, styled, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { TNoteRequest } from "./note.type";
-import EditNotesModal from "./NotesModal/EditNotesModal/EditNotesModal";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",
@@ -29,16 +28,9 @@ const BoxStyled = styled(Box)(() => ({
 }));
 type NoteCardProps = {
   note: TNoteRequest;
-  openRequestModal: any;
-  handleCloseModal: any;
   openNotesModal: any;
 };
-export default function NoteCard({
-  note,
-  openRequestModal,
-  handleCloseModal,
-  openNotesModal,
-}: NoteCardProps) {
+export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
   const toast = useToaster();
   const queryClient = useQueryClient();
 
@@ -173,14 +165,6 @@ export default function NoteCard({
             </AttendingBox>
           )}
         </BoxStyled>
-        <EditNotesModal
-          open={
-            openRequestModal?.request?.id && openRequestModal
-              ? openRequestModal
-              : { open: false }
-          }
-          onClose={handleCloseModal}
-        />
       </Box>
     </>
   );

@@ -28,7 +28,6 @@ export default function EditNotesModal({ open, onClose }: Props) {
       onClose={onClose}
       title="تعديل طلب الضيافة"
       icon={<SvgColor src="/assets/images/icons/file.svg" />}
-      titleAside={request?.title}
     >
       {isLoading ? (
         <Loader />

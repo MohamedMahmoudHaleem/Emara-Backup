@@ -6,7 +6,6 @@ import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { request } from "http";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import CreateNotesModalForm from "./CreateNotesModalForm";
@@ -70,7 +69,6 @@ export default function CreateNotesModal({ open, onClose }: props) {
       onClose={onClose}
       title={"إضافة ملاحظة جديدة"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
-      titleAside={request?.title}
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
