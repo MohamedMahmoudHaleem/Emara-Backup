@@ -98,6 +98,7 @@ export default function CustomTabs({
                 color: "#384250",
                 fontWeight: 500,
                 "&.Mui-selected": { fontWeight: 700, color: "text.primary" },
+                flexGrow: 1,
               }}
               {...a11yProps(index)}
             />
