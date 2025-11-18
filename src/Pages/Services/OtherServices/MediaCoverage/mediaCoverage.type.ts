@@ -10,8 +10,7 @@ export type TMediaCoverage = {
 
 export type TMediaCoverageForm = {
   id?: number;
-  coverage_date: Date;
-  coverage_time: Date;
+  coverage_at: { date: Date; time: Date };
   number_of_people: number;
   reason_for_coverage: string;
 };

@@ -15,10 +15,7 @@ const schema = yup.object({
   employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
   employee_number: yup.string().max(255, "رقم الموظف طويل جداً").optional(),
   job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
-  hired_at: yup
-    .string()
-    .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
-    .required("تاريخ التعيين مطلوب"),
+  hired_at: yup.date().required("تاريخ التعيين مطلوب"),
   location: yup.string().max(255, "العنوان طويل جداً").optional(),
   phone: yup.string().max(255, "رقم الهاتف طويل جداً").optional(),
   type: yup

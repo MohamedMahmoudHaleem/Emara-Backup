@@ -2,6 +2,7 @@ import {
   editTechnicalSupportRequestService,
   showTechnicalSupportRequestService,
 } from "@/services/technicalSupport";
+import { IDateTime } from "@/types/dateTime.type";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { formatDateServer } from "@/utils/helpers/formatDateServer";
@@ -20,10 +21,7 @@ const schema = yup.object({
   employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
   employee_number: yup.string().max(255, "رقم الموظف طويل جداً").optional(),
   job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
-  hired_at: yup
-    .string()
-    .optional()
-    .matches(/^\d{4}-\d{2}-\d{2}$/u, "تنسيق التاريخ غير صحيح"),
+  hired_at: yup.date().optional(),
   location: yup.string().max(255, "العنوان طويل جداً").optional(),
   phone: yup.string().max(255, "رقم الهاتف طويل جداً").optional(),
   type: yup
@@ -53,7 +51,7 @@ type TTSRequest = {
   employee_name?: string;
   employee_number?: string;
   job_title?: string;
-  hired_at?: string | Date;
+  hired_at?: IDateTime;
   location?: string;
   phone?: string;
   type?: { value?: string; label?: string } | null;
@@ -113,17 +111,9 @@ export default function EditTechnicalSupportRequestModal({
         employee_name: request?.employee_name || "",
         employee_number: request?.employee_number || "",
         job_title: request?.job_title || "",
-        // until it get the time in teh api
-        hired_at: (() => {
-          const v = request?.hired_at;
-          if (!v) return undefined;
-          if (typeof v === "string") return v.slice(0, 10);
-          try {
-            return new Date(v).toISOString().slice(0, 10);
-          } catch {
-            return undefined;
-          }
-        })(),
+        hired_at: request?.hired_at?.string
+          ? new Date(request?.hired_at?.string)
+          : undefined,
         location: request?.location || "",
         phone: request?.phone || "",
         type: request?.type?.value || "",

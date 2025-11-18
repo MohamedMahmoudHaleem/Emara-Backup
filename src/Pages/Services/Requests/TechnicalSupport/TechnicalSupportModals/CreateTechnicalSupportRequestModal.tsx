@@ -23,10 +23,7 @@ const schema = yup.object({
     .string()
     .max(255, "المسمى الوظيفي طويل جداً")
     .required("المسمى الوظيفي مطلوب"),
-  hired_at: yup
-    .string()
-    .required("تاريخ التعيين مطلوب")
-    .matches(/^\d{4}-\d{2}-\d{2}$/u, "تنسيق التاريخ غير صحيح"),
+  hired_at: yup.date().required("تاريخ التعيين مطلوب"),
   location: yup
     .string()
     .max(255, "العنوان طويل جداً")

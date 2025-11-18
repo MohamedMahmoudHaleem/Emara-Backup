@@ -1,5 +1,6 @@
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
+import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
@@ -74,9 +75,7 @@ export default function WorkCardRequestForm({
             name="hired_at"
             control={control}
             render={({ field }) => (
-              <CustomInput
-                type="date"
-                fullWidth
+              <DateInput
                 label="تاريخ التعيين"
                 {...field}
                 helperText={errors?.hired_at?.message}

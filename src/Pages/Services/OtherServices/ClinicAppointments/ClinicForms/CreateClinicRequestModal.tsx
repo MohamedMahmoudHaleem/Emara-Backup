@@ -51,7 +51,7 @@ export default function CreateClinicRequestModal({ open, onClose }: Props) {
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({
-          queryKey: ["get-hall-reservation"],
+          queryKey: ["get-clinic"],
         });
         reset();
         toast.success({

@@ -1,3 +1,5 @@
+import { IDateTime } from "@/types/dateTime.type";
+
 export type TMaintenanceRequest = {
   id?: string;
   employee_name?: string;
@@ -6,15 +8,7 @@ export type TMaintenanceRequest = {
   requestDate?: string;
   status?: { label: string; value: string };
   job_title?: string;
-  hired_at?:
-    | {
-        timestamp: number;
-        string: string;
-        human: string;
-      }
-    | string
-    | Date
-    | null;
+  hired_at?: IDateTime;
   location?: string;
   phone?: string;
   type?: { label: string; value: string };
@@ -32,7 +26,7 @@ export type TMaintenanceRequestForm = {
   requestDate?: string;
   status?: string;
   job_title?: string;
-  hired_at?: string;
+  hired_at?: Date;
   location?: string;
   phone?: string;
   type?: string;

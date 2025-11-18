@@ -24,15 +24,15 @@ export default function HospitalityRequestForm({
       <Grid container spacing={2}>
         <Grid size={{ xs: 12 }}>
           <Controller
-            name="coverage_date"
+            name="coverage_at.date"
             control={control}
             render={({ field }) => (
               <DateInput
                 {...field}
                 label="تاريخ التغطية"
                 required
-                helperText={errors.coverage_date?.message}
-                error={!!errors.coverage_date}
+                helperText={errors.coverage_at?.date?.message}
+                error={!!errors.coverage_at?.date}
                 sx={{ width: "fullWidth" }}
               />
             )}
@@ -41,15 +41,15 @@ export default function HospitalityRequestForm({
 
         <Grid size={{ xs: 12 }}>
           <Controller
-            name="coverage_time"
+            name="coverage_at.time"
             control={control}
             render={({ field }) => (
               <TimeInput
                 {...field}
                 label="وقت التغطية"
                 required
-                helperText={errors?.coverage_time?.message}
-                error={!!errors?.coverage_time}
+                helperText={errors?.coverage_at?.time?.message}
+                error={!!errors?.coverage_at?.time}
               />
             )}
           />

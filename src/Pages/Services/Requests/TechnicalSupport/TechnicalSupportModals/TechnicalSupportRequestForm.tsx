@@ -1,3 +1,4 @@
+import DateInput from "@/Components/DateInput";
 import CustomInput from "@Components/CustomInput";
 import CustomSelect from "@Components/CustomSelect";
 import FileInput from "@Components/FileInput/FileInput";
@@ -10,7 +11,11 @@ type Props = {
   btnClick?: () => void;
 };
 
-export default function TechnicalSupportRequestForm({ onClose, btnText = "إرسال", btnClick }: Props) {
+export default function TechnicalSupportRequestForm({
+  onClose,
+  btnText = "إرسال",
+  btnClick,
+}: Props) {
   const {
     control,
     register,
@@ -71,9 +76,7 @@ export default function TechnicalSupportRequestForm({ onClose, btnText = "إرس
             name="hired_at"
             control={control}
             render={({ field }) => (
-              <CustomInput
-                type="date"
-                fullWidth
+              <DateInput
                 label="تاريخ التعيين"
                 {...field}
                 helperText={errors?.hired_at?.message as string}
@@ -208,5 +211,3 @@ export default function TechnicalSupportRequestForm({ onClose, btnText = "إرس
     </>
   );
 }
-
-

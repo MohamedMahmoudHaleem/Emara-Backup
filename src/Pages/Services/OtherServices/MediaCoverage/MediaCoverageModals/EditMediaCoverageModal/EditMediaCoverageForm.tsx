@@ -1,6 +1,7 @@
 import { editMediaCoverageService } from "@/services/mediaCoverage";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { formatDateServer } from "@/utils/helpers/formatDateServer";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -12,8 +13,10 @@ import { TMediaCoverage } from "../../mediaCoverage.type";
 import HospitalityRequestForm from "../MediaCoverageForm";
 
 const schema = yup.object({
-  coverage_date: yup.date().required("تاريخ التغطية مطلوب"),
-  coverage_time: yup.date().required("وقت التغطية مطلوب"),
+  coverage_at: yup.object({
+    date: yup.date().required("تاريخ التغطية مطلوب"),
+    time: yup.date().required("وقت التغطية مطلوب"),
+  }),
   reason_for_coverage: yup
     .string()
     .max(255, "سبب التغطية طويل جداً")
@@ -58,12 +61,10 @@ export default function EditMediaCoverageForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      coverage_date: request?.coverage_at
-        ? new Date(request.coverage_at?.date)
-        : undefined,
-      coverage_time: request?.coverage_at
-        ? parseTimeStringToDate(request.coverage_at.time)
-        : undefined,
+      coverage_at: {
+        date: formatDateServer(request?.coverage_at),
+        time: parseTimeStringToDate(request.coverage_at.time),
+      },
       number_of_people: request?.number_of_people || undefined,
       reason_for_coverage: request?.reason_for_coverage || "",
     },
