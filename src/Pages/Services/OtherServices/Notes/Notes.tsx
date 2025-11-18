@@ -7,7 +7,7 @@ import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { TNoteRequest } from "./note.type";
+import { TNote } from "./note.type";
 import NoteCard from "./NoteCard";
 import CreateNotesModal from "./NotesModal/CreateNotesModal";
 import EditNotesModal from "./NotesModal/EditNotesModal/EditNotesModal";
@@ -30,10 +30,10 @@ const NotesCounts = {
 export default function Notes() {
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
-    request?: TNoteRequest | null;
+    request?: TNote | null;
     isEditing?: boolean;
   }>({ open: false });
-  const openNotesModal = (data?: TNoteRequest, isEditing?: boolean) =>
+  const openNotesModal = (data?: TNote, isEditing?: boolean) =>
     setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
@@ -84,7 +84,7 @@ export default function Notes() {
       <TableTopBar title="جميع الملاحظات" hasSearch filters={[]} />
 
       <Grid container spacing={2}>
-        {notes?.map((note: TNoteRequest) => (
+        {notes?.map((note: TNote) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={note.id}>
             <NoteCard note={note} openNotesModal={openNotesModal} />
           </Grid>

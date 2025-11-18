@@ -3,13 +3,13 @@ import Loader from "@/Components/Loader";
 import { SvgColor } from "@/Components/SvgColor";
 import { showNoteService } from "@/services/notes";
 import { useQuery } from "@tanstack/react-query";
-import { TNoteRequest } from "../../note.type";
+import { TNote } from "../../note.type";
 import EditNotesForm from "./EditNotesForm";
 
 type Props = {
   open: {
     open: boolean;
-    request?: TNoteRequest | null;
+    request?: TNote | null;
     isEditing?: boolean;
   };
   onClose: () => void;
