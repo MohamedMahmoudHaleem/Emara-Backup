@@ -183,7 +183,7 @@ export default function TasksPercentageChart({ title }: { title: string }) {
             endIcon={
               <img src="/assets/images/icons/chevron-down.svg" alt="arrow" />
             }
-            startIcon={<img src="/assets/images/icons/pin.svg" alt="" />}
+            startIcon={<img src="/assets/images/icons/filter.svg" alt="" />}
           >
             شهري
           </Button>

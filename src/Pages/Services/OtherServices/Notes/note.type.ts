@@ -1,7 +1,7 @@
 import { IActions } from "@/types/actions.type";
 import { IDateTime } from "@/types/dateTime.type";
 
-export type TNoteRequest = {
+export type TNote = {
   id: number;
   title: string;
   description: string;

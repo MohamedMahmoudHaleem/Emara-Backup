@@ -16,7 +16,7 @@ interface Props {
   onClose?: () => void;
   btnClick?: () => void;
 }
-export default function CreateNotesForm({
+export default function NotesForm({
   onClose,
   btnClick,
   btnText = "إرسال",
@@ -88,24 +88,35 @@ export default function CreateNotesForm({
             name="is_favorite"
             defaultValue={false}
             control={control}
-            render={({ field }) => (
-              <FormControl error={!!errors.is_favorite} component="fieldset">
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      {...field}
-                      checked={!!field.value}
-                      sx={{ p: 0, ml: 1 }}
-                    />
-                  }
-                  label="مفضلة"
-                  style={{ margin: 0 }}
-                />
-                {errors.is_favorite && (
-                  <FormHelperText>{errors?.is_favorite.message}</FormHelperText>
-                )}
-              </FormControl>
-            )}
+            render={({ field }) => {
+              const { disabled, onChange, ...fieldProps } = field;
+              return (
+                <FormControl error={!!errors.is_pinned} component="fieldset">
+                  <FormControlLabel
+                    sx={{ cursor: disabled ? "default" : "pointer" }}
+                    control={
+                      <Checkbox
+                        {...fieldProps}
+                        checked={!!field.value}
+                        sx={{
+                          p: 0,
+                          ml: 1,
+                          cursor: disabled ? "default" : "pointer",
+                        }}
+                        onChange={disabled ? () => {} : onChange}
+                      />
+                    }
+                    label="مفضلة"
+                    style={{ margin: 0 }}
+                  />
+                  {errors.is_favorite && (
+                    <FormHelperText>
+                      {errors?.is_favorite.message}
+                    </FormHelperText>
+                  )}
+                </FormControl>
+              );
+            }}
           />
         </Grid>
         <Grid size={{ xs: 12, md: 2 }}>
@@ -113,24 +124,33 @@ export default function CreateNotesForm({
             name="is_pinned"
             defaultValue={false}
             control={control}
-            render={({ field }) => (
-              <FormControl error={!!errors.is_pinned} component="fieldset">
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      {...field}
-                      checked={!!field.value}
-                      sx={{ p: 0, ml: 1 }}
-                    />
-                  }
-                  label="مثبتة"
-                  style={{ margin: 0 }}
-                />
-                {errors.is_pinned && (
-                  <FormHelperText>{errors.is_pinned.message}</FormHelperText>
-                )}
-              </FormControl>
-            )}
+            render={({ field }) => {
+              const { disabled, onChange, ...fieldProps } = field;
+              return (
+                <FormControl error={!!errors.is_pinned} component="fieldset">
+                  <FormControlLabel
+                    sx={{ cursor: disabled ? "default" : "pointer" }}
+                    control={
+                      <Checkbox
+                        {...fieldProps}
+                        checked={!!field.value}
+                        sx={{
+                          p: 0,
+                          ml: 1,
+                          cursor: disabled ? "default" : "pointer",
+                        }}
+                        onChange={disabled ? () => {} : onChange}
+                      />
+                    }
+                    label="مثبتة"
+                    style={{ margin: 0 }}
+                  />
+                  {errors.is_pinned && (
+                    <FormHelperText>{errors.is_pinned.message}</FormHelperText>
+                  )}
+                </FormControl>
+              );
+            }}
           />
         </Grid>
       </Grid>

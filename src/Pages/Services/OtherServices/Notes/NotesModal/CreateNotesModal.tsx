@@ -8,7 +8,8 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import CreateNotesModalForm from "./CreateNotesModalForm";
+import NotesForm from "./NotesForm";
+
 type props = {
   open: boolean;
   onClose: () => void;
@@ -72,7 +73,7 @@ export default function CreateNotesModal({ open, onClose }: props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <CreateNotesModalForm onClose={onClose} />
+          <NotesForm onClose={onClose} />
         </form>
       </FormProvider>
     </CustomModal>

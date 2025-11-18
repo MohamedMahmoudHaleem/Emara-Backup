@@ -8,7 +8,7 @@ import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, styled, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { TNoteRequest } from "./note.type";
+import { TNote } from "./note.type";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",
@@ -19,6 +19,7 @@ const AttendingBox = styled(Box)(() => ({
   width: "fit-content",
   border: "1px solid #E5E7EB",
 }));
+
 const BoxStyled = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
@@ -26,10 +27,12 @@ const BoxStyled = styled(Box)(() => ({
   width: "fit-content",
   gap: 2,
 }));
+
 type NoteCardProps = {
-  note: TNoteRequest;
+  note: TNote;
   openNotesModal: any;
 };
+
 export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
   const toast = useToaster();
   const queryClient = useQueryClient();
@@ -68,7 +71,15 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
         onDelete={deleteMutation.mutate}
       />
 
-      <Box sx={{ borderRadius: "16px", p: 2, backgroundColor: "bg.secondary" }}>
+      <Box
+        sx={{
+          borderRadius: "16px",
+          p: 2,
+          backgroundColor: "bg.secondary",
+          cursor: "pointer",
+        }}
+        onClick={() => openNotesModal(note)}
+      >
         <Box
           display={"flex"}
           alignItems={"center"}
@@ -90,19 +101,16 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
 
           <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
             {note?.is_pinned && (
-              <SvgColor
-                src={`/assets/images/icons/filled-pin.svg`}
-                width={14}
-              />
+              <img src={`/assets/images/icons/filled-pin.svg`} width={16} />
             )}
             <SettingsButton
               menuItems={[
-                {
-                  label: "عرض الملاحظة",
-                  icon: "/assets/images/icons/eye.svg",
-                  color: "gray",
-                  onClick: () => openNotesModal(note),
-                },
+                // {
+                //   label: "عرض الملاحظة",
+                //   icon: "/assets/images/icons/eye.svg",
+                //   color: "gray",
+                //   ,
+                // },
                 {
                   label: "تعديل الملاحظة",
                   icon: "/assets/images/icons/edit.svg",

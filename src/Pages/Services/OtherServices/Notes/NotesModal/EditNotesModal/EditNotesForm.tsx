@@ -7,8 +7,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { TNoteRequest } from "../../note.type";
-import CreateNotesForm from "../CreateNotesModalForm";
+import { TNote } from "../../note.type";
+import NotesForm from "../NotesForm";
 
 const schema = yup.object({
   title: yup.string().optional(),
@@ -22,7 +22,7 @@ const schema = yup.object({
   is_favorite: yup.boolean().optional(),
 });
 interface Props {
-  request: TNoteRequest;
+  request: TNote;
   editing?: boolean;
   onClose: () => void;
 }
@@ -81,7 +81,7 @@ export default function EditNotesForm({ request, editing, onClose }: Props) {
   return (
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
-        <CreateNotesForm
+        <NotesForm
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
