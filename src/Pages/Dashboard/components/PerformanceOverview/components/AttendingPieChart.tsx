@@ -105,7 +105,7 @@ export default function AttendingPieChart({ title }: { title: string }) {
         <Button
           variant="outlined"
           endIcon={<SvgColor src="/assets/images/icons/chevron-down.svg" />}
-          startIcon={<img src="/assets/images/icons/pin.svg" alt="" />}
+          startIcon={<img src="/assets/images/icons/filter.svg" alt="" />}
         >
           شهري
         </Button>

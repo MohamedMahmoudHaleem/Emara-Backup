@@ -1,33 +1,48 @@
+import { getNotesService } from "@/services/notes";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomPagination from "@Components/CustomTable/CustomPagination";
 import TableTopBar from "@Components/CustomTable/TableTopBar";
 import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { TNoteRequest } from "./note.type";
 import NoteCard from "./NoteCard";
+import CreateNotesModal from "./NotesModal/CreateNotesModal";
+import EditNotesModal from "./NotesModal/EditNotesModal/EditNotesModal";
 
-const workCardData = [
-  {
-    id: 1,
+const NotesCounts = {
+  total: {
     title: "إجمالي الملاحظات",
     icon: "/assets/images/icons/note.svg",
-    count: 8,
   },
-  {
-    id: 2,
+  pinned: {
     title: "الملاحظات المفضلة",
     icon: "/assets/images/icons/calendar.svg",
-    count: 1,
   },
-  {
-    id: 3,
+  favorite: {
     title: "الملاحظات المثبتة",
     icon: "/assets/images/icons/reload.svg",
-    count: 5,
   },
-];
+};
 
-export default function ShareFiles() {
+export default function Notes() {
+  const [openRequestModal, setOpenRequestModal] = useState<{
+    open: boolean;
+    request?: TNoteRequest | null;
+    isEditing?: boolean;
+  }>({ open: false });
+  const openNotesModal = (data?: TNoteRequest, isEditing?: boolean) =>
+    setOpenRequestModal({ open: true, request: data, isEditing });
+
+  const handleCloseModal = () => setOpenRequestModal({ open: false });
+  const [currentPage, setCurrentPage] = useState(1);
+  const { data } = useQuery({
+    queryFn: () => getNotesService({ page: currentPage }),
+    queryKey: ["get-notes", currentPage],
+  });
+  const { counts, notes, meta } = data || {};
   return (
     <>
       <BreadCrumbs
@@ -46,6 +61,7 @@ export default function ShareFiles() {
           <Button
             startIcon={<img src="/assets/images/icons/plus.svg" />}
             variant="contained"
+            onClick={() => openNotesModal()}
           >
             إضافة ملاحظة جديدة
           </Button>
@@ -54,10 +70,10 @@ export default function ShareFiles() {
       />
 
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        {workCardData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+        {Object.entries(NotesCounts).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={item.count}
+              count={counts && counts[key]}
               title={item.title}
               icon={item.icon}
             />
@@ -68,19 +84,30 @@ export default function ShareFiles() {
       <TableTopBar title="جميع الملاحظات" hasSearch filters={[]} />
 
       <Grid container spacing={2}>
-        {Array.from({ length: 9 }).map((_, index) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={index}>
-            <NoteCard />
+        {notes?.map((note: TNoteRequest) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={note.id}>
+            <NoteCard note={note} openNotesModal={openNotesModal} />
           </Grid>
         ))}
       </Grid>
-
+      <CreateNotesModal
+        open={openRequestModal?.open && !openRequestModal?.request}
+        onClose={handleCloseModal}
+      />
+      <EditNotesModal
+        open={
+          openRequestModal?.request?.id && openRequestModal
+            ? openRequestModal
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
       <CustomPagination
-        page={1}
-        totalPages={5}
-        totalItems={18}
-        itemsPerPage={10}
-        onPageChange={() => {}}
+        page={currentPage}
+        totalPages={meta?.last_page}
+        totalItems={meta?.total}
+        itemsPerPage={12}
+        onPageChange={setCurrentPage}
       />
     </>
   );
