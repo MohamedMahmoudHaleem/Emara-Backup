@@ -170,35 +170,41 @@ export default function HallReservation() {
             renderValue: (row: any) => {
               return (
                 <>
-                  <IconButton
-                    onClick={() => {
-                      openHallReservationModal(row);
-                    }}
-                  >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/eye.svg"
-                      color="black"
-                    />
-                  </IconButton>
-                  <IconButton
-                    onClick={() => {
-                      openHallReservationModal(row, true);
-                    }}
-                  >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/edit.svg"
-                      color="black"
-                    />
-                  </IconButton>
-                  <IconButton onClick={() => handleDeleteRequest(row?.id)}>
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/delete.svg"
-                      color="black"
-                    />
-                  </IconButton>
+                  {row?.actions?.is_viewable && (
+                    <IconButton
+                      onClick={() => {
+                        openHallReservationModal(row);
+                      }}
+                    >
+                      <SvgColor
+                        width={18}
+                        src="/assets/images/icons/eye.svg"
+                        color="black"
+                      />
+                    </IconButton>
+                  )}
+                  {row?.actions?.is_editable && (
+                    <IconButton
+                      onClick={() => {
+                        openHallReservationModal(row, true);
+                      }}
+                    >
+                      <SvgColor
+                        width={18}
+                        src="/assets/images/icons/edit.svg"
+                        color="black"
+                      />
+                    </IconButton>
+                  )}
+                  {row?.actions?.is_deletable && (
+                    <IconButton onClick={() => handleDeleteRequest(row?.id)}>
+                      <SvgColor
+                        width={18}
+                        src="/assets/images/icons/delete.svg"
+                        color="black"
+                      />
+                    </IconButton>
+                  )}
                 </>
               );
             },
