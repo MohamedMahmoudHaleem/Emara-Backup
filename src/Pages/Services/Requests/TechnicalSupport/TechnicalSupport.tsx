@@ -132,31 +132,38 @@ export default function TechnicalSupport() {
             label: "الإجراءات",
             renderValue: (row) => (
               <>
-                <IconButton onClick={() => handleEditRequest(row)}>
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/eye.svg"
-                    color="black"
-                  />
-                </IconButton>
-                <IconButton onClick={() => handleEditRequest(row, true)}>
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/edit.svg"
-                    color="black"
-                  />
-                </IconButton>
-                <IconButton
-                  onClick={() =>
-                    typeof row?.id === "number" && handleDeleteRequest(row?.id)
-                  }
-                >
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/delete.svg"
-                    color="#F04438"
-                  />
-                </IconButton>
+                {row?.actions?.is_viewable && (
+                  <IconButton onClick={() => handleEditRequest(row)}>
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/eye.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
+                {row?.actions?.is_editable && (
+                  <IconButton onClick={() => handleEditRequest(row, true)}>
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/edit.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
+                {row?.actions?.is_deletable && (
+                  <IconButton
+                    onClick={() =>
+                      typeof row?.id === "number" &&
+                      handleDeleteRequest(row?.id)
+                    }
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/delete.svg"
+                      color="#F04438"
+                    />
+                  </IconButton>
+                )}
               </>
             ),
           },
