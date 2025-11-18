@@ -16,7 +16,7 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { IQuestionnaire } from "./questionnaires.type";
+import { IQuestionnaire } from "./types/questionnaires.type";
 
 const countCards = {
   total: {

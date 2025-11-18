@@ -1,47 +1,47 @@
-import { useEffect, useMemo } from 'react'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useFieldArray, useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo } from "react";
+import { useFieldArray, useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 import {
   createQuestionnaireService,
   getQuestionnaireDetailsService,
   updateQuestionnaireService,
-} from '@/services/questionnaires'
-import useToaster from '@/utils/hooks/useSnackbar'
+} from "@/services/questionnaires";
+import useToaster from "@/utils/hooks/useSnackbar";
 
+import { yupResolver } from "@hookform/resolvers/yup";
 import {
   QuestionFormValue,
   type CreateQuestionnaireFormValues,
   type CreateQuestionnairePayload,
   type QuestionnaireDetailsApiResponse,
-} from '../questionnaires.type'
+} from "../types/questionnaires.type";
 import {
+  MAX_FILE_SIZE_DEFAULT,
   QUESTION_TYPES,
   createDefaultQuestion,
-  MAX_FILE_SIZE_DEFAULT,
   getFormDefaultValues,
   mapQuestionnaireDetailsToFormValues,
   mapQuestionsToPayload,
-} from './questionnaire-form.constants'
-import { questionnaireFormSchema } from './questionnaire-form.schema'
-import { yupResolver } from '@hookform/resolvers/yup'
+} from "./questionnaire-form.constants";
+import { questionnaireFormSchema } from "./questionnaire-form.schema";
 
 type UseQuestionnaireFormArgs = {
-  mode?: 'create' | 'edit' | 'view'
-  questionnaireId?: number
-}
+  mode?: "create" | "edit" | "view";
+  questionnaireId?: number;
+};
 
 export function useQuestionnaireForm({
-  mode = 'create',
+  mode = "create",
   questionnaireId,
 }: UseQuestionnaireFormArgs) {
-  const isEditMode = mode === 'edit'
-  const isViewMode = mode === 'view'
-  const isReadOnly = mode === 'view'
-  const navigate = useNavigate()
-  const toast = useToaster()
-  const queryClient = useQueryClient()
+  const isEditMode = mode === "edit";
+  const isViewMode = mode === "view";
+  const isReadOnly = mode === "view";
+  const navigate = useNavigate();
+  const toast = useToaster();
+  const queryClient = useQueryClient();
 
   const {
     data: questionnaireDetailsResponse,
@@ -49,126 +49,121 @@ export function useQuestionnaireForm({
     isFetching: isFetchingDetails,
     isError: isDetailsError,
   } = useQuery<QuestionnaireDetailsApiResponse>({
-    queryKey: ['questionnaire-details', questionnaireId],
+    queryKey: ["questionnaire-details", questionnaireId],
     queryFn: () =>
       getQuestionnaireDetailsService({ id: questionnaireId as number }),
     enabled: (isEditMode || isViewMode) && Boolean(questionnaireId),
-  })
+  });
 
-  const questionnaireDetails = questionnaireDetailsResponse?.data
+  const questionnaireDetails = questionnaireDetailsResponse?.data;
 
   useEffect(() => {
     if (!isDetailsError) {
-      return
+      return;
     }
 
     toast.error({
-      title: 'حدث خطأ ما',
-      msg: 'تعذر تحميل بيانات الإستبيان.',
-    })
-  }, [isDetailsError, toast])
+      title: "حدث خطأ ما",
+      msg: "تعذر تحميل بيانات الإستبيان.",
+    });
+  }, [isDetailsError, toast]);
 
   const editInitialValues = useMemo(() => {
     if ((!isEditMode && !isViewMode) || !questionnaireDetails) {
-      return undefined
+      return undefined;
     }
 
-    return mapQuestionnaireDetailsToFormValues(questionnaireDetails)
-  }, [isEditMode, isViewMode, questionnaireDetails])
+    return mapQuestionnaireDetailsToFormValues(questionnaireDetails);
+  }, [isEditMode, isViewMode, questionnaireDetails]);
 
-  const createModeDefaults = useMemo(getFormDefaultValues, [])
+  const createModeDefaults = useMemo(getFormDefaultValues, []);
   const formDefaultValues = useMemo(
     () =>
       (isEditMode || isViewMode) && editInitialValues
         ? editInitialValues
         : createModeDefaults,
-    [createModeDefaults, editInitialValues, isEditMode, isViewMode],
-  )
+    [createModeDefaults, editInitialValues, isEditMode, isViewMode]
+  );
 
-  const {
-    control,
-    handleSubmit,
-    reset,
-    watch,
-    setValue,
-  } = useForm<CreateQuestionnaireFormValues>({
-    resolver: yupResolver(questionnaireFormSchema),
-    defaultValues: formDefaultValues,
-  })
+  const { control, handleSubmit, reset, watch, setValue } =
+    useForm<CreateQuestionnaireFormValues>({
+      resolver: yupResolver(questionnaireFormSchema),
+      defaultValues: formDefaultValues,
+    });
 
   useEffect(() => {
     if ((isEditMode || isViewMode) && editInitialValues) {
-      reset(editInitialValues)
+      reset(editInitialValues);
     }
-  }, [editInitialValues, isEditMode, isViewMode, reset])
+  }, [editInitialValues, isEditMode, isViewMode, reset]);
 
   const {
     fields: questions,
     append,
     remove,
     insert,
-  } = useFieldArray<CreateQuestionnaireFormValues, 'questions'>({
+  } = useFieldArray<CreateQuestionnaireFormValues, "questions">({
     control,
-    name: 'questions',
-  })
+    name: "questions",
+  });
 
   const questionnaireMutation = useMutation({
     mutationFn: (payload: CreateQuestionnairePayload) => {
       if (isEditMode && questionnaireId) {
-        return updateQuestionnaireService({ id: questionnaireId, payload })
+        return updateQuestionnaireService({ id: questionnaireId, payload });
       }
 
-      return createQuestionnaireService({ payload })
+      return createQuestionnaireService({ payload });
     },
     onSuccess: () => {
       toast.success({
-        title: isEditMode ? 'تم تحديث الإستبيان' : 'تم إنشاء الإستبيان',
+        title: isEditMode ? "تم تحديث الإستبيان" : "تم إنشاء الإستبيان",
         msg: isEditMode
-          ? 'تم تحديث الإستبيان بنجاح.'
-          : 'تم إرسال الإستبيان بنجاح.',
-      })
-      queryClient.invalidateQueries({ queryKey: ['get-questionnaires'] })
+          ? "تم تحديث الإستبيان بنجاح."
+          : "تم إرسال الإستبيان بنجاح.",
+      });
+      queryClient.invalidateQueries({ queryKey: ["get-questionnaires"] });
 
       if (isEditMode && questionnaireId) {
         queryClient.invalidateQueries({
-          queryKey: ['questionnaire-details', questionnaireId],
-        })
+          queryKey: ["questionnaire-details", questionnaireId],
+        });
       }
 
       if (!isEditMode) {
-        reset(getFormDefaultValues())
+        reset(getFormDefaultValues());
       }
 
-      navigate('/services/other-services/questionnaires')
+      navigate("/services/other-services/questionnaires");
     },
     onError: () => {
       toast.error({
-        title: 'حدث خطأ ما',
+        title: "حدث خطأ ما",
         msg: isEditMode
-          ? 'تعذر تحديث الإستبيان. حاول مرة أخرى.'
-          : 'تعذر إنشاء الإستبيان. حاول مرة أخرى.',
-      })
+          ? "تعذر تحديث الإستبيان. حاول مرة أخرى."
+          : "تعذر إنشاء الإستبيان. حاول مرة أخرى.",
+      });
     },
-  })
+  });
 
   const handleAddQuestion = () => {
-    if (isReadOnly) {
-      return
+    if (isReadOnly || !append) {
+      return;
     }
 
-    append(createDefaultQuestion())
-  }
+    append(createDefaultQuestion());
+  };
 
   const handleDuplicateQuestion = (index: number) => {
     if (isReadOnly) {
-      return
+      return;
     }
 
-    const values = watch('questions') ?? []
-    const question = values[index]
+    const values = watch("questions") ?? [];
+    const question = values[index];
 
     if (!question) {
-      return
+      return;
     }
 
     insert(index + 1, {
@@ -176,8 +171,8 @@ export function useQuestionnaireForm({
       id: undefined,
       options: question.options
         ? question.options.map((option) => ({
-          value: option?.value ?? '',
-        }))
+            value: option?.value ?? "",
+          }))
         : [],
       file_settings: {
         allowSpecificTypes: Boolean(question.file_settings?.allowSpecificTypes),
@@ -203,100 +198,100 @@ export function useQuestionnaireForm({
             ? question.scale_settings.to
             : 5,
       },
-    })
-  }
+    });
+  };
 
   const handleRemoveQuestion = (index: number) => {
     if (isReadOnly) {
-      return
+      return;
     }
 
     if (questions.length === 1) {
-      return
+      return;
     }
 
-    remove(index)
-  }
+    remove(index);
+  };
 
   const handleFormSubmit = handleSubmit((formValues) => {
     if (isReadOnly) {
-      return
+      return;
     }
 
     const originalQuestionIds =
       questionnaireDetails?.questions
         ?.map((item) => item.id)
-        .filter((id): id is number => typeof id === 'number') ?? []
+        .filter((id): id is number => typeof id === "number") ?? [];
 
     const currentQuestionIds = formValues.questions
       .map((question: QuestionFormValue) => question.id)
-      .filter((id): id is number => typeof id === 'number')
+      .filter((id): id is number => typeof id === "number");
 
     const removedQuestionIds = isEditMode
       ? originalQuestionIds.filter(
-        (originalId) => !currentQuestionIds.includes(originalId),
-      )
-      : []
+          (originalId) => !currentQuestionIds.includes(originalId)
+        )
+      : [];
 
     const payload: CreateQuestionnairePayload = {
       title: formValues.questionnaire_name.trim(),
       description: formValues.description,
       questions: mapQuestionsToPayload(formValues.questions),
-    }
+    };
 
     if (isEditMode) {
       payload.deleted_question_ids =
-        removedQuestionIds.length > 0 ? removedQuestionIds : null
+        removedQuestionIds.length > 0 ? removedQuestionIds : null;
     }
 
-    questionnaireMutation.mutate(payload)
-  })
+    questionnaireMutation.mutate(payload);
+  });
 
   const handleReset = () => {
     if (isReadOnly) {
-      return
+      return;
     }
 
     if (isEditMode) {
       if (editInitialValues) {
-        reset(editInitialValues)
+        reset(editInitialValues);
       }
     } else {
-      reset(getFormDefaultValues())
+      reset(getFormDefaultValues());
     }
 
-    questionnaireMutation.reset()
-  }
+    questionnaireMutation.reset();
+  };
 
   const pageTitle = isViewMode
-    ? 'عرض طلب الإستبيان'
+    ? "عرض طلب الإستبيان"
     : isEditMode
-      ? 'تعديل الإستبيان'
-      : 'طلب إستبيان جديد'
+    ? "تعديل الإستبيان"
+    : "طلب إستبيان جديد";
   const pageDescription = isViewMode
-    ? 'عرض تفاصيل الإستبيان الخاصة بك'
+    ? "عرض تفاصيل الإستبيان الخاصة بك"
     : isEditMode
-      ? 'قم بتعديل تفاصيل الإستبيان الخاصة بك'
-      : 'أنشىء الإستبيان الخاصة بك'
-  const submitLabel = isEditMode ? 'تعديل' : 'إرسال'
+    ? "قم بتعديل تفاصيل الإستبيان الخاصة بك"
+    : "أنشىء الإستبيان الخاصة بك";
+  const submitLabel = isEditMode ? "تعديل" : "إرسال";
   const crumbs = [
-    { name: 'الرئيسية', path: '/' },
-    { name: 'الخدمات', path: '/services' },
-    { name: 'خدمات أخرى', path: '/services/other-services' },
+    { name: "الرئيسية", path: "/" },
+    { name: "الخدمات", path: "/services" },
+    { name: "خدمات أخرى", path: "/services/other-services" },
     {
-      name: 'الإستبيانات',
-      path: '/services/other-services/questionnaires',
+      name: "الإستبيانات",
+      path: "/services/other-services/questionnaires",
     },
     { name: pageTitle },
-  ]
+  ];
 
   const isDetailsLoading =
-    (isEditMode || isViewMode) && (isLoadingDetails || isFetchingDetails)
+    (isEditMode || isViewMode) && (isLoadingDetails || isFetchingDetails);
   const isDetailsMissing =
     (isEditMode || isViewMode) &&
     !isDetailsLoading &&
     !isDetailsError &&
-    (!questionnaireId || !questionnaireDetails)
+    (!questionnaireId || !questionnaireDetails);
 
   return {
     isEditMode,
@@ -319,5 +314,5 @@ export function useQuestionnaireForm({
     isSubmitting: isReadOnly ? false : questionnaireMutation.isPending,
     questionTypes: QUESTION_TYPES,
     data: questionnaireDetailsResponse,
-  }
+  };
 }

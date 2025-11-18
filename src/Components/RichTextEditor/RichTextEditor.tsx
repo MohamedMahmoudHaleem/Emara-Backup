@@ -1,5 +1,5 @@
-import { useEffect, useMemo } from "react";
 import { Box, IconButton } from "@mui/material";
+import Underline from "@tiptap/extension-underline";
 import {
   EditorContent,
   useEditor,
@@ -7,7 +7,7 @@ import {
   type Extensions,
 } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import Underline from "@tiptap/extension-underline";
+import { useEffect, useMemo } from "react";
 
 import { SvgColor } from "@/Components/SvgColor";
 

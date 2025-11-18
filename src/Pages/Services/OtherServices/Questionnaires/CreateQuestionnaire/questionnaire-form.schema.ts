@@ -3,7 +3,7 @@ import * as yup from 'yup'
 import {
   type CreateQuestionnaireFormValues,
   type QuestionTypeValue,
-} from '../questionnaires.type'
+} from "../types/questionnaires.type";
 
 import { MAX_FILE_SIZE_DEFAULT } from './questionnaire-form.constants'
 

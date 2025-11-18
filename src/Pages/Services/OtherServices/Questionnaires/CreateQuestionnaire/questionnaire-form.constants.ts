@@ -6,7 +6,7 @@ import {
   type QuestionnaireQuestionResponse,
   type QuestionOptionFormValue,
   type QuestionTypeValue,
-} from '../questionnaires.type'
+} from "../types/questionnaires.type";
 
 export const DEFAULT_DESCRIPTION = "<p >الوصف العام للإستبيان</p>"
 export const MAX_FILE_SIZE_DEFAULT = 1048576
