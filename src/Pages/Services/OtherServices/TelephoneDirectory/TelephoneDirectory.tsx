@@ -1,15 +1,18 @@
-import { Box, Button, Grid, IconButton } from "@mui/material";
+import { Box, Grid, IconButton } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 
-import { getTelephoneDirectoryService } from "@/services/telephoneDirectory";
+import {
+  exportTelephoneDirectoryService,
+  getTelephoneDirectoryService,
+} from "@/services/telephoneDirectory";
 import TelephoneDirectoryModal from "./TelephoneDirectoryModal";
 
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
+import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
-import { SvgColor } from "@/Components/SvgColor";
 
 // Types
 interface Contact {
@@ -142,24 +145,10 @@ export default function TelephoneDirectory() {
         page={meta?.current_page ?? 1}
         hasSearch
         buttons={
-          <>
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-              startIcon={
-                <SvgColor
-                  src="/assets/images/icons/download.svg"
-                  color="#fff"
-                  width={16}
-                />
-              }
-            >
-              تحميل كشف دليل الموظفين
-            </Button>
-          </>
+          <ExportButton
+            label="تحميل كشف دليل الموظفين"
+            service={exportTelephoneDirectoryService}
+          />
         }
       />
     </Box>
