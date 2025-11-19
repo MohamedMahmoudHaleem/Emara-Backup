@@ -1,13 +1,10 @@
 import { getRequest } from "@/utils/connection/network";
 
-const ENDPOINTS = {
-  salaries: "profile/salaries",
-  salaryDetails: "profile/salaries",
-};
+const salariesAPI = "profile/salaries";
 
 export const getSalariesService = async ({ page }: { page: number }) => {
   const data = await getRequest({
-    endPoint: ENDPOINTS.salaries,
+    endPoint: salariesAPI,
     query: { page },
   });
   return data;
@@ -15,7 +12,17 @@ export const getSalariesService = async ({ page }: { page: number }) => {
 
 export const getSalaryDetailsService = async (id: number) => {
   const data = await getRequest({
-    endPoint: `${ENDPOINTS.salaryDetails}/${id}`,
+    endPoint: salariesAPI,
+    params: id,
+  });
+  return data;
+};
+
+export const exportSalariesService = async () => {
+  const data = await getRequest({
+    endPoint: salariesAPI,
+    params: "export",
+    options: { responseType: "blob" },
   });
   return data;
 };

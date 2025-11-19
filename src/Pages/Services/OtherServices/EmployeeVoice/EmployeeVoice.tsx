@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 import CustomTabs from "@/Components/CustomTabs";
-import { getEmployeeVoiceCountsService } from "@/services/employeeVoice";
+import { getEmployeeVoiceCountsService } from "@/services/employeeVoice/employeeVoice";
 import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";

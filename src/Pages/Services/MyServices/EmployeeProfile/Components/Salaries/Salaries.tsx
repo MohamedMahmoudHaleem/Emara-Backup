@@ -1,9 +1,9 @@
 import CustomTable from "@/Components/CustomTable/CustomTable";
+import ExportButton from "@/Components/ExportButton";
 import { SvgColor } from "@/Components/SvgColor";
-import { getSalariesService } from "@/services/salaries";
+import { exportSalariesService, getSalariesService } from "@/services/salaries";
 import {
   Box,
-  Button,
   FormControl,
   Grid,
   IconButton,
@@ -35,7 +35,6 @@ export default function Salaries() {
     setSelectedSalaryId(row.id);
     setNewsOpen(true);
   }, []);
-
 
   const { data, isLoading } = useQuery({
     queryFn: async () => getSalariesService({ page: currentPage }),
@@ -258,16 +257,10 @@ export default function Salaries() {
                   </Select>
                 </FormControl>
 
-                <Button
-                  sx={{ bgcolor: "#0D121C", color: "#fff", minWidth: "160px" }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/download.svg"
-                    color="#fff"
-                    width={15.5}
-                  />
-                  تحميل كشف الراتب
-                </Button>
+                <ExportButton
+                  label="تحميل كشف الراتب"
+                  service={exportSalariesService}
+                />
               </>
             }
           />

@@ -1,19 +1,19 @@
-import { Box, Button, IconButton } from "@mui/material";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useMemo, useState } from "react";
-
+import ExportButton from "@/Components/ExportButton";
+import {
+  deleteSuggestionService,
+  exportSuggestionsService,
+  getSuggestionsService,
+} from "@/services/employeeVoice/suggestions";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
+import { Box, Button, IconButton } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
-
-import {
-  deleteEmployeeVoiceSuggestionService,
-  getEmployeeVoiceSuggestionsService,
-} from "@/services/employeeVoice";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import CreateSuggestionModal from "./CreateSuggestionModal";
 import {
   type SuggestionRecord,
@@ -63,7 +63,7 @@ export default function Suggestions() {
     useQuery<SuggestionsIndexResponse>({
       queryKey: ["employee-voice-suggestions", currentPage, searchText],
       queryFn: () =>
-        getEmployeeVoiceSuggestionsService({
+        getSuggestionsService({
           page: currentPage,
           search: searchText || undefined,
         }),
@@ -94,7 +94,7 @@ export default function Suggestions() {
         return;
       }
 
-      return await deleteEmployeeVoiceSuggestionService({
+      return await deleteSuggestionService({
         id: deleteSuggestionId,
       });
     },
@@ -248,20 +248,11 @@ export default function Suggestions() {
         buttons={
           <>
             <ExportAsButton />
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف طلبات المبادرات
-            </Button>
+
+            <ExportButton
+              label="تحميل كشف طلبات المبادرات"
+              service={exportSuggestionsService}
+            />
           </>
         }
       />

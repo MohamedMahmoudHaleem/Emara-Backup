@@ -10,10 +10,12 @@ import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
 import useToaster from "@utils/hooks/useSnackbar";
 
+import ExportButton from "@/Components/ExportButton";
 import {
-  deleteEmployeeVoiceInquiryService,
-  getEmployeeVoiceInquiriesService,
-} from "@/services/employeeVoice";
+  deleteInquiryService,
+  exportInquiriesService,
+  getInquiriesService,
+} from "@/services/employeeVoice/inquiries";
 import CreateInquiryModal from "./CreateInquiryModal";
 import {
   type InquiriesIndexResponse,
@@ -60,7 +62,7 @@ export default function Inquiries() {
     useQuery<InquiriesIndexResponse>({
       queryKey: ["employee-voice-inquiries", currentPage, searchText],
       queryFn: () =>
-        getEmployeeVoiceInquiriesService({
+        getInquiriesService({
           page: currentPage,
           search: searchText || undefined,
         }),
@@ -91,7 +93,7 @@ export default function Inquiries() {
         return;
       }
 
-      return await deleteEmployeeVoiceInquiryService({
+      return await deleteInquiryService({
         id: deleteInquiryId,
       });
     },
@@ -242,20 +244,10 @@ export default function Inquiries() {
         buttons={
           <>
             <ExportAsButton />
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف طلبات الاقتراحات
-            </Button>
+            <ExportButton
+              label="تحميل كشف طلبات الاقتراحات"
+              service={exportInquiriesService}
+            />
           </>
         }
       />

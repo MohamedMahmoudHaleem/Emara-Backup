@@ -1,0 +1,71 @@
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  putRequest,
+} from "@/utils/connection/network";
+
+const complaintsApi = "employee-voice/complaints";
+
+export const getComplaintsService = async ({
+  page,
+  search,
+}: {
+  page: number;
+  search?: string;
+}) => {
+  return await getRequest({
+    endPoint: complaintsApi,
+    query: {
+      page,
+      ...(search ? { q: search } : {}),
+    },
+  });
+};
+
+export const exportComplaintsService = async () => {
+  return await getRequest({
+    endPoint: complaintsApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+};
+
+export const createComplaintService = async ({
+  payload,
+}: {
+  payload: FormData;
+}) => {
+  return await postRequest({
+    endPoint: complaintsApi,
+    body: payload,
+  });
+};
+
+export const deleteComplaintService = async ({ id }: { id: number }) => {
+  return await delRequest({
+    endPoint: complaintsApi,
+    params: id,
+  });
+};
+
+export const getComplaintDetailsService = async ({ id }: { id: number }) => {
+  return await getRequest({
+    endPoint: complaintsApi,
+    params: id,
+  });
+};
+
+export const updateComplaintService = async ({
+  id,
+  payload,
+}: {
+  id: number;
+  payload: FormData;
+}) => {
+  return await putRequest({
+    endPoint: complaintsApi,
+    params: id,
+    body: payload,
+  });
+};

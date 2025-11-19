@@ -11,10 +11,10 @@ import FileInput from "@/Components/FileInput/FileInput";
 import Loader from "@/Components/Loader";
 import { SvgColor } from "@/Components/SvgColor";
 import {
-  createEmployeeVoiceComplaintService,
-  getEmployeeVoiceComplaintDetailsService,
-  updateEmployeeVoiceComplaintService,
-} from "@/services/employeeVoice";
+  createComplaintService,
+  getComplaintDetailsService,
+  updateComplaintService,
+} from "@/services/employeeVoice/complaints";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -138,8 +138,7 @@ export default function ComplaintModal({
     isError: isDetailsError,
   } = useQuery<ComplaintDetailsResponse>({
     queryKey: ["employee-voice-complaint", complaintId],
-    queryFn: () =>
-      getEmployeeVoiceComplaintDetailsService({ id: complaintId as number }),
+    queryFn: () => getComplaintDetailsService({ id: complaintId as number }),
     enabled: (isEditMode || isViewMode) && Boolean(complaintId),
   });
 
@@ -204,13 +203,13 @@ export default function ComplaintModal({
           formData.append(`deleted_attachment_ids[${index}]`, String(id));
         });
 
-        return await updateEmployeeVoiceComplaintService({
+        return await updateComplaintService({
           id: complaintId as number,
           payload: formData,
         });
       }
 
-      return await createEmployeeVoiceComplaintService({ payload: formData });
+      return await createComplaintService({ payload: formData });
     },
     onSuccess: (response) => {
       if (!response) {

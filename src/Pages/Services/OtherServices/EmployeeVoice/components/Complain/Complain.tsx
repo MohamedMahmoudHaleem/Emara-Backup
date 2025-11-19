@@ -10,10 +10,12 @@ import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
 import useToaster from "@utils/hooks/useSnackbar";
 
+import ExportButton from "@/Components/ExportButton";
 import {
-  deleteEmployeeVoiceComplaintService,
-  getEmployeeVoiceComplaintsService,
-} from "@/services/employeeVoice";
+  deleteComplaintService,
+  exportComplaintsService,
+  getComplaintsService,
+} from "@/services/employeeVoice/complaints";
 import ComplaintModal from "./CreateComplaintModal";
 import {
   type ComplaintRecord,
@@ -63,7 +65,7 @@ export default function Complain() {
     useQuery<ComplaintsIndexResponse>({
       queryKey: ["employee-voice-complaints", currentPage, searchText],
       queryFn: () =>
-        getEmployeeVoiceComplaintsService({
+        getComplaintsService({
           page: currentPage,
           search: searchText || undefined,
         }),
@@ -94,7 +96,7 @@ export default function Complain() {
         return;
       }
 
-      return await deleteEmployeeVoiceComplaintService({
+      return await deleteComplaintService({
         id: deleteComplaintId,
       });
     },
@@ -259,20 +261,11 @@ export default function Complain() {
         buttons={
           <>
             <ExportAsButton />
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف طلبات الشكاوى
-            </Button>
+
+            <ExportButton
+              label="تحميل كشف طلبات الشكاوى"
+              service={exportComplaintsService}
+            />
           </>
         }
       />

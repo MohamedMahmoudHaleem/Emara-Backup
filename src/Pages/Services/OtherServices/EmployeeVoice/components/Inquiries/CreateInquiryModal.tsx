@@ -10,10 +10,10 @@ import CustomSelect from "@/Components/CustomSelect";
 import Loader from "@/Components/Loader";
 import { SvgColor } from "@/Components/SvgColor";
 import {
-  createEmployeeVoiceInquiryService,
-  getEmployeeVoiceInquiryDetailsService,
-  updateEmployeeVoiceInquiryService,
-} from "@/services/employeeVoice";
+  createInquiryService,
+  getInquiryDetailsService,
+  updateInquiryService,
+} from "@/services/employeeVoice/inquiries";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -97,8 +97,7 @@ export default function CreateInquiryModal({
     isError: isDetailsError,
   } = useQuery<InquiryDetailsResponse>({
     queryKey: ["employee-voice-inquiry", inquiryId],
-    queryFn: () =>
-      getEmployeeVoiceInquiryDetailsService({ id: inquiryId as number }),
+    queryFn: () => getInquiryDetailsService({ id: inquiryId as number }),
     enabled: (isEditMode || isViewMode) && Boolean(inquiryId),
   });
 
@@ -146,13 +145,13 @@ export default function CreateInquiryModal({
       };
 
       if (isEditMode) {
-        return await updateEmployeeVoiceInquiryService({
+        return await updateInquiryService({
           id: inquiryId as number,
           payload,
         });
       }
 
-      return await createEmployeeVoiceInquiryService({ payload });
+      return await createInquiryService({ payload });
     },
     onSuccess: (response) => {
       if (!response) {

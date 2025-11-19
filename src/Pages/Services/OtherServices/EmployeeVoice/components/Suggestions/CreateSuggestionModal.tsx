@@ -14,7 +14,7 @@ import {
   createEmployeeVoiceSuggestionService,
   getEmployeeVoiceSuggestionDetailsService,
   updateEmployeeVoiceSuggestionService,
-} from "@/services/employeeVoice";
+} from "@/services/employeeVoice/employeeVoice";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
