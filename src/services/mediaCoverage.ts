@@ -16,6 +16,14 @@ export const getMediaCoverageService = async ({ page }: { page: number }) => {
   return { ...data, meta };
 };
 
+export const exportMediaCoverageService = async () => {
+  const data = await getRequest({
+    endPoint: mediaApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
 export const createMediaCoverageService = async ({
   sendData,
 }: {

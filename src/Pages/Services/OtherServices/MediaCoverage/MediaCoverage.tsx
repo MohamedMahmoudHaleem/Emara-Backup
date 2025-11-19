@@ -5,8 +5,10 @@ import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
 
 import DeleteDialogue from "@/Components/DeleteDialogue";
+import ExportButton from "@/Components/ExportButton";
 import {
   deleteMediaCoverageService,
+  exportMediaCoverageService,
   getMediaCoverageService,
 } from "@/services/mediaCoverage";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -215,22 +217,10 @@ export default function MediaCoverage() {
             filters={[]}
             hasSearch
             buttons={
-              <>
-                <Button
-                  sx={{
-                    bgcolor: "#0D121C",
-                    color: "#fff",
-                    minWidth: "fit-content",
-                  }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/download.svg"
-                    color="#fff"
-                    width={15.5}
-                  />
-                  تحميل كشف التغطيات
-                </Button>
-              </>
+              <ExportButton
+                label="تحميل كشف التغطيات"
+                service={exportMediaCoverageService}
+              />
             }
           />
         </Box>
