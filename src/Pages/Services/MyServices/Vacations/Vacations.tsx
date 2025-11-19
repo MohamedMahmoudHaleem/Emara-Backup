@@ -1,17 +1,9 @@
 import BreadCrumbs from "@Components/BreadCrumbs";
-import {
-  Box,
-  Button,
-  FormControl,
-  Grid,
-  MenuItem,
-  Select,
-  Typography,
-  type SelectChangeEvent,
-} from "@mui/material";
+import { Box, Button, Grid, Typography } from "@mui/material";
 import VacationsCard from "./Components/VacationsCard";
 
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext";
 import {
   exportLeavesService,
   getLeavesService,
@@ -30,10 +22,11 @@ import { ar } from "date-fns/locale/ar";
 import { useMemo, useState } from "react";
 
 export default function Vacations() {
+  const { enums } = useEnums();
+
   const [currentPage, setCurrentPage] = useState(1);
   const [currentSchedulePage, setCurrentSchedulePage] = useState(1);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [residence, setResidence] = useState("");
   const [filters, setFilters] = useState<Record<string, any>>();
 
   const formattedDate = selectedDate
@@ -45,10 +38,6 @@ export default function Vacations() {
     .split("/")
     .reverse()
     .join("-");
-
-  const handleChangeResidence = (event: SelectChangeEvent) => {
-    setResidence(event.target.value as string);
-  };
 
   const { data: leavesData, isLoading } = useQuery({
     queryFn: async () =>
@@ -404,43 +393,43 @@ export default function Vacations() {
             handlePageChange={setCurrentPage}
             hasSearch
             filters={[
+              {
+                type: "date-range",
+                label: "تاريخ الطلب",
+                children: [
+                  { name: "created_at_from", label: "من" },
+                  { name: "created_at_to", label: "إلى" },
+                ],
+              },
               { name: "days_count", label: "مدة الإجازة", type: "number" },
+              {
+                name: "type",
+                label: "نوع الإجازة",
+                type: "select",
+                options: enums?.leaves?.type,
+              },
+              {
+                type: "date-range",
+                label: "تاريخ الإجازة",
+                children: [
+                  { name: "started_at", label: "من" },
+                  { name: "ended_at", label: "إلى" },
+                ],
+              },
+              {
+                name: "status",
+                label: "حالة الطلب",
+                type: "select",
+                options: enums?.leaves?.status,
+              },
             ]}
             setFiltersValue={setFilters}
             filtersValue={filters}
             buttons={
-              <>
-                <FormControl fullWidth>
-                  <Select
-                    id="residence-select"
-                    value={residence}
-                    onChange={handleChangeResidence}
-                    displayEmpty
-                  >
-                    <MenuItem value="">
-                      <em
-                        style={{
-                          color: "#9e9e9e",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: ".5rem",
-                        }}
-                      >
-                        <img src="/assets/images/icons/arrow-c.svg" alt="" />
-                        تصدير كـ
-                      </em>
-                    </MenuItem>
-                    <MenuItem value={10}> الخبر 1</MenuItem>
-                    <MenuItem value={20}> الخبر 2</MenuItem>
-                    <MenuItem value={30}> الخبر 3</MenuItem>
-                  </Select>
-                </FormControl>
-
-                <ExportButton
-                  label="تحميل كشف الإجازات"
-                  service={exportLeavesService}
-                />
-              </>
+              <ExportButton
+                label="تحميل كشف الإجازات"
+                service={exportLeavesService}
+              />
             }
           />
         </div>

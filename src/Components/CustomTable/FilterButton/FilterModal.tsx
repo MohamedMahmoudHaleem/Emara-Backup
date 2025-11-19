@@ -24,6 +24,7 @@ export default function FilterModal({
       title="فلتر"
       open={open}
       onClose={onClose}
+      sx={{ width: "min(700px, 90dvw)" }}
     >
       {children}
     </CustomModal>
