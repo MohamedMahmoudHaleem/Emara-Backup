@@ -1,6 +1,8 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
+import ExportButton from "@/Components/ExportButton";
 import {
   deleteWebExRequestService,
+  exportWebExRequestService,
   getWebExRequestService,
 } from "@/services/webEx";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -180,24 +182,10 @@ export default function WebExApp() {
         filters={[]}
         hasSearch
         buttons={
-          <>
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-              startIcon={
-                <SvgColor
-                  src="/assets/images/icons/download.svg"
-                  color="#fff"
-                  width={15.5}
-                />
-              }
-            >
-              تحميل كشف طلبات الاجتماعات
-            </Button>
-          </>
+          <ExportButton
+            label="تحميل كشف طلبات الاجتماعات"
+            service={exportWebExRequestService}
+          />
         }
       />
       <CreateWebAppRequestModal

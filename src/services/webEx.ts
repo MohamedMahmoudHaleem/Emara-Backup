@@ -14,7 +14,14 @@ export const getWebExRequestService = async ({ page }: { page: number }) => {
   });
   return { ...data, meta };
 };
-
+export const exportWebExRequestService = async () => {
+  const data = await getRequest({
+    endPoint: webexApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
 export const showWebExRequestService = async ({ id }: { id: string }) => {
   const data = await getRequest({
     endPoint: webexApi,
