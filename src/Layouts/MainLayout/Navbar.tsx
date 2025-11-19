@@ -1,12 +1,6 @@
-import {
-  Box,
-  Container,
-  IconButton,
-  InputAdornment,
-  OutlinedInput,
-  styled,
-} from "@mui/material";
+import { Box, Container, IconButton, styled } from "@mui/material";
 import AccountMenu from "./AccountMenu";
+import NavSearch from "./NavSearch";
 
 type Props = { handleDrawerToggle: () => void };
 
@@ -40,14 +34,7 @@ export default function Navbar({ handleDrawerToggle }: Props) {
               <img width={22} src="/assets/images/icons/menu.svg" alt="" />
             </IconButton>
 
-            <OutlinedInput
-              placeholder="بحث"
-              startAdornment={
-                <InputAdornment position="start">
-                  <img src="/assets/images/icons/search.svg" alt="" />
-                </InputAdornment>
-              }
-            />
+            <NavSearch />
           </Box>
 
           <AccountContainer>

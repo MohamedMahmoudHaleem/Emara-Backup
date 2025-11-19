@@ -1,16 +1,18 @@
 export type NavItem =
   | {
-    label: string;
-    icon?: string;
-    path: string;
-    children?: never;
-  }
+      label: string;
+      icon?: string;
+      path: string;
+      children?: never;
+      type?: string;
+    }
   | {
-    label: string;
-    icon?: string;
-    children: NavItem[];
-    path?: string;
-  };
+      label: string;
+      icon?: string;
+      children: NavItem[];
+      path?: string;
+      type?: string;
+    };
 
 export const navData: NavItem[] = [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
