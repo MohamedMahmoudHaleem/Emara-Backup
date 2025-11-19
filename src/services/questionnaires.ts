@@ -13,6 +13,15 @@ export const getQuestionnairesService = async ({ page }: { page: number }) => {
   return data;
 };
 
+export const exportQuestionnairesService = async () => {
+  const data = await getRequest({
+    endPoint: questionnairesApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
+
 export const createQuestionnaireService = async ({
   payload,
 }: {

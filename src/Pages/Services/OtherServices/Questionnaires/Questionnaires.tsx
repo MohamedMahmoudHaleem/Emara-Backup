@@ -6,10 +6,12 @@ import { Box, Button, Grid, IconButton } from "@mui/material";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportAsButton from "@/Components/ExportAsButton";
+import ExportButton from "@/Components/ExportButton";
 import StatusChip, { StatusType } from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
 import {
   deleteQuestionnaireService,
+  exportQuestionnairesService,
   getQuestionnairesService,
 } from "@/services/questionnaires";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -221,20 +223,11 @@ export default function Questionnaires() {
             buttons={
               <>
                 <ExportAsButton />
-                <Button
-                  sx={{
-                    bgcolor: "#0D121C",
-                    color: "#fff",
-                    minWidth: "fit-content",
-                  }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/download.svg"
-                    color="#fff"
-                    width={15.5}
-                  />
-                  تحميل كشف طلبات الإستبيانات
-                </Button>
+
+                <ExportButton
+                  label="تحميل كشف طلبات الإستبيانات"
+                  service={exportQuestionnairesService}
+                />
               </>
             }
           />
