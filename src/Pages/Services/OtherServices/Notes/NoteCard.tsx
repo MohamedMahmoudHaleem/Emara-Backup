@@ -61,113 +61,120 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
     },
   });
 
-  return (
-    <>
-      <DeleteDialogue
-        open={!!openDeleteModal}
-        close={handleCloseDeleteModal}
-        title="حذف الملاحظة"
-        subtitle="هل أنت متأكد من أنك تريد حذف  الملاحظة  لا يمكن التراجع عن هذا الإجراء."
-        onDelete={deleteMutation.mutate}
-      />
+    const menuItems = [
+      ...(note.actions.is_editable
+        ? [
+            {
+              label: "تعديل الملاحظة",
+              icon: "/assets/images/icons/edit.svg",
+              color: "black",
+              onClick: () => openNotesModal(note, true),
+            },
+          ]
+        : []),
+      ...(note.actions.is_deletable
+        ? [
+            {
+              label: "حذف الملاحظة",
+              icon: "/assets/images/icons/delete.svg",
+              color: "#B54708",
+              onClick: () => handleDeleteRequest(note?.id),
+            },
+          ]
+        : []),
+    ];
 
-      <Box
-        sx={{
-          borderRadius: "16px",
-          p: 2,
-          backgroundColor: "bg.secondary",
-          cursor: "pointer",
-        }}
-        onClick={() => openNotesModal(note)}
-      >
+    return (
+      <>
+        <DeleteDialogue
+          open={!!openDeleteModal}
+          close={handleCloseDeleteModal}
+          title="حذف الملاحظة"
+          subtitle="هل أنت متأكد من أنك تريد حذف  الملاحظة  لا يمكن التراجع عن هذا الإجراء."
+          onDelete={deleteMutation.mutate}
+        />
+
         <Box
-          display={"flex"}
-          alignItems={"center"}
-          justifyContent={"space-between"}
+          sx={{
+            borderRadius: "16px",
+            p: 2,
+            backgroundColor: "bg.secondary",
+            cursor: "pointer",
+          }}
+          onClick={() => openNotesModal(note)}
         >
           <Box
-            sx={{
-              width: "48px",
-              height: "48px",
-              backgroundColor: "background.paper",
-              borderRadius: "50%",
-              display: "grid",
-              placeItems: "center",
-              mb: 3,
-            }}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
           >
-            <img src="/assets/images/icons/notes/note.svg" alt="" />
-          </Box>
-
-          <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
-            {note?.is_pinned && (
-              <img src={`/assets/images/icons/filled-pin.svg`} width={16} />
-            )}
-            <SettingsButton
-              menuItems={[
-                {
-                  label: "تعديل الملاحظة",
-                  icon: "/assets/images/icons/edit.svg",
-                  color: "black",
-                  onClick: () => openNotesModal(note, true),
-                },
-
-                {
-                  label: "حذف الملاحظة",
-                  icon: "/assets/images/icons/delete.svg",
-                  color: "#B54708",
-                  onClick: () => handleDeleteRequest(note?.id),
-                },
-              ]}
-            />
-          </Box>
-        </Box>
-
-        <Typography fontWeight={700} variant="h6" mb={1}>
-          {note?.title}
-        </Typography>
-        <Typography>{note.description}</Typography>
-        <Box sx={{ display: "flex", my: 3 }}>
-          <StatusChip status="normal" text={note?.type?.label} />
-        </Box>
-
-        <BoxStyled>
-          <AttendingBox>
-            <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
-            <Typography fontWeight={500} variant="caption">
-              {getArabicDate(note?.created_at?.date)}
-            </Typography>
-          </AttendingBox>
-          {note?.is_favorite && (
-            <AttendingBox
-              sx={{ backgroundColor: `#FFFAEB`, borderColor: "#FEDF89" }}
+            <Box
+              sx={{
+                width: "48px",
+                height: "48px",
+                backgroundColor: "background.paper",
+                borderRadius: "50%",
+                display: "grid",
+                placeItems: "center",
+                mb: 3,
+              }}
             >
-              <BoxStyled>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                  }}
-                >
-                  <SvgColor
-                    src={`/assets/images/icons/Astar.svg`}
-                    width={14}
-                    color="#93370D"
-                  />
-                  <Typography
-                    fontWeight={500}
-                    variant="caption"
-                    color="#93370D"
-                  >
-                    مفضلة
-                  </Typography>
-                </Box>
-              </BoxStyled>
+              <img src="/assets/images/icons/notes/note.svg" alt="" />
+            </Box>
+
+            <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+              {note?.is_pinned && (
+                <img src={`/assets/images/icons/filled-pin.svg`} width={16} />
+              )}
+              {menuItems.length > 0 && <SettingsButton menuItems={menuItems} />}
+            </Box>
+          </Box>
+
+          <Typography fontWeight={700} variant="h6" mb={1}>
+            {note?.title}
+          </Typography>
+          <Typography>{note.description}</Typography>
+          <Box sx={{ display: "flex", my: 3 }}>
+            <StatusChip status="normal" text={note?.type?.label} />
+          </Box>
+
+          <BoxStyled>
+            <AttendingBox>
+              <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
+              <Typography fontWeight={500} variant="caption">
+                {getArabicDate(note?.created_at?.date)}
+              </Typography>
             </AttendingBox>
-          )}
-        </BoxStyled>
-      </Box>
-    </>
-  );
+            {note?.is_favorite && (
+              <AttendingBox
+                sx={{ backgroundColor: `#FFFAEB`, borderColor: "#FEDF89" }}
+              >
+                <BoxStyled>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1,
+                    }}
+                  >
+                    <SvgColor
+                      src={`/assets/images/icons/Astar.svg`}
+                      width={14}
+                      color="#93370D"
+                    />
+                    <Typography
+                      fontWeight={500}
+                      variant="caption"
+                      color="#93370D"
+                    >
+                      مفضلة
+                    </Typography>
+                  </Box>
+                </BoxStyled>
+              </AttendingBox>
+            )}
+          </BoxStyled>
+        </Box>
+      </>
+    );
 }

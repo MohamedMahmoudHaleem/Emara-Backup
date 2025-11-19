@@ -71,7 +71,6 @@ export default function GreetingCards() {
                 count={counts[key]}
                 title={item.title}
                 icon={item.icon}
-                settings
                 isLoading={isLoading}
               />
             </Grid>

@@ -137,7 +137,6 @@ export default function MediaCoverage() {
                 count={counts && counts[key]}
                 title={item.title}
                 icon={item.icon}
-                settings
                 isLoading={isLoading}
               />
             </Grid>

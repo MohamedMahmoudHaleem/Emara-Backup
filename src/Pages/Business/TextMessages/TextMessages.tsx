@@ -115,9 +115,13 @@ export default function TextMessages() {
             key: "actions",
             label: "الإجراءات",
             renderValue: (row) => (
-              <IconButton onClick={() => openMessage(row)}>
-                <img src={`/assets/images/icons/eye.svg`} alt="" />
-              </IconButton>
+              <>
+                {row?.actions?.is_viewable && (
+                  <IconButton onClick={() => openMessage(row)}>
+                    <img src={`/assets/images/icons/eye.svg`} alt="" />
+                  </IconButton>
+                )}
+              </>
             ),
           },
         ]}

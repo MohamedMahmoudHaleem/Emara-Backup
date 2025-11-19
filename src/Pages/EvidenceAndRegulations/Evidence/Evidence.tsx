@@ -1,12 +1,12 @@
+import CustomPagination from "@/Components/CustomTable/CustomPagination";
+import { getGuidelinesService } from "@/services/regulations";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
-import Evidences from "./components/Evidences";
-import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getGuidelinesService } from "@/services/regulations";
-import CustomPagination from "@/Components/CustomTable/CustomPagination";
+import { useMemo, useState } from "react";
+import Evidences from "./components/Evidences";
 
 export default function EmirateEvidences() {
   const [page, setPage] = useState<number>(1);
@@ -69,7 +69,6 @@ export default function EmirateEvidences() {
                 count={isLoading ? undefined : item.count}
                 title={item.title}
                 icon={item.icon}
-                settings
                 isLoading={isLoading}
               />
             </Grid>

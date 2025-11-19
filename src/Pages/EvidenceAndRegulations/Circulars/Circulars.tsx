@@ -1,11 +1,11 @@
+import CustomPagination from "@/Components/CustomTable/CustomPagination";
+import { getCircularsService } from "@/services/regulations";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
-import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getCircularsService } from "@/services/regulations";
-import CustomPagination from "@/Components/CustomTable/CustomPagination";
+import { useMemo, useState } from "react";
 import CircularsList from "./components/CircularsList";
 
 export default function Circulars() {
@@ -69,7 +69,6 @@ export default function Circulars() {
                 count={isLoading ? undefined : item.count}
                 title={item.title}
                 icon={item.icon}
-                settings
                 isLoading={isLoading}
               />
             </Grid>
@@ -90,5 +89,3 @@ export default function Circulars() {
     </>
   );
 }
-
-
