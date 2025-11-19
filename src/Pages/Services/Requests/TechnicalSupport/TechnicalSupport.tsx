@@ -1,5 +1,7 @@
+import ExportButton from "@/Components/ExportButton";
 import {
   deleteTechnicalSupportRequestService,
+  exportTechnicalSupportRequestsService,
   getTechnicalSupportRequestsService,
 } from "@/services/technicalSupport";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -191,6 +193,10 @@ export default function TechnicalSupport() {
               />
               تحميل كشف الدعم الفني
             </Button>
+            <ExportButton
+              label="تحميل كشف الدعم النفسي"
+              service={exportTechnicalSupportRequestsService}
+            />
           </>
         }
       />
