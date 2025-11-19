@@ -1,6 +1,8 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
+import ExportButton from "@/Components/ExportButton";
 import {
   deleteWorkCardRequestService,
+  exportWorkCardService,
   getWorkCardRequestsService,
 } from "@/services/workCard";
 import CustomCard from "@Components/CustomCard";
@@ -180,20 +182,10 @@ export default function WorkCard() {
         filters={[]}
         buttons={
           <>
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف بطاقات العمل
-            </Button>
+            <ExportButton
+              label="تحميل كشف بطاقات العمل"
+              service={exportWorkCardService}
+            />
           </>
         }
       />

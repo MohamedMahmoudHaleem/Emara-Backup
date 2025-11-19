@@ -19,6 +19,14 @@ export const getWorkCardRequestsService = async ({
   });
   return data;
 };
+export const exportWorkCardService = async () => {
+  const data = await getRequest({
+    endPoint: workCardApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
 
 export const createWorkCardRequestService = async ({
   sendData,
@@ -55,17 +63,10 @@ export const editWorkCardRequestService = async ({
   return data;
 };
 
-export const deleteWorkCardRequestService = async ({
-  id,
-}: {
-  id: number;
-}) => {
+export const deleteWorkCardRequestService = async ({ id }: { id: number }) => {
   const data = await delRequest({
     endPoint: workCardApi,
     params: id,
   });
   return data;
 };
-
-
-
