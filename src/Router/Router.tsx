@@ -4,7 +4,6 @@ import { lazy } from "react";
 import { BrowserRouter, Navigate, Outlet, useRoutes } from "react-router-dom";
 import AuthLayout from "../Layouts/AuthLayout";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
-import IconsPage from "../Pages/IconsPage";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
@@ -22,6 +21,10 @@ const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
 );
 
+let IconsPage: React.LazyExoticComponent<() => React.ReactElement> | undefined;
+if (import.meta.env.DEV) {
+  IconsPage = lazy(() => import("../Pages/IconsPage"));
+}
 
 const MainRouter = () => {
   return useRoutes([
@@ -40,7 +43,7 @@ const MainRouter = () => {
         { index: true, element: <Dashboard /> },
         { path: "news/*", element: <NewsRouter /> },
         { path: "services/*", element: <ServicesRouter /> },
-        { path: "icons", element: <IconsPage /> },
+        ...(IconsPage ? [{ path: "icons", element: <IconsPage /> }] : []),
         {
           path: "evidence-regulations/*",
           element: <EvidenceAndRegulationsRouter />,
