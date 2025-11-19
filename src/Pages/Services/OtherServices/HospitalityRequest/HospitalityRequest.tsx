@@ -8,7 +8,6 @@ import {
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
-import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
@@ -186,8 +185,6 @@ export default function HospitalityRequest() {
         filters={[]}
         buttons={
           <>
-            <ExportAsButton />
-
             <ExportButton
               label="تحميل كشف طلبات الضيافة"
               service={exportHospitalityRequestsService}

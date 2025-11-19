@@ -6,7 +6,6 @@ import {
 } from "@/services/employeeVoice/suggestions";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
-import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
@@ -247,8 +246,6 @@ export default function Suggestions() {
         filters={[]}
         buttons={
           <>
-            <ExportAsButton />
-
             <ExportButton
               label="تحميل كشف طلبات المبادرات"
               service={exportSuggestionsService}

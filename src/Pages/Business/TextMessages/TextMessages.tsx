@@ -1,7 +1,6 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
-import ExportAsButton from "@/Components/ExportAsButton";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
 import { getTextMessagesService } from "@/services/textMessages";
@@ -134,7 +133,6 @@ export default function TextMessages() {
         filters={[]}
         buttons={
           <>
-            <ExportAsButton />
             <Button
               sx={{
                 bgcolor: "#0D121C",

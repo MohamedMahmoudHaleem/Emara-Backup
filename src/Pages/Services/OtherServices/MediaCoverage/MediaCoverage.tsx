@@ -11,7 +11,6 @@ import {
 } from "@/services/mediaCoverage";
 import useToaster from "@/utils/hooks/useSnackbar";
 import CustomTable from "@Components/CustomTable/CustomTable";
-import ExportAsButton from "@Components/ExportAsButton";
 import StatusChip from "@Components/StatusChip";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -217,7 +216,6 @@ export default function MediaCoverage() {
             hasSearch
             buttons={
               <>
-                <ExportAsButton />
                 <Button
                   sx={{
                     bgcolor: "#0D121C",

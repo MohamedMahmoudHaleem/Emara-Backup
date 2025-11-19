@@ -1,7 +1,6 @@
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
-import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 import StatusChip from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
@@ -128,7 +127,6 @@ export default function FacilitatingResources() {
         hasSearch
         buttons={
           <>
-            <ExportAsButton />
             <Button
               sx={{
                 bgcolor: "#0D121C",

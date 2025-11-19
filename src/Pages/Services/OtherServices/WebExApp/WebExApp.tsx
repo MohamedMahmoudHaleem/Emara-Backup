@@ -7,7 +7,6 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
-import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
@@ -182,7 +181,6 @@ export default function WebExApp() {
         hasSearch
         buttons={
           <>
-            <ExportAsButton />
             <Button
               sx={{
                 bgcolor: "#0D121C",

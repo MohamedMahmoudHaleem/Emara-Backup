@@ -5,7 +5,6 @@ import { Box, Button, Grid, IconButton } from "@mui/material";
 
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
-import ExportAsButton from "@/Components/ExportAsButton";
 import ExportButton from "@/Components/ExportButton";
 import StatusChip, { StatusType } from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
@@ -222,8 +221,6 @@ export default function Questionnaires() {
             hasSearch
             buttons={
               <>
-                <ExportAsButton />
-
                 <ExportButton
                   label="تحميل كشف طلبات الإستبيانات"
                   service={exportQuestionnairesService}

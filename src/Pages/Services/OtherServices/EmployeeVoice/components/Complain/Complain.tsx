@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
-import ExportAsButton from "@Components/ExportAsButton";
 import SectionTitle from "@Components/SectionTitle";
 import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
@@ -260,8 +259,6 @@ export default function Complain() {
         filters={[]}
         buttons={
           <>
-            <ExportAsButton />
-
             <ExportButton
               label="تحميل كشف طلبات الشكاوى"
               service={exportComplaintsService}
