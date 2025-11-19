@@ -27,6 +27,7 @@ type Props = {
     React.SetStateAction<Record<string, any> | undefined>
   >;
   onClose?: () => void;
+  handlePageChange?: (page: number) => void;
 };
 
 export default function FiltersDynamicForm({
@@ -34,12 +35,14 @@ export default function FiltersDynamicForm({
   value,
   setValue,
   onClose,
+  handlePageChange,
 }: Props) {
   const { control, handleSubmit, reset } = useForm({
     defaultValues: { ...value },
   });
   const onSubmit = handleSubmit((data) => {
     setValue(data);
+    handlePageChange?.(1);
     onClose?.();
   });
   const handleClose = () => {
@@ -247,6 +250,7 @@ export default function FiltersDynamicForm({
           onClick={() => {
             setValue(undefined);
             reset(undefined);
+            handlePageChange?.(1);
           }}
           color="inherit"
           sx={{ width: "fit-content" }}

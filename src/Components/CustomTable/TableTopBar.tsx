@@ -14,6 +14,7 @@ type Props = {
     React.SetStateAction<Record<string, any> | undefined>
   >;
   buttons?: React.ReactNode;
+  handlePageChange?: (page: number) => void;
 };
 
 export default function TableTopBar({
@@ -25,6 +26,7 @@ export default function TableTopBar({
   filtersValue,
   setFiltersValue,
   buttons = null,
+  handlePageChange,
 }: Props) {
   return (
     <Box
@@ -50,7 +52,10 @@ export default function TableTopBar({
             size="small"
             placeholder={`بحث ...`}
             value={searchText}
-            onChange={(e) => setSearchText?.(e.target.value)}
+            onChange={(e) => {
+              setSearchText?.(e.target.value);
+              handlePageChange?.(1);
+            }}
             slotProps={{
               input: {
                 startAdornment: (
@@ -68,6 +73,7 @@ export default function TableTopBar({
             filters={filters}
             value={filtersValue}
             setValue={setFiltersValue}
+            handlePageChange={handlePageChange}
           />
         )}
         {buttons}
