@@ -19,7 +19,14 @@ export const getDeputyGovernorMeetingsRequestService = async ({
   });
   return data;
 };
-
+export const exportDeputyGovernorMeetingsService = async () => {
+  const data = await getRequest({
+    endPoint: deputyGovernorMeetingsApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
 export const createDeputyGovernorMeetingRequestService = async ({
   sendData,
 }: {
