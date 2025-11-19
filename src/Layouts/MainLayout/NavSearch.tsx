@@ -56,7 +56,7 @@ export default function NavSearch() {
         ...(navActions?.filter((option) => option?.path) ?? []),
       ]}
       value={undefined}
-      onChange={(e, option: any) => {
+      onChange={(_, option: any) => {
         if (option?.path) navigate(option?.path);
       }}
       filterOptions={filterOptions}
