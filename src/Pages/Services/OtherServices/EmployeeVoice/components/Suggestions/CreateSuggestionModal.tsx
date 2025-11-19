@@ -11,10 +11,10 @@ import FileInput from "@/Components/FileInput/FileInput";
 import Loader from "@/Components/Loader";
 import { SvgColor } from "@/Components/SvgColor";
 import {
-  createEmployeeVoiceSuggestionService,
-  getEmployeeVoiceSuggestionDetailsService,
-  updateEmployeeVoiceSuggestionService,
-} from "@/services/employeeVoice/employeeVoice";
+  createSuggestionService,
+  getSuggestionDetailsService,
+  updateSuggestionService,
+} from "@/services/employeeVoice/suggestions";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -131,8 +131,7 @@ export default function CreateSuggestionModal({
     isError: isDetailsError,
   } = useQuery<SuggestionDetailsResponse>({
     queryKey: ["employee-voice-suggestion", suggestionId],
-    queryFn: () =>
-      getEmployeeVoiceSuggestionDetailsService({ id: suggestionId as number }),
+    queryFn: () => getSuggestionDetailsService({ id: suggestionId as number }),
     enabled: (isEditMode || isViewMode) && Boolean(suggestionId),
   });
 
@@ -197,13 +196,13 @@ export default function CreateSuggestionModal({
           formData.append(`deleted_attachment_ids[${index}]`, String(id));
         });
 
-        return await updateEmployeeVoiceSuggestionService({
+        return await updateSuggestionService({
           id: suggestionId as number,
           payload: formData,
         });
       }
 
-      return await createEmployeeVoiceSuggestionService({ payload: formData });
+      return await createSuggestionService({ payload: formData });
     },
     onSuccess: (response) => {
       if (!response) {
