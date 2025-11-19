@@ -1,3 +1,4 @@
+import { IActions } from "@/types/actions.type";
 import { IAttachment } from "@/types/attachment.type";
 import { IUser } from "@/types/user.type";
 
@@ -15,6 +16,7 @@ export interface ITask {
   reviewer: IUser;
   assigned_to: IUser;
   attachments: IAttachment[];
+  actions: IActions;
 }
 
 export type Status = "todo" | "in_progress" | "done";

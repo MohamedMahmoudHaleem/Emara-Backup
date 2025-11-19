@@ -1,6 +1,8 @@
 import { deleteTaskService } from "@/services/tasks";
 import useToaster from "@/utils/hooks/useSnackbar";
 
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import SettingsButton from "@/Components/SettingsButton";
 import { Avatar, Box, Card, CardContent, Divider } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -8,8 +10,6 @@ import { useCallback, useState } from "react";
 import TaskModal from "../../../TaskForms/TaskModal.tsx/TaskModal";
 import { type ITask } from "../../../types/tasks.type";
 import StatusLinearProgress from "./StatusLinearProgress";
-import DeleteDialogue from "@/Components/DeleteDialogue";
-import SettingsButton from "@/Components/SettingsButton";
 
 type TaskItemProps = {
   task: ITask;
@@ -79,7 +79,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
           mb: 2,
         }}
         elevation={0}
-        onClick={() => openTask()}
+        onClick={() => task?.actions?.is_viewable && openTask()}
       >
         <CardContent sx={{ p: 2 }}>
           <Box
@@ -93,23 +93,31 @@ const TaskItem = ({ task }: TaskItemProps) => {
                 style={{ width: "16px", height: "16px" }}
                 alt=""
               />
-              <Typography mr={1} fontWeight={700} variant="caption">
+              <Typography ml={1} fontWeight={700} variant="caption">
                 {task?.title}
               </Typography>
             </Box>
             <SettingsButton
               menuItems={[
-                {
-                  label: "تعديل المهمة",
-                  icon: "/assets/images/icons/edit.svg",
-                  onClick: () => openTask(true),
-                },
-                {
-                  label: "حذف المهمة",
-                  icon: "/assets/images/icons/delete.svg",
-                  color: "#B54708",
-                  onClick: openDelete,
-                },
+                ...(task?.actions?.is_editable
+                  ? [
+                      {
+                        label: "تعديل المهمة",
+                        icon: "/assets/images/icons/edit.svg",
+                        onClick: () => openTask(true),
+                      },
+                    ]
+                  : []),
+                ...(task?.actions?.is_deletable
+                  ? [
+                      {
+                        label: "حذف المهمة",
+                        icon: "/assets/images/icons/delete.svg",
+                        color: "#B54708",
+                        onClick: openDelete,
+                      },
+                    ]
+                  : []),
               ]}
             />
           </Box>
@@ -120,7 +128,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
                 style={{ width: "16px", height: "16px" }}
                 alt=""
               />
-              <Typography variant="caption" mr={1}>
+              <Typography variant="caption" ml={1}>
                 {task?.deadline?.human}
               </Typography>
             </Box>

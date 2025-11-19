@@ -1,3 +1,4 @@
+import { IActions } from "@/types/actions.type";
 import { IDateTime } from "@/types/dateTime.type";
 
 export type TMediaCoverage = {
@@ -6,6 +7,7 @@ export type TMediaCoverage = {
   created_at: IDateTime;
   number_of_people: number;
   reason_for_coverage: string;
+  actions: IActions;
 };
 
 export type TMediaCoverageForm = {

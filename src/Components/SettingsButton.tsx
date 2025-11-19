@@ -76,7 +76,7 @@ export default function SettingsButton({ menuItems, btnSx }: Props) {
             key={label}
           >
             {icon && <SvgColor src={icon} color={color} width={24} />}
-            <Typography mr="8px" color={color}>
+            <Typography ml="8px" color={color}>
               {label}
             </Typography>
           </MenuItem>
