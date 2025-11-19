@@ -44,9 +44,9 @@ export default function CreateHallReservationModal({ open, onClose }: Props) {
 
   const { handleSubmit, reset } = methods;
 
-  const onSubmit = handleSubmit((data) => addMediaCoverage.mutate(data));
+  const onSubmit = handleSubmit((data) => mutate(data));
 
-  const addMediaCoverage = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -85,7 +85,7 @@ export default function CreateHallReservationModal({ open, onClose }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <HallReservationForm onClose={onClose} />
+          <HallReservationForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

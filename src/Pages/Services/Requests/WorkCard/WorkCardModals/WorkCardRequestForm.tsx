@@ -10,11 +10,13 @@ interface Props {
   btnText?: string;
   onClose?: () => void;
   btnClick?: () => void;
+  isLoading: boolean;
 }
 export default function WorkCardRequestForm({
   onClose,
   btnText = "إرسال",
   btnClick,
+  isLoading,
 }: Props) {
   const {
     control,
@@ -160,12 +162,22 @@ export default function WorkCardRequestForm({
             {btnText}
           </Button>
         ) : (
-          <Button type="submit" variant="contained" fullWidth>
+          <Button
+            loading={isLoading}
+            type="submit"
+            variant="contained"
+            fullWidth
+          >
             {btnText}
           </Button>
         )}
         {onClose && (
-          <Button onClick={onClose} variant="outlined" fullWidth>
+          <Button
+            disabled={isLoading}
+            onClick={onClose}
+            variant="outlined"
+            fullWidth
+          >
             إغلاق
           </Button>
         )}

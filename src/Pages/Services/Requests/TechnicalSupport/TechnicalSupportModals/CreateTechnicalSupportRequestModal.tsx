@@ -86,7 +86,7 @@ export default function CreateTechnicalSupportRequestModal({
   });
   const { handleSubmit, reset } = methods;
 
-  const addTSRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
       Object.entries(submitData).forEach(([key, value]) => {
@@ -113,7 +113,7 @@ export default function CreateTechnicalSupportRequestModal({
   });
 
   const onSubmit = handleSubmit((data) => {
-    addTSRequest.mutate(data);
+    mutate(data);
   });
 
   return (
@@ -125,7 +125,10 @@ export default function CreateTechnicalSupportRequestModal({
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <TechnicalSupportRequestForm onClose={onClose} />
+          <TechnicalSupportRequestForm
+            onClose={onClose}
+            isLoading={isPending}
+          />
         </form>
       </FormProvider>
     </CustomModal>

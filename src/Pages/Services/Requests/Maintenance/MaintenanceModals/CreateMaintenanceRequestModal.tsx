@@ -96,10 +96,10 @@ export default function CreateMaintenanceRequestModal({
   const { handleSubmit, reset } = methods;
 
   const onSubmit = handleSubmit((data) => {
-    addMaintenanceRequest.mutate(data);
+    mutate(data);
   });
 
-  const addMaintenanceRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
 
@@ -136,7 +136,7 @@ export default function CreateMaintenanceRequestModal({
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <MaintenanceRequestForm onClose={onClose} />
+          <MaintenanceRequestForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

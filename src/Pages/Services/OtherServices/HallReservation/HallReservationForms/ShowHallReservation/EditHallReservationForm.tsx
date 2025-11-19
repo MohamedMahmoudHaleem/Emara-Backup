@@ -63,7 +63,7 @@ export default function EditHallReservationForm({
   const { handleSubmit } = methods;
   const onSubmit = handleSubmit((data) => mutate(data));
 
-  const { mutate } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -102,6 +102,7 @@ export default function EditHallReservationForm({
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <HallReservationForm
+          isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }

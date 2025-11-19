@@ -44,7 +44,7 @@ export default function EditNotesForm({ request, editing, onClose }: Props) {
   });
   const { handleSubmit } = methods;
   const onSubmit = handleSubmit((data) => mutate(data));
-  const { mutate } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -82,6 +82,7 @@ export default function EditNotesForm({ request, editing, onClose }: Props) {
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <NotesForm
+          isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }

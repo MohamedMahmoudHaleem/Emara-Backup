@@ -8,12 +8,18 @@ import { getUsersService } from "@/services/users";
 import { Box, Button, FormControl, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 
-type Props = { onClose: () => void; btnClick?: () => void; btnText?: string };
+type Props = {
+  onClose: () => void;
+  btnClick?: () => void;
+  btnText?: string;
+  isLoading: boolean;
+};
 
 export default function MeetingForm({
   onClose,
   btnClick,
   btnText = "إرسال",
+  isLoading,
 }: Props) {
   const {
     enums: {
@@ -203,12 +209,22 @@ export default function MeetingForm({
             {btnText}
           </Button>
         ) : (
-          <Button type="submit" variant="contained" fullWidth>
+          <Button
+            loading={isLoading}
+            type="submit"
+            variant="contained"
+            fullWidth
+          >
             {btnText}
           </Button>
         )}
         {onClose && (
-          <Button onClick={onClose} variant="outlined" fullWidth>
+          <Button
+            disabled={isLoading}
+            onClick={onClose}
+            variant="outlined"
+            fullWidth
+          >
             إغلاق
           </Button>
         )}

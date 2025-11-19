@@ -1,11 +1,11 @@
-import { useEffect, useMemo } from "react";
-import { Box, Button, Chip, Grid, Stack, Typography } from "@mui/material";
-import { Controller, FormProvider, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Box, Button, Chip, Grid, Stack, Typography } from "@mui/material";
+import { useEffect, useMemo } from "react";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 
-import CustomModal from "@/Components/CustomModal";
 import CustomInput from "@/Components/CustomInput";
+import CustomModal from "@/Components/CustomModal";
 import CustomSelect from "@/Components/CustomSelect";
 import FileInput from "@/Components/FileInput/FileInput";
 import Loader from "@/Components/Loader";
@@ -15,15 +15,15 @@ import {
   getEmployeeVoiceComplaintDetailsService,
   updateEmployeeVoiceComplaintService,
 } from "@/services/employeeVoice";
-import useToaster from "@/utils/hooks/useSnackbar";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { type IAttachment } from "@/types/attachment.type";
 import {
   type ComplaintDetailsResponse,
   type CreateComplaintFormValues,
 } from "./complain.types";
-import { type IAttachment } from "@/types/attachment.type";
 
 const typeOptions = [
   { value: "human_resources", label: "الموارد البشرية" },
@@ -177,7 +177,7 @@ export default function ComplaintModal({
     });
   }, [isDetailsError, toast]);
 
-  const complaintMutation = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (formValues: CreateComplaintFormValues) => {
       if (isReadOnly) {
         return null;
@@ -252,7 +252,7 @@ export default function ComplaintModal({
       return;
     }
 
-    complaintMutation.mutate(formValues);
+    mutate(formValues);
   });
 
   const modalTitle = useMemo(() => {
@@ -428,7 +428,7 @@ export default function ComplaintModal({
                     type="submit"
                     variant="contained"
                     fullWidth
-                    disabled={complaintMutation.isPending}
+                    loading={isPending}
                   >
                     {submitLabel}
                   </Button>
@@ -437,7 +437,7 @@ export default function ComplaintModal({
                     variant="outlined"
                     fullWidth
                     onClick={onClose}
-                    disabled={complaintMutation.isPending}
+                    disabled={isPending}
                   >
                     إلغاء
                   </Button>

@@ -1,21 +1,23 @@
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
+import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { TArchiveRequestForm } from "../archive.types";
-import DateInput from "@/Components/DateInput";
 
 interface Props {
   btnText?: string;
   onClose?: () => void;
   btnClick?: () => void;
+  isLoading?: boolean;
 }
 
 export default function ArchiveRequestForm({
   onClose,
   btnText = "إرسال",
   btnClick,
+  isLoading,
 }: Props) {
   const {
     control,
@@ -149,12 +151,22 @@ export default function ArchiveRequestForm({
             {btnText}
           </Button>
         ) : (
-          <Button type="submit" variant="contained" fullWidth>
+          <Button
+            type="submit"
+            variant="contained"
+            fullWidth
+            loading={isLoading}
+          >
             {btnText}
           </Button>
         )}
         {onClose && (
-          <Button onClick={onClose} variant="outlined" fullWidth>
+          <Button
+            disabled={isLoading}
+            onClick={onClose}
+            variant="outlined"
+            fullWidth
+          >
             إغلاق
           </Button>
         )}

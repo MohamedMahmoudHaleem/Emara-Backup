@@ -74,7 +74,7 @@ export default function EditMediaCoverageForm({
   const { handleSubmit } = methods;
   const onSubmit = handleSubmit((data) => mutate(data));
 
-  const { mutate } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -113,6 +113,7 @@ export default function EditMediaCoverageForm({
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <HospitalityRequestForm
+          isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }

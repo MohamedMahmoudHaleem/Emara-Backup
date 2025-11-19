@@ -82,10 +82,10 @@ export default function CreateDeputyGovernmentMeetingRequestModal({
   const { handleSubmit, reset } = methods;
 
   const onSubmit = handleSubmit((data) => {
-    addMeetingsRequest.mutate(data);
+    mutate(data);
   });
 
-  const addMeetingsRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
 
@@ -124,7 +124,10 @@ export default function CreateDeputyGovernmentMeetingRequestModal({
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <DeputyGovernorMeetingRequestForm onClose={onClose} />
+          <DeputyGovernorMeetingRequestForm
+            isLoading={isPending}
+            onClose={onClose}
+          />
         </form>
       </FormProvider>
     </CustomModal>

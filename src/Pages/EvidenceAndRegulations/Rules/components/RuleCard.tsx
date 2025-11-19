@@ -160,7 +160,7 @@ export function RuleCard({ item }: Props) {
             <SvgColor width={20} src="/assets/images/icons/download.svg" />
           }
           onClick={() => mutate()}
-          disabled={isPending}
+          loading={isPending}
         >
           تحميل القاعدة
         </Button>

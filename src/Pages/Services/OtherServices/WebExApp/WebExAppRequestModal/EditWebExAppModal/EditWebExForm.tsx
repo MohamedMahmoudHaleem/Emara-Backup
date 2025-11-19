@@ -42,7 +42,7 @@ export default function EditWebExForm({ request, editing, onClose }: Props) {
   const onSubmit = handleSubmit((data) => {
     mutate(data);
   });
-  const { mutate } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
       Object.entries(submitData).forEach(([key, value]) => {
@@ -77,6 +77,7 @@ export default function EditWebExForm({ request, editing, onClose }: Props) {
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <WebExAppRequestForm
+          isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }

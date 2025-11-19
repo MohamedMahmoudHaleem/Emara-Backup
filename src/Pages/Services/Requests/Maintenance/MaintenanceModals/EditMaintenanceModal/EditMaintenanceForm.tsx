@@ -84,10 +84,10 @@ export default function EditMaintenanceForm({
   const { handleSubmit } = methods;
 
   const onSubmit = handleSubmit((data) => {
-    editMaintenanceRequest.mutate(data);
+    mutate(data);
   });
 
-  const editMaintenanceRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
 
@@ -128,6 +128,7 @@ export default function EditMaintenanceForm({
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <MaintenanceRequestForm
+          isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }

@@ -28,9 +28,9 @@ export default function CreateWebAppRequestModal({ open, onClose }: Props) {
   const { handleSubmit, reset } = methods;
 
   const onSubmit = handleSubmit((data) => {
-    addWebAppMeetingRequest.mutate(data);
+    mutate(data);
   });
-  const addWebAppMeetingRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
       Object.entries(submitData).forEach(([key, value]) => {
@@ -64,7 +64,7 @@ export default function CreateWebAppRequestModal({ open, onClose }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <WebExAppRequestForm onClose={onClose} />
+          <WebExAppRequestForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

@@ -247,7 +247,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                   }}
                   loading={isPending}
                 >
-                  {isPending ? "جاري الإرسال..." : "إرسال"}
+                  إرسال
                 </Button>
                 <Button
                   variant="outlined"

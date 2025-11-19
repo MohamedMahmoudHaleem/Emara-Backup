@@ -43,9 +43,9 @@ export default function CreateMediaCoverageModal({ open, onClose }: Props) {
     resolver: yupResolver(schema),
   });
   const { handleSubmit, reset } = methods;
-  const onSubmit = handleSubmit((data) => addMediaCoverage.mutate(data));
+  const onSubmit = handleSubmit((data) => mutate(data));
 
-  const addMediaCoverage = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -84,7 +84,7 @@ export default function CreateMediaCoverageModal({ open, onClose }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <MediaCoverageForm onClose={onClose} />
+          <MediaCoverageForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

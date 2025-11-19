@@ -160,7 +160,7 @@ export function CircularCard({ item }: Props) {
             <SvgColor width={20} src="/assets/images/icons/download.svg" />
           }
           onClick={() => mutate()}
-          disabled={isPending}
+          loading={isPending}
         >
           تحميل التعميم
         </Button>

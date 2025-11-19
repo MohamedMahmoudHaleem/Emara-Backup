@@ -24,7 +24,7 @@ export default function PersonalData() {
     setPhone(data.phone);
   }
 
-  const editPhoneMutation = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async () => {
       const formData = new FormData();
       formData.append("phone", phone);
@@ -198,19 +198,20 @@ export default function PersonalData() {
         <Box sx={{ mt: 4, display: "flex", gap: "1rem" }}>
           <Button
             variant="contained"
-            onClick={() => editPhoneMutation.mutate()}
-            disabled={editPhoneMutation.isPending}
+            onClick={() => mutate()}
+            disabled={isPending}
             sx={{ px: "2rem" }}
+            loading={isPending}
           >
-            {editPhoneMutation.isPending ? "جاري الحفظ..." : "حفظ التعديل"}
+            {"حفظ التعديل"}
           </Button>
           <Button
             variant="contained"
             onClick={() => {
-              setPhone(data?.phone || ""); 
-              setIsEditing(false); 
+              setPhone(data?.phone || "");
+              setIsEditing(false);
             }}
-            disabled={editPhoneMutation.isPending}
+            disabled={isPending}
             sx={{
               px: "2rem",
               bgcolor: "transparent",

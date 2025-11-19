@@ -1,11 +1,11 @@
-import { useEffect, useMemo } from "react";
-import { Box, Button, Chip, Grid, Stack, Typography } from "@mui/material";
-import { Controller, FormProvider, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Box, Button, Chip, Grid, Stack, Typography } from "@mui/material";
+import { useEffect, useMemo } from "react";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 
-import CustomModal from "@/Components/CustomModal";
 import CustomInput from "@/Components/CustomInput";
+import CustomModal from "@/Components/CustomModal";
 import CustomSelect from "@/Components/CustomSelect";
 import Loader from "@/Components/Loader";
 import { SvgColor } from "@/Components/SvgColor";
@@ -133,7 +133,7 @@ export default function CreateInquiryModal({
     });
   }, [isDetailsError, toast]);
 
-  const inquiryMutation = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (formValues: CreateInquiryFormValues) => {
       if (isReadOnly) {
         return null;
@@ -194,7 +194,7 @@ export default function CreateInquiryModal({
       return;
     }
 
-    inquiryMutation.mutate(formValues);
+    mutate(formValues);
   });
 
   const modalTitle = useMemo(() => {
@@ -336,7 +336,7 @@ export default function CreateInquiryModal({
                     type="submit"
                     variant="contained"
                     fullWidth
-                    disabled={inquiryMutation.isPending}
+                    loading={isPending}
                   >
                     {submitLabel}
                   </Button>
@@ -345,7 +345,7 @@ export default function CreateInquiryModal({
                     variant="outlined"
                     fullWidth
                     onClick={onClose}
-                    disabled={inquiryMutation.isPending}
+                    disabled={isPending}
                   >
                     إغلاق
                   </Button>

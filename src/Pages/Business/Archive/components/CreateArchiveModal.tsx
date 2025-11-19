@@ -69,16 +69,14 @@ export default function CreateArchiveModal({ open, onClose }: Props) {
   const { handleSubmit, reset } = methods;
 
   const onSubmit = handleSubmit((data) => {
-    addArchiveRequest.mutate(data);
+    mutate(data);
   });
 
-  const addArchiveRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
-
-      
       const formData = new FormData();
 
-      Object.entries(submitData).forEach(([key, value]) => {   
+      Object.entries(submitData).forEach(([key, value]) => {
         appendFormData(formData, key, value);
       });
 
@@ -111,7 +109,7 @@ export default function CreateArchiveModal({ open, onClose }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <ArchiveRequestForm onClose={onClose} />
+          <ArchiveRequestForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

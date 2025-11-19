@@ -46,9 +46,9 @@ export default function CreateHospitalityRequestModal({
     resolver: yupResolver(schema),
   });
   const { handleSubmit, reset } = methods;
-  const onSubmit = handleSubmit((data) => addHospitalityRequest.mutate(data));
+  const onSubmit = handleSubmit((data) => mutate(data));
 
-  const addHospitalityRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -87,7 +87,7 @@ export default function CreateHospitalityRequestModal({
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <HospitalityRequestForm onClose={onClose} />
+          <HospitalityRequestForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

@@ -124,7 +124,7 @@ export default function EditTechnicalSupportRequestModal({
     }
   }, [isLoading, request, methods]);
 
-  const editTSRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
       Object.entries(submitData).forEach(([key, value]) => {
@@ -161,7 +161,7 @@ export default function EditTechnicalSupportRequestModal({
   });
 
   const onSubmit = handleSubmit((form) => {
-    editTSRequest.mutate(form);
+    mutate(form);
   });
 
   return (
@@ -198,6 +198,7 @@ export default function EditTechnicalSupportRequestModal({
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
           <TechnicalSupportRequestForm
+            isLoading={isPending}
             onClose={onClose}
             {...(!isEditing
               ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }

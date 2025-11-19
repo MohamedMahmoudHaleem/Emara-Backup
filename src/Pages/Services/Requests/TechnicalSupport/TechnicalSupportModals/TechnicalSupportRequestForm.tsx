@@ -9,12 +9,14 @@ type Props = {
   btnText?: string;
   onClose?: () => void;
   btnClick?: () => void;
+  isLoading: boolean;
 };
 
 export default function TechnicalSupportRequestForm({
   onClose,
   btnText = "إرسال",
   btnClick,
+  isLoading,
 }: Props) {
   const {
     control,
@@ -198,12 +200,22 @@ export default function TechnicalSupportRequestForm({
             {btnText}
           </Button>
         ) : (
-          <Button type="submit" variant="contained" fullWidth>
+          <Button
+            loading={isLoading}
+            type="submit"
+            variant="contained"
+            fullWidth
+          >
             {btnText}
           </Button>
         )}
         {onClose && (
-          <Button onClick={onClose} variant="outlined" fullWidth>
+          <Button
+            disabled={isLoading}
+            onClick={onClose}
+            variant="outlined"
+            fullWidth
+          >
             إغلاق
           </Button>
         )}

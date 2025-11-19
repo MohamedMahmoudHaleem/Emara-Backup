@@ -269,7 +269,7 @@ export default function UploadFileModal({ open, onClose }: Props) {
               type="submit"
               variant="contained"
               fullWidth
-              disabled={uploadMutation.isPending}
+              loading={uploadMutation.isPending}
             >
               رفع الملف
             </Button>

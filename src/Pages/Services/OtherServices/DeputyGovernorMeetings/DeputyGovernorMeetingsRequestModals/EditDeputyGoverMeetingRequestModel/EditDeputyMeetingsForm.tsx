@@ -92,11 +92,9 @@ export default function EditDeputyMeetingsForm({
   });
 
   const { handleSubmit } = methods;
-  const onSubmit = handleSubmit((data) =>
-    editDeputyGovernorMeetingRequest.mutate(data)
-  );
+  const onSubmit = handleSubmit((data) => mutate(data));
 
-  const editDeputyGovernorMeetingRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
 
@@ -132,6 +130,7 @@ export default function EditDeputyMeetingsForm({
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <DeputyGovernorMeetingRequestForm
+          isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }

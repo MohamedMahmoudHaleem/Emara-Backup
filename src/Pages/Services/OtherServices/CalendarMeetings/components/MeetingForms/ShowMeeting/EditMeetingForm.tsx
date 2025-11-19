@@ -70,7 +70,7 @@ export default function EditMeetingForm({
 
   const { handleSubmit, reset } = methods;
 
-  const mutation = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: any) => {
       const formData = new FormData();
       Object.entries(submitData).forEach(([key, value]) => {
@@ -100,12 +100,13 @@ export default function EditMeetingForm({
     },
   });
 
-  const onSubmit = handleSubmit((data) => mutation.mutate(data));
+  const onSubmit = handleSubmit((data) => mutate(data));
 
   return (
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <MeetingForm
+          isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }

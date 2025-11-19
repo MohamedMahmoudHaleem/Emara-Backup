@@ -1,11 +1,11 @@
-import { useEffect, useMemo } from "react";
-import { Box, Button, Chip, Grid, Stack, Typography } from "@mui/material";
-import { Controller, FormProvider, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Box, Button, Chip, Grid, Stack, Typography } from "@mui/material";
+import { useEffect, useMemo } from "react";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 
-import CustomModal from "@/Components/CustomModal";
 import CustomInput from "@/Components/CustomInput";
+import CustomModal from "@/Components/CustomModal";
 import CustomSelect from "@/Components/CustomSelect";
 import FileInput from "@/Components/FileInput/FileInput";
 import Loader from "@/Components/Loader";
@@ -15,15 +15,15 @@ import {
   getEmployeeVoiceSuggestionDetailsService,
   updateEmployeeVoiceSuggestionService,
 } from "@/services/employeeVoice";
-import useToaster from "@/utils/hooks/useSnackbar";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { type IAttachment } from "@/types/attachment.type";
 import {
   type CreateSuggestionFormValues,
   type SuggestionDetailsResponse,
 } from "./suggestions.types";
-import { type IAttachment } from "@/types/attachment.type";
 
 const typeOptions = [
   { value: "technical_development", label: "تطوير تقني" },
@@ -170,7 +170,7 @@ export default function CreateSuggestionModal({
     });
   }, [isDetailsError, toast]);
 
-  const suggestionMutation = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (formValues: CreateSuggestionFormValues) => {
       if (isReadOnly) {
         return null;
@@ -245,7 +245,7 @@ export default function CreateSuggestionModal({
       return;
     }
 
-    suggestionMutation.mutate(formValues);
+    mutate(formValues);
   });
 
   const modalTitle = useMemo(() => {
@@ -431,7 +431,7 @@ export default function CreateSuggestionModal({
                     type="submit"
                     variant="contained"
                     fullWidth
-                    disabled={suggestionMutation.isPending}
+                    loading={isPending}
                   >
                     {submitLabel}
                   </Button>
@@ -440,7 +440,7 @@ export default function CreateSuggestionModal({
                     variant="outlined"
                     fullWidth
                     onClick={onClose}
-                    disabled={suggestionMutation.isPending}
+                    disabled={isPending}
                   >
                     إلغاء
                   </Button>

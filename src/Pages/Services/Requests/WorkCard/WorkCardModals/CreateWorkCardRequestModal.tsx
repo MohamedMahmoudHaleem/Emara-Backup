@@ -68,10 +68,10 @@ export default function CreateWorkCardRequestModal({ open, onClose }: Props) {
   });
   const { handleSubmit, reset } = methods;
   const onSubmit = handleSubmit((data) => {
-    addWorkCardRequest.mutate(data);
+    mutate(data);
   });
 
-  const addWorkCardRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -108,7 +108,7 @@ export default function CreateWorkCardRequestModal({ open, onClose }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <WorkCardRequestForm onClose={onClose} />
+          <WorkCardRequestForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

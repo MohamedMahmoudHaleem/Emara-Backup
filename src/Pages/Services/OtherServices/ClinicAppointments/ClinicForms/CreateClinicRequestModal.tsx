@@ -36,9 +36,9 @@ export default function CreateClinicRequestModal({ open, onClose }: Props) {
 
   const { handleSubmit, reset } = methods;
 
-  const onSubmit = handleSubmit((data) => addMediaCoverage.mutate(data));
+  const onSubmit = handleSubmit((data) => mutate(data));
 
-  const addMediaCoverage = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -77,7 +77,7 @@ export default function CreateClinicRequestModal({ open, onClose }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <ClinicForm onClose={onClose} />
+          <ClinicForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

@@ -1,17 +1,17 @@
-import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import SettingsButton from "@Components/SettingsButton";
-import { SvgColor } from "@Components/SvgColor/SvgColor";
-import DeleteDialogue from "@Components/DeleteDialogue";
-import { Avatar, Box, styled, Typography } from "@mui/material";
 import {
   deleteShareFileService,
   favoriteShareFileService,
   unfavoriteShareFileService,
 } from "@/services/shareFiles";
-import { type ShareFile } from "./shareFiles.types";
-import useToaster from "@/utils/hooks/useSnackbar";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
+import useToaster from "@/utils/hooks/useSnackbar";
+import DeleteDialogue from "@Components/DeleteDialogue";
+import SettingsButton from "@Components/SettingsButton";
+import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { Avatar, Box, IconButton, styled, Typography } from "@mui/material";
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+import { type ShareFile } from "./shareFiles.types";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",
@@ -23,7 +23,7 @@ const AttendingBox = styled(Box)(() => ({
   border: "1px solid #E5E7EB",
 }));
 
-const FavoriteButton = styled(Box)(
+const FavoriteButton = styled(IconButton)(
   ({ isFavorite }: { isFavorite: boolean }) => ({
     display: "flex",
     alignItems: "center",
@@ -202,6 +202,7 @@ export default function FileCard({ file, onRefetch }: Props) {
               <FavoriteButton
                 isFavorite={file.is_favorite}
                 onClick={() => favoriteMutation.mutate()}
+                loading={favoriteMutation.isPending}
               >
                 <SvgColor
                   width={14}

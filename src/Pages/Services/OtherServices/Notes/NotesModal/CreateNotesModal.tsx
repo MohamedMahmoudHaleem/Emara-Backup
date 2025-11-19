@@ -34,8 +34,9 @@ export default function CreateNotesModal({ open, onClose }: props) {
   });
   const { handleSubmit, reset } = methods;
 
-  const onSubmit = handleSubmit((data) => addNote.mutate(data));
-  const addNote = useMutation({
+  const onSubmit = handleSubmit((data) => mutate(data));
+
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
@@ -73,7 +74,7 @@ export default function CreateNotesModal({ open, onClose }: props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <NotesForm onClose={onClose} />
+          <NotesForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

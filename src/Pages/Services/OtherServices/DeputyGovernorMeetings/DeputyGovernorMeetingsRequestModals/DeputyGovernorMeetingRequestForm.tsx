@@ -10,11 +10,13 @@ interface Props {
   btnText?: string;
   onClose?: () => void;
   btnClick?: () => void;
+  isLoading: boolean;
 }
 export default function DeputyGovernorMeetingRequestForm({
   onClose,
   btnText = "إرسال",
   btnClick,
+  isLoading,
 }: Props) {
   const {
     control,
@@ -219,12 +221,22 @@ export default function DeputyGovernorMeetingRequestForm({
             {btnText}
           </Button>
         ) : (
-          <Button type="submit" variant="contained" fullWidth>
+          <Button
+            loading={isLoading}
+            type="submit"
+            variant="contained"
+            fullWidth
+          >
             {btnText}
           </Button>
         )}
         {onClose && (
-          <Button onClick={onClose} variant="outlined" fullWidth>
+          <Button
+            disabled={isLoading}
+            onClick={onClose}
+            variant="outlined"
+            fullWidth
+          >
             إغلاق
           </Button>
         )}

@@ -75,10 +75,10 @@ export default function EditArchiveForm({ request, editing, onClose }: Props) {
   const { handleSubmit } = methods;
 
   const onSubmit = handleSubmit((data) => {
-    editArchiveRequest.mutate(data);
+    mutate(data);
   });
 
-  const editArchiveRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
 
@@ -116,6 +116,7 @@ export default function EditArchiveForm({ request, editing, onClose }: Props) {
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <ArchiveRequestForm
+          isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }

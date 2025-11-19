@@ -55,7 +55,7 @@ export default function CreateMeetingModal({ open, onClose }: Props) {
 
   const { handleSubmit, reset } = methods;
 
-  const mutation = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: any) => {
       const formData = new FormData();
 
@@ -83,7 +83,7 @@ export default function CreateMeetingModal({ open, onClose }: Props) {
     },
   });
 
-  const onSubmit = handleSubmit((data) => mutation.mutate(data));
+  const onSubmit = handleSubmit((data) => mutate(data));
 
   return (
     <CustomModal
@@ -94,7 +94,7 @@ export default function CreateMeetingModal({ open, onClose }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <MeetingForm onClose={onClose} />
+          <MeetingForm onClose={onClose} isLoading={isPending} />
         </form>
       </FormProvider>
     </CustomModal>

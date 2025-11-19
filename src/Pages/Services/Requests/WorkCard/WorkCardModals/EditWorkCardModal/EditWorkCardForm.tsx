@@ -68,9 +68,9 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
 
   const { handleSubmit } = methods;
   const onSubmit = handleSubmit((data) => {
-    editWorkCardRequest.mutate(data);
+    mutate(data);
   });
-  const editWorkCardRequest = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
 
@@ -111,6 +111,7 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <WorkCardRequestForm
+          isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
             ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
