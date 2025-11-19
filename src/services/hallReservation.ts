@@ -16,6 +16,14 @@ export const getHallReservationService = async ({ page }: { page: number }) => {
   return { ...data, meta };
 };
 
+export const exportHallReservationsService = async () => {
+  return await getRequest({
+    endPoint: hallReservationAPI,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+};
+
 export const createHallReservationService = async ({
   sendData,
 }: {

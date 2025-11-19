@@ -1,6 +1,8 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
+import ExportButton from "@/Components/ExportButton";
 import {
   deleteHospitalityRequestService,
+  exportHospitalityRequestsService,
   getHospitalityRequestsService,
 } from "@/services/hospitalityRequest";
 import CustomCard from "@Components/CustomCard";
@@ -186,20 +188,10 @@ export default function HospitalityRequest() {
           <>
             <ExportAsButton />
 
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف طلبات الضيافة
-            </Button>
+            <ExportButton
+              label="تحميل كشف طلبات الضيافة"
+              service={exportHospitalityRequestsService}
+            />
           </>
         }
       />

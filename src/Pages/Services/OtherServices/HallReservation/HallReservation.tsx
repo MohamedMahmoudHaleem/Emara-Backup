@@ -1,6 +1,8 @@
+import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
 import {
   deleteHallReservationService,
+  exportHallReservationsService,
   getHallReservationService,
 } from "@/services/hallReservation";
 import BreadCrumbs from "@Components/BreadCrumbs";
@@ -220,21 +222,10 @@ export default function HallReservation() {
         buttons={
           <>
             <ExportAsButton />
-
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف حجز القاعات
-            </Button>
+            <ExportButton
+              label="تحميل كشف حجز القاعات"
+              service={exportHallReservationsService}
+            />
           </>
         }
       />

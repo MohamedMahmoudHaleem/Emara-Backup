@@ -20,6 +20,15 @@ export const getHospitalityRequestsService = async ({
   return data;
 };
 
+export const exportHospitalityRequestsService = async () => {
+  const data = await getRequest({
+    endPoint: hospitalityApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
+
 export const createHospitalityRequestService = async ({
   sendData,
 }: {
