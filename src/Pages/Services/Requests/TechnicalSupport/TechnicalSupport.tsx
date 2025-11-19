@@ -178,26 +178,10 @@ export default function TechnicalSupport() {
         filters={[]}
         hasSearch
         buttons={
-          <>
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف الدعم الفني
-            </Button>
             <ExportButton
               label="تحميل كشف الدعم النفسي"
               service={exportTechnicalSupportRequestsService}
             />
-          </>
         }
       />
       <CreateTechnicalSupportRequestModal
