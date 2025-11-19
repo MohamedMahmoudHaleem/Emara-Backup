@@ -345,94 +345,89 @@ export default function Vacations() {
           </Grid>
         </Grid>
       </Box>
-      {/* --------------------------------------- */}
 
       <Box sx={{ mt: 5 }}>
-        <div>
-          {/* <LeaveDetailsModal open={newsOpen} onClose={closeNews} /> */}
-
-          <CustomTable
-            isLoading={isLoading}
-            title="كشف الإجازات"
-            columns={[
-              { key: "id", label: "رقم الطلب" },
-              {
-                key: "created_at.string",
-                label: "تاريخ الطلب",
-                renderValue: (row: any) => getArabicDate(row.created_at.string),
-              },
-              { key: "type.label", label: "نوع الإجازة" },
-              { key: "days_count", label: "مدة الإجازة" },
-              {
-                key: "started_at.string",
-                label: "تاريخ بداية الإجازة",
-                renderValue: (row: any) => getArabicDate(row.started_at.string),
-              },
-              {
-                key: "ended_at.string",
-                label: "تاريخ إنتهاء الإجازة",
-                renderValue: (row: any) => getArabicDate(row.ended_at.string),
-              },
-              {
-                key: "status.label",
-                label: "حالة الطلب",
-                renderValue: (row: any) => (
-                  <StatusChip
-                    status={row.status.label}
-                    color={row.status?.style?.color}
-                    backgroundColor={row.status?.style?.background}
-                    text={row.status.label}
-                  />
-                ),
-              },
-            ]}
-            rows={leavesData?.data.leaves || []}
-            hasPagination={true}
-            totalPagesCount={leavesData?.meta?.last_page}
-            page={currentPage}
-            handlePageChange={setCurrentPage}
-            hasSearch
-            filters={[
-              {
-                type: "date-range",
-                label: "تاريخ الطلب",
-                children: [
-                  { name: "created_at_from", label: "من" },
-                  { name: "created_at_to", label: "إلى" },
-                ],
-              },
-              { name: "days_count", label: "مدة الإجازة", type: "number" },
-              {
-                name: "type",
-                label: "نوع الإجازة",
-                type: "select",
-                options: enums?.leaves?.type,
-              },
-              {
-                type: "date-range",
-                label: "تاريخ الإجازة",
-                children: [
-                  { name: "started_at", label: "من" },
-                  { name: "ended_at", label: "إلى" },
-                ],
-              },
-              {
-                name: "status",
-                label: "حالة الطلب",
-                type: "select",
-                options: enums?.leaves?.status,
-              },
-            ]}
-            setFiltersValue={setFilters}
-            filtersValue={filters}
-            buttons={
-              <ExportButton
-                label="تحميل كشف الإجازات"
-                service={exportLeavesService}
-              />
-            }
-          />
-        </div>
+        <CustomTable
+          isLoading={isLoading}
+          title="كشف الإجازات"
+          columns={[
+            { key: "id", label: "رقم الطلب" },
+            {
+              key: "created_at.string",
+              label: "تاريخ الطلب",
+              renderValue: (row: any) => getArabicDate(row.created_at.string),
+            },
+            { key: "type.label", label: "نوع الإجازة" },
+            { key: "days_count", label: "مدة الإجازة" },
+            {
+              key: "started_at.string",
+              label: "تاريخ بداية الإجازة",
+              renderValue: (row: any) => getArabicDate(row.started_at.string),
+            },
+            {
+              key: "ended_at.string",
+              label: "تاريخ إنتهاء الإجازة",
+              renderValue: (row: any) => getArabicDate(row.ended_at.string),
+            },
+            {
+              key: "status.label",
+              label: "حالة الطلب",
+              renderValue: (row: any) => (
+                <StatusChip
+                  status={row.status.label}
+                  color={row.status?.style?.color}
+                  backgroundColor={row.status?.style?.background}
+                  text={row.status.label}
+                />
+              ),
+            },
+          ]}
+          rows={leavesData?.data.leaves || []}
+          hasPagination={true}
+          totalPagesCount={leavesData?.meta?.last_page}
+          page={currentPage}
+          handlePageChange={setCurrentPage}
+          hasSearch
+          filters={[
+            {
+              type: "date-range",
+              label: "تاريخ الطلب",
+              children: [
+                { name: "created_at_from", label: "من" },
+                { name: "created_at_to", label: "إلى" },
+              ],
+            },
+            { name: "days_count", label: "مدة الإجازة", type: "number" },
+            {
+              name: "type",
+              label: "نوع الإجازة",
+              type: "select",
+              options: enums?.leaves?.type,
+            },
+            {
+              type: "date-range",
+              label: "تاريخ الإجازة",
+              children: [
+                { name: "started_at", label: "من" },
+                { name: "ended_at", label: "إلى" },
+              ],
+            },
+            {
+              name: "status",
+              label: "حالة الطلب",
+              type: "select",
+              options: enums?.leaves?.status,
+            },
+          ]}
+          setFiltersValue={setFilters}
+          filtersValue={filters}
+          buttons={
+            <ExportButton
+              label="تحميل كشف الإجازات"
+              service={exportLeavesService}
+            />
+          }
+        />
       </Box>
     </>
   );
