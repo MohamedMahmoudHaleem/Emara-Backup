@@ -1,7 +1,6 @@
 import { getRequest } from "@utils/connection/network";
 
 const leavesApi = "leaves";
-const scheduleLeavesApi = "leaves/scheduled";
 
 export const getLeavesService = async ({
   page,
@@ -13,6 +12,15 @@ export const getLeavesService = async ({
   const data = await getRequest({
     endPoint: leavesApi,
     query: { page, ...filters },
+  });
+  return data;
+};
+
+export const exportLeavesService = async () => {
+  const data = await getRequest({
+    endPoint: leavesApi,
+    params: "export",
+    options: { responseType: "blob" },
   });
   return data;
 };
@@ -29,7 +37,8 @@ export const getScheduleLeavesService = async ({
   per_page?: number;
 }) => {
   const data = await getRequest({
-    endPoint: scheduleLeavesApi,
+    endPoint: leavesApi,
+    params: "scheduled",
     query: page
       ? { page, started_at_from, started_at_to, per_page }
       : undefined,

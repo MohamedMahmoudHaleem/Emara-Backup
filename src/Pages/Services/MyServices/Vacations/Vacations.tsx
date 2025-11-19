@@ -11,7 +11,12 @@ import {
 } from "@mui/material";
 import VacationsCard from "./Components/VacationsCard";
 
-import { getLeavesService, getScheduleLeavesService } from "@/services/leaves";
+import ExportButton from "@/Components/ExportButton";
+import {
+  exportLeavesService,
+  getLeavesService,
+  getScheduleLeavesService,
+} from "@/services/leaves";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -431,16 +436,10 @@ export default function Vacations() {
                   </Select>
                 </FormControl>
 
-                <Button
-                  sx={{ bgcolor: "#0D121C", color: "#fff", minWidth: "170px" }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/download.svg"
-                    color="#fff"
-                    width={15.5}
-                  />
-                  تحميل كشف الإجازات
-                </Button>
+                <ExportButton
+                  label="تحميل كشف الإجازات"
+                  service={exportLeavesService}
+                />
               </>
             }
           />
