@@ -61,7 +61,7 @@ export default function Archive() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-archives"] });
       toast.success({
-        title: "تم تحديث الطلب بنجاح",
+        title: "تم الحذف بنجاح",
         msg: "تم حذف ملف من الأرشيف.",
       });
 

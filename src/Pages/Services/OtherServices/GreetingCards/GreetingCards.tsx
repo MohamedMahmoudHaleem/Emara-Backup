@@ -30,7 +30,7 @@ export default function GreetingCards() {
 
   const { data: greetingDataResponse, isLoading } = useQuery({
     queryFn: async () => getGreetingCardsService({ page: 1 }),
-    queryKey: ["greeting-card", 1],
+    queryKey: ["get-greeting-cards"],
   });
 
   const counts = greetingDataResponse?.data?.counts || {};

@@ -67,7 +67,6 @@ export default function EmirateModels() {
                 count={data?.data?.counts?.[key]}
                 title={item.title}
                 icon={item.icon}
-                settings
                 isLoading={isLoading}
               />
             </Grid>

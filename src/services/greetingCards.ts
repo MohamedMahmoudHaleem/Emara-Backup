@@ -19,14 +19,6 @@ export const getGreetingCardsService = async ({
   return data;
 };
 
-export const getGreetingCardService = async ({ id }: { id: string | number }) => {
-  const data = await getRequest({
-    endPoint: greetingCardsApi,
-    params: id,
-  });
-  return data;
-};
-
 export const createGreetingCardService = async ({
   sendData,
 }: {
