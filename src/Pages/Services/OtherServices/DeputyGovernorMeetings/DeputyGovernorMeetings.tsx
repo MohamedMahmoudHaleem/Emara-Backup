@@ -60,7 +60,9 @@ export default function DeputyGovernorMeetings() {
         });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["get-deputyGovernorMeetings-request"] });
+      queryClient.invalidateQueries({
+        queryKey: ["get-deputyGovernorMeetings-request"],
+      });
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف طلب المقابلة.",
@@ -164,42 +166,49 @@ export default function DeputyGovernorMeetings() {
             label: "الإجراءات",
             renderValue: (row) => (
               <>
-                <IconButton
-                  onClick={() => {
-                    openDeputyGovernorMeetingsRequestModal(row);
-                  }}
-                  size="small"
-                >
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/eye.svg"
-                    color="black"
-                  />
-                </IconButton>
-                <IconButton
-                  onClick={() => {
-                    openDeputyGovernorMeetingsRequestModal(row, true);
-                  }}
-                  size="small"
-                >
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/edit.svg"
-                    color="black"
-                  />
-                </IconButton>
-                <IconButton
-                  onClick={() =>
-                    typeof row?.id === "number" && handleDeleteRequest(row?.id)
-                  }
-                  size="small"
-                >
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/delete.svg"
-                    color="black"
-                  />
-                </IconButton>
+                {row?.actions?.is_viewable && (
+                  <IconButton
+                    onClick={() => {
+                      openDeputyGovernorMeetingsRequestModal(row);
+                    }}
+                    size="small"
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/eye.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
+                {row?.actions?.is_editable && (
+                  <IconButton
+                    onClick={() => {
+                      openDeputyGovernorMeetingsRequestModal(row, true);
+                    }}
+                    size="small"
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/edit.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
+                {row?.actions?.is_deletable && (
+                  <IconButton
+                    onClick={() =>
+                      typeof row?.id === "number" &&
+                      handleDeleteRequest(row?.id)
+                    }
+                    size="small"
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/delete.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
               </>
             ),
           },

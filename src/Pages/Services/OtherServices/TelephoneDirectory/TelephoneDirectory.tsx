@@ -124,16 +124,17 @@ export default function TelephoneDirectory() {
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: (row) => (
-              <IconButton
-                onClick={() => {
-                  setSelectedEmployeeId(row.employeeId);
-                  openMessage();
-                }}
-              >
-                <img src="/assets/images/icons/eye.svg" alt="view" />
-              </IconButton>
-            ),
+            renderValue: (row) =>
+              row?.actions?.is_viewable && (
+                <IconButton
+                  onClick={() => {
+                    setSelectedEmployeeId(row.employeeId);
+                    openMessage();
+                  }}
+                >
+                  <img src="/assets/images/icons/eye.svg" alt="view" />
+                </IconButton>
+              ),
           },
         ]}
         rows={contacts}

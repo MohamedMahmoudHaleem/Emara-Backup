@@ -131,35 +131,42 @@ export default function WorkCard() {
             label: "الإجراءات",
             renderValue: (row) => (
               <Box sx={{ display: "flex", gap: 1 }}>
-                <IconButton
-                  onClick={() => openWordCardRequestModal(row)}
-                  size="small"
-                >
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/eye.svg"
-                    color="black"
-                  />
-                </IconButton>
-                <IconButton
-                  onClick={() => openWordCardRequestModal(row, true)}
-                  size="small"
-                >
-                  <SvgColor
-                    color="black"
-                    src="/assets/images/icons/pen.svg"
-                    width={18}
-                  />
-                </IconButton>
-                <IconButton
-                  onClick={() =>
-                    typeof row?.id === "number" && handleDeleteRequest(row?.id)
-                  }
-                  size="small"
-                  sx={{ color: "#F04438" }}
-                >
-                  <img src="/assets/images/icons/delete.svg" alt="حذف" />
-                </IconButton>
+                {row?.actions?.is_viewable && (
+                  <IconButton
+                    onClick={() => openWordCardRequestModal(row)}
+                    size="small"
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/eye.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
+                {row?.actions?.is_editable && (
+                  <IconButton
+                    onClick={() => openWordCardRequestModal(row, true)}
+                    size="small"
+                  >
+                    <SvgColor
+                      color="black"
+                      src="/assets/images/icons/pen.svg"
+                      width={18}
+                    />
+                  </IconButton>
+                )}
+                {row?.actions?.is_deletable && (
+                  <IconButton
+                    onClick={() =>
+                      typeof row?.id === "number" &&
+                      handleDeleteRequest(row?.id)
+                    }
+                    size="small"
+                    sx={{ color: "#F04438" }}
+                  >
+                    <img src="/assets/images/icons/delete.svg" alt="حذف" />
+                  </IconButton>
+                )}
               </Box>
             ),
           },
