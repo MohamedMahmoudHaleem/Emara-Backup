@@ -7,7 +7,7 @@ export const formatFilters = (filters?: Record<string, any>) => {
   Object.entries(filters).forEach(([key, value]) => {
     if (value instanceof Date) {
       formattedFilters[key] = format(value, "yyyy-MM-dd HH:mm:ss");
-    } else if (value) {
+    } else if (value !== undefined) {
       formattedFilters[key] = value;
     }
   });

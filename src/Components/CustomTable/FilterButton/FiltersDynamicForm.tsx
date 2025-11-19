@@ -118,9 +118,12 @@ export default function FiltersDynamicForm({
                     render={({ field }) => (
                       <FormControlLabel
                         {...field}
+                        onChange={(_, checked) => {
+                          field.onChange(checked);
+                        }}
                         control={
                           <Checkbox
-                            checked={value?.[name]}
+                            checked={field?.value}
                             sx={{ p: 0, mr: 1 }}
                           />
                         }
