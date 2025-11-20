@@ -1,4 +1,10 @@
-import { delRequest, getRequest, postRequest, putRequest, TBody } from "@/utils/connection/network";
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  putRequest,
+  TBody,
+} from "@/utils/connection/network";
 
 const meetingsApi = "meetings";
 
@@ -10,9 +16,21 @@ export const showMeetingService = async ({ id }: { id: string }) => {
   return data;
 };
 
-export const getMeetingsService = async () => {
+export const getMeetingsService = async ({
+  page,
+  type,
+  q,
+  filters,
+}: {
+  page: number;
+  type: "governorate" | "emirate";
+  q?: string;
+  filters?: Record<string, any>;
+}) => {
   const { data, meta } = await getRequest({
     endPoint: meetingsApi,
+    query: { page, q, ...filters },
+    params: type,
   });
   return { ...data, meta };
 };
@@ -51,6 +69,3 @@ export const deleteMeetingsRequestService = async ({ id }: { id: number }) => {
   });
   return data;
 };
-
-
-

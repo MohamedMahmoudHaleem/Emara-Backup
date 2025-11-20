@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomPagination from "@Components/CustomTable/CustomPagination";
-import TableTopBar from "@Components/CustomTable/TableTopBar";
-import SectionTitle from "@Components/SectionTitle";
+
 import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
 import FileCard from "./FileCard";
 import { getShareFilesService } from "@/services/shareFiles";
 import { type ShareFilesResponse } from "./shareFiles.types";
 import UploadFileModal from "./components/UploadFileModal";
 import useToaster from "@/utils/hooks/useSnackbar";
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import SectionTitle from "@/Components/SectionTitle";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import CustomPagination from "@/Components/CustomTable/CustomPagination";
+import useDebounce from "@/utils/hooks/useDebounce";
 
 export default function ShareFiles() {
   const [page, setPage] = useState(1);
@@ -18,9 +20,19 @@ export default function ShareFiles() {
   const toast = useToaster();
   const queryClient = useQueryClient();
 
+  // const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
+
   const { data, isLoading, isError } = useQuery<ShareFilesResponse>({
-    queryKey: ["share-files", page, search],
-    queryFn: () => getShareFilesService({ page, search }),
+    queryFn: async () =>
+      getShareFilesService({
+        page,
+        search,
+        q,
+      }),
+    queryKey: ["share-files", page, search,
+        q, 
+      ],
   });
 
   useEffect(() => {

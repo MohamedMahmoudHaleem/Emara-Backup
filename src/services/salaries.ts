@@ -2,10 +2,21 @@ import { getRequest } from "@/utils/connection/network";
 
 const salariesAPI = "profile/salaries";
 
-export const getSalariesService = async ({ page }: { page: number }) => {
+export const getSalariesService = async ({
+  page,
+  type,
+    q,
+  filters,
+}: {
+  page: number;
+  type: "governorate" | "emirate";
+   q?: string;
+  filters?: Record<string, any>;
+}) => {
   const data = await getRequest({
     endPoint: salariesAPI,
-    query: { page },
+    query: { page, q, ...filters  },
+    params: type,
   });
   return data;
 };

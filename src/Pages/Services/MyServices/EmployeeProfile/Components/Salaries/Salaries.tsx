@@ -2,29 +2,27 @@ import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
 import { SvgColor } from "@/Components/SvgColor";
 import { exportSalariesService, getSalariesService } from "@/services/salaries";
-import {
-  Box,
-  FormControl,
-  Grid,
-  IconButton,
-  MenuItem,
-  Select,
-  Typography,
-  type SelectChangeEvent,
-} from "@mui/material";
+
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import SalariesModal from "./SalariesModal";
+import useDebounce from "@/utils/hooks/useDebounce";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import { Box, Grid, IconButton, Typography } from "@mui/material";
 
 export default function Salaries() {
   const [newsOpen, setNewsOpen] = useState(false);
   const [selectedSalaryId, setSelectedSalaryId] = useState<number | null>(null);
-  const [residence, setResidence] = useState("");
+  // const [residence, setResidence] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [search, setSearch] = useState<string>();
+  const [filters, setFilters] = useState<Record<string, any>>();
 
-  const handleChangeResidence = (event: SelectChangeEvent) => {
-    setResidence(event.target.value as string);
-  };
+  const q = useDebounce(search); //  useDebounce ده علشان اخر السرش اغقبال م يشتغل
+
+  // const handleChangeResidence = (event: SelectChangeEvent) => {
+  //   setResidence(event.target.value as string);
+  // };
 
   const closeNews = useCallback(() => {
     setNewsOpen(false);
@@ -37,8 +35,15 @@ export default function Salaries() {
   }, []);
 
   const { data, isLoading } = useQuery({
-    queryFn: async () => getSalariesService({ page: currentPage }),
-    queryKey: ["get-salaries", currentPage],
+    queryFn: async () =>
+      getSalariesService({
+        page: currentPage,
+        type: "governorate",
+
+        filters: formatFilters(filters),
+        q,
+      }),
+    queryKey: ["get-salaries", currentPage, currentPage, q, filters],
   });
 
   const main = data?.data?.main;
@@ -229,10 +234,19 @@ export default function Salaries() {
             totalPagesCount={data?.meta?.last_page}
             page={currentPage}
             hasSearch
-            filters={[]}
+            filters={[
+              {
+                type: "date-range",
+                label: "تاريخ النشر",
+                children: [
+                  { name: "published_at_from", label: "من" },
+                  { name: "published_at_to", label: "إلى" },
+                ],
+              },
+            ]}
             buttons={
               <>
-                <FormControl fullWidth>
+                {/* <FormControl fullWidth>
                   <Select
                     id="residence-select"
                     value={residence}
@@ -255,11 +269,15 @@ export default function Salaries() {
                     <MenuItem value="pdf">PDF</MenuItem>
                     <MenuItem value="excel">Excel</MenuItem>
                   </Select>
-                </FormControl>
+                </FormControl> */}
 
                 <ExportButton service={exportSalariesService} />
               </>
             }
+            setFiltersValue={setFilters}
+            filtersValue={filters}
+            searchText={search}
+            setSearchText={setSearch}
           />
         </div>
       </Box>

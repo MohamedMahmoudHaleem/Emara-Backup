@@ -12,6 +12,7 @@ import CreateMeetingModal from "./components/MeetingForms/CreateMeetingModal";
 import ShowMeetingModal from "./components/MeetingForms/ShowMeeting/ShowMeetingModal";
 import Meetings from "./components/Meetings";
 import { Meeting } from "./components/types/meeting";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 
 interface MeetingsResponse {
   counts: Record<string, number>;
@@ -54,10 +55,27 @@ export default function CalendarMeetings() {
 
   const handleCloseModal = () => setOpenMeetingModal({ open: false });
 
+  // const { data, isLoading } = useQuery<MeetingsResponse>({
+  //   queryFn: getMeetingsService,
+  //   queryKey: ["get-meetings"],
+  // });
+
   const { data, isLoading } = useQuery<MeetingsResponse>({
-    queryFn: getMeetingsService,
-    queryKey: ["get-meetings"],
+    queryFn: async () =>
+      getMeetingsService({
+        page: currentPage,
+        type: "governorate",
+        filters: formatFilters(filters),
+        q,
+      }),
+    queryKey: [
+      "get-meetings",
+      // currentPage,
+      //  q,
+      //  filters
+    ],
   });
+
   const { counts, meetings, scheduled } = data || {};
 
   if (isLoading) {

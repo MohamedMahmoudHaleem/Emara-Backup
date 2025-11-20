@@ -1,7 +1,3 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomCard from "@Components/CustomCard";
-import SectionTitle from "@Components/SectionTitle";
-import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton } from "@mui/material";
 
 import DeleteDialogue from "@/Components/DeleteDialogue";
@@ -12,13 +8,20 @@ import {
   getMediaCoverageService,
 } from "@/services/mediaCoverage";
 import useToaster from "@/utils/hooks/useSnackbar";
-import CustomTable from "@Components/CustomTable/CustomTable";
-import StatusChip from "@Components/StatusChip";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { TMediaCoverage } from "./mediaCoverage.type";
 import CreateMediaCoverageModal from "./MediaCoverageModals/CreateMediaCoverageModal";
 import EditMediaCoverageModal from "./MediaCoverageModals/EditMediaCoverageModal/EditMediaCoverageModal";
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import SectionTitle from "@/Components/SectionTitle";
+import { SvgColor } from "@/Components/SvgColor";
+import CustomCard from "@/Components/CustomCard";
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import StatusChip from "@/Components/StatusChip";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 
 const mediaCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -33,6 +36,10 @@ const mediaCounts = {
 };
 
 export default function MediaCoverage() {
+  const [filters, setFilters] = useState<Record<string, any>>();
+
+    const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
   const toast = useToaster();
   const queryClient = useQueryClient();
 
@@ -76,8 +83,10 @@ export default function MediaCoverage() {
     queryFn: async () =>
       getMediaCoverageService({
         page: currentPage,
+        type: "governorate",
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-media-coverage", currentPage],
+    queryKey: ["get-media-coverage", currentPage, q, filters],
   });
 
   const { counts, media_coverages, meta } = data || {};
@@ -214,9 +223,22 @@ export default function MediaCoverage() {
             totalPagesCount={meta?.last_page}
             page={currentPage}
             handlePageChange={setCurrentPage}
-            filters={[]}
             hasSearch
             buttons={<ExportButton service={exportMediaCoverageService} />}
+            searchText={search}
+            setSearchText={setSearch}
+            filters={[
+              {
+                type: "date-range",
+                label: "تاريخ النشر",
+                children: [
+                  { name: "published_at_from", label: "من" },
+                  { name: "published_at_to", label: "إلى" },
+                ],
+              },
+            ]}
+            setFiltersValue={setFilters}
+            filtersValue={filters}
           />
         </Box>
       </Box>
