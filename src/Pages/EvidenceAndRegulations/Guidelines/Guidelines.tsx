@@ -1,6 +1,10 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
-import { getGuidelinesService } from "@/services/regulations";
+import ExportButton from "@/Components/ExportButton";
+import {
+  exportGuidelinesService,
+  getGuidelinesService,
+} from "@/services/regulations/guidelines";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
@@ -9,9 +13,9 @@ import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import Evidences from "./components/Evidences";
+import GuidelinesList from "./components/GuidelinesList";
 
-export default function EmirateEvidences() {
+export default function Guidelines() {
   const [page, setPage] = useState<number>(1);
   const [filters, setFilters] = useState<Record<string, any>>();
   const [search, setSearch] = useState<string>();
@@ -58,16 +62,15 @@ export default function EmirateEvidences() {
           <BreadCrumbs
             crumbs={[
               { name: "الرئيسية", path: "/" },
-              { name: "الخدمات" },
-              { name: "خدمات أخرى" },
-              { name: "نماذج الإمارة" },
+              { name: "الأدلة و اللوائح" },
+              { name: "الأدلة الإرشادية" },
             ]}
           />
         </Box>
 
         <SectionTitle
-          title="نماذج الإمارة"
-          description="جميع النماذج والطلبات الرسمية المعتمدة للمعاملات"
+          title="الأدلة الإرشادية"
+          description="إرشادات للموظفين في أداء مهامهم لضمان الفعالية و الإلتزام"
         />
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {cards.map((item) => (
@@ -83,15 +86,21 @@ export default function EmirateEvidences() {
         </Grid>
 
         <TableTopBar
-          title="النماذج"
+          title="الملفات"
           hasSearch
           searchText={search}
           setSearchText={setSearch}
           filters={[]}
           setFiltersValue={setFilters}
           filtersValue={filters}
+          buttons={
+            <ExportButton
+              label="تحميل الأدلة الإرشادية"
+              service={exportGuidelinesService}
+            />
+          }
         />
-        <Evidences items={items} isLoading={isLoading} />
+        <GuidelinesList items={items} isLoading={isLoading} />
 
         <CustomPagination
           page={page}

@@ -6,7 +6,7 @@ type Props = {
   isLoading: boolean;
 };
 
-export default function Evidences({ items, isLoading }: Props) {
+export default function GuidelinesList({ items, isLoading }: Props) {
   const cards = items;
 
   return (

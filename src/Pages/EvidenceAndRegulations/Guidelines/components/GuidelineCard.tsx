@@ -1,5 +1,5 @@
 import { downloadFile } from "@/services/downloadFile";
-import { downloadModelService } from "@/services/regulations";
+import { downloadModelService } from "@/services/regulations/guidelines";
 import useToaster from "@/utils/hooks/useSnackbar";
 import SettingsButton from "@Components/SettingsButton";
 import { SvgColor } from "@Components/SvgColor";

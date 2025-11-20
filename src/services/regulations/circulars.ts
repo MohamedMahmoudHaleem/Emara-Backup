@@ -1,0 +1,36 @@
+import { getRequest } from "@/utils/connection/network";
+
+const circularsApi = "regulations/circulars";
+
+export const getCircularsService = async ({
+  page = 1,
+  q,
+}: {
+  page?: number;
+  q?: string;
+}) => {
+  return await getRequest({
+    endPoint: circularsApi,
+    query: {
+      page,
+      ...(q ? { q } : {}),
+    },
+  });
+};
+
+export const exportCircularsService = async () => {
+  return await getRequest({
+    endPoint: circularsApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+};
+
+export const downloadCircularService = async ({ id }: { id: number }) => {
+  const data = await getRequest({
+    endPoint: circularsApi,
+    params: id + "/download",
+    options: { responseType: "blob" },
+  });
+  return data;
+};

@@ -1,5 +1,10 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
-import { getPoliciesService } from "@/services/regulations";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import ExportButton from "@/Components/ExportButton";
+import {
+  exportPoliciesService,
+  getPoliciesService,
+} from "@/services/regulations/policies";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
@@ -75,6 +80,17 @@ export default function Policies() {
           ))}
         </Grid>
 
+        <TableTopBar
+          title="الملفات"
+          hasSearch
+          filters={[]}
+          buttons={
+            <ExportButton
+              label="تحميل السياسات"
+              service={exportPoliciesService}
+            />
+          }
+        />
         <PoliciesList items={items} isLoading={isLoading} />
 
         <CustomPagination

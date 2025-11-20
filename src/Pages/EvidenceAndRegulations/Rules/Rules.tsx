@@ -1,5 +1,10 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
-import { getRulesService } from "@/services/regulations";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import ExportButton from "@/Components/ExportButton";
+import {
+  exportRulesService,
+  getRulesService,
+} from "@/services/regulations/rules";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
@@ -75,6 +80,14 @@ export default function Rules() {
           ))}
         </Grid>
 
+        <TableTopBar
+          title="الملفات"
+          hasSearch
+          filters={[]}
+          buttons={
+            <ExportButton label="تحميل القواعد" service={exportRulesService} />
+          }
+        />
         <RulesList items={items} isLoading={isLoading} />
 
         <CustomPagination

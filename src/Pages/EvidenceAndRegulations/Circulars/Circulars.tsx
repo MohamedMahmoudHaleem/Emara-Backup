@@ -1,5 +1,10 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
-import { getCircularsService } from "@/services/regulations";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import ExportButton from "@/Components/ExportButton";
+import {
+  exportCircularsService,
+  getCircularsService,
+} from "@/services/regulations/circulars";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
@@ -75,6 +80,17 @@ export default function Circulars() {
           ))}
         </Grid>
 
+        <TableTopBar
+          title="الملفات"
+          hasSearch
+          filters={[]}
+          buttons={
+            <ExportButton
+              label="تحميل التعاميم"
+              service={exportCircularsService}
+            />
+          }
+        />
         <CircularsList items={items} isLoading={isLoading} />
 
         <CustomPagination

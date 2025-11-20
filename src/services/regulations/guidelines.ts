@@ -1,0 +1,39 @@
+import { getRequest } from "@/utils/connection/network";
+
+const regulationsApi = "regulations/guidelines";
+
+export const getGuidelinesService = async ({
+  page = 1,
+  q,
+  filters,
+}: {
+  page?: number;
+  q?: string;
+  filters?: Record<string, any>;
+}) => {
+  return await getRequest({
+    endPoint: regulationsApi,
+    query: {
+      page,
+      q,
+      filters,
+    },
+  });
+};
+
+export const exportGuidelinesService = async () => {
+  return await getRequest({
+    endPoint: regulationsApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+};
+
+export const downloadModelService = async ({ id }: { id: number }) => {
+  const data = await getRequest({
+    endPoint: regulationsApi,
+    params: id + "/download",
+    options: { responseType: "blob" },
+  });
+  return data;
+};

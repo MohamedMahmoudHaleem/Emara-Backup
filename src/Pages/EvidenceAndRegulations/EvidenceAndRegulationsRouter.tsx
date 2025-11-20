@@ -1,7 +1,7 @@
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
-const Evidence = lazy(() => import("./Evidence/Evidence"));
+const Guidelines = lazy(() => import("./Guidelines/Guidelines"));
 const Decisions = lazy(() => import("./Decisions/Decisions"));
 const Circulars = lazy(() => import("./Circulars/Circulars"));
 const Policies = lazy(() => import("./Policies/Policies"));
@@ -11,7 +11,7 @@ const EvidenceAndRegulationsRouter = () => {
   return useRoutes([
     {
       path: "evidence",
-      element: <Evidence />,
+      element: <Guidelines />,
     },
     {
       path: "decisions",

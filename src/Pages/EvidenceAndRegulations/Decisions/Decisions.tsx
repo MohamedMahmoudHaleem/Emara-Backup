@@ -1,5 +1,10 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
-import { getDecisionsService } from "@/services/regulations";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import ExportButton from "@/Components/ExportButton";
+import {
+  exportDecisionsService,
+  getDecisionsService,
+} from "@/services/regulations/decisions";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
@@ -75,6 +80,17 @@ export default function Decisions() {
           ))}
         </Grid>
 
+        <TableTopBar
+          title="الملفات"
+          hasSearch
+          filters={[]}
+          buttons={
+            <ExportButton
+              label="تحميل القرارات"
+              service={exportDecisionsService}
+            />
+          }
+        />
         <DecisionsList items={items} isLoading={isLoading} />
 
         <CustomPagination
