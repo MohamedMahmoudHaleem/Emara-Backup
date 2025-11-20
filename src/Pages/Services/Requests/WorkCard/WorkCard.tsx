@@ -178,13 +178,8 @@ export default function WorkCard() {
         totalPagesCount={data?.meta?.last_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
-        hasSearch
         filters={[]}
-        buttons={
-          <>
-            <ExportButton service={exportWorkCardService} />
-          </>
-        }
+        buttons={<ExportButton service={exportWorkCardService} />}
       />
       <CreateWorkCardRequestModal
         open={openRequestModal?.open && !openRequestModal?.request}
