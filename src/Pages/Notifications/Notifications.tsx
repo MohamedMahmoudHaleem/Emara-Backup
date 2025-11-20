@@ -3,6 +3,8 @@ import {
   getNotificationsData,
   toggleReadStatus,
 } from "@/services/notifications";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
@@ -12,14 +14,19 @@ import { useState } from "react";
 
 export default function Notifications() {
   const queryClient = useQueryClient();
+  const [search, setSearch] = useState<string>("");
+  const q = useDebounce(search);
+  const [filters, setFilters] = useState<Record<string, any>>();
   const [currentPage, setCurrentPage] = useState(1);
 
   const { data: notificationsData, isLoading } = useQuery({
     queryFn: async () =>
       getNotificationsData({
         page: currentPage,
+        q,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-getNotificationsData", currentPage],
+    queryKey: ["get-getNotificationsData", currentPage, q, filters],
   });
 
   const { mutate: toggle } = useMutation({
@@ -95,8 +102,21 @@ export default function Notifications() {
         totalPagesCount={notificationsData?.meta?.last_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+        ]}
         hasSearch
-        filters={[]}
+        searchText={search}
+        setSearchText={setSearch}
       />
     </div>
   );

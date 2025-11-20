@@ -2,10 +2,22 @@ import { getRequest, putRequest } from "@utils/connection/network";
 
 const notificationApi = "notifications";
 
-export const getNotificationsData = async ({ page }: { page: number }) => {
+export const getNotificationsData = async ({
+  page,
+  q,
+  filters,
+}: {
+  page: number;
+  q?: string;
+  filters?: Record<string, any>;
+}) => {
   const data = await getRequest({
     endPoint: notificationApi,
-    query: { page },
+    query: {
+      page,
+      ...(q ? { q } : {}),
+      ...filters,
+    },
   });
   return data;
 };
