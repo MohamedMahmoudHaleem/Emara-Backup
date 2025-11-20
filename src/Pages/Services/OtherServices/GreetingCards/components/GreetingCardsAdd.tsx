@@ -1,7 +1,7 @@
 import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
-import { useEnums } from "@/Contexts/EnumsContext";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { createGreetingCardService } from "@/services/greetingCards";
 import { getUsersService } from "@/services/users";
 import { TObject } from "@/utils/connection/network";
