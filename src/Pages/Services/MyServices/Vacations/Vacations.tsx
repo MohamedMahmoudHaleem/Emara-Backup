@@ -11,7 +11,6 @@ import {
 } from "@/services/leaves";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
-import useDebounce from "@/utils/hooks/useDebounce";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import StatusChip from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
@@ -29,8 +28,6 @@ export default function Vacations() {
   const [currentSchedulePage, setCurrentSchedulePage] = useState(1);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [filters, setFilters] = useState<Record<string, any>>();
-  const [search, setSearch] = useState<string>();
-  const q = useDebounce(search);
 
   const formattedDate = selectedDate
     ?.toLocaleDateString("en-GB", {
@@ -47,9 +44,8 @@ export default function Vacations() {
       getLeavesService({
         page: currentPage,
         filters: formatFilters(filters),
-        q,
       }),
-    queryKey: ["get-leaves", currentPage, filters, q],
+    queryKey: ["get-leaves", currentPage, filters],
   });
 
   const { data: scheduledLeavesData } = useQuery({
@@ -391,9 +387,6 @@ export default function Vacations() {
           totalPagesCount={leavesData?.meta?.last_page}
           page={currentPage}
           handlePageChange={setCurrentPage}
-          hasSearch
-          searchText={search}
-          setSearchText={setSearch}
           filters={[
             {
               type: "date-range",

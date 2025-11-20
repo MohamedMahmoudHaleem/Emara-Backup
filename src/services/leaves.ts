@@ -5,15 +5,13 @@ const leavesApi = "leaves";
 export const getLeavesService = async ({
   page,
   filters,
-  q,
 }: {
   page?: number;
   filters?: Record<string, any>;
-  q?: string;
 }) => {
   const data = await getRequest({
     endPoint: leavesApi,
-    query: { page, q, ...filters },
+    query: { page, ...filters },
   });
   return data;
 };
