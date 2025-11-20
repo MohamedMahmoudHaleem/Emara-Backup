@@ -1,10 +1,13 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext";
 import {
   deleteHospitalityRequestService,
   exportHospitalityRequestsService,
   getHospitalityRequestsService,
 } from "@/services/hospitalityRequest";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
@@ -33,6 +36,7 @@ const hospitalityCounts = {
 export default function HospitalityRequest() {
   const toast = useToaster();
   const queryClient = useQueryClient();
+  const { enums } = useEnums();
 
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
@@ -40,6 +44,9 @@ export default function HospitalityRequest() {
     isEditing?: boolean;
   }>({ open: false });
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
 
   const openHospitalityRequestModal = (
     data?: THospitalityRequest,
@@ -76,8 +83,10 @@ export default function HospitalityRequest() {
     queryFn: async () =>
       getHospitalityRequestsService({
         page: currentPage,
+        q,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-hospitality-request", currentPage],
+    queryKey: ["get-hospitality-request", currentPage, q, filters],
   });
 
   return (
@@ -182,12 +191,40 @@ export default function HospitalityRequest() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-        filters={[]}
-        buttons={
-          <>
-            <ExportButton service={exportHospitalityRequestsService} />
-          </>
-        }
+        searchText={search}
+        setSearchText={setSearch}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          {
+            type: "date-time-range",
+            label: "تاريخ و وقت الضيافة",
+            children: [
+              { name: "reserved_at_from", label: "من" },
+              { name: "reserved_at_to", label: "إلى" },
+            ],
+          },
+          {
+            name: "number_of_people",
+            label: "عدد الأشخاص",
+            type: "number",
+          },
+          {
+            name: "status",
+            label: "حالة الطلب",
+            type: "select",
+            options: enums?.hospitality_requests?.status,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
+        buttons={<ExportButton service={exportHospitalityRequestsService} />}
       />
       <CreateHospitalityRequestModal
         open={openRequestModal?.open && !openRequestModal?.request}

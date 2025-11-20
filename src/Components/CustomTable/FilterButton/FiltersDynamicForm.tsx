@@ -259,6 +259,7 @@ export default function FiltersDynamicForm({
                                 control={control}
                                 render={({ field }) => (
                                   <DateTimeInput
+                                    ampm
                                     {...field}
                                     label={child?.label}
                                   />
@@ -281,7 +282,14 @@ export default function FiltersDynamicForm({
           size="small"
           onClick={() => {
             setValue(undefined);
-            reset(undefined);
+            reset(
+              value
+                ? Object.keys(value)?.reduce(
+                    (acc, key) => ({ ...acc, [key]: "" }),
+                    {}
+                  )
+                : undefined
+            );
             handlePageChange?.(1);
           }}
           color="inherit"

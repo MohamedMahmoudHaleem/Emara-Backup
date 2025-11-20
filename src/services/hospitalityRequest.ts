@@ -10,12 +10,16 @@ const hospitalityApi = "hospitality-requests";
 
 export const getHospitalityRequestsService = async ({
   page,
+  q,
+  filters,
 }: {
   page: number;
+  q?: string;
+  filters?: Record<string, any>;
 }) => {
   const data = await getRequest({
     endPoint: hospitalityApi,
-    query: { page },
+    query: { page, q, ...filters },
   });
   return data;
 };
