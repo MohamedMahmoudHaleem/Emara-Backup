@@ -7,10 +7,18 @@ import {
 } from "@/utils/connection/network";
 
 const webexApi = "webex-meetings";
-export const getWebExRequestService = async ({ page }: { page: number }) => {
+export const getWebExRequestService = async ({
+  page,
+  filters,
+  q,
+}: {
+  page: number;
+  q?: string;
+  filters?: Record<string, any>;
+}) => {
   const { data, meta } = await getRequest({
     endPoint: webexApi,
-    query: { page },
+    query: { page, q, ...filters },
   });
   return { ...data, meta };
 };
