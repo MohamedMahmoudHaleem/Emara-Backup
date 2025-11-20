@@ -50,6 +50,8 @@ export default function CalendarMeetings() {
     open: false,
   });
 
+  const [currentPage, setCurrentPage] = useState(1);
+
   const openMeetingModal = (data?: any, isEditing?: boolean) =>
     setOpenMeetingModal({ open: true, meeting: data, isEditing });
 
@@ -81,6 +83,15 @@ export default function CalendarMeetings() {
   if (isLoading) {
     return <Loader />;
   }
+
+   const handlePageChange = (newPage: number) => {
+    setCurrentPage(newPage);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setCurrentPage(1);
+  };
 
   return (
     <Box>

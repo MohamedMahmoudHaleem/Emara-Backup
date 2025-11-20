@@ -10,11 +10,9 @@ const shareFilesApi = "emirate-shared-files";
 
 export const getShareFilesService = async ({
   page,
-  search,
   q,
 }: {
   page: number;
-  search?: string;
   q?: string;
 }) => {
   const data = await getRequest({
@@ -22,7 +20,6 @@ export const getShareFilesService = async ({
     query: {
       page,
        q, 
-      ...(search ? { q: search } : {}),
     },
   });
   return data;

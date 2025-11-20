@@ -14,25 +14,23 @@ import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import useDebounce from "@/utils/hooks/useDebounce";
 
 export default function ShareFiles() {
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // const [search, setSearch] = useState("");
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const toast = useToaster();
   const queryClient = useQueryClient();
 
-  // const [search, setSearch] = useState<string>();
+  const [search, setSearch] = useState<string>();
   const q = useDebounce(search);
 
   const { data, isLoading, isError } = useQuery<ShareFilesResponse>({
     queryFn: async () =>
       getShareFilesService({
-        page,
-        search,
+        page: currentPage,
         q,
       }),
-    queryKey: ["share-files", page, search,
-        q, 
-      ],
+    queryKey: ["share-files", currentPage, q],
   });
 
   useEffect(() => {
@@ -48,12 +46,12 @@ export default function ShareFiles() {
   const meta = data?.meta;
 
   const handlePageChange = (newPage: number) => {
-    setPage(newPage);
+    setCurrentPage(newPage);
   };
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
-    setPage(1);
+    setCurrentPage(1);
   };
 
   return (
