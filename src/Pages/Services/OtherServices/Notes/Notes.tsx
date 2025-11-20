@@ -1,4 +1,6 @@
+import { useEnums } from "@/Contexts/EnumsContext";
 import { getNotesService } from "@/services/notes";
+import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomPagination from "@Components/CustomTable/CustomPagination";
@@ -28,6 +30,12 @@ const NotesCounts = {
 };
 
 export default function Notes() {
+  const { enums } = useEnums();
+  console.log("✌️ ~ Notes ~ enums:", enums);
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
+  const [filters, setFilters] = useState<Record<string, any>>();
+
   const [currentPage, setCurrentPage] = useState(1);
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
@@ -41,12 +49,12 @@ export default function Notes() {
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
   const { data } = useQuery({
-    queryFn: () => getNotesService({ page: currentPage }),
-    queryKey: ["get-notes", currentPage],
+    queryFn: () => getNotesService({ page: currentPage, q, filters }),
+    queryKey: ["get-notes", currentPage, q, filters],
   });
 
   const { counts, notes, meta } = data || {};
-  
+
   return (
     <>
       <BreadCrumbs
@@ -85,7 +93,45 @@ export default function Notes() {
         ))}
       </Grid>
 
-      <TableTopBar title="جميع الملاحظات" hasSearch filters={[]} />
+      <TableTopBar
+        title="جميع الملاحظات"
+        hasSearch
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          {
+            label: "عنوان الملاحظة",
+            name: "title",
+            type: "text",
+          },
+          {
+            name: "status",
+            label: " نوع الملاحظة",
+            type: "select",
+            options: enums?.notes?.type,
+          },
+          {
+            name: "is_favorite",
+            label: "إضافة كمفضلة",
+            type: "checkbox",
+          },
+          {
+            name: "is_pinned",
+            label: "إضافة كمثبتة",
+            type: "checkbox",
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
+        searchText={search}
+        setSearchText={setSearch}
+      />
 
       <Grid container spacing={2}>
         {notes?.map((note: TNote) => (
