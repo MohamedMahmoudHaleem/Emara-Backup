@@ -1,5 +1,8 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import { getGuidelinesService } from "@/services/regulations";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
@@ -10,10 +13,14 @@ import Evidences from "./components/Evidences";
 
 export default function EmirateEvidences() {
   const [page, setPage] = useState<number>(1);
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["regulations", "guidelines", page],
-    queryFn: () => getGuidelinesService({ page }),
+    queryKey: ["regulations", "guidelines", page, q, filters],
+    queryFn: () =>
+      getGuidelinesService({ page, filters: formatFilters(filters), q }),
   });
 
   const cards = useMemo(() => {
@@ -75,6 +82,15 @@ export default function EmirateEvidences() {
           ))}
         </Grid>
 
+        <TableTopBar
+          title="النماذج"
+          hasSearch
+          searchText={search}
+          setSearchText={setSearch}
+          filters={[]}
+          setFiltersValue={setFilters}
+          filtersValue={filters}
+        />
         <Evidences items={items} isLoading={isLoading} />
 
         <CustomPagination

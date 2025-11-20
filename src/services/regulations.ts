@@ -1,23 +1,25 @@
-import { getRequest } from "@/utils/connection/network"
+import { getRequest } from "@/utils/connection/network";
 
-const regulationsApi = "regulations"
+const regulationsApi = "regulations";
 
 export const getGuidelinesService = async ({
   page = 1,
   q,
+  filters,
 }: {
-  page?: number
-  q?: string
+  page?: number;
+  q?: string;
+  filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: `${regulationsApi}/guidelines`,
     query: {
       page,
-      ...(q ? { q } : {}),
+      q,
+      filters,
     },
-  })
-}
-
+  });
+};
 
 export const downloadModelService = async ({ id }: { id: number }) => {
   const data = await getRequest({
@@ -33,8 +35,8 @@ export const getDecisionsService = async ({
   page = 1,
   q,
 }: {
-  page?: number
-  q?: string
+  page?: number;
+  q?: string;
 }) => {
   return await getRequest({
     endPoint: `${regulationsApi}/decisions`,
@@ -42,8 +44,8 @@ export const getDecisionsService = async ({
       page,
       ...(q ? { q } : {}),
     },
-  })
-}
+  });
+};
 
 export const downloadDecisionService = async ({ id }: { id: number }) => {
   const data = await getRequest({
@@ -52,15 +54,15 @@ export const downloadDecisionService = async ({ id }: { id: number }) => {
     options: { responseType: "blob" },
   });
   return data;
-}
+};
 
 // Circulars
 export const getCircularsService = async ({
   page = 1,
   q,
 }: {
-  page?: number
-  q?: string
+  page?: number;
+  q?: string;
 }) => {
   return await getRequest({
     endPoint: `${regulationsApi}/circulars`,
@@ -68,8 +70,8 @@ export const getCircularsService = async ({
       page,
       ...(q ? { q } : {}),
     },
-  })
-}
+  });
+};
 
 export const downloadCircularService = async ({ id }: { id: number }) => {
   const data = await getRequest({
@@ -78,15 +80,15 @@ export const downloadCircularService = async ({ id }: { id: number }) => {
     options: { responseType: "blob" },
   });
   return data;
-}
+};
 
 // Policies
 export const getPoliciesService = async ({
   page = 1,
   q,
 }: {
-  page?: number
-  q?: string
+  page?: number;
+  q?: string;
 }) => {
   return await getRequest({
     endPoint: `${regulationsApi}/policies`,
@@ -94,8 +96,8 @@ export const getPoliciesService = async ({
       page,
       ...(q ? { q } : {}),
     },
-  })
-}
+  });
+};
 
 export const downloadPolicyService = async ({ id }: { id: number }) => {
   const data = await getRequest({
@@ -104,15 +106,15 @@ export const downloadPolicyService = async ({ id }: { id: number }) => {
     options: { responseType: "blob" },
   });
   return data;
-}
+};
 
 // Rules
 export const getRulesService = async ({
   page = 1,
   q,
 }: {
-  page?: number
-  q?: string
+  page?: number;
+  q?: string;
 }) => {
   return await getRequest({
     endPoint: `${regulationsApi}/rules`,
@@ -120,8 +122,8 @@ export const getRulesService = async ({
       page,
       ...(q ? { q } : {}),
     },
-  })
-}
+  });
+};
 
 export const downloadRuleService = async ({ id }: { id: number }) => {
   const data = await getRequest({
@@ -130,4 +132,4 @@ export const downloadRuleService = async ({ id }: { id: number }) => {
     options: { responseType: "blob" },
   });
   return data;
-}
+};

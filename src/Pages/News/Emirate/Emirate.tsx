@@ -31,7 +31,7 @@ export default function News() {
         filters: formatFilters(filters),
         q,
       }),
-    queryKey: ["get-emirate-news", currentPage],
+    queryKey: ["get-emirate-news", currentPage, q, filters],
   });
 
   return (
