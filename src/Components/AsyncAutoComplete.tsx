@@ -175,50 +175,52 @@ export function AsyncAutoComplete<
           }}
           readOnly={!enableSearch}
           renderValue={(values, getItemProps) =>
-            values.map((option: any, index: number) => {
-              //@ts-expect-error there is key
-              const { key, ...itemProps } = getItemProps({ index });
+            (Array.isArray(values) ? values : [values]).map(
+              (option: any, index: number) => {
+                //@ts-expect-error there is key
+                const { key, ...itemProps } = getItemProps({ index });
 
-              const label = getOptionLabel
-                ? getOptionLabel(option)
-                : option?.label;
-              return (
-                <Chip
-                  key={key}
-                  variant="outlined"
-                  icon={
-                    <Avatar
-                      src={option?.avatar?.url || ""}
-                      alt={label}
-                      style={{
-                        width: 18,
-                        height: 18,
-                        border: "2px solid #FFFFFF",
-                        marginRight: 4,
-                        marginLeft: 0,
-                      }}
-                    >
-                      {label?.charAt(0)?.toUpperCase()}
-                    </Avatar>
-                  }
-                  deleteIcon={
-                    <img
-                      style={{ paddingLeft: 8, width: 20 }}
-                      src="/assets/images/icons/close.svg"
-                    />
-                  }
-                  label={label}
-                  sx={{
-                    borderRadius: "4px",
-                    border: "1px solid #E5E7EB",
-                    height: "24px",
-                    backgroundColor: "#F9FAFB",
-                  }}
-                  size="small"
-                  {...itemProps}
-                />
-              );
-            })
+                const label = getOptionLabel
+                  ? getOptionLabel(option)
+                  : option?.label;
+                return (
+                  <Chip
+                    key={key}
+                    variant="outlined"
+                    icon={
+                      <Avatar
+                        src={option?.avatar?.url || ""}
+                        alt={label}
+                        style={{
+                          width: 18,
+                          height: 18,
+                          border: "2px solid #FFFFFF",
+                          marginRight: 4,
+                          marginLeft: 0,
+                        }}
+                      >
+                        {label?.charAt(0)?.toUpperCase()}
+                      </Avatar>
+                    }
+                    deleteIcon={
+                      <img
+                        style={{ paddingLeft: 8, width: 20 }}
+                        src="/assets/images/icons/close.svg"
+                      />
+                    }
+                    label={label}
+                    sx={{
+                      borderRadius: "4px",
+                      border: "1px solid #E5E7EB",
+                      height: "24px",
+                      backgroundColor: "#F9FAFB",
+                    }}
+                    size="small"
+                    {...itemProps}
+                  />
+                );
+              }
+            )
           }
           renderInput={(params) => (
             <TextField

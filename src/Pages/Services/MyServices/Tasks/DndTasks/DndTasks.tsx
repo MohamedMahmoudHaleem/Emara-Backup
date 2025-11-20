@@ -1,4 +1,3 @@
-import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import { changeTaskStatusService } from "@/services/tasks";
 import useToaster from "@/utils/hooks/useSnackbar";
 import {
@@ -182,33 +181,29 @@ const DndTasks = ({
   }, [tasks]);
 
   return (
-    <>
-      <TableTopBar filters={[]} hasSearch title="إدارة المهام" />
-
-      <DndContext
-        sensors={sensors}
-        collisionDetection={closestCorners}
-        onDragStart={handleDragStart}
-        onDragOver={handleDragOver}
-        onDragEnd={handleDragEnd}
-      >
-        <Grid container spacing={4}>
-          {Object.keys(boardSections).map((boardSectionKey) => (
-            <Grid size={4} key={boardSectionKey}>
-              <BoardSection
-                id={boardSectionKey}
-                title={boardSectionKey}
-                tasks={boardSections[boardSectionKey]}
-                openAddTask={openAddTask}
-              />
-            </Grid>
-          ))}
-          <DragOverlay dropAnimation={dropAnimation}>
-            {task ? <TaskItem task={task} /> : null}
-          </DragOverlay>
-        </Grid>
-      </DndContext>
-    </>
+    <DndContext
+      sensors={sensors}
+      collisionDetection={closestCorners}
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDragEnd={handleDragEnd}
+    >
+      <Grid container spacing={4}>
+        {Object.keys(boardSections).map((boardSectionKey) => (
+          <Grid size={4} key={boardSectionKey}>
+            <BoardSection
+              id={boardSectionKey}
+              title={boardSectionKey}
+              tasks={boardSections[boardSectionKey]}
+              openAddTask={openAddTask}
+            />
+          </Grid>
+        ))}
+        <DragOverlay dropAnimation={dropAnimation}>
+          {task ? <TaskItem task={task} /> : null}
+        </DragOverlay>
+      </Grid>
+    </DndContext>
   );
 };
 

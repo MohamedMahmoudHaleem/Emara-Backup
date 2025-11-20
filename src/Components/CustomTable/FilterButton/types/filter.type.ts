@@ -1,3 +1,5 @@
+import { FetchResponse } from "@/Components/AsyncAutoComplete";
+
 export type IFilter =
   | {
       name: string;
@@ -5,6 +7,9 @@ export type IFilter =
       label: string;
       options?: never;
       children?: never;
+      service?: never;
+      getOptionLabel?: never;
+      getOptionKey?: never;
     }
   | {
       name: string;
@@ -12,6 +17,9 @@ export type IFilter =
       label: string;
       options: { label: string; value: string }[];
       children?: never;
+      service?: never;
+      getOptionLabel?: never;
+      getOptionKey?: never;
     }
   | {
       name?: never;
@@ -19,4 +27,23 @@ export type IFilter =
       label: string;
       options?: never;
       children: IFilter[];
+      service?: never;
+      getOptionLabel?: never;
+      getOptionKey?: never;
+    }
+  | {
+      name: string;
+      type: "async-autocomplete";
+      label: string;
+      options?: never;
+      children?: never;
+      service: ({
+        page,
+        search,
+      }: {
+        page?: number;
+        search?: string;
+      }) => Promise<FetchResponse>;
+      getOptionLabel: (option: any) => string;
+      getOptionKey: (option: any) => string;
     };

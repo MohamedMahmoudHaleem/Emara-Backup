@@ -8,9 +8,16 @@ import {
 
 const taskAPI = "tasks";
 
-export const getTasksService = async () => {
+export const getTasksService = async ({
+  q,
+  filters,
+}: {
+  q?: string;
+  filters?: Record<string, any>;
+}) => {
   const { data } = await getRequest({
     endPoint: taskAPI,
+    query: { q, ...filters },
   });
   return data;
 };

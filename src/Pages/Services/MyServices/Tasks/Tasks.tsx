@@ -1,5 +1,9 @@
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import Loader from "@/Components/Loader";
 import { getTasksService } from "@/services/tasks";
+import { getUsersService } from "@/services/users";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
@@ -26,13 +30,17 @@ const taskCards = {
 
 export default function Tasks() {
   const [addTask, setAddTask] = useState<{ status: string }>();
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
 
   const openAddTask = (v: string = "todo") => setAddTask({ status: v });
   const closeAddTask = () => setAddTask(undefined);
 
   const { data, isLoading } = useQuery({
-    queryFn: async () => getTasksService(),
-    queryKey: ["get-tasks"],
+    queryFn: async () =>
+      getTasksService({ q, filters: formatFilters(filters) }),
+    queryKey: ["get-tasks", q, filters],
   });
 
   return (
@@ -76,6 +84,41 @@ export default function Tasks() {
           </Grid>
         ))}
       </Grid>
+
+      <TableTopBar
+        title="إدارة المهام"
+        hasSearch
+        searchText={search}
+        setSearchText={setSearch}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الإستحقاق",
+            children: [
+              { name: "deadline_from", label: "من" },
+              { name: "deadline_to", label: "إلى" },
+            ],
+          },
+          {
+            name: "assigned_to_id",
+            type: "async-autocomplete",
+            label: "المسؤول عن المهمة",
+            service: getUsersService,
+            getOptionLabel: (option) => option?.name,
+            getOptionKey: (option) => option?.id,
+          },
+          {
+            name: "reviewer_id",
+            type: "async-autocomplete",
+            label: "المتابع المباشر للمهمة",
+            service: getUsersService,
+            getOptionLabel: (option) => option?.name,
+            getOptionKey: (option) => option?.id,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
+      />
 
       {isLoading ? (
         <Loader />

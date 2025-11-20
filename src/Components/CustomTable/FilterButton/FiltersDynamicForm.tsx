@@ -1,3 +1,4 @@
+import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
 import DateInput from "@/Components/DateInput";
@@ -53,196 +54,227 @@ export default function FiltersDynamicForm({
   return (
     <form onSubmit={onSubmit}>
       <Stack spacing={2}>
-        {filters?.map(({ label, type, name, options, children }) => (
-          <Box>
-            {
+        {filters?.map(
+          ({
+            label,
+            type,
+            name,
+            options,
+            children,
+            service,
+            getOptionLabel,
+            getOptionKey,
+          }) => (
+            <Box>
               {
-                text: name && (
-                  <Controller
-                    name={name}
-                    control={control}
-                    render={({ field }) => (
-                      <CustomInput
-                        {...field}
-                        label={label}
-                        fullWidth
-                        placeholder={label}
-                      />
-                    )}
-                  />
-                ),
+                {
+                  text: name && (
+                    <Controller
+                      name={name}
+                      control={control}
+                      render={({ field }) => (
+                        <CustomInput
+                          {...field}
+                          label={label}
+                          fullWidth
+                          placeholder={label}
+                        />
+                      )}
+                    />
+                  ),
 
-                number: name && (
-                  <Controller
-                    name={name}
-                    control={control}
-                    render={({ field }) => (
-                      <CustomInput
-                        {...field}
-                        label={label}
-                        fullWidth
-                        placeholder={label}
-                        type="number"
-                      />
-                    )}
-                  />
-                ),
+                  number: name && (
+                    <Controller
+                      name={name}
+                      control={control}
+                      render={({ field }) => (
+                        <CustomInput
+                          {...field}
+                          label={label}
+                          fullWidth
+                          placeholder={label}
+                          type="number"
+                        />
+                      )}
+                    />
+                  ),
 
-                date: name && (
-                  <Controller
-                    name={name}
-                    control={control}
-                    render={({ field }) => (
-                      <DateTimeInput {...field} label={label} />
-                    )}
-                  />
-                ),
+                  date: name && (
+                    <Controller
+                      name={name}
+                      control={control}
+                      render={({ field }) => (
+                        <DateTimeInput {...field} label={label} />
+                      )}
+                    />
+                  ),
 
-                select: options && name && (
-                  <Controller
-                    name={name}
-                    control={control}
-                    render={({ field }) => (
-                      <CustomSelect
-                        {...field}
-                        label={label}
-                        displayEmpty
-                        options={options}
-                        placeholder={label}
-                      />
-                    )}
-                  />
-                ),
+                  select: options && name && (
+                    <Controller
+                      name={name}
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect
+                          {...field}
+                          label={label}
+                          displayEmpty
+                          options={options}
+                          placeholder={label}
+                        />
+                      )}
+                    />
+                  ),
 
-                checkbox: name && (
-                  <Controller
-                    name={name}
-                    control={control}
-                    render={({ field }) => (
-                      <FormControlLabel
-                        {...field}
-                        onChange={(_, checked) => {
-                          field.onChange(checked);
-                        }}
-                        control={
-                          <Checkbox
-                            checked={field?.value}
-                            sx={{ p: 0, mr: 1 }}
-                          />
-                        }
-                        label={label}
-                        style={{ margin: 0 }}
-                      />
-                    )}
-                  />
-                ),
-
-                rate: name && (
-                  <Controller
-                    name={name}
-                    control={control}
-                    render={({ field }) => (
-                      <FormControl {...field}>
-                        <FormLabel id="rate-label">{label}</FormLabel>
-                        <RadioGroup aria-labelledby="rate-label" name={name}>
-                          {[1, 2, 3, 4, 5].map((value) => (
-                            <FormControlLabel
-                              value={value}
-                              control={<Radio />}
-                              label={<Ratings value={value} />}
+                  checkbox: name && (
+                    <Controller
+                      name={name}
+                      control={control}
+                      render={({ field }) => (
+                        <FormControlLabel
+                          {...field}
+                          onChange={(_, checked) => {
+                            field.onChange(checked);
+                          }}
+                          control={
+                            <Checkbox
+                              checked={field?.value}
+                              sx={{ p: 0, mr: 1 }}
                             />
-                          ))}
-                        </RadioGroup>
-                      </FormControl>
-                    )}
-                  />
-                ),
+                          }
+                          label={label}
+                          style={{ margin: 0 }}
+                        />
+                      )}
+                    />
+                  ),
 
-                "time-range": (
-                  <>
-                    <Typography
-                      style={{ marginBottom: 8 }}
-                      variant="body2"
-                      color="text.primary"
-                    >
-                      {label}
-                    </Typography>
-                    <Grid container spacing={2}>
-                      {children?.map((child) => (
-                        <Grid size={{ xs: 12, md: 6 }}>
-                          {child?.name && (
-                            <Controller
-                              name={child?.name}
-                              control={control}
-                              render={({ field }) => (
-                                <TimeInput {...field} label={child?.label} />
-                              )}
+                  rate: name && (
+                    <Controller
+                      name={name}
+                      control={control}
+                      render={({ field }) => (
+                        <FormControl {...field}>
+                          <FormLabel id="rate-label">{label}</FormLabel>
+                          <RadioGroup aria-labelledby="rate-label" name={name}>
+                            {[1, 2, 3, 4, 5].map((value) => (
+                              <FormControlLabel
+                                value={value}
+                                control={<Radio />}
+                                label={<Ratings value={value} />}
+                              />
+                            ))}
+                          </RadioGroup>
+                        </FormControl>
+                      )}
+                    />
+                  ),
+                  "async-autocomplete": name && (
+                    <Controller
+                      name={name}
+                      control={control}
+                      render={({ field }) => (
+                        <>
+                          {service && (
+                            <AsyncAutoComplete
+                              {...field}
+                              fetchItems={service}
+                              label={label}
+                              getOptionLabel={getOptionLabel}
+                              getOptionKey={getOptionKey}
+                              placeholder={label}
                             />
                           )}
-                        </Grid>
-                      ))}
-                    </Grid>
-                  </>
-                ),
-                "date-range": (
-                  <>
-                    <Typography
-                      style={{ marginBottom: 8 }}
-                      variant="body2"
-                      color="text.primary"
-                    >
-                      {label}
-                    </Typography>
-                    <Grid container spacing={2}>
-                      {children?.map((child) => (
-                        <Grid size={{ xs: 12, md: 6 }}>
-                          {child?.name && (
-                            <Controller
-                              name={child?.name}
-                              control={control}
-                              render={({ field }) => (
-                                <DateInput {...field} label={child?.label} />
-                              )}
-                            />
-                          )}
-                        </Grid>
-                      ))}
-                    </Grid>
-                  </>
-                ),
-                "date-time-range": (
-                  <>
-                    <Typography
-                      style={{ marginBottom: 8 }}
-                      variant="body2"
-                      color="text.primary"
-                    >
-                      {label}
-                    </Typography>
-                    <Grid container spacing={2}>
-                      {children?.map((child) => (
-                        <Grid size={{ xs: 12, md: 6 }}>
-                          {child?.name && (
-                            <Controller
-                              name={child?.name}
-                              control={control}
-                              render={({ field }) => (
-                                <DateTimeInput
-                                  {...field}
-                                  label={child?.label}
-                                />
-                              )}
-                            />
-                          )}
-                        </Grid>
-                      ))}
-                    </Grid>
-                  </>
-                ),
-              }[type ?? "text"]
-            }
-          </Box>
-        ))}
+                        </>
+                      )}
+                    />
+                  ),
+
+                  "time-range": (
+                    <>
+                      <Typography
+                        style={{ marginBottom: 8 }}
+                        variant="body2"
+                        color="text.primary"
+                      >
+                        {label}
+                      </Typography>
+                      <Grid container spacing={2}>
+                        {children?.map((child) => (
+                          <Grid size={{ xs: 12, md: 6 }}>
+                            {child?.name && (
+                              <Controller
+                                name={child?.name}
+                                control={control}
+                                render={({ field }) => (
+                                  <TimeInput {...field} label={child?.label} />
+                                )}
+                              />
+                            )}
+                          </Grid>
+                        ))}
+                      </Grid>
+                    </>
+                  ),
+                  "date-range": (
+                    <>
+                      <Typography
+                        style={{ marginBottom: 8 }}
+                        variant="body2"
+                        color="text.primary"
+                      >
+                        {label}
+                      </Typography>
+                      <Grid container spacing={2}>
+                        {children?.map((child) => (
+                          <Grid size={{ xs: 12, md: 6 }}>
+                            {child?.name && (
+                              <Controller
+                                name={child?.name}
+                                control={control}
+                                render={({ field }) => (
+                                  <DateInput {...field} label={child?.label} />
+                                )}
+                              />
+                            )}
+                          </Grid>
+                        ))}
+                      </Grid>
+                    </>
+                  ),
+                  "date-time-range": (
+                    <>
+                      <Typography
+                        style={{ marginBottom: 8 }}
+                        variant="body2"
+                        color="text.primary"
+                      >
+                        {label}
+                      </Typography>
+                      <Grid container spacing={2}>
+                        {children?.map((child) => (
+                          <Grid size={{ xs: 12, md: 6 }}>
+                            {child?.name && (
+                              <Controller
+                                name={child?.name}
+                                control={control}
+                                render={({ field }) => (
+                                  <DateTimeInput
+                                    {...field}
+                                    label={child?.label}
+                                  />
+                                )}
+                              />
+                            )}
+                          </Grid>
+                        ))}
+                      </Grid>
+                    </>
+                  ),
+                }[type ?? "text"]
+              }
+            </Box>
+          )
+        )}
 
         <Button
           startIcon={<img src="/assets/images/icons/close.svg" />}
