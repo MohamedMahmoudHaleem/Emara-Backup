@@ -27,6 +27,7 @@ type Props = {
     React.SetStateAction<Record<string, any> | undefined>
   >;
   onClose?: () => void;
+  handlePageChange?: (page: number) => void;
 };
 
 export default function FiltersDynamicForm({
@@ -34,12 +35,14 @@ export default function FiltersDynamicForm({
   value,
   setValue,
   onClose,
+  handlePageChange,
 }: Props) {
   const { control, handleSubmit, reset } = useForm({
     defaultValues: { ...value },
   });
   const onSubmit = handleSubmit((data) => {
     setValue(data);
+    handlePageChange?.(1);
     onClose?.();
   });
   const handleClose = () => {
@@ -54,7 +57,7 @@ export default function FiltersDynamicForm({
           <Box>
             {
               {
-                text: (
+                text: name && (
                   <Controller
                     name={name}
                     control={control}
@@ -69,7 +72,7 @@ export default function FiltersDynamicForm({
                   />
                 ),
 
-                number: (
+                number: name && (
                   <Controller
                     name={name}
                     control={control}
@@ -85,7 +88,7 @@ export default function FiltersDynamicForm({
                   />
                 ),
 
-                date: (
+                date: name && (
                   <Controller
                     name={name}
                     control={control}
@@ -95,7 +98,7 @@ export default function FiltersDynamicForm({
                   />
                 ),
 
-                select: options && (
+                select: options && name && (
                   <Controller
                     name={name}
                     control={control}
@@ -111,16 +114,19 @@ export default function FiltersDynamicForm({
                   />
                 ),
 
-                checkbox: (
+                checkbox: name && (
                   <Controller
                     name={name}
                     control={control}
                     render={({ field }) => (
                       <FormControlLabel
                         {...field}
+                        onChange={(_, checked) => {
+                          field.onChange(checked);
+                        }}
                         control={
                           <Checkbox
-                            checked={value?.[name]}
+                            checked={field?.value}
                             sx={{ p: 0, mr: 1 }}
                           />
                         }
@@ -131,7 +137,7 @@ export default function FiltersDynamicForm({
                   />
                 ),
 
-                rate: (
+                rate: name && (
                   <Controller
                     name={name}
                     control={control}
@@ -153,7 +159,7 @@ export default function FiltersDynamicForm({
                 ),
 
                 "time-range": (
-                  <Grid container spacing={2}>
+                  <>
                     <Typography
                       style={{ marginBottom: 8 }}
                       variant="body2"
@@ -161,21 +167,25 @@ export default function FiltersDynamicForm({
                     >
                       {label}
                     </Typography>
-                    {children?.map((child) => (
-                      <Grid size={{ xs: 12, md: 6 }}>
-                        <Controller
-                          name={child?.name}
-                          control={control}
-                          render={({ field }) => (
-                            <TimeInput {...field} label={child?.label} />
+                    <Grid container spacing={2}>
+                      {children?.map((child) => (
+                        <Grid size={{ xs: 12, md: 6 }}>
+                          {child?.name && (
+                            <Controller
+                              name={child?.name}
+                              control={control}
+                              render={({ field }) => (
+                                <TimeInput {...field} label={child?.label} />
+                              )}
+                            />
                           )}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
+                        </Grid>
+                      ))}
+                    </Grid>
+                  </>
                 ),
                 "date-range": (
-                  <Grid container spacing={2}>
+                  <>
                     <Typography
                       style={{ marginBottom: 8 }}
                       variant="body2"
@@ -183,21 +193,25 @@ export default function FiltersDynamicForm({
                     >
                       {label}
                     </Typography>
-                    {children?.map((child) => (
-                      <Grid size={{ xs: 12, md: 6 }}>
-                        <Controller
-                          name={child?.name}
-                          control={control}
-                          render={({ field }) => (
-                            <DateInput {...field} label={child?.label} />
+                    <Grid container spacing={2}>
+                      {children?.map((child) => (
+                        <Grid size={{ xs: 12, md: 6 }}>
+                          {child?.name && (
+                            <Controller
+                              name={child?.name}
+                              control={control}
+                              render={({ field }) => (
+                                <DateInput {...field} label={child?.label} />
+                              )}
+                            />
                           )}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
+                        </Grid>
+                      ))}
+                    </Grid>
+                  </>
                 ),
                 "date-time-range": (
-                  <Grid container spacing={2}>
+                  <>
                     <Typography
                       style={{ marginBottom: 8 }}
                       variant="body2"
@@ -205,18 +219,25 @@ export default function FiltersDynamicForm({
                     >
                       {label}
                     </Typography>
-                    {children?.map((child) => (
-                      <Grid size={{ xs: 12, md: 6 }}>
-                        <Controller
-                          name={child?.name}
-                          control={control}
-                          render={({ field }) => (
-                            <DateTimeInput {...field} label={child?.label} />
+                    <Grid container spacing={2}>
+                      {children?.map((child) => (
+                        <Grid size={{ xs: 12, md: 6 }}>
+                          {child?.name && (
+                            <Controller
+                              name={child?.name}
+                              control={control}
+                              render={({ field }) => (
+                                <DateTimeInput
+                                  {...field}
+                                  label={child?.label}
+                                />
+                              )}
+                            />
                           )}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
+                        </Grid>
+                      ))}
+                    </Grid>
+                  </>
                 ),
               }[type ?? "text"]
             }
@@ -227,8 +248,9 @@ export default function FiltersDynamicForm({
           startIcon={<img src="/assets/images/icons/close.svg" />}
           size="small"
           onClick={() => {
-            reset();
             setValue(undefined);
+            reset(undefined);
+            handlePageChange?.(1);
           }}
           color="inherit"
           sx={{ width: "fit-content" }}

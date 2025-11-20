@@ -10,9 +10,15 @@ type Props = {
   setValue?: React.Dispatch<
     React.SetStateAction<Record<string, any> | undefined>
   >;
+  handlePageChange?: (page: number) => void;
 };
 
-export default function FilterButton({ value, setValue, filters }: Props) {
+export default function FilterButton({
+  value,
+  setValue,
+  filters,
+  handlePageChange,
+}: Props) {
   const [filterOpen, setFilterOpen] = useState<boolean>(false);
   const handleFilterClick = useCallback(() => setFilterOpen(true), []);
   const handleFilterClose = useCallback(() => setFilterOpen(false), []);
@@ -45,6 +51,7 @@ export default function FilterButton({ value, setValue, filters }: Props) {
             value={value}
             setValue={setValue}
             onClose={handleFilterClose}
+            handlePageChange={handlePageChange}
           />
         )}
       </FilterModal>

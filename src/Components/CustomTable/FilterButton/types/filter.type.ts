@@ -14,7 +14,7 @@ export type IFilter =
       children?: never;
     }
   | {
-      name: never;
+      name?: never;
       type?: "time-range" | "date-range" | "date-time-range";
       label: string;
       options?: never;

@@ -9,7 +9,7 @@ import {
   TableRow,
   TableSortLabel,
 } from "@mui/material";
-import { type ChangeEvent, type Dispatch, type SetStateAction } from "react";
+import { type Dispatch, type SetStateAction } from "react";
 import CustomPagination from "./CustomPagination";
 import { IFilter } from "./FilterButton/types/filter.type";
 import TableTopBar from "./TableTopBar";
@@ -37,10 +37,7 @@ type Props = {
   hasPagination?: boolean;
   totalPagesCount?: number;
   totalItems?: number;
-  handlePageChange?:
-    | ((event: ChangeEvent<unknown>, page: number) => void)
-    | ((page: number) => void)
-    | undefined;
+  handlePageChange?: (page: number) => void;
 
   title?: string;
   hasSearch?: boolean;
@@ -105,6 +102,7 @@ export default function CustomTable({
         filtersValue={filtersValue}
         setFiltersValue={setFiltersValue}
         buttons={buttons}
+        handlePageChange={handlePageChange}
       />
       <TableContainer
         sx={{
@@ -210,17 +208,7 @@ export default function CustomTable({
           itemsPerPage={perPage || 10}
           onPageChange={(newPage) => {
             if (handlePageChange) {
-              // Handle both function signatures
-              if (handlePageChange.length === 1) {
-                (handlePageChange as (page: number) => void)(newPage);
-              } else {
-                (
-                  handlePageChange as (
-                    event: ChangeEvent<unknown>,
-                    page: number
-                  ) => void
-                )({} as ChangeEvent<unknown>, newPage);
-              }
+              handlePageChange(newPage);
             }
           }}
           isLoading={isLoading}
