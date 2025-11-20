@@ -27,6 +27,7 @@ export const getArchivesService = async (
   });
   return data;
 };
+
 export const exportArchiveService = async () => {
   const data = await getRequest({
     endPoint: archivesApi,
@@ -35,6 +36,7 @@ export const exportArchiveService = async () => {
   });
   return data;
 };
+
 export const showArchiveService = async ({ id }: { id: number | string }) => {
   const data = await getRequest({
     endPoint: archivesApi,

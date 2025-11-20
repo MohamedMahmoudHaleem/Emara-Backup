@@ -18,6 +18,7 @@ export const getTelephoneDirectoryService = async ({
     meta: meta ?? {},
   };
 };
+
 export const exportTelephoneDirectoryService = async () => {
   const data = await getRequest({
     endPoint: telephoneDirectoryApi,
@@ -26,6 +27,7 @@ export const exportTelephoneDirectoryService = async () => {
   });
   return data;
 };
+
 export const getTelephoneDirectoryDetailsService = async (
   id: number | string
 ) => {

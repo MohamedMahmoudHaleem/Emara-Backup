@@ -1,6 +1,9 @@
 import ExportButton from "@/Components/ExportButton";
-import { deleteArchiveService, getArchivesService } from "@/services/archives";
-import { exportTelephoneDirectoryService } from "@/services/telephoneDirectory";
+import {
+  deleteArchiveService,
+  exportArchiveService,
+  getArchivesService,
+} from "@/services/archives";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -177,7 +180,7 @@ export default function Archive() {
           <>
             <ExportButton
               label="تحميل كشف الارشفة "
-              service={exportTelephoneDirectoryService}
+              service={exportArchiveService}
             />
           </>
         }
