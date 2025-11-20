@@ -41,7 +41,7 @@ export default function ExportButton({ service }: Props) {
       }}
       startIcon={
         isPending ? (
-          <CircularProgress size={12} />
+          <CircularProgress size={14} sx={{ color: "#fff" }} />
         ) : (
           <SvgColor
             src="/assets/images/icons/table/export.svg"
