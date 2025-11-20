@@ -2,6 +2,8 @@ import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import SectionTitle from "@/Components/SectionTitle";
 import { getNewsService } from "@/services/news";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import { IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
@@ -9,6 +11,10 @@ import NewsModal from "../Components/NewsModal";
 
 export default function Governorate() {
   const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
+
   const openNews = useCallback(
     (row: Record<string, unknown>) => setNewsOpen(row),
     []
@@ -22,8 +28,10 @@ export default function Governorate() {
       getNewsService({
         page: currentPage,
         type: "governorate",
+        filters: formatFilters(filters),
+        q,
       }),
-    queryKey: ["get-governorate-news", currentPage],
+    queryKey: ["get-governorate-news", currentPage, q, filters],
   });
 
   return (
@@ -85,7 +93,20 @@ export default function Governorate() {
         handlePageChange={setCurrentPage}
         page={currentPage}
         hasSearch
-        filters={[]}
+        searchText={search}
+        setSearchText={setSearch}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ النشر",
+            children: [
+              { name: "published_at_from", label: "من" },
+              { name: "published_at_to", label: "إلى" },
+            ],
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
       />
     </div>
   );
