@@ -103,7 +103,7 @@ export default function Policies() {
             {
               type: "text",
               label: "اسم الملف",
-              name: "name",
+              name: "title",
             },
             {
               type: "select",

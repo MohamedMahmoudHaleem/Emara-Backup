@@ -27,7 +27,6 @@ export default function Rules() {
       getRulesService({ page, q, filters: formatFilters(filters) }),
     queryKey: ["regulations", "rules", page, q, filters],
   });
-  console.log("✌️ ~ Rules ~ data:", data?.data?.regulations);
 
   const cards = useMemo(() => {
     const counts = (data as any)?.data?.counts || {};
@@ -103,7 +102,7 @@ export default function Rules() {
             {
               type: "text",
               label: "اسم الملف",
-              name: "name",
+              name: "title",
             },
             {
               type: "select",

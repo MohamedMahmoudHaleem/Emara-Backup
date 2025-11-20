@@ -1,6 +1,7 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext";
 import {
   exportGuidelinesService,
   getGuidelinesService,
@@ -16,6 +17,7 @@ import { useMemo, useState } from "react";
 import GuidelinesList from "./components/GuidelinesList";
 
 export default function Guidelines() {
+  const { enums } = useEnums();
   const [page, setPage] = useState<number>(1);
   const [filters, setFilters] = useState<Record<string, any>>();
   const [search, setSearch] = useState<string>();
@@ -90,7 +92,32 @@ export default function Guidelines() {
           hasSearch
           searchText={search}
           setSearchText={setSearch}
-          filters={[]}
+          filters={[
+            {
+              type: "date-range",
+              label: "تاريخ الطلب",
+              children: [
+                { name: "created_at_from", label: "من" },
+                { name: "created_at_to", label: "إلى" },
+              ],
+            },
+            {
+              type: "text",
+              label: "اسم الملف",
+              name: "title",
+            },
+            {
+              type: "select",
+              label: "الإدارة",
+              name: "type",
+              options: enums?.regulations.type,
+            },
+            {
+              name: "is_most_used",
+              label: "الأكثر استخدامًا",
+              type: "checkbox",
+            },
+          ]}
           setFiltersValue={setFilters}
           filtersValue={filters}
           buttons={<ExportButton service={exportGuidelinesService} />}

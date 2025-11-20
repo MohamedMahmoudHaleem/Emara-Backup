@@ -5,15 +5,18 @@ const decisionsApi = "regulations/decisions";
 export const getDecisionsService = async ({
   page = 1,
   q,
+  filters,
 }: {
   page?: number;
   q?: string;
+  filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: decisionsApi,
     query: {
       page,
       ...(q ? { q } : {}),
+      ...filters,
     },
   });
 };
