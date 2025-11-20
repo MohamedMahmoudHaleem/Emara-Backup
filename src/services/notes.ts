@@ -19,7 +19,7 @@ export const getNotesService = async ({
 }) => {
   const { data, meta } = await getRequest({
     endPoint: NotesApi,
-    query: { page, q, ...filters },
+    query: { page, ...(q ? { q } : {}), ...filters },
   });
   return { ...data, meta };
 };
