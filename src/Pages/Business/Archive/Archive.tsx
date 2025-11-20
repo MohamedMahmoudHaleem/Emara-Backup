@@ -1,4 +1,9 @@
-import { deleteArchiveService, getArchivesService } from "@/services/archives";
+import ExportButton from "@/Components/ExportButton";
+import {
+  deleteArchiveService,
+  exportArchiveService,
+  getArchivesService,
+} from "@/services/archives";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -173,20 +178,10 @@ export default function Archive() {
         hasSearch
         buttons={
           <>
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف الأرشفة
-            </Button>
+            <ExportButton
+              label="تحميل كشف الارشفة "
+              service={exportArchiveService}
+            />
           </>
         }
       />

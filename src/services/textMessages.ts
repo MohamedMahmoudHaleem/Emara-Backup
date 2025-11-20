@@ -10,10 +10,15 @@ export const getTextMessagesService = async ({ page }: { page: number }) => {
   return { ...data, meta };
 };
 
-export const getTextMessagesDetailsService = async (id: number) => {
-  const data = await getRequest({
-    endPoint: TextMessagesApi,
-    params: id,
-  });
-  return data;
+export const exportTextMessagesService = async () => {
+  
+}
+
+export const exportTextMessagesDetailsService = async () => {
+   const data = await getRequest({
+     endPoint: TextMessagesApi,
+     params: "export",
+     options: { responseType: "blob" },
+   });
+   return data;
 };

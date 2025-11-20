@@ -1,3 +1,7 @@
+import type {
+  ArchiveListQuery,
+  ArchiveListResponse,
+} from "@/Pages/Business/Archive/archive.types";
 import {
   delRequest,
   getRequest,
@@ -5,10 +9,6 @@ import {
   putRequest,
   type TBody,
 } from "@utils/connection/network";
-import type {
-  ArchiveListQuery,
-  ArchiveListResponse,
-} from "@/Pages/Business/Archive/archive.types";
 
 const archivesApi = "archives";
 
@@ -24,6 +24,15 @@ export const getArchivesService = async (
       per_page: perPage,
       status,
     },
+  });
+  return data;
+};
+
+export const exportArchiveService = async () => {
+  const data = await getRequest({
+    endPoint: archivesApi,
+    params: "export",
+    options: { responseType: "blob" },
   });
   return data;
 };

@@ -20,6 +20,14 @@ export const getTechnicalSupportRequestsService = async ({
   return { ...data, meta };
 };
 
+export const exportTechnicalSupportRequestsService = async () => {
+  const data = await getRequest({
+    endPoint: technicalSupportApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
 export const createTechnicalSupportRequestService = async ({
   sendData,
 }: {
@@ -32,7 +40,11 @@ export const createTechnicalSupportRequestService = async ({
   return data;
 };
 
-export const showTechnicalSupportRequestService = async ({ id }: { id: string }) => {
+export const showTechnicalSupportRequestService = async ({
+  id,
+}: {
+  id: string;
+}) => {
   const data = await getRequest({
     endPoint: technicalSupportApi,
     params: id,
@@ -66,5 +78,3 @@ export const deleteTechnicalSupportRequestService = async ({
   });
   return data;
 };
-
-

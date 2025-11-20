@@ -15,6 +15,14 @@ export const getClinicService = async ({ page }: { page: number }) => {
   });
   return { ...data, meta };
 };
+export const exportClinicService = async () => {
+  const data = await getRequest({
+    endPoint: clinicAPI,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
 
 export const createClinicService = async ({
   sendData,

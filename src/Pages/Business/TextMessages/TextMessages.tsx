@@ -1,9 +1,13 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
+import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
-import { getTextMessagesService } from "@/services/textMessages";
+import {
+  exportTextMessagesDetailsService,
+  getTextMessagesService,
+} from "@/services/textMessages";
 import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
@@ -132,24 +136,10 @@ export default function TextMessages() {
         hasSearch
         filters={[]}
         buttons={
-          <>
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-              startIcon={
-                <SvgColor
-                  src="/assets/images/icons/download.svg"
-                  color="#fff"
-                  width={15.5}
-                />
-              }
-            >
-              تحميل كشف الموارد
-            </Button>
-          </>
+          <ExportButton
+            label="تحميل كشف الموارد"
+            service={exportTextMessagesDetailsService}
+          />
         }
       />
     </Box>

@@ -19,6 +19,15 @@ export const getTelephoneDirectoryService = async ({
   };
 };
 
+export const exportTelephoneDirectoryService = async () => {
+  const data = await getRequest({
+    endPoint: telephoneDirectoryApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
+
 export const getTelephoneDirectoryDetailsService = async (
   id: number | string
 ) => {

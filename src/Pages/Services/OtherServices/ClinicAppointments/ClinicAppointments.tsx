@@ -1,6 +1,11 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
+import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
-import { deleteClinicService, getClinicService } from "@/services/clinic";
+import {
+  deleteClinicService,
+  exportClinicService,
+  getClinicService,
+} from "@/services/clinic";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -205,22 +210,10 @@ export default function ClinicAppointments() {
         filters={[]}
         hasSearch
         buttons={
-          <>
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف طلبات حجز موعد
-            </Button>
-          </>
+          <ExportButton
+            label="تحميل كشف طلبات حجز موعد"
+            service={exportClinicService}
+          />
         }
       />
     </>

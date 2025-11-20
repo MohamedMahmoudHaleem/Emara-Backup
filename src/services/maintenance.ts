@@ -1,4 +1,10 @@
-import { delRequest, getRequest, postRequest, putRequest, TBody } from "@/utils/connection/network";
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  putRequest,
+  TBody,
+} from "@/utils/connection/network";
 
 const maintenanceApi = "maintenance-requests";
 
@@ -13,7 +19,14 @@ export const getMaintenanceRequestsService = async ({
   });
   return data;
 };
-
+export const exportMaintenanceService = async () => {
+  const data = await getRequest({
+    endPoint: maintenanceApi,
+    params: "export",
+    options: { responseType: "blob" },
+  });
+  return data;
+};
 export const createMaintenanceRequestService = async ({
   sendData,
 }: {

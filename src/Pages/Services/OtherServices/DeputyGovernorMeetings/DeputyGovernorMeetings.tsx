@@ -1,5 +1,7 @@
+import ExportButton from "@/Components/ExportButton";
 import {
   deleteDeputyGovernorMeetingRequestService,
+  exportDeputyGovernorMeetingsService,
   getDeputyGovernorMeetingsRequestService,
 } from "@/services/deputyGovernorMeetings";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
@@ -221,22 +223,10 @@ export default function DeputyGovernorMeetings() {
         hasSearch
         filters={[]}
         buttons={
-          <>
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف طلبات المقابلات
-            </Button>
-          </>
+          <ExportButton
+            label="تحميل كشف طلبات المقابلات"
+            service={exportDeputyGovernorMeetingsService}
+          />
         }
       />
       <CreateDeputyGovernmentMeetingRequestModal

@@ -1,5 +1,7 @@
+import ExportButton from "@/Components/ExportButton";
 import {
   deleteMaintenanceRequestService,
+  exportMaintenanceService,
   getMaintenanceRequestsService,
 } from "@/services/maintenance";
 import BreadCrumbs from "@Components/BreadCrumbs";
@@ -185,22 +187,10 @@ export default function Maintenance() {
         filters={[]}
         hasSearch
         buttons={
-          <>
-            <Button
-              sx={{
-                bgcolor: "#0D121C",
-                color: "#fff",
-                minWidth: "fit-content",
-              }}
-            >
-              <SvgColor
-                src="/assets/images/icons/download.svg"
-                color="#fff"
-                width={15.5}
-              />
-              تحميل كشف طلبات الصيانة
-            </Button>
-          </>
+          <ExportButton
+            label="تحميل كشف طلبات الصيانة"
+            service={exportMaintenanceService}
+          />
         }
       />
 
