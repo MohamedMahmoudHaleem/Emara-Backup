@@ -242,10 +242,7 @@ export default function Inquiries() {
         filters={[]}
         buttons={
           <>
-            <ExportButton
-              label="تحميل كشف طلبات الاقتراحات"
-              service={exportInquiriesService}
-            />
+            <ExportButton service={exportInquiriesService} />
           </>
         }
       />

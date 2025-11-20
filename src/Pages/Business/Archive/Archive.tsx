@@ -178,10 +178,7 @@ export default function Archive() {
         hasSearch
         buttons={
           <>
-            <ExportButton
-              label="تحميل كشف الارشفة "
-              service={exportArchiveService}
-            />
+            <ExportButton service={exportArchiveService} />
           </>
         }
       />

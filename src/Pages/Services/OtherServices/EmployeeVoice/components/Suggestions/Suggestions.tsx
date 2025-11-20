@@ -246,10 +246,7 @@ export default function Suggestions() {
         filters={[]}
         buttons={
           <>
-            <ExportButton
-              label="تحميل كشف طلبات المبادرات"
-              service={exportSuggestionsService}
-            />
+            <ExportButton service={exportSuggestionsService} />
           </>
         }
       />

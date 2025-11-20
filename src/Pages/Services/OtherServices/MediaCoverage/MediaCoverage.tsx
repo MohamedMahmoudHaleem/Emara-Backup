@@ -216,12 +216,7 @@ export default function MediaCoverage() {
             handlePageChange={setCurrentPage}
             filters={[]}
             hasSearch
-            buttons={
-              <ExportButton
-                label="تحميل كشف التغطيات"
-                service={exportMediaCoverageService}
-              />
-            }
+            buttons={<ExportButton service={exportMediaCoverageService} />}
           />
         </Box>
       </Box>

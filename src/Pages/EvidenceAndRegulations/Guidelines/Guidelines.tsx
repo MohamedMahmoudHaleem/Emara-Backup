@@ -93,12 +93,7 @@ export default function Guidelines() {
           filters={[]}
           setFiltersValue={setFilters}
           filtersValue={filters}
-          buttons={
-            <ExportButton
-              label="تحميل الأدلة الإرشادية"
-              service={exportGuidelinesService}
-            />
-          }
+          buttons={<ExportButton service={exportGuidelinesService} />}
         />
         <GuidelinesList items={items} isLoading={isLoading} />
 

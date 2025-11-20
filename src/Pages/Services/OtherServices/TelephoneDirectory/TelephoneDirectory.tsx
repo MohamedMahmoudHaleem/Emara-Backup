@@ -144,12 +144,7 @@ export default function TelephoneDirectory() {
         totalPagesCount={meta?.last_page ?? 1}
         page={meta?.current_page ?? 1}
         hasSearch
-        buttons={
-          <ExportButton
-            label="تحميل كشف دليل الموظفين"
-            service={exportTelephoneDirectoryService}
-          />
-        }
+        buttons={<ExportButton service={exportTelephoneDirectoryService} />}
       />
     </Box>
   );

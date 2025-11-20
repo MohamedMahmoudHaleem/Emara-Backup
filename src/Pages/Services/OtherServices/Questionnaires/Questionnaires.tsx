@@ -221,10 +221,7 @@ export default function Questionnaires() {
             hasSearch
             buttons={
               <>
-                <ExportButton
-                  label="تحميل كشف طلبات الإستبيانات"
-                  service={exportQuestionnairesService}
-                />
+                <ExportButton service={exportQuestionnairesService} />
               </>
             }
           />

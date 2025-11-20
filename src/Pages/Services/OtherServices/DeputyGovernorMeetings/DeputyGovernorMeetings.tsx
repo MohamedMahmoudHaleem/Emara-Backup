@@ -222,12 +222,7 @@ export default function DeputyGovernorMeetings() {
         handlePageChange={setCurrentPage}
         hasSearch
         filters={[]}
-        buttons={
-          <ExportButton
-            label="تحميل كشف طلبات المقابلات"
-            service={exportDeputyGovernorMeetingsService}
-          />
-        }
+        buttons={<ExportButton service={exportDeputyGovernorMeetingsService} />}
       />
       <CreateDeputyGovernmentMeetingRequestModal
         open={openRequestModal?.open && !openRequestModal?.request}

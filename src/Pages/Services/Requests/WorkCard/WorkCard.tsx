@@ -182,10 +182,7 @@ export default function WorkCard() {
         filters={[]}
         buttons={
           <>
-            <ExportButton
-              label="تحميل كشف بطاقات العمل"
-              service={exportWorkCardService}
-            />
+            <ExportButton service={exportWorkCardService} />
           </>
         }
       />

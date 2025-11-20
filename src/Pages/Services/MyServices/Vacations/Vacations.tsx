@@ -427,12 +427,7 @@ export default function Vacations() {
           ]}
           setFiltersValue={setFilters}
           filtersValue={filters}
-          buttons={
-            <ExportButton
-              label="تحميل كشف الإجازات"
-              service={exportLeavesService}
-            />
-          }
+          buttons={<ExportButton service={exportLeavesService} />}
         />
       </Box>
     </>

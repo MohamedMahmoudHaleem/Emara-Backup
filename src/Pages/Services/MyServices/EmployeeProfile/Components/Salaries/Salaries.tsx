@@ -257,10 +257,7 @@ export default function Salaries() {
                   </Select>
                 </FormControl>
 
-                <ExportButton
-                  label="تحميل كشف الراتب"
-                  service={exportSalariesService}
-                />
+                <ExportButton service={exportSalariesService} />
               </>
             }
           />

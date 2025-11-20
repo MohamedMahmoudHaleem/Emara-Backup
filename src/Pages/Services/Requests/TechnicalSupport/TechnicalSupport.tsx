@@ -178,10 +178,7 @@ export default function TechnicalSupport() {
         filters={[]}
         hasSearch
         buttons={
-            <ExportButton
-              label="تحميل كشف الدعم النفسي"
-              service={exportTechnicalSupportRequestsService}
-            />
+          <ExportButton service={exportTechnicalSupportRequestsService} />
         }
       />
       <CreateTechnicalSupportRequestModal

@@ -259,10 +259,7 @@ export default function Complain() {
         filters={[]}
         buttons={
           <>
-            <ExportButton
-              label="تحميل كشف طلبات الشكاوى"
-              service={exportComplaintsService}
-            />
+            <ExportButton service={exportComplaintsService} />
           </>
         }
       />

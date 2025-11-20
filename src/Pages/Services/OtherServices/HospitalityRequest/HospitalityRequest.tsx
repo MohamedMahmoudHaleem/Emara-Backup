@@ -185,10 +185,7 @@ export default function HospitalityRequest() {
         filters={[]}
         buttons={
           <>
-            <ExportButton
-              label="تحميل كشف طلبات الضيافة"
-              service={exportHospitalityRequestsService}
-            />
+            <ExportButton service={exportHospitalityRequestsService} />
           </>
         }
       />

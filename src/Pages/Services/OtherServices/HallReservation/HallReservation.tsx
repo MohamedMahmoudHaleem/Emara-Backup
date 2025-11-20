@@ -220,10 +220,7 @@ export default function HallReservation() {
         hasSearch
         buttons={
           <>
-            <ExportButton
-              label="تحميل كشف حجز القاعات"
-              service={exportHallReservationsService}
-            />
+            <ExportButton service={exportHallReservationsService} />
           </>
         }
       />

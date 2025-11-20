@@ -186,12 +186,7 @@ export default function Maintenance() {
         page={currentPage}
         filters={[]}
         hasSearch
-        buttons={
-          <ExportButton
-            label="تحميل كشف طلبات الصيانة"
-            service={exportMaintenanceService}
-          />
-        }
+        buttons={<ExportButton service={exportMaintenanceService} />}
       />
 
       <CreateMaintenanceRequestModal

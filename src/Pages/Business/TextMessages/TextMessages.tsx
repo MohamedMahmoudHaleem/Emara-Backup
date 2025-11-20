@@ -135,12 +135,7 @@ export default function TextMessages() {
         handlePageChange={setCurrentPage}
         hasSearch
         filters={[]}
-        buttons={
-          <ExportButton
-            label="تحميل كشف الموارد"
-            service={exportTextMessagesDetailsService}
-          />
-        }
+        buttons={<ExportButton service={exportTextMessagesDetailsService} />}
       />
     </Box>
   );

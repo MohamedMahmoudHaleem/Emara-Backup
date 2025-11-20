@@ -84,9 +84,7 @@ export default function Rules() {
           title="الملفات"
           hasSearch
           filters={[]}
-          buttons={
-            <ExportButton label="تحميل القواعد" service={exportRulesService} />
-          }
+          buttons={<ExportButton service={exportRulesService} />}
         />
         <RulesList items={items} isLoading={isLoading} />
 

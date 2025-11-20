@@ -181,12 +181,7 @@ export default function WebExApp() {
         handlePageChange={setCurrentPage}
         filters={[]}
         hasSearch
-        buttons={
-          <ExportButton
-            label="تحميل كشف طلبات الاجتماعات"
-            service={exportWebExRequestService}
-          />
-        }
+        buttons={<ExportButton service={exportWebExRequestService} />}
       />
       <CreateWebAppRequestModal
         open={openRequestModal?.open && !openRequestModal?.request}

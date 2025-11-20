@@ -84,12 +84,7 @@ export default function Policies() {
           title="الملفات"
           hasSearch
           filters={[]}
-          buttons={
-            <ExportButton
-              label="تحميل السياسات"
-              service={exportPoliciesService}
-            />
-          }
+          buttons={<ExportButton service={exportPoliciesService} />}
         />
         <PoliciesList items={items} isLoading={isLoading} />
 

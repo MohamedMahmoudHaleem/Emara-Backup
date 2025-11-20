@@ -84,12 +84,7 @@ export default function Circulars() {
           title="الملفات"
           hasSearch
           filters={[]}
-          buttons={
-            <ExportButton
-              label="تحميل التعاميم"
-              service={exportCircularsService}
-            />
-          }
+          buttons={<ExportButton service={exportCircularsService} />}
         />
         <CircularsList items={items} isLoading={isLoading} />
 

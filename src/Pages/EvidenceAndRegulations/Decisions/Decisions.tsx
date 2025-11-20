@@ -84,12 +84,7 @@ export default function Decisions() {
           title="الملفات"
           hasSearch
           filters={[]}
-          buttons={
-            <ExportButton
-              label="تحميل القرارات"
-              service={exportDecisionsService}
-            />
-          }
+          buttons={<ExportButton service={exportDecisionsService} />}
         />
         <DecisionsList items={items} isLoading={isLoading} />
 

@@ -209,12 +209,7 @@ export default function ClinicAppointments() {
         handlePageChange={setCurrentPage}
         filters={[]}
         hasSearch
-        buttons={
-          <ExportButton
-            label="تحميل كشف طلبات حجز موعد"
-            service={exportClinicService}
-          />
-        }
+        buttons={<ExportButton service={exportClinicService} />}
       />
     </>
   );

@@ -4,10 +4,9 @@ import { Button, CircularProgress } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { SvgColor } from "./SvgColor";
 interface Props {
-  label: string;
   service: () => Promise<Blob>;
 }
-export default function ExportButton({ label, service }: Props) {
+export default function ExportButton({ service }: Props) {
   const toast = useToaster();
 
   const { mutate, isPending } = useMutation({
@@ -45,14 +44,14 @@ export default function ExportButton({ label, service }: Props) {
           <CircularProgress size={12} />
         ) : (
           <SvgColor
-            src="/assets/images/icons/download.svg"
+            src="/assets/images/icons/table/export.svg"
             color="#fff"
             width={15.5}
           />
         )
       }
     >
-      {label}
+      تنزيل
     </Button>
   );
 }
