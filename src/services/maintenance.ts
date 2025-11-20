@@ -10,12 +10,14 @@ const maintenanceApi = "maintenance-requests";
 
 export const getMaintenanceRequestsService = async ({
   page,
+  filters,
 }: {
   page: number;
+  filters?: Record<string, any>;
 }) => {
   const data = await getRequest({
     endPoint: maintenanceApi,
-    query: { page },
+    query: { page, ...filters },
   });
   return data;
 };
