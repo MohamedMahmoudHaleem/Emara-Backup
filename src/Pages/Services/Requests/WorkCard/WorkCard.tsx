@@ -1,10 +1,12 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext";
 import {
   deleteWorkCardRequestService,
   exportWorkCardService,
   getWorkCardRequestsService,
 } from "@/services/workCard";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
@@ -33,6 +35,9 @@ const workCardCounts = {
 export default function WorkCard() {
   const toast = useToaster();
   const queryClient = useQueryClient();
+  const { enums } = useEnums();
+  console.log("✌️ ~ WorkCard ~ enums:", enums);
+  const [filters, setFilters] = useState<Record<string, any>>();
 
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
@@ -76,9 +81,11 @@ export default function WorkCard() {
     queryFn: async () =>
       getWorkCardRequestsService({
         page: currentPage,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-work-card", currentPage],
+    queryKey: ["get-work-card", currentPage, filters],
   });
+  console.log("✌️ ~ WorkCard ~ data:", data);
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -178,7 +185,30 @@ export default function WorkCard() {
         totalPagesCount={data?.meta?.last_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
-        filters={[]}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          {
+            name: "type",
+            type: "select",
+            label: "نوع الطلب",
+            options: enums?.business_cards?.type,
+          },
+          {
+            name: "status",
+            type: "select",
+            label: "حالة الطلب",
+            options: enums?.business_cards?.status,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
         buttons={<ExportButton service={exportWorkCardService} />}
       />
       <CreateWorkCardRequestModal
