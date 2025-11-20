@@ -5,15 +5,18 @@ const policiesApi = "regulations/policies";
 export const getPoliciesService = async ({
   page = 1,
   q,
+  filters,
 }: {
   page?: number;
   q?: string;
+  filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: policiesApi,
     query: {
       page,
       ...(q ? { q } : {}),
+      ...filters,
     },
   });
 };

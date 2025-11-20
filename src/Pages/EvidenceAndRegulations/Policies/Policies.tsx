@@ -1,10 +1,13 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext";
 import {
   exportPoliciesService,
   getPoliciesService,
 } from "@/services/regulations/policies";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
@@ -14,11 +17,16 @@ import { useMemo, useState } from "react";
 import PoliciesList from "./components/PoliciesList";
 
 export default function Policies() {
+  const { enums } = useEnums();
+  const [search, setSearch] = useState<string>("");
+  const q = useDebounce(search);
+  const [filters, setFilters] = useState<Record<string, any>>();
   const [page, setPage] = useState<number>(1);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["regulations", "policies", page],
-    queryFn: () => getPoliciesService({ page }),
+    queryKey: ["regulations", "policies", page, q, filters],
+    queryFn: () =>
+      getPoliciesService({ page, q, filters: formatFilters(filters) }),
   });
 
   const cards = useMemo(() => {
@@ -83,7 +91,36 @@ export default function Policies() {
         <TableTopBar
           title="الملفات"
           hasSearch
-          filters={[]}
+          filters={[
+            {
+              type: "date-range",
+              label: "تاريخ الطلب",
+              children: [
+                { name: "created_at_from", label: "من" },
+                { name: "created_at_to", label: "إلى" },
+              ],
+            },
+            {
+              type: "text",
+              label: "اسم الملف",
+              name: "name",
+            },
+            {
+              type: "select",
+              label: "الإدارة",
+              name: "type",
+              options: enums?.regulations.type,
+            },
+            {
+              name: "is_most_used",
+              label: "الأكثر استخدامًا",
+              type: "checkbox",
+            },
+          ]}
+          setFiltersValue={setFilters}
+          filtersValue={filters}
+          searchText={search}
+          setSearchText={setSearch}
           buttons={<ExportButton service={exportPoliciesService} />}
         />
         <PoliciesList items={items} isLoading={isLoading} />

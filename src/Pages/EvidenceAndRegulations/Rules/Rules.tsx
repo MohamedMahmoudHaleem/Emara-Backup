@@ -18,7 +18,6 @@ import RulesList from "./components/RulesList";
 
 export default function Rules() {
   const { enums } = useEnums();
-  console.log("✌️ ~ Rules ~ enums:", enums);
   const [search, setSearch] = useState<string>("");
   const q = useDebounce(search);
   const [filters, setFilters] = useState<Record<string, any>>();
