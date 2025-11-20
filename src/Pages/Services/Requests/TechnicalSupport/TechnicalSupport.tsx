@@ -54,7 +54,11 @@ export default function TechnicalSupport() {
     queryKey: ["get-technical-support", currentPage, filters],
   });
 
-  const { meta, technical_supports, count } = data || {};
+  const { meta, technical_support_requests, count } = data || {};
+  console.log(
+    "✌️ ~ TechnicalSupport ~ technical_support_requests:",
+    technical_support_requests
+  );
 
   const handleCreateRequest = () => setOpenRequestModal({ open: true });
 
@@ -174,7 +178,7 @@ export default function TechnicalSupport() {
             ),
           },
         ]}
-        rows={technical_supports || []}
+        rows={technical_support_requests || []}
         isLoading={isLoading}
         hasPagination
         totalPagesCount={meta?.last_page}
