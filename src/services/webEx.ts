@@ -18,7 +18,7 @@ export const getWebExRequestService = async ({
 }) => {
   const { data, meta } = await getRequest({
     endPoint: webexApi,
-    query: { page, q, ...filters },
+    query: { page, ...(q ? { q } : {}), ...filters },
   });
   return { ...data, meta };
 };
