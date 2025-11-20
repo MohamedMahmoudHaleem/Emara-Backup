@@ -97,12 +97,14 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
           >
             {allowNone && (
               <MenuItem value="">
-                <em>{"لا شيء"}</em>
+                <Typography style={{ color: "#9e9e9e" }}>{"لا شيء"}</Typography>
               </MenuItem>
             )}
             {placeholder && !value && (
               <MenuItem value="">
-                <em style={{ color: "#9e9e9e" }}>{placeholder}</em>
+                <Typography style={{ color: "#9e9e9e" }}>
+                  {placeholder}
+                </Typography>
               </MenuItem>
             )}
             {options?.map((option) => (
