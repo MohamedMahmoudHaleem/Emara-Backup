@@ -9,12 +9,16 @@ const greetingCardsApi = "greeting-cards";
 
 export const getGreetingCardsService = async ({
   page,
+  q,
+  filters,
 }: {
   page?: number;
+  q?: string;
+  filters?: Record<string, any>;
 }) => {
   const data = await getRequest({
     endPoint: greetingCardsApi,
-    query: page ? { page } : undefined,
+    query: { page, q, ...filters },
   });
   return data;
 };
