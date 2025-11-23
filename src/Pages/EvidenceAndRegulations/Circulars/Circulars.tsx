@@ -1,10 +1,13 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext";
 import {
   exportCircularsService,
   getCircularsService,
 } from "@/services/regulations/circulars";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
@@ -14,11 +17,15 @@ import { useMemo, useState } from "react";
 import CircularsList from "./components/CircularsList";
 
 export default function Circulars() {
+  const { enums } = useEnums();
+  const [search, setSearch] = useState<string>("");
+  const q = useDebounce(search);
+  const [filters, setFilters] = useState<Record<string, any>>();
   const [page, setPage] = useState<number>(1);
-
   const { data, isLoading } = useQuery({
-    queryKey: ["regulations", "circulars", page],
-    queryFn: () => getCircularsService({ page }),
+    queryKey: ["regulations", "circulars", page, q, filters],
+    queryFn: () =>
+      getCircularsService({ page, q, filters: formatFilters(filters) }),
   });
 
   const cards = useMemo(() => {
@@ -83,7 +90,36 @@ export default function Circulars() {
         <TableTopBar
           title="الملفات"
           hasSearch
-          filters={[]}
+          filters={[
+            {
+              type: "date-range",
+              label: "تاريخ الطلب",
+              children: [
+                { name: "created_at_from", label: "من" },
+                { name: "created_at_to", label: "إلى" },
+              ],
+            },
+            {
+              type: "text",
+              label: "اسم الملف",
+              name: "title",
+            },
+            {
+              type: "select",
+              label: "الإدارة",
+              name: "type",
+              options: enums?.regulations.type,
+            },
+            {
+              name: "is_most_used",
+              label: "الأكثر استخدامًا",
+              type: "checkbox",
+            },
+          ]}
+          setFiltersValue={setFilters}
+          filtersValue={filters}
+          searchText={search}
+          setSearchText={setSearch}
           buttons={<ExportButton service={exportCircularsService} />}
         />
         <CircularsList items={items} isLoading={isLoading} />

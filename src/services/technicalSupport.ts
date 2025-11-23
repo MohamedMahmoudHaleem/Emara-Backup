@@ -10,12 +10,14 @@ const technicalSupportApi = "technical-support-requests";
 
 export const getTechnicalSupportRequestsService = async ({
   page,
+  filters,
 }: {
   page: number;
+  filters?: Record<string, any>;
 }) => {
   const { data, meta } = await getRequest({
     endPoint: technicalSupportApi,
-    query: { page },
+    query: { page, ...filters },
   });
   return { ...data, meta };
 };

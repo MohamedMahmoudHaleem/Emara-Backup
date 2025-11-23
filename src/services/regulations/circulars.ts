@@ -5,15 +5,18 @@ const circularsApi = "regulations/circulars";
 export const getCircularsService = async ({
   page = 1,
   q,
+  filters,
 }: {
   page?: number;
   q?: string;
+  filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: circularsApi,
     query: {
       page,
       ...(q ? { q } : {}),
+      ...filters,
     },
   });
 };

@@ -8,10 +8,18 @@ import {
 
 const NotesApi = "notes";
 
-export const getNotesService = async ({ page }: { page: number }) => {
+export const getNotesService = async ({
+  page,
+  q,
+  filters,
+}: {
+  page: number;
+  filters?: Record<string, any>;
+  q?: string;
+}) => {
   const { data, meta } = await getRequest({
     endPoint: NotesApi,
-    query: { page },
+    query: { page, ...(q ? { q } : {}), ...filters },
   });
   return { ...data, meta };
 };

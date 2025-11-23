@@ -1,10 +1,13 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext";
 import {
   deleteWebExRequestService,
   exportWebExRequestService,
   getWebExRequestService,
 } from "@/services/webEx";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
@@ -35,7 +38,12 @@ const WebExAppDataCounts = {
 
 export default function WebExApp() {
   const toast = useToaster();
+  const { enums } = useEnums();
   const queryClient = useQueryClient();
+
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
     request?: TWebExAppMeetingRequest | null;
@@ -70,8 +78,13 @@ export default function WebExApp() {
   });
   const [currentPage, setCurrentPage] = useState(1);
   const { data, isLoading } = useQuery({
-    queryFn: () => getWebExRequestService({ page: currentPage }),
-    queryKey: ["get-webEx-request", currentPage],
+    queryFn: () =>
+      getWebExRequestService({
+        page: currentPage,
+        q,
+        filters: formatFilters(filters),
+      }),
+    queryKey: ["get-webEx-request", currentPage, q, filters],
   });
   const { counts, webex_meetings, meta } = data ?? {};
 
@@ -179,8 +192,36 @@ export default function WebExApp() {
         totalPagesCount={meta?.last_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
-        filters={[]}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          { label: "عنوان الاجتماع", name: "title", type: "text" },
+          {
+            type: "date-range",
+            label: "وقت الاجتماع",
+            children: [
+              { name: "meeting_at_from", label: "من" },
+              { name: "meeting_at_to", label: "إلى" },
+            ],
+          },
+          {
+            name: "status",
+            label: "حالة الطلب",
+            type: "select",
+            options: enums?.webex_meetings?.status,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
         hasSearch
+        searchText={search}
+        setSearchText={setSearch}
         buttons={<ExportButton service={exportWebExRequestService} />}
       />
       <CreateWebAppRequestModal
