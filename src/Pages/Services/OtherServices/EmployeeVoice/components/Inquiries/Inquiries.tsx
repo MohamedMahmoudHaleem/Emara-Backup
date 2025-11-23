@@ -48,7 +48,6 @@ export default function Inquiries() {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const { enums } = useEnums();
-  console.log("✌️ ~ Inquiries ~ enums:", enums?.employee_voice);
   const [searchText, setSearchText] = useState("");
   const q = useDebounce(searchText);
   const [filters, setFilters] = useState<Record<string, any>>();

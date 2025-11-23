@@ -20,7 +20,7 @@ export const getComplaintsService = async ({
     endPoint: complaintsApi,
     query: {
       page,
-      ...(q ? { q: q } : {}),
+      q,
       ...filters,
     },
   });
