@@ -17,20 +17,15 @@ export const showMeetingService = async ({ id }: { id: string }) => {
 };
 
 export const getMeetingsService = async ({
-  page,
-  type,
   q,
   filters,
 }: {
-  page: number;
-  type: "governorate" | "emirate";
   q?: string;
   filters?: Record<string, any>;
 }) => {
   const { data, meta } = await getRequest({
     endPoint: meetingsApi,
-    query: { page, q, ...filters },
-    params: type,
+    query: { q, ...filters },
   });
   return { ...data, meta };
 };
