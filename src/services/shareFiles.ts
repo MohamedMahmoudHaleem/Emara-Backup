@@ -10,17 +10,16 @@ const shareFilesApi = "emirate-shared-files";
 
 export const getShareFilesService = async ({
   page,
+  filters,
   q,
 }: {
   page: number;
   q?: string;
+  filters?: Record<string, any>;
 }) => {
   const data = await getRequest({
     endPoint: shareFilesApi,
-    query: {
-      page,
-       q, 
-    },
+    query: { page, q, ...filters },
   });
   return data;
 };

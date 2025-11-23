@@ -1,26 +1,25 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomCard from "@/Components/CustomCard";
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import ExportButton from "@/Components/ExportButton";
+import SectionTitle from "@/Components/SectionTitle";
+import { SvgColor } from "@/Components/SvgColor";
+import {
+  deleteDeputyGovernorMeetingRequestService,
+  exportDeputyGovernorMeetingsService,
+  getDeputyGovernorMeetingsRequestService,
+} from "@/services/deputyGovernorMeetings";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
-
+import useDebounce from "@/utils/hooks/useDebounce";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { TDeputyGovernorMeetingRequest } from "./deputyGovernorMeetings.type";
 import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/CreateDeputyGovernmentMeetingRequestModal";
 import EditDeputyGovernorMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/EditDeputyGoverMeetingRequestModel/EditDeputyGovernorMeetingRequestModal";
-import useToaster from "@/utils/hooks/useSnackbar";
-import {
-  deleteDeputyGovernorMeetingRequestService,
-  exportDeputyGovernorMeetingsService,
-  getDeputyGovernorMeetingsRequestService,
-} from "@/services/deputyGovernorMeetings";
-import BreadCrumbs from "@/Components/BreadCrumbs";
-import SectionTitle from "@/Components/SectionTitle";
-import { SvgColor } from "@/Components/SvgColor";
-import CustomCard from "@/Components/CustomCard";
-import CustomTable from "@/Components/CustomTable/CustomTable";
-import ExportButton from "@/Components/ExportButton";
-import DeleteDialogue from "@/Components/DeleteDialogue";
-import useDebounce from "@/utils/hooks/useDebounce";
-import { formatFilters } from "@/utils/helpers/formatFilters";
 
 const DeputyGovernorMeetingsCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -37,6 +36,8 @@ const DeputyGovernorMeetingsCounts = {
 export default function DeputyGovernorMeetings() {
   const toast = useToaster();
   const queryClient = useQueryClient();
+
+  const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState<Record<string, any>>();
   const [search, setSearch] = useState<string>();
   const q = useDebounce(search);
@@ -46,17 +47,16 @@ export default function DeputyGovernorMeetings() {
     request?: TDeputyGovernorMeetingRequest | null;
     isEditing?: boolean;
   }>({ open: false });
+
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
   const openDeputyGovernorMeetingsRequestModal = (
     data?: TDeputyGovernorMeetingRequest,
     isEditing?: boolean
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
-
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
-
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
 
   const deleteDeputyGovernorMeetingsRequest = useMutation({
@@ -80,14 +80,11 @@ export default function DeputyGovernorMeetings() {
       toast.error({ msg: "حدث خطأ ما" });
     },
   });
-  const [currentPage, setCurrentPage] = useState(1);
 
   const { data, isLoading } = useQuery({
     queryFn: async () =>
       getDeputyGovernorMeetingsRequestService({
         page: currentPage,
-        type: "governorate",
-
         filters: formatFilters(filters),
         q,
       }),
@@ -239,16 +236,7 @@ export default function DeputyGovernorMeetings() {
         hasSearch
         searchText={search}
         setSearchText={setSearch}
-        filters={[
-          {
-            type: "date-range",
-            label: "تاريخ النشر",
-            children: [
-              { name: "published_at_from", label: "من" },
-              { name: "published_at_to", label: "إلى" },
-            ],
-          },
-        ]}
+        filters={[]}
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={<ExportButton service={exportDeputyGovernorMeetingsService} />}
