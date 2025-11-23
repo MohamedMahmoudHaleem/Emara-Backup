@@ -219,16 +219,7 @@ export default function Salaries() {
             totalPagesCount={meta?.last_page}
             page={currentPage}
             hasSearch
-            filters={[
-              {
-                type: "date-range",
-                label: "تاريخ النشر",
-                children: [
-                  { name: "published_at_from", label: "من" },
-                  { name: "published_at_to", label: "إلى" },
-                ],
-              },
-            ]}
+            filters={[]}
             buttons={<ExportButton service={exportSalariesService} />}
             setFiltersValue={setFilters}
             filtersValue={filters}

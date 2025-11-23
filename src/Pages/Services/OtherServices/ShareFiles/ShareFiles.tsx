@@ -1,22 +1,21 @@
-import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 
-import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
-import FileCard from "./FileCard";
-import { getShareFilesService } from "@/services/shareFiles";
-import { type ShareFilesResponse } from "./shareFiles.types";
-import UploadFileModal from "./components/UploadFileModal";
-import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@/Components/BreadCrumbs";
-import SectionTitle from "@/Components/SectionTitle";
-import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import SectionTitle from "@/Components/SectionTitle";
+import { getShareFilesService } from "@/services/shareFiles";
 import useDebounce from "@/utils/hooks/useDebounce";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
+import UploadFileModal from "./components/UploadFileModal";
+import FileCard from "./FileCard";
+import { type ShareFilesResponse } from "./shareFiles.types";
 
 export default function ShareFiles() {
   const [currentPage, setCurrentPage] = useState(1);
 
-  // const [search, setSearch] = useState("");
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const toast = useToaster();
   const queryClient = useQueryClient();
