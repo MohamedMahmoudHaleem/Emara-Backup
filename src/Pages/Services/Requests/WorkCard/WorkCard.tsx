@@ -36,7 +36,6 @@ export default function WorkCard() {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const { enums } = useEnums();
-  console.log("✌️ ~ WorkCard ~ enums:", enums);
   const [filters, setFilters] = useState<Record<string, any>>();
 
   const [openRequestModal, setOpenRequestModal] = useState<{
@@ -85,7 +84,6 @@ export default function WorkCard() {
       }),
     queryKey: ["get-work-card", currentPage, filters],
   });
-  console.log("✌️ ~ WorkCard ~ data:", data);
   return (
     <Box>
       <Box sx={{ mb: 4 }}>

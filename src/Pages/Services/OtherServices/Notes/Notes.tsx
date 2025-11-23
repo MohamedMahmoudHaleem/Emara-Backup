@@ -31,7 +31,6 @@ const NotesCounts = {
 
 export default function Notes() {
   const { enums } = useEnums();
-  console.log("✌️ ~ Notes ~ enums:", enums);
   const [search, setSearch] = useState<string>();
   const q = useDebounce(search);
   const [filters, setFilters] = useState<Record<string, any>>();
