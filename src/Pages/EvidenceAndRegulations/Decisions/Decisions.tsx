@@ -121,7 +121,16 @@ export default function Decisions() {
           filtersValue={filters}
           searchText={search}
           setSearchText={setSearch}
-          buttons={<ExportButton service={exportDecisionsService} />}
+          buttons={
+            <ExportButton
+              service={() =>
+                exportDecisionsService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
+          }
         />
         <DecisionsList items={items} isLoading={isLoading} />
 

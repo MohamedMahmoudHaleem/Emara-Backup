@@ -120,7 +120,16 @@ export default function Rules() {
           filtersValue={filters}
           searchText={search}
           setSearchText={setSearch}
-          buttons={<ExportButton service={exportRulesService} />}
+          buttons={
+            <ExportButton
+              service={() =>
+                exportRulesService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
+          }
         />
         <RulesList items={items} isLoading={isLoading} />
 

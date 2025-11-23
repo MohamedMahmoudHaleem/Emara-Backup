@@ -28,11 +28,12 @@ export const getArchivesService = async (
   return data;
 };
 
-export const exportArchiveService = async () => {
+export const exportArchiveService = async (filters?: Record<string, any>) => {
   const data = await getRequest({
     endPoint: archivesApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };

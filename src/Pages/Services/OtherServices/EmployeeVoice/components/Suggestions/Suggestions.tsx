@@ -1,9 +1,12 @@
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   deleteSuggestionService,
   exportSuggestionsService,
   getSuggestionsService,
 } from "@/services/employeeVoice/suggestions";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
@@ -42,9 +45,11 @@ function isKnownStatus(value?: string): value is StatusType {
 export default function Suggestions() {
   const toast = useToaster();
   const queryClient = useQueryClient();
-
-  const [currentPage, setCurrentPage] = useState(1);
+  const { enums } = useEnums();
   const [searchText, setSearchText] = useState("");
+  const q = useDebounce(searchText);
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [currentPage, setCurrentPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"create" | "edit" | "view">(
     "create"
@@ -60,11 +65,12 @@ export default function Suggestions() {
 
   const { data, isLoading, isFetching, isError } =
     useQuery<SuggestionsIndexResponse>({
-      queryKey: ["employee-voice-suggestions", currentPage, searchText],
+      queryKey: ["employee-voice-suggestions", currentPage, q, filters],
       queryFn: () =>
         getSuggestionsService({
           page: currentPage,
-          search: searchText || undefined,
+          q,
+          filters: formatFilters(filters),
         }),
       placeholderData: (previousData) => previousData,
     });
@@ -243,10 +249,40 @@ export default function Suggestions() {
         hasSearch
         searchText={searchText}
         setSearchText={handleSearchChange}
-        filters={[]}
+        filtersValue={filters}
+        setFiltersValue={setFilters}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          {
+            type: "select",
+            label: "نوع الاقتراح",
+            name: "type",
+            options: enums?.employee_voice?.suggestions?.type,
+          },
+          {
+            type: "select",
+            label: "حالة الطلب",
+            name: "status",
+            options: enums?.employee_voice?.status,
+          },
+        ]}
         buttons={
           <>
-            <ExportButton service={exportSuggestionsService} />
+            <ExportButton
+              service={() =>
+                exportSuggestionsService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
           </>
         }
       />

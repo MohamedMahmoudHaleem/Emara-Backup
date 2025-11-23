@@ -10,11 +10,14 @@ import { SvgColor } from "@Components/SvgColor";
 import useToaster from "@utils/hooks/useSnackbar";
 
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   deleteInquiryService,
   exportInquiriesService,
   getInquiriesService,
 } from "@/services/employeeVoice/inquiries";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import CreateInquiryModal from "./CreateInquiryModal";
 import {
   type InquiriesIndexResponse,
@@ -44,9 +47,11 @@ function isKnownStatus(value?: string): value is StatusType {
 export default function Inquiries() {
   const toast = useToaster();
   const queryClient = useQueryClient();
-
-  const [currentPage, setCurrentPage] = useState(1);
+  const { enums } = useEnums();
   const [searchText, setSearchText] = useState("");
+  const q = useDebounce(searchText);
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [currentPage, setCurrentPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"create" | "edit" | "view">(
     "create"
@@ -59,11 +64,12 @@ export default function Inquiries() {
 
   const { data, isLoading, isFetching, isError } =
     useQuery<InquiriesIndexResponse>({
-      queryKey: ["employee-voice-inquiries", currentPage, searchText],
+      queryKey: ["employee-voice-inquiries", currentPage, q, filters],
       queryFn: () =>
         getInquiriesService({
           page: currentPage,
-          search: searchText || undefined,
+          q,
+          filters: formatFilters(filters),
         }),
       placeholderData: (previousData) => previousData,
     });
@@ -239,10 +245,40 @@ export default function Inquiries() {
         hasSearch
         searchText={searchText}
         setSearchText={handleSearchChange}
-        filters={[]}
+        filtersValue={filters}
+        setFiltersValue={setFilters}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          {
+            type: "select",
+            label: "نوع الاستفسار",
+            name: "type",
+            options: enums?.employee_voice?.inquiries?.type,
+          },
+          {
+            type: "select",
+            label: "حالة الطلب",
+            name: "status",
+            options: enums?.employee_voice?.status,
+          },
+        ]}
         buttons={
           <>
-            <ExportButton service={exportInquiriesService} />
+            <ExportButton
+              service={() =>
+                exportInquiriesService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
           </>
         }
       />

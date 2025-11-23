@@ -121,7 +121,16 @@ export default function Policies() {
           filtersValue={filters}
           searchText={search}
           setSearchText={setSearch}
-          buttons={<ExportButton service={exportPoliciesService} />}
+          buttons={
+            <ExportButton
+              service={() =>
+                exportPoliciesService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
+          }
         />
         <PoliciesList items={items} isLoading={isLoading} />
 

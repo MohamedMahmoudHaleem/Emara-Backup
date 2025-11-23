@@ -21,11 +21,14 @@ export const getMaintenanceRequestsService = async ({
   });
   return data;
 };
-export const exportMaintenanceService = async () => {
+export const exportMaintenanceService = async (
+  filters?: Record<string, any>
+) => {
   const data = await getRequest({
     endPoint: maintenanceApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };

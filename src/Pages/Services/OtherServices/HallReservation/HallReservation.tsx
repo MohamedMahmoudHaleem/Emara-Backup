@@ -260,7 +260,16 @@ export default function HallReservation() {
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
-        buttons={<ExportButton service={exportHallReservationsService} />}
+        buttons={
+          <ExportButton
+            service={() =>
+              exportHallReservationsService({
+                ...formatFilters(filters),
+                q,
+              })
+            }
+          />
+        }
       />
     </>
   );

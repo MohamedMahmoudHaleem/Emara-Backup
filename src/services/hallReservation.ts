@@ -24,11 +24,14 @@ export const getHallReservationService = async ({
   return { ...data, meta };
 };
 
-export const exportHallReservationsService = async () => {
+export const exportHallReservationsService = async (
+  filters?: Record<string, any>
+) => {
   return await getRequest({
     endPoint: hallReservationAPI,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
 };
 

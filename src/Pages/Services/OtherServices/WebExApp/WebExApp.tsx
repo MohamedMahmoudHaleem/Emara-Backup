@@ -222,7 +222,16 @@ export default function WebExApp() {
         hasSearch
         searchText={search}
         setSearchText={setSearch}
-        buttons={<ExportButton service={exportWebExRequestService} />}
+        buttons={
+          <ExportButton
+            service={() =>
+              exportWebExRequestService({
+                ...formatFilters(filters),
+                q,
+              })
+            }
+          />
+        }
       />
       <CreateWebAppRequestModal
         open={openRequestModal?.open && !openRequestModal?.request}

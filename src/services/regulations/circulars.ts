@@ -15,17 +15,18 @@ export const getCircularsService = async ({
     endPoint: circularsApi,
     query: {
       page,
-      ...(q ? { q } : {}),
+      q,
       ...filters,
     },
   });
 };
 
-export const exportCircularsService = async () => {
+export const exportCircularsService = async (filters?: Record<string, any>) => {
   return await getRequest({
     endPoint: circularsApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
 };
 

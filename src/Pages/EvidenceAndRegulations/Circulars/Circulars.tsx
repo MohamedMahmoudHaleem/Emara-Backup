@@ -120,7 +120,16 @@ export default function Circulars() {
           filtersValue={filters}
           searchText={search}
           setSearchText={setSearch}
-          buttons={<ExportButton service={exportCircularsService} />}
+          buttons={
+            <ExportButton
+              service={() =>
+                exportCircularsService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
+          }
         />
         <CircularsList items={items} isLoading={isLoading} />
 

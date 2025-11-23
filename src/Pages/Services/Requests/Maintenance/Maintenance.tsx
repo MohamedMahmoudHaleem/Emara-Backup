@@ -16,9 +16,9 @@ import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
-import { TMaintenanceRequest } from "./maintenance.type";
 import CreateMaintenanceRequestModal from "./MaintenanceModals/CreateMaintenanceRequestModal";
 import EditMaintenanceRequestModal from "./MaintenanceModals/EditMaintenanceModal/EditMaintenanceRequestModal";
+import { TMaintenanceRequest } from "./maintenance.type";
 
 const maintenanceCounts = {
   total: {
@@ -219,7 +219,11 @@ export default function Maintenance() {
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
-        buttons={<ExportButton service={exportMaintenanceService} />}
+        buttons={
+          <ExportButton
+            service={() => exportMaintenanceService(formatFilters(filters))}
+          />
+        }
       />
 
       <CreateMaintenanceRequestModal

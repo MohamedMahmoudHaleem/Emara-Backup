@@ -24,11 +24,14 @@ export const getQuestionnairesService = async ({
   return data;
 };
 
-export const exportQuestionnairesService = async () => {
+export const exportQuestionnairesService = async (
+  filters?: Record<string, any>
+) => {
   const data = await getRequest({
     endPoint: questionnairesApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };

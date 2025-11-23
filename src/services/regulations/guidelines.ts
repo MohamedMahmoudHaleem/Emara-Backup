@@ -21,11 +21,14 @@ export const getGuidelinesService = async ({
   });
 };
 
-export const exportGuidelinesService = async () => {
+export const exportGuidelinesService = async (
+  filters?: Record<string, any>
+) => {
   return await getRequest({
     endPoint: regulationsApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
 };
 

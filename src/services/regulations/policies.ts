@@ -15,17 +15,18 @@ export const getPoliciesService = async ({
     endPoint: policiesApi,
     query: {
       page,
-      ...(q ? { q } : {}),
+      q,
       ...filters,
     },
   });
 };
 
-export const exportPoliciesService = async () => {
+export const exportPoliciesService = async (filters?: Record<string, any>) => {
   return await getRequest({
     endPoint: policiesApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
 };
 

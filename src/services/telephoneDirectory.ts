@@ -19,11 +19,14 @@ export const getTelephoneDirectoryService = async ({
   };
 };
 
-export const exportTelephoneDirectoryService = async () => {
+export const exportTelephoneDirectoryService = async (
+  filters?: Record<string, any>
+) => {
   const data = await getRequest({
     endPoint: telephoneDirectoryApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };

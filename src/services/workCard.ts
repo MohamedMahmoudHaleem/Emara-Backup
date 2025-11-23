@@ -21,11 +21,12 @@ export const getWorkCardRequestsService = async ({
   });
   return data;
 };
-export const exportWorkCardService = async () => {
+export const exportWorkCardService = async (filters?: Record<string, any>) => {
   const data = await getRequest({
     endPoint: workCardApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };

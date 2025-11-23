@@ -9,25 +9,29 @@ const inquiriesApi = "employee-voice/inquiries";
 
 export const getInquiriesService = async ({
   page,
-  search,
+  q,
+  filters,
 }: {
   page: number;
-  search?: string;
+  q?: string;
+  filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: inquiriesApi,
     query: {
       page,
-      ...(search ? { q: search } : {}),
+      q,
+      ...filters,
     },
   });
 };
 
-export const exportInquiriesService = async () => {
+export const exportInquiriesService = async (filters?: Record<string, any>) => {
   return await getRequest({
     endPoint: inquiriesApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
 };
 

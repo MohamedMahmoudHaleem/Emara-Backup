@@ -15,11 +15,12 @@ export const getClinicService = async ({ page }: { page: number }) => {
   });
   return { ...data, meta };
 };
-export const exportClinicService = async () => {
+export const exportClinicService = async (filters?: Record<string, any>) => {
   const data = await getRequest({
     endPoint: clinicAPI,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };
