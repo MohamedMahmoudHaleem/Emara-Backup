@@ -55,10 +55,7 @@ export default function TechnicalSupport() {
   });
 
   const { meta, technical_support_requests, count } = data || {};
-  console.log(
-    "✌️ ~ TechnicalSupport ~ technical_support_requests:",
-    technical_support_requests
-  );
+
 
   const handleCreateRequest = () => setOpenRequestModal({ open: true });
 
