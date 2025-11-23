@@ -15,7 +15,7 @@ export const getCircularsService = async ({
     endPoint: circularsApi,
     query: {
       page,
-      ...(q ? { q } : {}),
+      q,
       ...filters,
     },
   });

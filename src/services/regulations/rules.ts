@@ -15,7 +15,7 @@ export const getRulesService = async ({
     endPoint: rulesApi,
     query: {
       page,
-      ...(q ? { q } : {}),
+      q,
       ...filters,
     },
   });

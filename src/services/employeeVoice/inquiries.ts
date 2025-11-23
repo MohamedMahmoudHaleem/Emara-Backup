@@ -9,16 +9,19 @@ const inquiriesApi = "employee-voice/inquiries";
 
 export const getInquiriesService = async ({
   page,
-  search,
+  q,
+  filters,
 }: {
   page: number;
-  search?: string;
+  q?: string;
+  filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: inquiriesApi,
     query: {
       page,
-      ...(search ? { q: search } : {}),
+      q,
+      ...filters,
     },
   });
 };

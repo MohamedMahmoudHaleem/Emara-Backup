@@ -15,7 +15,7 @@ export const getNotificationsData = async ({
     endPoint: notificationApi,
     query: {
       page,
-      ...(q ? { q } : {}),
+      q,
       ...filters,
     },
   });

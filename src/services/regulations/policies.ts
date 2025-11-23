@@ -15,7 +15,7 @@ export const getPoliciesService = async ({
     endPoint: policiesApi,
     query: {
       page,
-      ...(q ? { q } : {}),
+      q,
       ...filters,
     },
   });

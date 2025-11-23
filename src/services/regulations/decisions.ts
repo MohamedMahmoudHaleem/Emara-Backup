@@ -15,7 +15,7 @@ export const getDecisionsService = async ({
     endPoint: decisionsApi,
     query: {
       page,
-      ...(q ? { q } : {}),
+      q,
       ...filters,
     },
   });
