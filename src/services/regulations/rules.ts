@@ -5,15 +5,18 @@ const rulesApi = "regulations/rules";
 export const getRulesService = async ({
   page = 1,
   q,
+  filters,
 }: {
   page?: number;
   q?: string;
+  filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: rulesApi,
     query: {
       page,
       ...(q ? { q } : {}),
+      ...filters,
     },
   });
 };

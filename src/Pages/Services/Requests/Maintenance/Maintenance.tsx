@@ -1,9 +1,11 @@
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext";
 import {
   deleteMaintenanceRequestService,
   exportMaintenanceService,
   getMaintenanceRequestsService,
 } from "@/services/maintenance";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -34,9 +36,11 @@ const maintenanceCounts = {
 };
 
 export default function Maintenance() {
-  const toast = useToaster();
   const queryClient = useQueryClient();
+  const { enums } = useEnums();
+  const toast = useToaster();
 
+  const [filters, setFilters] = useState<Record<string, any>>();
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
     request?: TMaintenanceRequest | null;
@@ -82,8 +86,9 @@ export default function Maintenance() {
     queryFn: async () =>
       getMaintenanceRequestsService({
         page: currentPage,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-maintenance", currentPage],
+    queryKey: ["get-maintenance", currentPage, filters],
   });
 
   return (
@@ -184,8 +189,36 @@ export default function Maintenance() {
         totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
-        filters={[]}
-        hasSearch
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          {
+            name: "type",
+            label: "نوع الصيانة",
+            type: "select",
+            options: enums?.maintenance_requests?.type,
+          },
+          {
+            name: "level",
+            label: "مستوى الأهميه",
+            type: "select",
+            options: enums?.maintenance_requests?.level,
+          },
+          {
+            name: "status",
+            label: "حالة الطلب",
+            type: "select",
+            options: enums?.maintenance_requests?.status,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
         buttons={<ExportButton service={exportMaintenanceService} />}
       />
 

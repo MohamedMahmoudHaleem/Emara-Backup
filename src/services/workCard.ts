@@ -10,12 +10,14 @@ const workCardApi = "business-cards";
 
 export const getWorkCardRequestsService = async ({
   page,
+  filters,
 }: {
   page: number;
+  filters?: Record<string, any>;
 }) => {
   const data = await getRequest({
     endPoint: workCardApi,
-    query: { page },
+    query: { page, ...filters },
   });
   return data;
 };

@@ -1,9 +1,11 @@
 import ExportButton from "@/Components/ExportButton";
+import { useEnums } from "@/Contexts/EnumsContext";
 import {
   deleteTechnicalSupportRequestService,
   exportTechnicalSupportRequestsService,
   getTechnicalSupportRequestsService,
 } from "@/services/technicalSupport";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
@@ -30,14 +32,16 @@ const techCount = {
 };
 
 export default function TechnicalSupport() {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+  const { enums } = useEnums();
+  const [filters, setFilters] = useState<any>();
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
     request?: any | null;
     isEditing?: boolean;
   }>({ open: false });
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
-  const toast = useToaster();
-  const queryClient = useQueryClient();
 
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -45,11 +49,13 @@ export default function TechnicalSupport() {
     queryFn: async () =>
       getTechnicalSupportRequestsService({
         page: currentPage,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-technical-support", currentPage],
+    queryKey: ["get-technical-support", currentPage, filters],
   });
 
-  const { meta, technical_supports, count } = data || {};
+  const { meta, technical_support_requests, count } = data || {};
+
 
   const handleCreateRequest = () => setOpenRequestModal({ open: true });
 
@@ -169,14 +175,42 @@ export default function TechnicalSupport() {
             ),
           },
         ]}
-        rows={technical_supports || []}
+        rows={technical_support_requests || []}
         isLoading={isLoading}
         hasPagination
         totalPagesCount={meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
-        filters={[]}
-        hasSearch
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          {
+            name: "type",
+            label: "نوع المشكلة",
+            type: "select",
+            options: enums?.technical_support_requests?.type,
+          },
+          {
+            name: "level",
+            label: "مستوى الأهميه",
+            type: "select",
+            options: enums?.technical_support_requests?.level,
+          },
+          {
+            name: "status",
+            label: "حالة الطلب",
+            type: "select",
+            options: enums?.technical_support_requests?.status,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
         buttons={
           <ExportButton service={exportTechnicalSupportRequestsService} />
         }
