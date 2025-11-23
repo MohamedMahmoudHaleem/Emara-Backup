@@ -4,7 +4,11 @@ import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid } from "@mui/material";
 
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getGreetingCardsService } from "@/services/greetingCards";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import Cards from "./components/Cards";
@@ -24,13 +28,20 @@ const greetingsCount = {
 };
 
 export default function GreetingCards() {
+  const { enums } = useEnums();
+
   const [newVacation, setAddNewVacation] = useState(false);
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
+
   const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
   const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
 
   const { data: greetingDataResponse, isLoading } = useQuery({
-    queryFn: async () => getGreetingCardsService({ page: 1 }),
-    queryKey: ["get-greeting-cards"],
+    queryFn: async () =>
+      getGreetingCardsService({ page: 1, q, filters: formatFilters(filters) }),
+    queryKey: ["get-greeting-cards", q, filters],
   });
 
   const counts = greetingDataResponse?.data?.counts || {};
@@ -80,6 +91,37 @@ export default function GreetingCards() {
         <GreetingCardsAdd open={newVacation} onClose={closeAddNewVacation} />
 
         <UpcomingEvents />
+
+        <TableTopBar
+          title="البطاقات"
+          hasSearch
+          searchText={search}
+          setSearchText={setSearch}
+          filters={[
+            {
+              type: "date-range",
+              label: "التاريخ",
+              children: [
+                { name: "created_at_from", label: "من" },
+                { name: "created_at_to", label: "إلى" },
+              ],
+            },
+            {
+              name: "type",
+              label: "نوع البطاقة",
+              type: "select",
+              options: enums?.greeting_cards?.type,
+            },
+            {
+              name: "status",
+              label: "حالة البطاقة",
+              type: "select",
+              options: enums?.greeting_cards?.status,
+            },
+          ]}
+          setFiltersValue={setFilters}
+          filtersValue={filters}
+        />
 
         <Cards
           data={greetingDataResponse?.data?.greeting_cards}

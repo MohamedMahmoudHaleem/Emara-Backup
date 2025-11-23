@@ -8,10 +8,18 @@ import {
 
 const hallReservationAPI = "hall-reservation-requests";
 
-export const getHallReservationService = async ({ page }: { page: number }) => {
+export const getHallReservationService = async ({
+  page,
+  q,
+  filters,
+}: {
+  page: number;
+  q?: string;
+  filters?: Record<string, any>;
+}) => {
   const { data, meta } = await getRequest({
     endPoint: hallReservationAPI,
-    query: { page },
+    query: { page, q, ...filters },
   });
   return { ...data, meta };
 };

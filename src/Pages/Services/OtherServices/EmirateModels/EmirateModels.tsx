@@ -6,6 +6,8 @@ import { Box, Grid } from "@mui/material";
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import { getModelsService } from "@/services/emirateModels";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import ModelCard from "./components/ModelCard";
@@ -32,13 +34,18 @@ const countCards = {
 
 export default function EmirateModels() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
 
   const { data, isLoading } = useQuery({
     queryFn: async () =>
       getModelsService({
         page: currentPage,
+        filters: formatFilters(filters),
+        q,
       }),
-    queryKey: ["get-emirate-models", currentPage],
+    queryKey: ["get-emirate-models", currentPage, q, filters],
   });
 
   return (
@@ -73,7 +80,29 @@ export default function EmirateModels() {
           ))}
         </Grid>
 
-        <TableTopBar title="النماذج" hasSearch filters={[]} />
+        <TableTopBar
+          title="النماذج"
+          hasSearch
+          searchText={search}
+          setSearchText={setSearch}
+          filters={[
+            {
+              type: "date-range",
+              label: "تاريخ التحديث",
+              children: [
+                { name: "updated_at_from", label: "من" },
+                { name: "updated_at_to", label: "إلى" },
+              ],
+            },
+            {
+              name: "is_most_used",
+              type: "checkbox",
+              label: "الأكثر استخدامًا",
+            },
+          ]}
+          setFiltersValue={setFilters}
+          filtersValue={filters}
+        />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {data?.data?.emirate_forms.map((model: IEmirateModel) => (

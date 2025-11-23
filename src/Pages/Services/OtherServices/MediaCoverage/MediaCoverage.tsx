@@ -1,19 +1,20 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomCard from "@Components/CustomCard";
-import SectionTitle from "@Components/SectionTitle";
-import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, Button, Grid, IconButton } from "@mui/material";
-
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomCard from "@/Components/CustomCard";
+import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportButton from "@/Components/ExportButton";
+import SectionTitle from "@/Components/SectionTitle";
+import StatusChip from "@/Components/StatusChip";
+import { SvgColor } from "@/Components/SvgColor";
 import {
   deleteMediaCoverageService,
   exportMediaCoverageService,
   getMediaCoverageService,
 } from "@/services/mediaCoverage";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
-import CustomTable from "@Components/CustomTable/CustomTable";
-import StatusChip from "@Components/StatusChip";
+import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { TMediaCoverage } from "./mediaCoverage.type";
@@ -37,6 +38,9 @@ export default function MediaCoverage() {
   const queryClient = useQueryClient();
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
 
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
@@ -47,11 +51,9 @@ export default function MediaCoverage() {
 
   const openMediaCoverageModal = (data?: TMediaCoverage, isEditing?: boolean) =>
     setOpenRequestModal({ open: true, request: data, isEditing });
-
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
-
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
 
   const deleteMediaCoverage = useMutation({
@@ -76,8 +78,10 @@ export default function MediaCoverage() {
     queryFn: async () =>
       getMediaCoverageService({
         page: currentPage,
+        filters: formatFilters(filters),
+        q,
       }),
-    queryKey: ["get-media-coverage", currentPage],
+    queryKey: ["get-media-coverage", currentPage, q, filters],
   });
 
   const { counts, media_coverages, meta } = data || {};
@@ -214,9 +218,13 @@ export default function MediaCoverage() {
             totalPagesCount={meta?.last_page}
             page={currentPage}
             handlePageChange={setCurrentPage}
-            filters={[]}
             hasSearch
             buttons={<ExportButton service={exportMediaCoverageService} />}
+            searchText={search}
+            setSearchText={setSearch}
+            filters={[]}
+            setFiltersValue={setFilters}
+            filtersValue={filters}
           />
         </Box>
       </Box>

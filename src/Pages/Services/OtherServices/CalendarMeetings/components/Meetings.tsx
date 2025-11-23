@@ -1,4 +1,3 @@
-import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import SettingsButton from "@/Components/SettingsButton";
 import StatusChip, { StatusType } from "@/Components/StatusChip";
@@ -9,8 +8,6 @@ import { Box, Grid, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { Meeting } from "./types/meeting";
-
-
 
 interface AnnualCalendarProps {
   meetings: Meeting[];
@@ -59,7 +56,6 @@ export default function Meetings({
         close={closeDelete}
         loading={isPending}
       />
-      <TableTopBar title="الاجتماعات" hasSearch filters={[]} />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {meetings.map((item) => (

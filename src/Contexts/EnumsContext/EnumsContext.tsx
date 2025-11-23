@@ -1,6 +1,7 @@
 import { getEnumsService } from "@/services/enums";
 import { useQuery } from "@tanstack/react-query";
 import { createContext, useContext } from "react";
+import { enumsEmptyValues } from "./enums.constants";
 
 type TEnums = {
   isError: boolean;
@@ -10,19 +11,7 @@ type TEnums = {
 
 export const enumsContext = createContext<TEnums>({
   isError: false,
-  enums: {
-    questionnaires: {
-      questions: {
-        type: [],
-        option_file_type: [],
-      },
-    },
-    meetings: {
-      type: [],
-      duration: [],
-      reminder: [],
-    },
-  },
+  enums: enumsEmptyValues,
   isLoading: false,
 });
 

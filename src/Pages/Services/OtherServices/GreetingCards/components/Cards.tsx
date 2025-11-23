@@ -7,7 +7,6 @@ import { SvgColor } from "@Components/SvgColor";
 import { Box, Grid, Skeleton, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import TableTopBar from "../../../../../Components/CustomTable/TableTopBar";
 
 export interface Avatar {
   id: number;
@@ -91,148 +90,142 @@ export default function Cards({ data, isLoading }: CardsProps) {
         onDelete={deleteArchiveRequest.mutate}
         loading={deleteArchiveRequest.isPending}
       />
-      <Box>
-        <TableTopBar hasSearch filters={[]} title="البطاقات" />
-
-        <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-          {isLoading ? (
-            <Skeleton variant="rectangular" width={100} height={100} />
-          ) : (
-            data?.map((item) => (
-              <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
+        {isLoading ? (
+          <Skeleton variant="rectangular" width={100} height={100} />
+        ) : (
+          data?.map((item) => (
+            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+              <Box
+                sx={{
+                  bgcolor: "#F9FAFB",
+                  p: "16px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1.2rem",
+                }}
+              >
                 <Box
                   sx={{
-                    bgcolor: "#F9FAFB",
-                    p: "16px",
                     display: "flex",
-                    flexDirection: "column",
-                    gap: "1.2rem",
+                    alignItems: "center",
+                    justifyContent: "space-between",
                   }}
                 >
                   <Box
                     sx={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 4,
+                      backgroundColor: "white",
                       display: "flex",
                       alignItems: "center",
-                      justifyContent: "space-between",
+                      justifyContent: "center",
+                      boxSizing: "content-box",
                     }}
                   >
-                    <Box
-                      sx={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: 4,
-                        backgroundColor: "white",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        boxSizing: "content-box",
-                      }}
-                    >
-                      <SvgColor
-                        color="#067647"
-                        width={22}
-                        src="/assets/images/icons/moon.svg"
-                      />
-                    </Box>
-                    {item?.actions?.is_deletable && (
-                      <SettingsButton
-                        menuItems={[
-                          {
-                            label: "حذف البطاقة",
-                            icon: "/assets/images/icons/delete.svg",
-                            color: "#B54708",
-                            onClick: () => openDelete(item?.id),
-                          },
-                        ]}
-                      />
-                    )}
+                    <SvgColor
+                      color="#067647"
+                      width={22}
+                      src="/assets/images/icons/moon.svg"
+                    />
                   </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: ".5rem",
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        color: "#1F2A37",
-                        fontSize: "18px",
-                        fontWeight: "700",
-                      }}
-                    >
-                      {item.title}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        color: "#1F2A37",
-                        fontSize: "16px",
-                        fontWeight: "400",
-                      }}
-                    >
-                      {item.message}
-                    </Typography>
-                  </Box>
-                  <Box sx={{ display: "flex", gap: ".5rem" }}>
-                    <StatusChip status="normal" text={item.type.label} />
-                    <StatusChip status="normal" text={item.status.label} />
-                  </Box>
-
-                  <Box sx={{ display: "flex", gap: ".3rem" }}>
-                    <Typography
-                      sx={{
-                        fontSize: "12px",
-                        color: "#1F2A37",
-                        fontWeight: "400",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: ".2rem",
-                        mt: ".4rem",
-                        border: "solid 1px #E5E7EB",
-                        borderRadius: "4px",
-                        p: "2px 4px",
-                      }}
-                    >
-                      <SvgColor
-                        color="#000"
-                        width={12}
-                        src="/assets/images/icons/calendar.svg"
-                      />
-                      {item.template.label}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontSize: "12px",
-                        color: "#1F2A37",
-                        fontWeight: "400",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: ".2rem",
-                        mt: ".4rem",
-                        border: "solid 1px #E5E7EB",
-                        borderRadius: "4px",
-                        p: "2px 4px",
-                      }}
-                    >
-                      <SvgColor
-                        color="#000"
-                        width={12}
-                        src="/assets/images/icons/user.svg"
-                      />
-                      إلى:{" "}
-                      {item?.to?.length > 0
-                        ? item?.to
-                            ?.map((recipient) => recipient.name)
-                            .join(", ")
-                        : "عامه"}
-                    </Typography>
-                  </Box>
+                  {item?.actions?.is_deletable && (
+                    <SettingsButton
+                      menuItems={[
+                        {
+                          label: "حذف البطاقة",
+                          icon: "/assets/images/icons/delete.svg",
+                          color: "#B54708",
+                          onClick: () => openDelete(item?.id),
+                        },
+                      ]}
+                    />
+                  )}
                 </Box>
-              </Grid>
-            ))
-          )}
-        </Grid>
-      </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: ".5rem",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      color: "#1F2A37",
+                      fontSize: "18px",
+                      fontWeight: "700",
+                    }}
+                  >
+                    {item.title}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "#1F2A37",
+                      fontSize: "16px",
+                      fontWeight: "400",
+                    }}
+                  >
+                    {item.message}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: "flex", gap: ".5rem" }}>
+                  <StatusChip status="normal" text={item.type.label} />
+                  <StatusChip status="normal" text={item.status.label} />
+                </Box>
+
+                <Box sx={{ display: "flex", gap: ".3rem" }}>
+                  <Typography
+                    sx={{
+                      fontSize: "12px",
+                      color: "#1F2A37",
+                      fontWeight: "400",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: ".2rem",
+                      mt: ".4rem",
+                      border: "solid 1px #E5E7EB",
+                      borderRadius: "4px",
+                      p: "2px 4px",
+                    }}
+                  >
+                    <SvgColor
+                      color="#000"
+                      width={12}
+                      src="/assets/images/icons/calendar.svg"
+                    />
+                    {item.template.label}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: "12px",
+                      color: "#1F2A37",
+                      fontWeight: "400",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: ".2rem",
+                      mt: ".4rem",
+                      border: "solid 1px #E5E7EB",
+                      borderRadius: "4px",
+                      p: "2px 4px",
+                    }}
+                  >
+                    <SvgColor
+                      color="#000"
+                      width={12}
+                      src="/assets/images/icons/user.svg"
+                    />
+                    إلى:{" "}
+                    {item?.to?.length > 0
+                      ? item?.to?.map((recipient) => recipient.name).join(", ")
+                      : "عامه"}
+                  </Typography>
+                </Box>
+              </Box>
+            </Grid>
+          ))
+        )}
+      </Grid>
     </>
   );
 }

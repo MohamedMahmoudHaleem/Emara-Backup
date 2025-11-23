@@ -3,7 +3,7 @@ import { Box, Button, Grid, Typography } from "@mui/material";
 import VacationsCard from "./Components/VacationsCard";
 
 import ExportButton from "@/Components/ExportButton";
-import { useEnums } from "@/Contexts/EnumsContext";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   exportLeavesService,
   getLeavesService,

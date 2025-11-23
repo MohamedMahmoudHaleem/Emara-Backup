@@ -1,4 +1,4 @@
-import { useEnums } from "@/Contexts/EnumsContext";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getNotesService } from "@/services/notes";
 import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";

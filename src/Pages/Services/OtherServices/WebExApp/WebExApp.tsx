@@ -1,6 +1,6 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportButton from "@/Components/ExportButton";
-import { useEnums } from "@/Contexts/EnumsContext";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   deleteWebExRequestService,
   exportWebExRequestService,

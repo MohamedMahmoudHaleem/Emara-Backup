@@ -8,8 +8,19 @@ import {
 
 const questionnairesApi = "questionnaires";
 
-export const getQuestionnairesService = async ({ page }: { page: number }) => {
-  const data = await getRequest({ endPoint: questionnairesApi, query: { page } });
+export const getQuestionnairesService = async ({
+  page,
+  q,
+  filters,
+}: {
+  page: number;
+  q?: string;
+  filters?: Record<string, any>;
+}) => {
+  const data = await getRequest({
+    endPoint: questionnairesApi,
+    query: { page, q, ...filters },
+  });
   return data;
 };
 

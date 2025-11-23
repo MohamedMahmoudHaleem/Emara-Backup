@@ -1,5 +1,5 @@
 import ExportButton from "@/Components/ExportButton";
-import { useEnums } from "@/Contexts/EnumsContext";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   deleteTechnicalSupportRequestService,
   exportTechnicalSupportRequestsService,

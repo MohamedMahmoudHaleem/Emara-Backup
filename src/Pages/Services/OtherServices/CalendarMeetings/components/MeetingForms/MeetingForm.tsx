@@ -3,7 +3,7 @@ import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
 import DateInput from "@/Components/DateInput";
 import TimeInput from "@/Components/TimeInput";
-import { useEnums } from "@/Contexts/EnumsContext";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getUsersService } from "@/services/users";
 import { Box, Button, FormControl, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";

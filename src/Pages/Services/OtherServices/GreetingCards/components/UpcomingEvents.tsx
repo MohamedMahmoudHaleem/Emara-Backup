@@ -141,7 +141,13 @@ export default function UpcomingEvents() {
               </Typography>
             </Box>
           </Box>
-          <Grid container spacing={2} sx={{ mt: "1rem" }} height={300} overflow="auto" border={"solid 1px #E5E7EB"} p={"1rem"} borderRadius={"8px"}>
+          <Grid
+            container
+            spacing={2}
+            sx={{ mt: "1rem" }}
+            height={300}
+            overflow="auto"
+          >
             {leaves.map((leave, index) => (
               <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
                 <Box

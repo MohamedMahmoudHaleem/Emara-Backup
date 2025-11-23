@@ -1,10 +1,13 @@
 import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   deleteHallReservationService,
   exportHallReservationsService,
   getHallReservationService,
 } from "@/services/hallReservation";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -37,6 +40,7 @@ const requestCounts = {
 export default function HallReservation() {
   const toast = useToaster();
   const queryClient = useQueryClient();
+  const { enums } = useEnums();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [deleteModalOpen, setOpenDeleteModal] = useState<number | null>(null);
@@ -46,6 +50,10 @@ export default function HallReservation() {
     request?: IHallReservation | null;
     isEditing?: boolean;
   }>({ open: false });
+
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
 
   const openHallReservationModal = (
     data?: IHallReservation,
@@ -80,8 +88,10 @@ export default function HallReservation() {
     queryFn: async () =>
       getHallReservationService({
         page: currentPage,
+        q,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-hall-reservation", currentPage],
+    queryKey: ["get-hall-reservation", currentPage, q, filters],
   });
 
   const { counts, requests, meta } = data || {};
@@ -216,13 +226,41 @@ export default function HallReservation() {
         totalPagesCount={meta?.last_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
-        filters={[]}
         hasSearch
-        buttons={
-          <>
-            <ExportButton service={exportHallReservationsService} />
-          </>
-        }
+        searchText={search}
+        setSearchText={setSearch}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          {
+            type: "date-time-range",
+            label: "تاريخ و وقت الضيافة",
+            children: [
+              { name: "reserved_at_from", label: "من" },
+              { name: "reserved_at_to", label: "إلى" },
+            ],
+          },
+          {
+            name: "people_count",
+            label: "عدد الأشخاص",
+            type: "number",
+          },
+          {
+            name: "status",
+            label: "حالة الطلب",
+            type: "select",
+            options: enums?.hall_Reservation_requests?.status,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
+        buttons={<ExportButton service={exportHallReservationsService} />}
       />
     </>
   );

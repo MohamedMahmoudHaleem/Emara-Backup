@@ -10,12 +10,16 @@ const deputyGovernorMeetingsApi = "deputy-governor-meetings";
 
 export const getDeputyGovernorMeetingsRequestService = async ({
   page,
+  q,
+  filters,
 }: {
   page: number;
+  q?: string;
+  filters?: Record<string, any>;
 }) => {
   const data = await getRequest({
     endPoint: deputyGovernorMeetingsApi,
-    query: { page },
+    query: { page, q, ...filters },
   });
   return data;
 };
