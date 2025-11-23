@@ -1,26 +1,35 @@
-import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomPagination from "@Components/CustomTable/CustomPagination";
-import TableTopBar from "@Components/CustomTable/TableTopBar";
-import SectionTitle from "@Components/SectionTitle";
-import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
-import FileCard from "./FileCard";
+import { useEffect, useState } from "react";
+
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomPagination from "@/Components/CustomTable/CustomPagination";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import SectionTitle from "@/Components/SectionTitle";
 import { getShareFilesService } from "@/services/shareFiles";
-import { type ShareFilesResponse } from "./shareFiles.types";
-import UploadFileModal from "./components/UploadFileModal";
+import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
+import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
+import UploadFileModal from "./components/UploadFileModal";
+import FileCard from "./FileCard";
+import { type ShareFilesResponse } from "./shareFiles.types";
 
 export default function ShareFiles() {
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const toast = useToaster();
   const queryClient = useQueryClient();
 
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
+
   const { data, isLoading, isError } = useQuery<ShareFilesResponse>({
-    queryKey: ["share-files", page, search],
-    queryFn: () => getShareFilesService({ page, search }),
+    queryFn: async () =>
+      getShareFilesService({
+        page: currentPage,
+        q,
+      }),
+    queryKey: ["share-files", currentPage, q],
   });
 
   useEffect(() => {
@@ -36,12 +45,12 @@ export default function ShareFiles() {
   const meta = data?.meta;
 
   const handlePageChange = (newPage: number) => {
-    setPage(newPage);
+    setCurrentPage(newPage);
   };
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
-    setPage(1);
+    setCurrentPage(1);
   };
 
   return (

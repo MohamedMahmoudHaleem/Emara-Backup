@@ -1,69 +1,61 @@
-import { delRequest, getRequest, postRequest, putRequest, TBody } from "@/utils/connection/network"
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  putRequest,
+  TBody,
+} from "@/utils/connection/network";
 
-const shareFilesApi = "emirate-shared-files"
+const shareFilesApi = "emirate-shared-files";
 
 export const getShareFilesService = async ({
   page,
-  search,
+  filters,
+  q,
 }: {
-  page: number
-  search?: string
+  page: number;
+  q?: string;
+  filters?: Record<string, any>;
 }) => {
   const data = await getRequest({
     endPoint: shareFilesApi,
-    query: {
-      page,
-      ...(search ? { q: search } : {}),
-    },
-  })
-  return data
-}
+    query: { page, q, ...filters },
+  });
+  return data;
+};
 
 export const createShareFileService = async ({
   sendData,
 }: {
-  sendData: TBody
+  sendData: TBody;
 }) => {
   const data = await postRequest({
     endPoint: shareFilesApi,
     body: sendData,
-  })
-  return data
-}
+  });
+  return data;
+};
 
-export const deleteShareFileService = async ({
-  id,
-}: {
-  id: number
-}) => {
+export const deleteShareFileService = async ({ id }: { id: number }) => {
   const response = await delRequest({
     endPoint: shareFilesApi,
     params: id,
-  })
-  return response.data
-}
+  });
+  return response.data;
+};
 
-export const favoriteShareFileService = async ({
-  id,
-}: {
-  id: number
-}) => {
+export const favoriteShareFileService = async ({ id }: { id: number }) => {
   const data = await putRequest({
     endPoint: shareFilesApi,
     params: `${id}/favorite`,
-  })
-  return data
-}
+  });
+  return data;
+};
 
-export const unfavoriteShareFileService = async ({
-  id,
-}: {
-  id: number
-}) => {
+export const unfavoriteShareFileService = async ({ id }: { id: number }) => {
   const data = await putRequest({
     endPoint: shareFilesApi,
     params: `${id}/unfavorite`,
-  })
-  return data
-}
-
+  });
+  return data;
+};

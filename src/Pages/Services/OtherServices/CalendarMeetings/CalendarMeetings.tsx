@@ -1,9 +1,12 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
+import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import Loader from "@/Components/Loader";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getMeetingsService } from "@/services/meetings";
+import useDebounce from "@/utils/hooks/useDebounce";
 import { Box, Button, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -45,9 +48,13 @@ const meetingsCount = {
 };
 
 export default function CalendarMeetings() {
+  const { enums } = useEnums();
   const [meetingModalOpen, setOpenMeetingModal] = useState<MeetingModalState>({
     open: false,
   });
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
 
   const openMeetingModal = (data?: any, isEditing?: boolean) =>
     setOpenMeetingModal({ open: true, meeting: data, isEditing });
@@ -55,8 +62,8 @@ export default function CalendarMeetings() {
   const handleCloseModal = () => setOpenMeetingModal({ open: false });
 
   const { data, isLoading } = useQuery<MeetingsResponse>({
-    queryFn: getMeetingsService,
-    queryKey: ["get-meetings"],
+    queryFn: () => getMeetingsService({ q, filters }),
+    queryKey: ["get-meetings", q, filters],
   });
   const { counts, meetings, scheduled } = data || {};
 
@@ -119,6 +126,37 @@ export default function CalendarMeetings() {
       />
 
       <AnnualCalendar scheduled={scheduled || []} />
+
+      <TableTopBar
+        title="الاجتماعات"
+        hasSearch
+        filters={[
+          {
+            type: "date-time-range",
+            label: "تاريخ و وقت الاجتماع",
+            children: [
+              { name: "scheduled_at_from", label: "من" },
+              { name: "scheduled_at_to", label: "إلى" },
+            ],
+          },
+          {
+            name: "type",
+            label: "طريقة عقد الإجتماع",
+            type: "select",
+            options: enums?.meetings?.type,
+          },
+          {
+            name: "status",
+            label: "حالة الاجتماع",
+            type: "select",
+            options: enums?.meetings?.status,
+          },
+        ]}
+        searchText={search}
+        setSearchText={setSearch}
+        filtersValue={filters}
+        setFiltersValue={setFilters}
+      />
       <Meetings meetings={meetings || []} openMeetingModal={openMeetingModal} />
     </Box>
   );

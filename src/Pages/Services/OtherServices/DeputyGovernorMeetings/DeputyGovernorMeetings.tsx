@@ -1,19 +1,21 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import CustomCard from "@/Components/CustomCard";
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportButton from "@/Components/ExportButton";
+import SectionTitle from "@/Components/SectionTitle";
+import { SvgColor } from "@/Components/SvgColor";
 import {
   deleteDeputyGovernorMeetingRequestService,
   exportDeputyGovernorMeetingsService,
   getDeputyGovernorMeetingsRequestService,
 } from "@/services/deputyGovernorMeetings";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomCard from "@Components/CustomCard";
-import CustomTable from "@Components/CustomTable/CustomTable";
-import DeleteDialogue from "@Components/DeleteDialogue";
-import SectionTitle from "@Components/SectionTitle";
-import { SvgColor } from "@Components/SvgColor/SvgColor";
+import useDebounce from "@/utils/hooks/useDebounce";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { TDeputyGovernorMeetingRequest } from "./deputyGovernorMeetings.type";
 import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/CreateDeputyGovernmentMeetingRequestModal";
@@ -35,22 +37,26 @@ export default function DeputyGovernorMeetings() {
   const toast = useToaster();
   const queryClient = useQueryClient();
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
+
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
     request?: TDeputyGovernorMeetingRequest | null;
     isEditing?: boolean;
   }>({ open: false });
+
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
   const openDeputyGovernorMeetingsRequestModal = (
     data?: TDeputyGovernorMeetingRequest,
     isEditing?: boolean
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
-
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
-
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
 
   const deleteDeputyGovernorMeetingsRequest = useMutation({
@@ -74,14 +80,21 @@ export default function DeputyGovernorMeetings() {
       toast.error({ msg: "حدث خطأ ما" });
     },
   });
-  const [currentPage, setCurrentPage] = useState(1);
 
   const { data, isLoading } = useQuery({
     queryFn: async () =>
       getDeputyGovernorMeetingsRequestService({
         page: currentPage,
+        filters: formatFilters(filters),
+        q,
       }),
-    queryKey: ["get-deputyGovernorMeetings-request", currentPage],
+    queryKey: [
+      "get-deputyGovernorMeetings-request",
+      currentPage,
+      currentPage,
+      q,
+      filters,
+    ],
   });
 
   return (
@@ -221,7 +234,11 @@ export default function DeputyGovernorMeetings() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
+        searchText={search}
+        setSearchText={setSearch}
         filters={[]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
         buttons={<ExportButton service={exportDeputyGovernorMeetingsService} />}
       />
       <CreateDeputyGovernmentMeetingRequestModal

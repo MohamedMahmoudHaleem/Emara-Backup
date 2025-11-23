@@ -4,14 +4,22 @@ import {
   postRequest,
   putRequest,
   TBody,
-} from "@utils/connection/network";
+} from "@/utils/connection/network";
 
 const mediaApi = "media-coverages";
 
-export const getMediaCoverageService = async ({ page }: { page: number }) => {
+export const getMediaCoverageService = async ({
+  page,
+  q,
+  filters,
+}: {
+  page: number;
+  q?: string;
+  filters?: Record<string, any>;
+}) => {
   const { data, meta } = await getRequest({
     endPoint: mediaApi,
-    query: { page },
+    query: { page, q, ...filters },
   });
   return { ...data, meta };
 };
