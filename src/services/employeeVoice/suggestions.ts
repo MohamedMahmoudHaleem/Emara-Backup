@@ -9,16 +9,19 @@ const suggestionsApi = "employee-voice/suggestions";
 
 export const getSuggestionsService = async ({
   page,
-  search,
+  q,
+  filters,
 }: {
   page: number;
-  search?: string;
+  q?: string;
+  filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: suggestionsApi,
     query: {
       page,
-      ...(search ? { q: search } : {}),
+      q,
+      ...filters,
     },
   });
 };
