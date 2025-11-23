@@ -3,58 +3,43 @@ import ExportButton from "@/Components/ExportButton";
 import { SvgColor } from "@/Components/SvgColor";
 import { exportSalariesService, getSalariesService } from "@/services/salaries";
 
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
+import { Box, Grid, IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import SalariesModal from "./SalariesModal";
-import useDebounce from "@/utils/hooks/useDebounce";
-import { formatFilters } from "@/utils/helpers/formatFilters";
-import { Box, Grid, IconButton, Typography } from "@mui/material";
 
 export default function Salaries() {
-  const [newsOpen, setNewsOpen] = useState(false);
+  const [salariesOpen, setSalariesOpen] = useState(false);
   const [selectedSalaryId, setSelectedSalaryId] = useState<number | null>(null);
-  // const [residence, setResidence] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const [search, setSearch] = useState<string>();
+
   const [filters, setFilters] = useState<Record<string, any>>();
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
 
-  const q = useDebounce(search); //  useDebounce ده علشان اخر السرش اغقبال م يشتغل
-
-  // const handleChangeResidence = (event: SelectChangeEvent) => {
-  //   setResidence(event.target.value as string);
-  // };
-
-  const closeNews = useCallback(() => {
-    setNewsOpen(false);
+  const closeSalaries = useCallback(() => {
+    setSalariesOpen(false);
     setSelectedSalaryId(null);
   }, []);
 
-  const openNews = useCallback((row: any) => {
+  const openSalaries = useCallback((row: any) => {
     setSelectedSalaryId(row.id);
-    setNewsOpen(true);
+    setSalariesOpen(true);
   }, []);
 
   const { data, isLoading } = useQuery({
     queryFn: async () =>
       getSalariesService({
         page: currentPage,
-        type: "governorate",
-
         filters: formatFilters(filters),
         q,
       }),
     queryKey: ["get-salaries", currentPage, currentPage, q, filters],
   });
 
-  const main = data?.data?.main;
-
-  const rows =
-    data?.data?.monthly?.map((item: any) => ({
-      id: item.id,
-      year: item.period.year,
-      month: item.period.month,
-      net_salary: item.amounts.net.formatted,
-    })) || [];
+  const { main, monthly, meta } = data ?? {};
 
   return (
     <>
@@ -206,32 +191,32 @@ export default function Salaries() {
       <Box sx={{ mt: 5 }}>
         <div>
           <SalariesModal
-            open={newsOpen}
-            onClose={closeNews}
+            open={salariesOpen}
+            onClose={closeSalaries}
             salaryId={selectedSalaryId}
           />
 
           <CustomTable
             handlePageChange={setCurrentPage}
             isLoading={isLoading}
-            rows={rows}
+            rows={monthly}
             title="كشف الراتب"
             columns={[
-              { key: "year", label: "السنة" },
-              { key: "month", label: "الشهر" },
-              { key: "net_salary", label: "صافي الراتب" },
+              { key: "period.year", label: "السنة" },
+              { key: "period.month", label: "الشهر" },
+              { key: "amounts.net.formatted", label: "صافي الراتب" },
               {
                 key: "actions",
                 label: "الإجراءات",
                 renderValue: (row) => (
-                  <IconButton onClick={() => openNews(row)}>
+                  <IconButton onClick={() => openSalaries(row)}>
                     <img src="/assets/images/icons/eye.svg" alt="" />
                   </IconButton>
                 ),
               },
             ]}
             hasPagination
-            totalPagesCount={data?.meta?.last_page}
+            totalPagesCount={meta?.last_page}
             page={currentPage}
             hasSearch
             filters={[
@@ -244,36 +229,7 @@ export default function Salaries() {
                 ],
               },
             ]}
-            buttons={
-              <>
-                {/* <FormControl fullWidth>
-                  <Select
-                    id="residence-select"
-                    value={residence}
-                    onChange={handleChangeResidence}
-                    displayEmpty
-                  >
-                    <MenuItem value="">
-                      <em
-                        style={{
-                          color: "#9e9e9e",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: ".5rem",
-                        }}
-                      >
-                        <img src="/assets/images/icons/arrow-c.svg" alt="" />
-                        تصدير كـ
-                      </em>
-                    </MenuItem>
-                    <MenuItem value="pdf">PDF</MenuItem>
-                    <MenuItem value="excel">Excel</MenuItem>
-                  </Select>
-                </FormControl> */}
-
-                <ExportButton service={exportSalariesService} />
-              </>
-            }
+            buttons={<ExportButton service={exportSalariesService} />}
             setFiltersValue={setFilters}
             filtersValue={filters}
             searchText={search}

@@ -4,21 +4,18 @@ const salariesAPI = "profile/salaries";
 
 export const getSalariesService = async ({
   page,
-  type,
-    q,
+  q,
   filters,
 }: {
   page: number;
-  type: "governorate" | "emirate";
-   q?: string;
+  q?: string;
   filters?: Record<string, any>;
 }) => {
-  const data = await getRequest({
+  const { data, meta } = await getRequest({
     endPoint: salariesAPI,
-    query: { page, q, ...filters  },
-    params: type,
+    query: { page, q, ...filters },
   });
-  return data;
+  return { ...data, meta };
 };
 
 export const getSalaryDetailsService = async (id: number) => {
