@@ -1,7 +1,7 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
-import { useEnums } from "@/Contexts/EnumsContext";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   exportCircularsService,
   getCircularsService,
