@@ -106,4 +106,5 @@ export interface ArchiveListQuery {
   search?: string;
   perPage?: number;
   status?: ArchiveStatusValue;
+   q?: string; 
 }

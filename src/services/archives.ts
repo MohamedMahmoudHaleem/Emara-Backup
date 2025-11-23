@@ -10,28 +10,37 @@ import {
   type TBody,
 } from "@utils/connection/network";
 
+
+
+
 const archivesApi = "archives";
 
 // ------------------------------ requests ---------------------------------- //
-export const getArchivesService = async (
-  { page = 1, search, perPage, status }: ArchiveListQuery = { page: 1 }
-) => {
+
+export const getArchivesService = async ({
+  page = 1,
+  perPage,
+  status,
+  q,
+}: ArchiveListQuery = {}) => {
   const data: ArchiveListResponse = await getRequest({
     endPoint: archivesApi,
     query: {
       page,
-      search,
       per_page: perPage,
       status,
+      q,
     },
   });
+
   return data;
 };
 
-export const exportArchiveService = async (filters?: Record<string, any>) => {
+export const exportArchiveService = async (
+  filters?: Record<string, any>,
+) => {
   const data = await getRequest({
-    endPoint: archivesApi,
-    params: "export",
+    endPoint: `${archivesApi}/export`,
     options: { responseType: "blob" },
     query: filters,
   });
@@ -40,8 +49,7 @@ export const exportArchiveService = async (filters?: Record<string, any>) => {
 
 export const showArchiveService = async ({ id }: { id: number | string }) => {
   const data = await getRequest({
-    endPoint: archivesApi,
-    params: id,
+    endPoint: `${archivesApi}/${id}`,
   });
   return data;
 };
@@ -66,8 +74,7 @@ export const updateArchiveService = async ({
   sendData: TBody;
 }) => {
   const data = await putRequest({
-    endPoint: archivesApi,
-    params: id,
+    endPoint: `${archivesApi}/${id}`,
     body: sendData,
   });
   return data;
@@ -75,21 +82,19 @@ export const updateArchiveService = async ({
 
 export const deleteArchiveService = async ({ id }: { id: number | string }) => {
   const data = await delRequest({
-    endPoint: archivesApi,
-    params: id,
+    endPoint: `${archivesApi}/${id}`,
   });
   return data;
 };
 
-//  this will work after boda creating it
+//  will work after boda creates it
 export const downloadArchiveService = async ({
   id,
 }: {
   id: number | string;
 }) => {
   const data = await getRequest({
-    endPoint: archivesApi,
-    params: `${id}/download`,
+    endPoint: `${archivesApi}/${id}/download`,
     options: { responseType: "blob" },
   });
   return data;

@@ -13,6 +13,7 @@ import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
+import useDebounce from "@/utils/hooks/useDebounce";
 
 // Types
 interface Contact {
@@ -60,6 +61,9 @@ const workCardData = [
 ];
 
 export default function TelephoneDirectory() {
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
+
   const [messageOpen, setMessageOpen] = useState(false);
   const [selectedEmployeeId, setSelectedEmployeeId] = useState<
     string | number | null
@@ -70,8 +74,11 @@ export default function TelephoneDirectory() {
   const closeMessage = useCallback(() => setMessageOpen(false), []);
 
   const { data, isLoading } = useQuery<TelephoneDirectoryResponse>({
-    queryFn: () => getTelephoneDirectoryService({ page: currentPage }),
-    queryKey: ["get-telephone-directory", currentPage],
+    queryFn: () => getTelephoneDirectoryService({ page: currentPage
+,        q,
+
+     }),
+    queryKey: ["get-telephone-directory", currentPage,q],
   });
 
   const counts = data?.counts ?? {};
@@ -113,6 +120,8 @@ export default function TelephoneDirectory() {
       </Grid>
 
       <CustomTable
+       searchText={search}
+        setSearchText={setSearch}
         isLoading={isLoading}
         handlePageChange={setCurrentPage}
         title="دليل الموظفين"

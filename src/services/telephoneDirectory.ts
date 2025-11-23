@@ -4,12 +4,16 @@ const telephoneDirectoryApi = "contacts";
 
 export const getTelephoneDirectoryService = async ({
   page,
+  q,
+
 }: {
   page: number;
+  q?: string;
+
 }) => {
   const { data, meta } = await getRequest({
     endPoint: telephoneDirectoryApi,
-    query: { page },
+    query: { page,q },
   });
 
   return {

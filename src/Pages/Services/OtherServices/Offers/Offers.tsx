@@ -15,6 +15,7 @@ import {
   type OffersMeta,
 } from "./offers.type";
 import OffersCard from "./OffersCard";
+import useDebounce from "@/utils/hooks/useDebounce";
 
 const statisticsConfig = [
   {
@@ -35,15 +36,15 @@ const statisticsConfig = [
 ];
 
 export default function Offers() {
+    const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
   const [currentPage, setCurrentPage] = useState(1);
-  const [searchText, setSearchText] = useState("");
   const toast = useToaster();
 
   const { data, isLoading, isFetching, isError } =
     useQuery<OffersIndexResponse>({
-      queryKey: ["offers", currentPage, searchText],
-      queryFn: () =>
-        getOffersService({ page: currentPage, params: { q: searchText } }),
+      queryFn: () => getOffersService({ page: currentPage,q }),
+      queryKey: ["offers", currentPage,q],
       placeholderData: (previousData) => previousData,
     });
 
@@ -125,10 +126,12 @@ export default function Offers() {
         ))}
       </Grid>
       <TableTopBar
-        title="جميع العروض"
         hasSearch
-        searchText={searchText}
-        setSearchText={setSearchText}
+      
+        searchText={search}
+        setSearchText={setSearch}
+        title="جميع العروض"
+        
         filters={[]}
       />
       <Grid container spacing={2}>
