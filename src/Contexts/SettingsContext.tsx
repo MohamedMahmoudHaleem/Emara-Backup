@@ -20,10 +20,12 @@ export const SettingsContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
+  const token = localStorage.getItem("token");
   const { data, isError, isPending } = useQuery({
     queryKey: ["get-settings"],
     queryFn: getSettingsService,
     retry: false,
+    enabled: !!token,
   });
 
   return (
