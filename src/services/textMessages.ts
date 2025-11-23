@@ -14,11 +14,14 @@ export const exportTextMessagesService = async () => {
   
 }
 
-export const exportTextMessagesDetailsService = async () => {
-   const data = await getRequest({
-     endPoint: TextMessagesApi,
-     params: "export",
-     options: { responseType: "blob" },
-   });
-   return data;
+export const exportTextMessagesDetailsService = async (
+  filters?: Record<string, any>
+) => {
+  const data = await getRequest({
+    endPoint: TextMessagesApi,
+    params: "export",
+    options: { responseType: "blob" },
+    query: filters,
+  });
+  return data;
 };

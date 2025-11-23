@@ -21,11 +21,12 @@ export const getPoliciesService = async ({
   });
 };
 
-export const exportPoliciesService = async () => {
+export const exportPoliciesService = async (filters?: Record<string, any>) => {
   return await getRequest({
     endPoint: policiesApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
 };
 

@@ -16,9 +16,9 @@ import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
-import { type TWorkCardRequest } from "./workCard.type";
 import CreateWorkCardRequestModal from "./WorkCardModals/CreateWorkCardRequestModal";
 import EditWorkCardRequestModal from "./WorkCardModals/EditWorkCardModal/EditWorkCardRequestModal";
+import { type TWorkCardRequest } from "./workCard.type";
 
 const workCardCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -207,7 +207,11 @@ export default function WorkCard() {
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
-        buttons={<ExportButton service={exportWorkCardService} />}
+        buttons={
+          <ExportButton
+            service={() => exportWorkCardService(formatFilters(filters))}
+          />
+        }
       />
       <CreateWorkCardRequestModal
         open={openRequestModal?.open && !openRequestModal?.request}

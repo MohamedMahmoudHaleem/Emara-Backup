@@ -271,7 +271,14 @@ export default function Inquiries() {
         ]}
         buttons={
           <>
-            <ExportButton service={exportInquiriesService} />
+            <ExportButton
+              service={() =>
+                exportInquiriesService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
           </>
         }
       />

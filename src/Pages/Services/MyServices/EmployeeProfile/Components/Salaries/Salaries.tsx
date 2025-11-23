@@ -220,7 +220,16 @@ export default function Salaries() {
             page={currentPage}
             hasSearch
             filters={[]}
-            buttons={<ExportButton service={exportSalariesService} />}
+            buttons={
+              <ExportButton
+                service={() =>
+                  exportSalariesService({
+                    ...formatFilters(filters),
+                    q,
+                  })
+                }
+              />
+            }
             setFiltersValue={setFilters}
             filtersValue={filters}
             searchText={search}

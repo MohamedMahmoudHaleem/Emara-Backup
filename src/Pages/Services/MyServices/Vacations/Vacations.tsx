@@ -389,7 +389,7 @@ export default function Vacations() {
           handlePageChange={setCurrentPage}
           filters={[
             {
-              type: "date-range", 
+              type: "date-range",
               label: "تاريخ الطلب",
               children: [
                 { name: "created_at_from", label: "من" },
@@ -420,7 +420,11 @@ export default function Vacations() {
           ]}
           setFiltersValue={setFilters}
           filtersValue={filters}
-          buttons={<ExportButton service={exportLeavesService} />}
+          buttons={
+            <ExportButton
+              service={() => exportLeavesService(formatFilters(filters))}
+            />
+          }
         />
       </Box>
     </>

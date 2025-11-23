@@ -120,7 +120,16 @@ export default function Guidelines() {
           ]}
           setFiltersValue={setFilters}
           filtersValue={filters}
-          buttons={<ExportButton service={exportGuidelinesService} />}
+          buttons={
+            <ExportButton
+              service={() =>
+                exportGuidelinesService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
+          }
         />
         <GuidelinesList items={items} isLoading={isLoading} />
 

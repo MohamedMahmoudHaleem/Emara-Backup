@@ -294,7 +294,14 @@ export default function Complain() {
         ]}
         buttons={
           <>
-            <ExportButton service={exportComplaintsService} />
+            <ExportButton
+              service={() =>
+                exportComplaintsService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
           </>
         }
       />

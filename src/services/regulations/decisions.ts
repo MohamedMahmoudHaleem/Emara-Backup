@@ -21,11 +21,12 @@ export const getDecisionsService = async ({
   });
 };
 
-export const exportDecisionsService = async () => {
+export const exportDecisionsService = async (filters?: Record<string, any>) => {
   return await getRequest({
     endPoint: decisionsApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
 };
 

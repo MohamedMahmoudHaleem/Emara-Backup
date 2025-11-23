@@ -17,9 +17,9 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { TMediaCoverage } from "./mediaCoverage.type";
 import CreateMediaCoverageModal from "./MediaCoverageModals/CreateMediaCoverageModal";
 import EditMediaCoverageModal from "./MediaCoverageModals/EditMediaCoverageModal/EditMediaCoverageModal";
+import { TMediaCoverage } from "./mediaCoverage.type";
 
 const mediaCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -219,7 +219,16 @@ export default function MediaCoverage() {
             page={currentPage}
             handlePageChange={setCurrentPage}
             hasSearch
-            buttons={<ExportButton service={exportMediaCoverageService} />}
+            buttons={
+              <ExportButton
+                service={() =>
+                  exportMediaCoverageService({
+                    ...formatFilters(filters),
+                    q,
+                  })
+                }
+              />
+            }
             searchText={search}
             setSearchText={setSearch}
             filters={[]}

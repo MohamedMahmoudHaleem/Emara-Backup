@@ -248,7 +248,16 @@ export default function Questionnaires() {
           ]}
           setFiltersValue={setFilters}
           filtersValue={filters}
-          buttons={<ExportButton service={exportQuestionnairesService} />}
+          buttons={
+            <ExportButton
+              service={() =>
+                exportQuestionnairesService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
+          }
         />
       </Box>
 

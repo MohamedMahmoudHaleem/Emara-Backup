@@ -275,7 +275,14 @@ export default function Suggestions() {
         ]}
         buttons={
           <>
-            <ExportButton service={exportSuggestionsService} />
+            <ExportButton
+              service={() =>
+                exportSuggestionsService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
           </>
         }
       />

@@ -24,11 +24,14 @@ export const getMediaCoverageService = async ({
   return { ...data, meta };
 };
 
-export const exportMediaCoverageService = async () => {
+export const exportMediaCoverageService = async (
+  filters?: Record<string, any>
+) => {
   const data = await getRequest({
     endPoint: mediaApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };

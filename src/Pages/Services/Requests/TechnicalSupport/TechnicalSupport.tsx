@@ -212,7 +212,11 @@ export default function TechnicalSupport() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <ExportButton service={exportTechnicalSupportRequestsService} />
+          <ExportButton
+            service={() =>
+              exportTechnicalSupportRequestsService(formatFilters(filters))
+            }
+          />
         }
       />
       <CreateTechnicalSupportRequestModal

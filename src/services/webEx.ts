@@ -22,11 +22,14 @@ export const getWebExRequestService = async ({
   });
   return { ...data, meta };
 };
-export const exportWebExRequestService = async () => {
+export const exportWebExRequestService = async (
+  filters?: Record<string, any>
+) => {
   const data = await getRequest({
     endPoint: webexApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };

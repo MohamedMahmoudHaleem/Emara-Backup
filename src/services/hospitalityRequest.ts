@@ -24,11 +24,14 @@ export const getHospitalityRequestsService = async ({
   return data;
 };
 
-export const exportHospitalityRequestsService = async () => {
+export const exportHospitalityRequestsService = async (
+  filters?: Record<string, any>
+) => {
   const data = await getRequest({
     endPoint: hospitalityApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };

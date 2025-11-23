@@ -26,11 +26,14 @@ export const getSuggestionsService = async ({
   });
 };
 
-export const exportSuggestionsService = async () => {
+export const exportSuggestionsService = async (
+  filters?: Record<string, any>
+) => {
   return await getRequest({
     endPoint: suggestionsApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
 };
 

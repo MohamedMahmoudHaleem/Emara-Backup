@@ -26,11 +26,12 @@ export const getSalaryDetailsService = async (id: number) => {
   return data;
 };
 
-export const exportSalariesService = async () => {
+export const exportSalariesService = async (filters?: Record<string, any>) => {
   const data = await getRequest({
     endPoint: salariesAPI,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };

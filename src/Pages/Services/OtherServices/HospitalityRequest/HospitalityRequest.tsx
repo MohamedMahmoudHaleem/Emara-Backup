@@ -17,9 +17,9 @@ import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
-import { THospitalityRequest } from "./hospitalityRequest.type";
 import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHospitalityRequestModal";
 import EditHospitalityRequestModal from "./HospitalityRequestModals/EditHospitalityRequestModal/EditHospitalityRequestModal";
+import { THospitalityRequest } from "./hospitalityRequest.type";
 
 const hospitalityCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -224,7 +224,16 @@ export default function HospitalityRequest() {
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
-        buttons={<ExportButton service={exportHospitalityRequestsService} />}
+        buttons={
+          <ExportButton
+            service={() =>
+              exportHospitalityRequestsService({
+                ...formatFilters(filters),
+                q,
+              })
+            }
+          />
+        }
       />
       <CreateHospitalityRequestModal
         open={openRequestModal?.open && !openRequestModal?.request}

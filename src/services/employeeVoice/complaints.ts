@@ -26,11 +26,14 @@ export const getComplaintsService = async ({
   });
 };
 
-export const exportComplaintsService = async () => {
+export const exportComplaintsService = async (
+  filters?: Record<string, any>
+) => {
   return await getRequest({
     endPoint: complaintsApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
 };
 

@@ -22,11 +22,14 @@ export const getTechnicalSupportRequestsService = async ({
   return { ...data, meta };
 };
 
-export const exportTechnicalSupportRequestsService = async () => {
+export const exportTechnicalSupportRequestsService = async (
+  filters?: Record<string, any>
+) => {
   const data = await getRequest({
     endPoint: technicalSupportApi,
     params: "export",
     options: { responseType: "blob" },
+    query: filters,
   });
   return data;
 };
