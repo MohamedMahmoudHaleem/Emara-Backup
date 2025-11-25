@@ -22,7 +22,6 @@ export default function EditMediaCoverageModal({ open, onClose }: Props) {
     queryKey: ["show-media-coverage", open?.request?.id],
     enabled: !!open?.request?.id,
   });
-  const request = data?.data;
 
   return (
     <CustomModal
@@ -33,10 +32,10 @@ export default function EditMediaCoverageModal({ open, onClose }: Props) {
       underTitleContent={
         <Box>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-            <Typography color="#6C737F">رقم الطلب: {request?.id}</Typography>
-            {request?.status && (
+            <Typography color="#6C737F">رقم الطلب: {data?.id}</Typography>
+            {data?.status && (
               <Chip
-                label={request?.status?.label}
+                label={data?.status?.label}
                 size="small"
                 sx={{
                   bgcolor: "#FFF4E5",
@@ -49,7 +48,7 @@ export default function EditMediaCoverageModal({ open, onClose }: Props) {
             )}
           </Box>
           <Typography color="#6C737F">
-            تاريخ الطلب: {request?.created_at?.human}
+            تاريخ الطلب: {data?.created_at?.human}
           </Typography>
         </Box>
       }
@@ -58,7 +57,7 @@ export default function EditMediaCoverageModal({ open, onClose }: Props) {
         <Loader />
       ) : (
         <EditMediaCoverageForm
-          request={request}
+          request={data}
           editing={open?.isEditing}
           onClose={onClose}
         />
