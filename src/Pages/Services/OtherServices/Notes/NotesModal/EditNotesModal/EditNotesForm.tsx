@@ -13,11 +13,7 @@ import NotesForm from "../NotesForm";
 const schema = yup.object({
   title: yup.string().optional(),
   description: yup.string().optional(),
-  type: yup
-    .string()
-    .trim()
-    .optional()
-    .oneOf(["work", "tasks", "suggestion"], "invalid_type"),
+  type: yup.string().trim().optional(),
   is_pinned: yup.boolean().optional(),
   is_favorite: yup.boolean().optional(),
 });

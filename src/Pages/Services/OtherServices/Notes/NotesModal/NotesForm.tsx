@@ -1,5 +1,6 @@
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   Box,
   Button,
@@ -24,6 +25,8 @@ export default function NotesForm({
   btnText = "إرسال",
   isLoading,
 }: Props) {
+  const { enums, isLoading: isLoadingEnums } = useEnums();
+
   const {
     control,
     formState: { errors },
@@ -55,13 +58,9 @@ export default function NotesForm({
             render={({ field }) => (
               <CustomSelect
                 {...field}
+                loading={isLoadingEnums}
                 label="نوع الملاحظة"
-                options={[
-                  { label: "عمل", value: "work" },
-                  { label: "مهام", value: "tasks" },
-                  { label: "اقتراح", value: "suggestion" },
-                  { label: "أخرى", value: "other" },
-                ]}
+                options={enums?.notes?.type}
                 helperText={errors?.type?.message}
                 error={!!errors?.type}
               />
