@@ -18,7 +18,6 @@ import { useState } from "react";
 import CreateClinicRequestModal from "./ClinicForms/CreateClinicRequestModal";
 import ShowClinicRequestModal from "./ClinicForms/ShowClinic/ShowClinicRequestModal";
 import { IClinic } from "./types/clinic.type";
-import useDebounce from "@/utils/hooks/useDebounce";
 
 const clinicCounts = {
   total: {
@@ -38,8 +37,6 @@ const clinicCounts = {
 export default function ClinicAppointments() {
   const toast = useToaster();
   const queryClient = useQueryClient();
-  const [search, setSearch] = useState<string>();
-  const q = useDebounce(search);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [deleteModalOpen, setOpenDeleteModal] = useState<number | null>(null);
@@ -81,9 +78,8 @@ export default function ClinicAppointments() {
     queryFn: async () =>
       getClinicService({
         page: currentPage,
-        q,
       }),
-    queryKey: ["get-clinic", currentPage, q],
+    queryKey: ["get-clinic", currentPage],
   });
 
   const { counts, clinic_requests, meta } = data || {};
@@ -154,8 +150,6 @@ export default function ClinicAppointments() {
       </Grid>
 
       <CustomTable
-        searchText={search}
-        setSearchText={setSearch}
         isLoading={isLoading}
         title="كشف طلبات حجز موعد"
         columns={[
@@ -214,7 +208,6 @@ export default function ClinicAppointments() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         filters={[]}
-        hasSearch
         buttons={<ExportButton service={exportClinicService} />}
       />
     </>

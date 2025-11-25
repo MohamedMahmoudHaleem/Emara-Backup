@@ -6,7 +6,6 @@ import {
   getSuggestionsService,
 } from "@/services/employeeVoice/suggestions";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import useDebounce from "@/utils/hooks/useDebounce";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
@@ -46,8 +45,7 @@ export default function Suggestions() {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const { enums } = useEnums();
-  const [searchText, setSearchText] = useState("");
-  const q = useDebounce(searchText);
+
   const [filters, setFilters] = useState<Record<string, any>>();
   const [currentPage, setCurrentPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
@@ -65,11 +63,10 @@ export default function Suggestions() {
 
   const { data, isLoading, isFetching, isError } =
     useQuery<SuggestionsIndexResponse>({
-      queryKey: ["employee-voice-suggestions", currentPage, q, filters],
+      queryKey: ["employee-voice-suggestions", currentPage, filters],
       queryFn: () =>
         getSuggestionsService({
           page: currentPage,
-          q,
           filters: formatFilters(filters),
         }),
       placeholderData: (previousData) => previousData,
@@ -213,11 +210,6 @@ export default function Suggestions() {
 
   const isTableLoading = isLoading || isFetching;
 
-  const handleSearchChange = (value: string) => {
-    setSearchText(value);
-    setCurrentPage(1);
-  };
-
   return (
     <Box>
       <SectionTitle
@@ -246,9 +238,6 @@ export default function Suggestions() {
         perPage={perPage}
         page={currentPage}
         handlePageChange={setCurrentPage}
-        hasSearch
-        searchText={searchText}
-        setSearchText={handleSearchChange}
         filtersValue={filters}
         setFiltersValue={setFilters}
         filters={[
@@ -279,7 +268,6 @@ export default function Suggestions() {
               service={() =>
                 exportSuggestionsService({
                   ...formatFilters(filters),
-                  q,
                 })
               }
             />

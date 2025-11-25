@@ -7,7 +7,6 @@ import {
   getHospitalityRequestsService,
 } from "@/services/hospitalityRequest";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import useDebounce from "@/utils/hooks/useDebounce";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
@@ -38,15 +37,14 @@ export default function HospitalityRequest() {
   const queryClient = useQueryClient();
   const { enums } = useEnums();
 
+  const [filters, setFilters] = useState<Record<string, any>>();
+
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
     request?: THospitalityRequest | null;
     isEditing?: boolean;
   }>({ open: false });
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
-  const [filters, setFilters] = useState<Record<string, any>>();
-  const [search, setSearch] = useState<string>();
-  const q = useDebounce(search);
 
   const openHospitalityRequestModal = (
     data?: THospitalityRequest,
@@ -83,10 +81,9 @@ export default function HospitalityRequest() {
     queryFn: async () =>
       getHospitalityRequestsService({
         page: currentPage,
-        q,
         filters: formatFilters(filters),
       }),
-    queryKey: ["get-hospitality-request", currentPage, q, filters],
+    queryKey: ["get-hospitality-request", currentPage, filters],
   });
 
   return (
@@ -190,9 +187,6 @@ export default function HospitalityRequest() {
         totalPagesCount={data?.meta?.last_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
-        hasSearch
-        searchText={search}
-        setSearchText={setSearch}
         filters={[
           {
             type: "date-range",
@@ -229,7 +223,6 @@ export default function HospitalityRequest() {
             service={() =>
               exportHospitalityRequestsService({
                 ...formatFilters(filters),
-                q,
               })
             }
           />

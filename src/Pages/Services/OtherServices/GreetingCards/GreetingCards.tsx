@@ -8,7 +8,6 @@ import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getGreetingCardsService } from "@/services/greetingCards";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import useDebounce from "@/utils/hooks/useDebounce";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import Cards from "./components/Cards";
@@ -32,16 +31,14 @@ export default function GreetingCards() {
 
   const [newVacation, setAddNewVacation] = useState(false);
   const [filters, setFilters] = useState<Record<string, any>>();
-  const [search, setSearch] = useState<string>();
-  const q = useDebounce(search);
 
   const closeAddNewVacation = useCallback(() => setAddNewVacation(false), []);
   const openAddNewVacation = useCallback(() => setAddNewVacation(true), []);
 
   const { data: greetingDataResponse, isLoading } = useQuery({
     queryFn: async () =>
-      getGreetingCardsService({ page: 1, q, filters: formatFilters(filters) }),
-    queryKey: ["get-greeting-cards", q, filters],
+      getGreetingCardsService({ page: 1, filters: formatFilters(filters) }),
+    queryKey: ["get-greeting-cards", filters],
   });
 
   const counts = greetingDataResponse?.data?.counts || {};
@@ -94,9 +91,6 @@ export default function GreetingCards() {
 
         <TableTopBar
           title="البطاقات"
-          hasSearch
-          searchText={search}
-          setSearchText={setSearch}
           filters={[
             {
               type: "date-range",

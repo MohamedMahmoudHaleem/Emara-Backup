@@ -9,18 +9,15 @@ const complaintsApi = "employee-voice/complaints";
 
 export const getComplaintsService = async ({
   page,
-  q,
   filters,
 }: {
   page: number;
-  q?: string;
   filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: complaintsApi,
     query: {
       page,
-      q,
       ...filters,
     },
   });

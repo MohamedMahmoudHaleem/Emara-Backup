@@ -10,16 +10,14 @@ const mediaApi = "media-coverages";
 
 export const getMediaCoverageService = async ({
   page,
-  q,
   filters,
 }: {
   page: number;
-  q?: string;
   filters?: Record<string, any>;
 }) => {
   const { data, meta } = await getRequest({
     endPoint: mediaApi,
-    query: { page, q, ...filters },
+    query: { page, ...filters },
   });
   return { ...data, meta };
 };

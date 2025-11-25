@@ -12,7 +12,6 @@ import {
   getMediaCoverageService,
 } from "@/services/mediaCoverage";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -39,8 +38,6 @@ export default function MediaCoverage() {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState<Record<string, any>>();
-  const [search, setSearch] = useState<string>();
-  const q = useDebounce(search);
 
   const [openRequestModal, setOpenRequestModal] = useState<{
     open: boolean;
@@ -79,9 +76,8 @@ export default function MediaCoverage() {
       getMediaCoverageService({
         page: currentPage,
         filters: formatFilters(filters),
-        q,
       }),
-    queryKey: ["get-media-coverage", currentPage, q, filters],
+    queryKey: ["get-media-coverage", currentPage, filters],
   });
 
   const { counts, media_coverages, meta } = data || {};
@@ -218,19 +214,15 @@ export default function MediaCoverage() {
             totalPagesCount={meta?.last_page}
             page={currentPage}
             handlePageChange={setCurrentPage}
-            hasSearch
             buttons={
               <ExportButton
                 service={() =>
                   exportMediaCoverageService({
                     ...formatFilters(filters),
-                    q,
                   })
                 }
               />
             }
-            searchText={search}
-            setSearchText={setSearch}
             filters={[]}
             setFiltersValue={setFilters}
             filtersValue={filters}

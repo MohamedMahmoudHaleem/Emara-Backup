@@ -17,7 +17,6 @@ import {
   getComplaintsService,
 } from "@/services/employeeVoice/complaints";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import useDebounce from "@/utils/hooks/useDebounce";
 import ComplaintModal from "./CreateComplaintModal";
 import {
   type ComplaintRecord,
@@ -48,8 +47,7 @@ export default function Complain() {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const { enums } = useEnums();
-  const [searchText, setSearchText] = useState("");
-  const q = useDebounce(searchText);
+
   const [filters, setFilters] = useState<Record<string, any>>();
   const [currentPage, setCurrentPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
@@ -67,11 +65,10 @@ export default function Complain() {
 
   const { data, isLoading, isFetching, isError } =
     useQuery<ComplaintsIndexResponse>({
-      queryKey: ["employee-voice-complaints", currentPage, q, filters],
+      queryKey: ["employee-voice-complaints", currentPage, filters],
       queryFn: () =>
         getComplaintsService({
           page: currentPage,
-          q,
           filters: formatFilters(filters),
         }),
       placeholderData: (previousData) => previousData,
@@ -226,11 +223,6 @@ export default function Complain() {
 
   const isTableLoading = isLoading || isFetching;
 
-  const handleSearchChange = (value: string) => {
-    setSearchText(value);
-    setCurrentPage(1);
-  };
-
   return (
     <Box>
       <SectionTitle
@@ -259,9 +251,6 @@ export default function Complain() {
         perPage={perPage}
         page={currentPage}
         handlePageChange={setCurrentPage}
-        hasSearch
-        searchText={searchText}
-        setSearchText={handleSearchChange}
         filtersValue={filters}
         setFiltersValue={setFilters}
         filters={[
@@ -298,7 +287,6 @@ export default function Complain() {
               service={() =>
                 exportComplaintsService({
                   ...formatFilters(filters),
-                  q,
                 })
               }
             />
