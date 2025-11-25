@@ -13,6 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TextMessageModal from "./TextMessageModal";
 import { ITextMessage } from "./message.type";
+import useDebounce from "@/utils/hooks/useDebounce";
 
 const messagesCount = {
   total: {
@@ -30,6 +31,8 @@ const messagesCount = {
 };
 
 export default function TextMessages() {
+    const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
   const [selectedMessage, setSelectedMessage] = useState<ITextMessage>();
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -37,8 +40,8 @@ export default function TextMessages() {
   const closeMessage = useCallback(() => setSelectedMessage(undefined), []);
 
   const { data, isLoading } = useQuery({
-    queryFn: async () => getTextMessagesService({ page: currentPage }),
-    queryKey: ["get-text-messages", currentPage],
+    queryFn: async () => getTextMessagesService({ page: currentPage,q }),
+    queryKey: ["get-text-messages", currentPage,q],
   });
 
   const { counts, text_messages, meta } = data || {};
@@ -89,6 +92,8 @@ export default function TextMessages() {
       </Grid>
 
       <CustomTable
+       searchText={search}
+        setSearchText={setSearch}
         title="الرسائل"
         isLoading={isLoading}
         columns={[

@@ -17,6 +17,7 @@ import { useState } from "react";
 import { TArchiveRequest } from "./archive.types";
 import CreateArchiveModal from "./components/CreateArchiveModal";
 import EditArchiveRequestModal from "./components/EditArchiveModal/EditArchiveRequestModal";
+import useDebounce from "@/utils/hooks/useDebounce";
 
 const archiveCounts = {
   total: {
@@ -34,6 +35,8 @@ const archiveCounts = {
 };
 
 export default function Archive() {
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
   const toast = useToaster();
   const queryClient = useQueryClient();
 
@@ -82,8 +85,9 @@ export default function Archive() {
     queryFn: async () =>
       getArchivesService({
         page: currentPage,
+        q,
       }),
-    queryKey: ["get-archives", currentPage],
+    queryKey: ["get-archives", currentPage, q],
   });
 
   return (
@@ -125,6 +129,8 @@ export default function Archive() {
         ))}
       </Grid>
       <CustomTable
+        searchText={search}
+        setSearchText={setSearch}
         title="كشف الملفات"
         columns={[
           { key: "id", label: "رقم الملف" },

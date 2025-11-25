@@ -12,19 +12,22 @@ import {
 
 const archivesApi = "archives";
 
-// ------------------------------ requests ---------------------------------- //
-export const getArchivesService = async (
-  { page = 1, search, perPage, status }: ArchiveListQuery = { page: 1 }
-) => {
+export const getArchivesService = async ({
+  page = 1,
+  perPage,
+  status,
+  q,
+}: ArchiveListQuery = {}) => {
   const data: ArchiveListResponse = await getRequest({
     endPoint: archivesApi,
     query: {
       page,
-      search,
       per_page: perPage,
       status,
+      q,
     },
   });
+
   return data;
 };
 
@@ -81,7 +84,6 @@ export const deleteArchiveService = async ({ id }: { id: number | string }) => {
   return data;
 };
 
-//  this will work after boda creating it
 export const downloadArchiveService = async ({
   id,
 }: {

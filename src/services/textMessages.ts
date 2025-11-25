@@ -2,10 +2,15 @@ import { getRequest } from "@/utils/connection/network";
 
 const TextMessagesApi = "text-messages";
 
-export const getTextMessagesService = async ({ page }: { page: number }) => {
+export const getTextMessagesService = async ({ page
+  ,q
+ }: { page: number;
+  q?: string;
+
+ }) => {
   const { data, meta } = await getRequest({
     endPoint: TextMessagesApi,
-    query: { page },
+    query: { page,q },
   });
   return { ...data, meta };
 };

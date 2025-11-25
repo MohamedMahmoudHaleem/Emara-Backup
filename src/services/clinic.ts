@@ -8,10 +8,17 @@ import {
 
 const clinicAPI = "clinic-requests";
 
-export const getClinicService = async ({ page }: { page: number }) => {
+export const getClinicService = async ({
+  page,
+  q,
+}: {
+  page: number;
+
+  q?: string;
+}) => {
   const { data, meta } = await getRequest({
     endPoint: clinicAPI,
-    query: { page },
+    query: { page, q },
   });
   return { ...data, meta };
 };

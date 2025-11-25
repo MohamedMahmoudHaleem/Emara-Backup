@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
 import { getOffersService } from "@/services/offers";
+import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
 import BreadCrumbs from "../../../../Components/BreadCrumbs";
 import CustomCard from "../../../../Components/CustomCard";
@@ -35,15 +36,16 @@ const statisticsConfig = [
 ];
 
 export default function Offers() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [searchText, setSearchText] = useState("");
   const toast = useToaster();
+
+  const [search, setSearch] = useState<string>();
+  const q = useDebounce(search);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const { data, isLoading, isFetching, isError } =
     useQuery<OffersIndexResponse>({
-      queryKey: ["offers", currentPage, searchText],
-      queryFn: () =>
-        getOffersService({ page: currentPage, params: { q: searchText } }),
+      queryFn: () => getOffersService({ page: currentPage, q }),
+      queryKey: ["offers", currentPage, q],
       placeholderData: (previousData) => previousData,
     });
 
@@ -125,10 +127,10 @@ export default function Offers() {
         ))}
       </Grid>
       <TableTopBar
-        title="جميع العروض"
         hasSearch
-        searchText={searchText}
-        setSearchText={setSearchText}
+        searchText={search}
+        setSearchText={setSearch}
+        title="جميع العروض"
         filters={[]}
       />
       <Grid container spacing={2}>
