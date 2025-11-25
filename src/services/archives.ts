@@ -10,12 +10,7 @@ import {
   type TBody,
 } from "@utils/connection/network";
 
-
-
-
 const archivesApi = "archives";
-
-// ------------------------------ requests ---------------------------------- //
 
 export const getArchivesService = async ({
   page = 1,
@@ -36,11 +31,10 @@ export const getArchivesService = async ({
   return data;
 };
 
-export const exportArchiveService = async (
-  filters?: Record<string, any>,
-) => {
+export const exportArchiveService = async (filters?: Record<string, any>) => {
   const data = await getRequest({
-    endPoint: `${archivesApi}/export`,
+    endPoint: archivesApi,
+    params: "export",
     options: { responseType: "blob" },
     query: filters,
   });
@@ -49,7 +43,8 @@ export const exportArchiveService = async (
 
 export const showArchiveService = async ({ id }: { id: number | string }) => {
   const data = await getRequest({
-    endPoint: `${archivesApi}/${id}`,
+    endPoint: archivesApi,
+    params: id,
   });
   return data;
 };
@@ -74,7 +69,8 @@ export const updateArchiveService = async ({
   sendData: TBody;
 }) => {
   const data = await putRequest({
-    endPoint: `${archivesApi}/${id}`,
+    endPoint: archivesApi,
+    params: id,
     body: sendData,
   });
   return data;
@@ -82,19 +78,20 @@ export const updateArchiveService = async ({
 
 export const deleteArchiveService = async ({ id }: { id: number | string }) => {
   const data = await delRequest({
-    endPoint: `${archivesApi}/${id}`,
+    endPoint: archivesApi,
+    params: id,
   });
   return data;
 };
 
-//  will work after boda creates it
 export const downloadArchiveService = async ({
   id,
 }: {
   id: number | string;
 }) => {
   const data = await getRequest({
-    endPoint: `${archivesApi}/${id}/download`,
+    endPoint: archivesApi,
+    params: `${id}/download`,
     options: { responseType: "blob" },
   });
   return data;
