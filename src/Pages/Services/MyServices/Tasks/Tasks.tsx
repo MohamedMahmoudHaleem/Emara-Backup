@@ -92,6 +92,11 @@ export default function Tasks() {
         setSearchText={setSearch}
         filters={[
           {
+            name: "title",
+            type: "text",
+            label: "اسم المهمة",
+          },
+          {
             type: "date-range",
             label: "تاريخ الإستحقاق",
             children: [
