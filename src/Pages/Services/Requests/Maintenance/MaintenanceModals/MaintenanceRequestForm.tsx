@@ -116,10 +116,10 @@ export default function MaintenanceRequestForm({
                 label="نوع الصيانة"
                 options={[
                   { label: "الجهاز الشخصي", value: "personal_device" },
-                  { label: "نوافذ و أبواب", value: "windows_and_doors" },
-                  { label: "مُكيف", value: "air_conditioner" },
-                  { label: "تحديث النظام", value: "system_update" },
                   { label: "سماعات الأذن", value: "earphones" },
+                  { label: "تحديث النظام", value: "system_update" },
+                  { label: "مُكيف", value: "air_conditioner" },
+                  { label: "نوافذ و أبواب", value: "windows_and_doors" },
                   { label: "أخرى", value: "other" },
                 ]}
                 helperText={errors?.type?.message}
