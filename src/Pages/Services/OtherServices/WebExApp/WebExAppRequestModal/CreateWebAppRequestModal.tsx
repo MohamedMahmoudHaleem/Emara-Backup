@@ -12,8 +12,10 @@ import WebExAppRequestForm from "./WebExAppRequestForm";
 
 const schema = yup.object({
   title: yup.string().required("عنوان الاستفسار مطلوب"),
-  date: yup.date().required("تاريخ الاستفسار مطلوب"),
-  time: yup.date().required("وقت الاستفسار مطلوب"),
+  meeting_at: yup.object({
+    date: yup.date().required("تاريخ الاستفسار مطلوب"),
+    time: yup.date().required("وقت الاستفسار مطلوب"),
+  }),
 });
 type Props = {
   open: boolean;

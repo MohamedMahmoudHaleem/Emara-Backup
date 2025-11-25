@@ -41,15 +41,15 @@ export default function WebExAppRequestForm({
         </Grid>
         <Grid size={{ xs: 12 }}>
           <Controller
-            name="date"
+            name="meeting_at.date"
             control={control}
             render={({ field }) => (
               <DateInput
                 {...field}
                 required
                 label="تاريخ الاجتماع"
-                helperText={errors.date?.message}
-                error={!!errors.date}
+                helperText={errors.meeting_at?.date?.message}
+                error={!!errors.meeting_at?.date}
                 sx={{ width: "fullWidth" }}
               />
             )}
@@ -57,15 +57,15 @@ export default function WebExAppRequestForm({
         </Grid>
         <Grid size={{ xs: 12 }}>
           <Controller
-            name="time"
+            name="meeting_at.time"
             control={control}
             render={({ field }) => (
               <TimeInput
                 {...field}
                 required
                 label="وقت الاجتماع"
-                helperText={errors.date?.message}
-                error={!!errors.date}
+                helperText={errors.meeting_at?.date?.message}
+                error={!!errors.meeting_at?.date}
                 sx={{ width: "fullWidth" }}
               />
             )}
