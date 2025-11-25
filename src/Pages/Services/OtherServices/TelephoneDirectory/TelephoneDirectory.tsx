@@ -64,34 +64,25 @@ export default function TelephoneDirectory() {
   const [search, setSearch] = useState<string>();
   const q = useDebounce(search);
 
-  const [messageOpen, setMessageOpen] = useState(false);
-  const [selectedEmployeeId, setSelectedEmployeeId] = useState<
-    string | number | null
-  >(null);
+  const [messageOpen, setMessageOpen] = useState<{ employeeId: number }>();
   const [currentPage, setCurrentPage] = useState(1);
 
-  const openMessage = useCallback(() => setMessageOpen(true), []);
-  const closeMessage = useCallback(() => setMessageOpen(false), []);
+  const openMessage = useCallback(
+    (v: number) => setMessageOpen({ employeeId: v }),
+    []
+  );
+  const closeMessage = useCallback(() => setMessageOpen(undefined), []);
 
   const { data, isLoading } = useQuery<TelephoneDirectoryResponse>({
-    queryFn: () => getTelephoneDirectoryService({ page: currentPage
-,        q,
-
-     }),
-    queryKey: ["get-telephone-directory", currentPage,q],
+    queryFn: () => getTelephoneDirectoryService({ page: currentPage, q }),
+    queryKey: ["get-telephone-directory", currentPage, q],
   });
 
-  const counts = data?.counts ?? {};
-  const contacts = data?.contacts ?? [];
-  const meta = data?.meta;
+  const { counts, contacts, meta } = data ?? {};
 
   return (
     <Box>
-      <TelephoneDirectoryModal
-        open={messageOpen}
-        onClose={closeMessage}
-        employeeId={selectedEmployeeId}
-      />
+      <TelephoneDirectoryModal open={messageOpen} onClose={closeMessage} />
 
       <BreadCrumbs
         crumbs={[
@@ -111,7 +102,7 @@ export default function TelephoneDirectory() {
         {workCardData.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.key}>
             <CustomCard
-              count={counts[item.key as keyof Counts] ?? 0}
+              count={counts?.[item?.key as keyof Counts] ?? 0}
               title={item.title}
               icon={item.icon}
             />
@@ -120,7 +111,7 @@ export default function TelephoneDirectory() {
       </Grid>
 
       <CustomTable
-       searchText={search}
+        searchText={search}
         setSearchText={setSearch}
         isLoading={isLoading}
         handlePageChange={setCurrentPage}
@@ -137,18 +128,13 @@ export default function TelephoneDirectory() {
             label: "الإجراءات",
             renderValue: (row) =>
               row?.actions?.is_viewable && (
-                <IconButton
-                  onClick={() => {
-                    setSelectedEmployeeId(row.employeeId);
-                    openMessage();
-                  }}
-                >
+                <IconButton onClick={() => openMessage(row.id)}>
                   <img src="/assets/images/icons/eye.svg" alt="view" />
                 </IconButton>
               ),
           },
         ]}
-        rows={contacts}
+        rows={contacts ?? []}
         hasPagination
         totalPagesCount={meta?.last_page ?? 1}
         page={meta?.current_page ?? 1}

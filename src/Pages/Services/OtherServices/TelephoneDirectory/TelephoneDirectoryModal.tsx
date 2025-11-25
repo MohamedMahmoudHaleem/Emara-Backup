@@ -6,21 +6,17 @@ import { Box, Grid, IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 
 type Props = {
-  open: boolean;
+  open?: { employeeId: number };
   onClose: () => void;
-  employeeId: string | number | null;
 };
 
-export default function TelephoneDirectoryModal({
-  open,
-  onClose,
-  employeeId,
-}: Props) {
+export default function TelephoneDirectoryModal({ open, onClose }: Props) {
   const toast = useToaster();
+
   const { data, isLoading } = useQuery({
-    enabled: open && Boolean(employeeId),
-    queryFn: () => getTelephoneDirectoryDetailsService(employeeId!),
-    queryKey: ["telephone-directory-details", employeeId],
+    enabled: open && !!open?.employeeId,
+    queryFn: () => getTelephoneDirectoryDetailsService(open?.employeeId),
+    queryKey: ["telephone-directory-details", open?.employeeId],
   });
 
   const handleCopy = (text: string) => {
@@ -45,7 +41,7 @@ export default function TelephoneDirectoryModal({
   return (
     <>
       <CustomModal
-        open={open}
+        open={!!open}
         onClose={onClose}
         title="عرض تفاصيل دليل الموظف"
         icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647" />}
