@@ -98,8 +98,8 @@ export default function WorkCardRequestForm({
                 <CustomSelect
                   {...field}
                   options={[
-                    { label: "تجديد بطاقة عمل", value: "renewal" },
                     { label: "إصدار بطاقة عمل", value: "create_new" },
+                    { label: "تجديد بطاقة عمل", value: "renewal" },
                     { label: "أستبدال بطاقة عمل", value: "replacement" },
                   ]}
                   helperText={errors?.type?.message}
