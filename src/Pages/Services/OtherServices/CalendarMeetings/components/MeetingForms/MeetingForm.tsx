@@ -15,6 +15,14 @@ type Props = {
   isLoading: boolean;
 };
 
+const duration = [
+  { label: "30 دقيقة", value: "30" },
+  { label: "ساعة", value: "60" },
+  { label: "ساعة و30 دقيقة", value: "90" },
+  { label: "ساعتان", value: "120" },
+  { label: "3 ساعات", value: "180" },
+];
+
 export default function MeetingForm({
   onClose,
   btnClick,
@@ -23,7 +31,7 @@ export default function MeetingForm({
 }: Props) {
   const {
     enums: {
-      meetings: { type, duration, reminder },
+      meetings: { type },
     },
   } = useEnums();
 
@@ -69,7 +77,7 @@ export default function MeetingForm({
 
         <Grid size={{ md: 12 }}>
           <Controller
-            name="scheduled_date"
+            name="scheduled_at.date"
             control={control}
             render={({ field }) => (
               <DateInput {...field} label="تاريخ الاجتماع" />
@@ -79,7 +87,7 @@ export default function MeetingForm({
 
         <Grid size={{ md: 12 }}>
           <Controller
-            name="scheduled_time"
+            name="scheduled_at.time"
             control={control}
             render={({ field }) => (
               <TimeInput
@@ -171,7 +179,7 @@ export default function MeetingForm({
                 <CustomSelect
                   {...field}
                   displayEmpty
-                  options={reminder}
+                  options={duration}
                   placeholder="اختر وقت التذكير"
                   label="تذكير بالاجتماع"
                 />

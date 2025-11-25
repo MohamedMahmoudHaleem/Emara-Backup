@@ -61,15 +61,11 @@ export default function CalendarMeetings() {
 
   const handleCloseModal = () => setOpenMeetingModal({ open: false });
 
-  const { data, isLoading } = useQuery<MeetingsResponse>({
+  const { data, isPending } = useQuery<MeetingsResponse>({
     queryFn: () => getMeetingsService({ q, filters }),
     queryKey: ["get-meetings", q, filters],
   });
   const { counts, meetings, scheduled } = data || {};
-
-  if (isLoading) {
-    return <Loader />;
-  }
 
   return (
     <Box>
@@ -105,7 +101,7 @@ export default function CalendarMeetings() {
               count={counts?.[key]}
               title={item.title}
               icon={item.icon}
-              isLoading={isLoading}
+              isLoading={isPending}
             />
           </Grid>
         ))}
@@ -157,7 +153,14 @@ export default function CalendarMeetings() {
         filtersValue={filters}
         setFiltersValue={setFilters}
       />
-      <Meetings meetings={meetings || []} openMeetingModal={openMeetingModal} />
+      {isPending ? (
+        <Loader />
+      ) : (
+        <Meetings
+          meetings={meetings || []}
+          openMeetingModal={openMeetingModal}
+        />
+      )}
     </Box>
   );
 }
