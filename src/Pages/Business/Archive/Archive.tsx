@@ -35,7 +35,7 @@ const archiveCounts = {
 };
 
 export default function Archive() {
-    const [search, setSearch] = useState<string>();
+  const [search, setSearch] = useState<string>();
   const q = useDebounce(search);
   const toast = useToaster();
   const queryClient = useQueryClient();
@@ -85,9 +85,9 @@ export default function Archive() {
     queryFn: async () =>
       getArchivesService({
         page: currentPage,
-        q
+        q,
       }),
-    queryKey: ["get-archives", currentPage,q],
+    queryKey: ["get-archives", currentPage, q],
   });
 
   return (
@@ -129,7 +129,7 @@ export default function Archive() {
         ))}
       </Grid>
       <CustomTable
-         searchText={search}
+        searchText={search}
         setSearchText={setSearch}
         title="كشف الملفات"
         columns={[
