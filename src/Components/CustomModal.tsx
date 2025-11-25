@@ -16,7 +16,7 @@ interface CustomModalProps {
   sx?: SxProps;
   closeBtnSx?: SxProps;
   children: React.ReactNode;
-  title?: string;
+  title?: React.ReactElement | string;
   icon?: React.ReactNode;
   underTitleContent?: React.ReactNode;
   isLoading?: boolean;
@@ -89,9 +89,14 @@ const CustomModal: React.FC<CustomModalProps> = ({
                 </Box>
               )}
               <Box>
-                <Typography variant="h6" fontWeight={700}>
-                  {title}
-                </Typography>
+                {title &&
+                  (typeof title === "string" ? (
+                    <Typography variant="h6" fontWeight={700}>
+                      {title}
+                    </Typography>
+                  ) : (
+                    title
+                  ))}
                 <Box mt={1}>{underTitleContent}</Box>
               </Box>
             </Box>
