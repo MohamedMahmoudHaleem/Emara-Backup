@@ -3,17 +3,16 @@ import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
-import { SvgColor } from "@/Components/SvgColor";
 import {
   exportTextMessagesDetailsService,
   getTextMessagesService,
 } from "@/services/textMessages";
-import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
+import useDebounce from "@/utils/hooks/useDebounce";
+import { Box, Grid, IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TextMessageModal from "./TextMessageModal";
 import { ITextMessage } from "./message.type";
-import useDebounce from "@/utils/hooks/useDebounce";
 
 const messagesCount = {
   total: {
@@ -67,16 +66,6 @@ export default function TextMessages() {
       <SectionTitle
         title="الرسائل النصية"
         description="الرسائل النصية المُستلمة"
-        button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-          >
-            طلب مورد جديد
-          </Button>
-        }
       />
 
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
@@ -92,7 +81,7 @@ export default function TextMessages() {
       </Grid>
 
       <CustomTable
-       searchText={search}
+        searchText={search}
         setSearchText={setSearch}
         title="الرسائل"
         isLoading={isLoading}
