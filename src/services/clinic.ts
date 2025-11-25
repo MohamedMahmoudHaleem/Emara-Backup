@@ -18,7 +18,7 @@ export const getClinicService = async ({
 }) => {
   const { data, meta } = await getRequest({
     endPoint: clinicAPI,
-    query: { page,q },
+    query: { page, q },
   });
   return { ...data, meta };
 };
