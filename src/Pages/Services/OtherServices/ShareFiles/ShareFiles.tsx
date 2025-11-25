@@ -12,8 +12,11 @@ import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
 import UploadFileModal from "./components/UploadFileModal";
 import FileCard from "./FileCard";
 import { type ShareFilesResponse } from "./shareFiles.types";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 
 export default function ShareFiles() {
+  const [filters, setFilters] = useState<Record<string, any>>();
+
   const [currentPage, setCurrentPage] = useState(1);
 
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
@@ -28,8 +31,9 @@ export default function ShareFiles() {
       getShareFilesService({
         page: currentPage,
         q,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["share-files", currentPage, q],
+    queryKey: ["share-files", currentPage, q, filters],
   });
 
   useEffect(() => {
@@ -126,6 +130,30 @@ export default function ShareFiles() {
         hasSearch
         searchText={search}
         setSearchText={handleSearchChange}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+
+          {
+            name: "title",
+            label: "اسم الملف",
+            type: "text",
+          },
+
+          {
+            name: "is_favorite",
+            label: " إضافة كمفضلة",
+            type: "checkbox",
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
       />
 
       <Grid container spacing={2}>

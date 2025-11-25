@@ -16,6 +16,7 @@ import {
   type OffersMeta,
 } from "./offers.type";
 import OffersCard from "./OffersCard";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 
 const statisticsConfig = [
   {
@@ -36,6 +37,8 @@ const statisticsConfig = [
 ];
 
 export default function Offers() {
+  const [filters, setFilters] = useState<Record<string, any>>();
+
   const toast = useToaster();
 
   const [search, setSearch] = useState<string>();
@@ -95,6 +98,8 @@ export default function Offers() {
   };
 
   const isTableLoading = isLoading || isFetching;
+  const { enums } = useEnums();
+  console.log("enums", enums);
 
   return (
     <Box>
@@ -131,7 +136,37 @@ export default function Offers() {
         searchText={search}
         setSearchText={setSearch}
         title="جميع العروض"
-        filters={[]}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "expired_at_from", label: "من" },
+              { name: "expired_at_toexpired_at_to", label: "إلى" },
+            ],
+          },
+
+          {
+            name: "title",
+            label: "مكان العرض",
+            type: "text",
+          },
+
+          {
+            name: "location",
+            label: "الموقع",
+            type: "select",
+            options: enums?.users?.nationality,
+          },
+
+          {
+            name: "rate",
+            label: "التقييم",
+            type: "rate",
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
       />
       <Grid container spacing={2}>
         {isTableLoading && offers.length === 0 ? (

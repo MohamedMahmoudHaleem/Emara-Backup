@@ -14,6 +14,8 @@ import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
 import useDebounce from "@/utils/hooks/useDebounce";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 
 // Types
 interface Contact {
@@ -61,6 +63,8 @@ const workCardData = [
 ];
 
 export default function TelephoneDirectory() {
+  const [filters, setFilters] = useState<Record<string, any>>();
+
   const [search, setSearch] = useState<string>();
   const q = useDebounce(search);
 
@@ -74,16 +78,22 @@ export default function TelephoneDirectory() {
   const closeMessage = useCallback(() => setMessageOpen(false), []);
 
   const { data, isLoading } = useQuery<TelephoneDirectoryResponse>({
-    queryFn: () => getTelephoneDirectoryService({ page: currentPage
-,        q,
-
-     }),
-    queryKey: ["get-telephone-directory", currentPage,q],
+    queryFn: () =>
+      getTelephoneDirectoryService({
+        page: currentPage,
+        q,
+        filters: formatFilters(filters),
+      }),
+    queryKey: ["get-telephone-directory", currentPage, q, filters],
   });
 
   const counts = data?.counts ?? {};
   const contacts = data?.contacts ?? [];
   const meta = data?.meta;
+
+  const { enums } = useEnums();
+  console.log("enums..",enums);
+  
 
   return (
     <Box>
@@ -120,7 +130,39 @@ export default function TelephoneDirectory() {
       </Grid>
 
       <CustomTable
-       searchText={search}
+        filters={[
+          {
+            name: "employee_name",
+            label: "اسم الموظف",
+            type: "text",
+          },
+
+          {
+            name: "job_title",
+            label: "المسمى الوظيفي",
+            type: "select",
+            options: enums?.employee_voice?.inquiries?.type,
+          },
+          {
+            name: "phone",
+            label: "رقم الهاتف",
+            type: "number",
+          },
+          {
+            name: "email",
+            label: "البريد الإلكتروني",
+            type: "text",
+          },
+           {
+            name: "management",
+            label: "الإدارة",
+            type: "select",
+            options: enums?.employee_voice?.complaints?.type,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
+        searchText={search}
         setSearchText={setSearch}
         isLoading={isLoading}
         handlePageChange={setCurrentPage}

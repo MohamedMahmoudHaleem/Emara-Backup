@@ -19,6 +19,7 @@ import { useState } from "react";
 import CreateMediaCoverageModal from "./MediaCoverageModals/CreateMediaCoverageModal";
 import EditMediaCoverageModal from "./MediaCoverageModals/EditMediaCoverageModal/EditMediaCoverageModal";
 import { TMediaCoverage } from "./mediaCoverage.type";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 
 const mediaCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -81,6 +82,9 @@ export default function MediaCoverage() {
   });
 
   const { counts, media_coverages, meta } = data || {};
+
+  const { enums } = useEnums();
+
 
   return (
     <>
@@ -223,7 +227,35 @@ export default function MediaCoverage() {
                 }
               />
             }
-            filters={[]}
+            filters={[
+              {
+                type: "date-range",
+                label: "تاريخ الطلب",
+                children: [
+                  { name: "created_at_from", label: "من" },
+                  { name: "created_at_to", label: "إلى" },
+                ],
+              },
+              {
+                type: "date-time-range",
+                label: "تاريخ و وقت الضيافة",
+                children: [
+                  { name: "coverage_at_from", label: "من" },
+                  { name: "coverage_at_to", label: "إلى" },
+                ],
+              },
+              {
+                name: "number_of_people",
+                label: "عدد الأشخاص",
+                type: "number",
+              },
+              {
+                name: "status",
+                label: "حالة الطلب",
+                type: "select",
+                options: enums?.media_coverages?.status,
+              },
+            ]}
             setFiltersValue={setFilters}
             filtersValue={filters}
           />
