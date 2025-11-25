@@ -12,8 +12,10 @@ import { TWebExAppMeetingRequest } from "../../WebExAppTypes";
 import WebExAppRequestForm from "../WebExAppRequestForm";
 const schema = yup.object({
   title: yup.string().optional(),
-  date: yup.date().optional(),
-  time: yup.date().optional(),
+  meeting_at: yup.object({
+    date: yup.date().optional(),
+    time: yup.date().optional(),
+  }),
 });
 interface Props {
   request: TWebExAppMeetingRequest;
@@ -29,12 +31,14 @@ export default function EditWebExForm({ request, editing, onClose }: Props) {
     resolver: yupResolver(schema),
     defaultValues: {
       title: request?.title,
-      date: request?.meeting_at?.date
-        ? new Date(request?.meeting_at?.date)
-        : undefined,
-      time: request?.meeting_at?.time
-        ? parseTimeStringToDate(request?.meeting_at?.time)
-        : undefined,
+      meeting_at: {
+        date: request?.meeting_at?.date
+          ? new Date(request?.meeting_at?.date)
+          : undefined,
+        time: request?.meeting_at?.time
+          ? parseTimeStringToDate(request?.meeting_at?.time)
+          : undefined,
+      },
     },
     disabled: !isEditing,
   });

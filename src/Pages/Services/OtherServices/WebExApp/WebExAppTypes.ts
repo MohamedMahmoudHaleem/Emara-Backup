@@ -20,7 +20,9 @@ export type TWebExAppMeetingRequest = {
   time: string;
 };
 export type TWebExAppRequestForm = {
-  title?: string;
-  time?: Date;
-  date?: Date;
+  title: string;
+  meeting_at: {
+    time: Date;
+    date: Date;
+  };
 };

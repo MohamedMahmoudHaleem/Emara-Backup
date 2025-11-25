@@ -38,7 +38,7 @@ export const exportTelephoneDirectoryService = async (
 };
 
 export const getTelephoneDirectoryDetailsService = async (
-  id: number | string
+  id?: number | string
 ) => {
   const { data } = await getRequest({
     endPoint: telephoneDirectoryApi,

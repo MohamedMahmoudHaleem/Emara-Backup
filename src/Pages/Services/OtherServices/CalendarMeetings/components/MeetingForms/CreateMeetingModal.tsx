@@ -17,8 +17,10 @@ type Props = {
 const schema = yup.object().shape({
   title: yup.string().required("عنوان الاجتماع مطلوب"),
   type: yup.string().required("طريقة الاجتماع مطلوبة"),
-  scheduled_date: yup.date().required("تاريخ الاجتماع مطلوب"),
-  scheduled_time: yup.date().required("وقت الاجتماع مطلوب"),
+  scheduled_at: yup.object({
+    date: yup.date().required("تاريخ الاجتماع مطلوب"),
+    time: yup.date().required("وقت الاجتماع مطلوب"),
+  }),
   duration: yup.string().required("مدة الاجتماع مطلوبة"),
   location: yup.string().when("type", {
     is: (val: string) => val === "offline" || val === "hybrid",
@@ -42,8 +44,6 @@ export default function CreateMeetingModal({ open, onClose }: Props) {
     defaultValues: {
       title: "",
       type: "",
-      scheduled_date: undefined,
-      scheduled_time: undefined,
       duration: "",
       location: "",
       meeting_link: "",
@@ -65,18 +65,14 @@ export default function CreateMeetingModal({ open, onClose }: Props) {
 
       await createMeetingsService({ sendData: formData });
     },
-    onSuccess: (data: any) => {
-      if (data?.code === 200) {
-        queryClient.invalidateQueries({ queryKey: ["get-meetings"] });
-        toast.success({
-          title: "تم الإضافة بنجاح",
-          msg: "تم إنشاء الاجتماع الجديد.",
-        });
-        reset();
-        onClose();
-      } else {
-        toast.error(data?.message || "حدث خطأ أثناء الإرسال");
-      }
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-meetings"] });
+      toast.success({
+        title: "تم الإضافة بنجاح",
+        msg: "تم إنشاء الاجتماع الجديد.",
+      });
+      reset();
+      onClose();
     },
     onError: () => {
       toast.error({ msg: "حدث خطأ أثناء الإرسال" });

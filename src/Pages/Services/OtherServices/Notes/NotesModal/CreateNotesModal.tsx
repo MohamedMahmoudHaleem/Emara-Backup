@@ -17,11 +17,7 @@ type props = {
 const schema = yup.object({
   title: yup.string().required("مطلوب"),
   description: yup.string().required("مطلوب"),
-  type: yup
-    .string()
-    .trim()
-    .required("مطلوب")
-    .oneOf(["work", "tasks", "suggestion"], "invalid_type"),
+  type: yup.string().trim().required("مطلوب"),
   is_pinned: yup.boolean().optional(),
   is_favorite: yup.boolean().optional(),
 });

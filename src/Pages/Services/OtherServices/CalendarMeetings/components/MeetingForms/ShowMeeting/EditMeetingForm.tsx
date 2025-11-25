@@ -21,8 +21,10 @@ type Props = {
 const schema = yup.object().shape({
   title: yup.string().required("عنوان الاجتماع مطلوب"),
   type: yup.string().required("طريقة الاجتماع مطلوبة"),
-  scheduled_date: yup.date().optional(),
-  scheduled_time: yup.date().optional(),
+  scheduled_at: yup.object({
+    date: yup.date().optional(),
+    time: yup.date().optional(),
+  }),
   duration: yup.string().required("مدة الاجتماع مطلوبة"),
   location: yup.string().when("type", {
     is: (val: string) => val === "offline" || val === "hybrid",
@@ -52,16 +54,18 @@ export default function EditMeetingForm({
     defaultValues: {
       title: meetingData?.title || "",
       type: meetingData?.type?.value || "",
-      scheduled_date: meetingData?.scheduled_at?.string
-        ? new Date(meetingData?.scheduled_at?.string)
-        : undefined,
-      scheduled_time: meetingData?.scheduled_at?.time
-        ? parseTimeStringToDate(meetingData?.scheduled_at?.time)
-        : undefined,
-      duration: meetingData?.duration?.value || "",
+      scheduled_at: {
+        date: meetingData?.scheduled_at?.string
+          ? new Date(meetingData?.scheduled_at?.string)
+          : undefined,
+        time: meetingData?.scheduled_at?.time
+          ? parseTimeStringToDate(meetingData?.scheduled_at?.time)
+          : undefined,
+      },
+      duration: meetingData?.duration || "",
       location: meetingData?.location || "",
       meeting_link: meetingData?.meeting_link || "",
-      reminder: meetingData?.reminder?.value || "",
+      reminder: meetingData?.reminder || "",
       description: meetingData?.description || "",
       user_ids: meetingData?.users?.map((user: IUser) => user?.id) || [],
     },
@@ -85,6 +89,9 @@ export default function EditMeetingForm({
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-meetings"] });
+        queryClient.invalidateQueries({
+          queryKey: ["show-meeting", meetingData?.id],
+        });
         toast.success({
           title: "تم التعديل بنجاح",
           msg: "تم تعديل الاجتماع.",
