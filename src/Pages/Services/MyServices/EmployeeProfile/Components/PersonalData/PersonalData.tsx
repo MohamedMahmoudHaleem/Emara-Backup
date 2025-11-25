@@ -141,7 +141,7 @@ export default function PersonalData() {
 
         <Grid size={{ md: 12, lg: 6 }}>
           <DateInput
-            label="تاريخ حجز الموعد"
+            label="تاريخ الميلاد"
             disabled
             value={new Date(data?.birthday?.string || "")}
             sx={{ width: "fullWidth" }}
