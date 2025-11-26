@@ -19,6 +19,7 @@ import { useState } from "react";
 import CreateMaintenanceRequestModal from "./MaintenanceModals/CreateMaintenanceRequestModal";
 import EditMaintenanceRequestModal from "./MaintenanceModals/EditMaintenanceModal/EditMaintenanceRequestModal";
 import { TMaintenanceRequest } from "./maintenance.type";
+import StatusChip from "@/Components/StatusChip";
 
 const maintenanceCounts = {
   total: {
@@ -140,6 +141,13 @@ export default function Maintenance() {
           { key: "type.label", label: "نوع الصيانة" },
           { key: "level.label", label: "مستوي الأهميه" },
           { key: "status.label", label: "حالة الطلب" },
+          {
+            key: "status.value",
+            label: "حالة الطلب",
+            renderValue: (row) => {
+              return <StatusChip status={row?.status?.value} />;
+            },
+          },
           {
             key: "actions",
             label: "الإجراءات",
