@@ -27,7 +27,7 @@ export default function EditMediaCoverageModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title="تعديل طلب الضيافة"
+      title="تعديل طلب التغطية الإعلامية"
       icon={<SvgColor src="/assets/images/icons/file.svg" />}
       underTitleContent={
         <Box>

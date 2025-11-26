@@ -79,7 +79,7 @@ export default function CreateMediaCoverageModal({ open, onClose }: Props) {
     <CustomModal
       open={open}
       onClose={onClose}
-      title={"طلب تغطية جديد"}
+      title={"طلب تغطية إعلامية جديد"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
     >
       <FormProvider {...methods}>

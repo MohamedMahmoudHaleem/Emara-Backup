@@ -2,6 +2,7 @@ import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
 import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { TWorkCardRequestForm } from "../workCard.type";
@@ -18,6 +19,8 @@ export default function WorkCardRequestForm({
   btnClick,
   isLoading,
 }: Props) {
+  const { enums } = useEnums();
+
   const {
     control,
     register,
@@ -97,11 +100,7 @@ export default function WorkCardRequestForm({
               render={({ field }) => (
                 <CustomSelect
                   {...field}
-                  options={[
-                    { label: "تجديد بطاقة عمل", value: "renewal" },
-                    { label: "إصدار بطاقة عمل", value: "create_new" },
-                    { label: "أستبدال بطاقة عمل", value: "replacement" },
-                  ]}
+                  options={enums?.business_cards?.type}
                   helperText={errors?.type?.message}
                   error={!!errors?.type?.message}
                 />

@@ -1,4 +1,5 @@
 import CustomInput from "@/Components/CustomInput";
+import DateInput from "@/Components/DateInput";
 import { editProfileService, getProfileService } from "@/services/profile";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, CircularProgress, Grid, Typography } from "@mui/material";
@@ -139,11 +140,11 @@ export default function PersonalData() {
         </Grid>
 
         <Grid size={{ md: 12, lg: 6 }}>
-          <CustomInput
-            fullWidth
+          <DateInput
             label="تاريخ الميلاد"
-            value={data?.birthday?.string?.split(" ")[0] || ""}
             disabled
+            value={new Date(data?.birthday?.string || "")}
+            sx={{ width: "fullWidth" }}
           />
         </Grid>
 
@@ -175,11 +176,11 @@ export default function PersonalData() {
         </Grid>
 
         <Grid size={{ md: 12, lg: 6 }}>
-          <CustomInput
-            fullWidth
+          <DateInput
             label="تاريخ إصدار الهوية"
-            value={data?.national_id_issued_at?.string?.split(" ")[0] || ""}
             disabled
+            value={new Date(data?.national_id_issued_at?.string || "")}
+            sx={{ width: "fullWidth" }}
           />
         </Grid>
 
