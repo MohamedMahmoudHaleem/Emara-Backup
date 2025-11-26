@@ -72,7 +72,7 @@ export default function Decisions() {
 
         <SectionTitle
           title="القرارات"
-          description="جميع القرارات الصادرة والمعتمدة"
+          description="القرارات الإدارية والتنظيمية المعتمدة من الجهات المختصة داخل الإمارة"
         />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
