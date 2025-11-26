@@ -67,7 +67,6 @@ export default function Offers() {
 
   const isTableLoading = isLoading || isFetching;
   const { enums } = useEnums();
-  console.log("enums", enums);
 
   return (
     <Box>

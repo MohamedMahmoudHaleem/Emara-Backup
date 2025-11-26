@@ -19,6 +19,8 @@ import { useState } from "react";
 import { TArchiveRequest } from "./archive.types";
 import CreateArchiveModal from "./components/CreateArchiveModal";
 import EditArchiveRequestModal from "./components/EditArchiveModal/EditArchiveRequestModal";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 
 const archiveCounts = {
   total: {
@@ -36,6 +38,8 @@ const archiveCounts = {
 };
 
 export default function Archive() {
+  const [filters, setFilters] = useState<Record<string, any>>();
+
   const [search, setSearch] = useState<string>();
   const q = useDebounce(search);
   const toast = useToaster();
@@ -87,9 +91,12 @@ export default function Archive() {
       getArchivesService({
         page: currentPage,
         q,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-archives", currentPage, q],
+    queryKey: ["get-archives", currentPage, q, filters],
   });
+
+  const { enums } = useEnums();
 
   return (
     <Box>
@@ -195,7 +202,36 @@ export default function Archive() {
         totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
-        filters={[]}
+        filters={[
+          {
+            type: "date-range",
+            label: "التاريخ",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          
+          {
+            name: "file_name",
+            label: " اسم الملف",
+            type: "text",
+          },
+          {
+            name: "type",
+            label: " نوع الأرشفة",
+            type: "select",
+            options: enums?.archives?.type,
+          },
+          {
+            name: "status",
+            label: "الحالة ",
+            type: "select",
+            options: enums?.archives?.status,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
         hasSearch
         buttons={
           <>
