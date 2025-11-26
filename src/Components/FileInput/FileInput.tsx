@@ -21,6 +21,7 @@ type FileInputProps = {
   label?: string;
   errorMessage?: string;
   setDeletedFiles?: (id: number) => void;
+  required?: boolean;
 };
 
 interface ControllerRendererProps {
@@ -34,6 +35,7 @@ interface ControllerRendererProps {
   errorMessage?: string;
   readOnly?: boolean;
   setDeletedFiles?: (id: number) => void;
+  required?: boolean;
 }
 
 export default function FileInput({
@@ -47,6 +49,7 @@ export default function FileInput({
   label,
   errorMessage,
   setDeletedFiles,
+  required,
 }: FileInputProps & { sx?: SxProps }) {
   return (
     <Controller
@@ -66,6 +69,7 @@ export default function FileInput({
           errorMessage={errorMessage}
           readOnly={readOnly}
           setDeletedFiles={setDeletedFiles}
+          required={required}
         />
       )}
     />
@@ -84,6 +88,7 @@ const ControllerRenderer = ({
   errorMessage,
   readOnly,
   setDeletedFiles,
+  required,
 }: ControllerRendererProps & { sx?: SxProps }) => {
   const onDrop = (acceptedFiles: File[]) => {
     if (disabled) return;
@@ -175,7 +180,14 @@ const ControllerRenderer = ({
               pointerEvents: disabled ? "none" : "auto",
             }}
           >
-            <Typography sx={{ mb: 1 }}>رفع المرفقات {label || type}</Typography>
+            <Typography sx={{ mb: 1 }}>
+              {required && !disabled && !readOnly && (
+                <Typography component="span" color="error" mr={0.5}>
+                  *
+                </Typography>
+              )}
+              رفع المرفقات {label || type}
+            </Typography>
 
             <input {...getInputProps()} />
 

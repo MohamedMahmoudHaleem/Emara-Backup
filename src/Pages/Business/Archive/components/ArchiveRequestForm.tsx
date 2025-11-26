@@ -2,6 +2,7 @@ import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
 import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { TArchiveRequestForm } from "../archive.types";
@@ -19,6 +20,8 @@ export default function ArchiveRequestForm({
   btnClick,
   isLoading,
 }: Props) {
+  const { enums } = useEnums();
+
   const {
     control,
     register,
@@ -30,31 +33,35 @@ export default function ArchiveRequestForm({
   return (
     <>
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid size={{ xs: 12 }}>
+          <FileInput
+            id="attachment"
+            label="المرفق (PDF, PNG, JPG)"
+            control={control}
+            required
+            errorMessage={errors?.attachment?.message}
+            accept={{
+              "application/pdf": [".pdf"],
+              "image/*": [".png", ".jpg", ".jpeg"],
+            }}
+            setDeletedFiles={(id: number) =>
+              setValue("deleted_attachment_ids", [
+                ...(watch("deleted_attachment_ids") || []),
+                id,
+              ])
+            }
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12 }}>
           <CustomInput
             fullWidth
             label="اسم الملف"
             placeholder="اسم الملف"
+            required
             {...register("file_name")}
             helperText={errors?.file_name?.message}
             error={!!errors?.file_name?.message}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Controller
-            name="archived_at"
-            control={control}
-            render={({ field }) => (
-              <DateInput
-                {...field}
-                value={field.value ? new Date(field.value) : null}
-                label="تاريخ الأرشفة"
-                required
-                helperText={errors?.archived_at?.message}
-                error={!!errors?.archived_at?.message}
-              />
-            )}
           />
         </Grid>
 
@@ -66,14 +73,8 @@ export default function ArchiveRequestForm({
               <CustomSelect
                 {...field}
                 label="نوع الأرشفة"
-                options={[
-                  { label: "تقارير سنوية", value: "annual_reports" },
-                  { label: "سياسات", value: "policies" },
-                  { label: "مالية", value: "financial" },
-                  { label: "عقود", value: "contracts" },
-                  { label: "قرارات إدارية", value: "administrative_decisions" },
-                  { label: "أخرى", value: "other" },
-                ]}
+                required
+                options={enums?.archives?.type}
                 helperText={errors?.type?.message}
                 error={!!errors?.type?.message}
               />
@@ -89,12 +90,27 @@ export default function ArchiveRequestForm({
               <CustomSelect
                 {...field}
                 label="الحالة"
-                options={[
-                  { label: "مؤرشف", value: "archived" },
-                  { label: "غير مؤرشف", value: "unarchived" },
-                ]}
+                required
+                options={enums?.archives?.status}
                 helperText={errors?.status?.message}
                 error={!!errors?.status?.message}
+              />
+            )}
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12 }}>
+          <Controller
+            name="archived_at"
+            control={control}
+            render={({ field }) => (
+              <DateInput
+                {...field}
+                value={field.value ? new Date(field.value) : null}
+                label="تاريخ الأرشفة"
+                required
+                helperText={errors?.archived_at?.message}
+                error={!!errors?.archived_at?.message}
               />
             )}
           />
@@ -116,25 +132,6 @@ export default function ArchiveRequestForm({
                 error={!!errors?.description?.message}
               />
             )}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12 }}>
-          <FileInput
-            id="attachment"
-            label="المرفق (PDF, PNG, JPG)"
-            control={control}
-            errorMessage={errors?.attachment?.message}
-            accept={{
-              "application/pdf": [".pdf"],
-              "image/*": [".png", ".jpg", ".jpeg"],
-            }}
-            setDeletedFiles={(id: number) =>
-              setValue("deleted_attachment_ids", [
-                ...(watch("deleted_attachment_ids") || []),
-                id,
-              ])
-            }
           />
         </Grid>
       </Grid>
