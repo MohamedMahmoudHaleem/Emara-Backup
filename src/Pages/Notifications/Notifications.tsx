@@ -29,7 +29,11 @@ export default function Notifications() {
     queryKey: ["get-getNotificationsData", currentPage, q, filters],
   });
 
-  const { mutate: toggle } = useMutation({
+  const {
+    mutate: toggle,
+    isPending,
+    variables,
+  } = useMutation({
     mutationFn: toggleReadStatus,
     onSuccess: () => {
       queryClient.invalidateQueries({
@@ -72,28 +76,32 @@ export default function Notifications() {
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: (row) => (
-              <Box sx={{ display: "flex", gap: 1 }}>
-                <CustomToolTip
-                  title={`${
-                    row?.is_read ? "تحديد كمقروء" : "تحديد كغير مقروء"
-                  }`}
-                >
-                  <IconButton
-                    onClick={() => handleToggle(row?.id, row?.is_read)}
-                    size="small"
+            renderValue: (row) => {
+              const loading = isPending && variables?.id === row?.id;
+              return (
+                <Box sx={{ display: "flex", gap: 1 }}>
+                  <CustomToolTip
+                    title={`${
+                      row?.is_read ? "تحديد كمقروء" : "تحديد كغير مقروء"
+                    }`}
                   >
-                    <SvgColor
-                      src={`/assets/images/icons/${
-                        row?.is_read ? "eye" : "eye-off"
-                      }.svg`}
-                      color="#000"
-                      width={20}
-                    />
-                  </IconButton>
-                </CustomToolTip>
-              </Box>
-            ),
+                    <IconButton
+                      onClick={() => handleToggle(row?.id, row?.is_read)}
+                      size="small"
+                      loading={loading}
+                    >
+                      <SvgColor
+                        src={`/assets/images/icons/${
+                          row?.is_read ? "eye" : "eye-off"
+                        }.svg`}
+                        color={loading ? "#fcfcfc" : "#000"}
+                        width={20}
+                      />
+                    </IconButton>
+                  </CustomToolTip>
+                </Box>
+              );
+            },
           },
         ]}
         rows={notificationsData?.data || []}
