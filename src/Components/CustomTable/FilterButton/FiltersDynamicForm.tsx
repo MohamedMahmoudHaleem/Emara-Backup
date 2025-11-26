@@ -206,7 +206,11 @@ export default function FiltersDynamicForm({
                                 name={child?.name}
                                 control={control}
                                 render={({ field }) => (
-                                  <TimeInput {...field} label={child?.label} />
+                                  <TimeInput
+                                    {...field}
+                                    label={child?.label}
+                                    disablePast={false}
+                                  />
                                 )}
                               />
                             )}
@@ -232,7 +236,11 @@ export default function FiltersDynamicForm({
                                 name={child?.name}
                                 control={control}
                                 render={({ field }) => (
-                                  <DateInput {...field} label={child?.label} />
+                                  <DateInput
+                                    {...field}
+                                    label={child?.label}
+                                    disablePast={false}
+                                  />
                                 )}
                               />
                             )}
@@ -259,9 +267,9 @@ export default function FiltersDynamicForm({
                                 control={control}
                                 render={({ field }) => (
                                   <DateTimeInput
-                                    ampm
                                     {...field}
                                     label={child?.label}
+                                    disablePast={false}
                                   />
                                 )}
                               />

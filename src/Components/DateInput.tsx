@@ -26,6 +26,7 @@ export default forwardRef(function DateInput(
     helperText,
     error,
     value,
+    disablePast = true,
     ...props
   }: Props,
   ref: Ref<HTMLInputElement> | undefined
@@ -50,6 +51,7 @@ export default forwardRef(function DateInput(
           readOnly={disabled}
           disabled={isDisabled}
           value={value || null}
+          disablePast={disablePast}
           {...props}
           slots={{
             openPickerIcon: () => (
@@ -70,12 +72,19 @@ export default forwardRef(function DateInput(
                 minHeight: "40px",
                 "&.Mui-focused .MuiPickersOutlinedInput-notchedOutline": {
                   border: "1px solid #9DA4AE",
-                  borderBottom: "2px solid #0D121C",
+                  borderBottom: "2px solid #0D121C !important",
                 },
                 "&:hover .MuiPickersOutlinedInput-notchedOutline": {
                   border: "1px solid #9DA4AE",
-                  borderBottom: "2px solid #0D121C",
+                  borderBottom: "2px solid #0D121C !important",
                 },
+                ...(!error
+                  ? {
+                      "& fieldset": {
+                        borderColor: "#9DA4AE !important",
+                      },
+                    }
+                  : {}),
               },
             },
           }}
