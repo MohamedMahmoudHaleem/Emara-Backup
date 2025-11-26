@@ -362,7 +362,7 @@ export default function CreateSuggestionModal({
                     render={({ field }) => (
                       <CustomInput
                         fullWidth
-                        label="الأثر المتوقع"
+                        label="الأثر المتوقع لهذا الاقتراح"
                         placeholder="أدخل الأثر المتوقع"
                         rows={4}
                         multiline
