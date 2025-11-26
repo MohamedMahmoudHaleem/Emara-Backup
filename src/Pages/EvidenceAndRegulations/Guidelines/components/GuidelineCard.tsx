@@ -1,7 +1,6 @@
 import { downloadFile } from "@/services/downloadFile";
 import { downloadModelService } from "@/services/regulations/guidelines";
 import useToaster from "@/utils/hooks/useSnackbar";
-import SettingsButton from "@Components/SettingsButton";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
@@ -30,6 +29,7 @@ export function GuidelineCard({ item }: Props) {
       toast.error({ msg: "حدث خطأ ما" });
     },
   });
+
   return (
     <Grid size={{ xs: 12, md: 6, lg: 4 }}>
       <Box
@@ -66,7 +66,6 @@ export function GuidelineCard({ item }: Props) {
               src="/assets/images/icons/news.svg"
             />
           </Box>
-          <SettingsButton menuItems={[{ label: "Edit" }]} />
         </Box>
 
         <Box sx={{ display: "flex", flexDirection: "column", gap: ".5rem" }}>
@@ -75,13 +74,14 @@ export function GuidelineCard({ item }: Props) {
           >
             {item.title}
           </Typography>
-          {item.type?.label ? (
+
+          {item.type?.label && (
             <Typography
               sx={{ color: "#1F2A37", fontSize: "14px", fontWeight: "400" }}
             >
               {item.type?.label}
             </Typography>
-          ) : null}
+          )}
         </Box>
 
         <Box sx={{ display: "flex", gap: ".3rem" }}>
@@ -106,7 +106,36 @@ export function GuidelineCard({ item }: Props) {
             />
             {item.created_at?.human}
           </Typography>
-          {item.is_most_used ? (
+
+          {item.is_most_used && (
+            <Typography
+              sx={{
+                fontSize: "12px",
+                color: "#1F2A37",
+                fontWeight: "400",
+                display: "flex",
+                alignItems: "center",
+                gap: ".2rem",
+                mt: ".4rem",
+                border: "solid 1px",
+                borderRadius: "4px",
+                p: "2px 4px",
+                backgroundColor: `#FFFAEB`,
+                borderColor: "#FEDF89",
+              }}
+            >
+              <SvgColor
+                color="#93370D"
+                width={12}
+                src="/assets/images/icons/Astar.svg"
+              />
+              <Typography fontWeight={500} variant="caption" color="#93370D">
+                الأكثر استخدامًا
+              </Typography>
+            </Typography>
+          )}
+
+          {item.attachment?.extension && (
             <Typography
               sx={{
                 fontSize: "12px",
@@ -119,37 +148,17 @@ export function GuidelineCard({ item }: Props) {
                 border: "solid 1px #E5E7EB",
                 borderRadius: "4px",
                 p: "2px 4px",
+                textTransform: "uppercase",
               }}
             >
               <SvgColor
                 color="#000"
-                width={12}
-                src="/assets/images/icons/Astar.svg"
+                width={14}
+                src="/assets/images/icons/document.svg"
               />
-              الأكثر استخدامًا
+              {item.attachment?.extension}
             </Typography>
-          ) : null}
-          <Typography
-            sx={{
-              fontSize: "12px",
-              color: "#1F2A37",
-              fontWeight: "400",
-              display: "flex",
-              alignItems: "center",
-              gap: ".2rem",
-              mt: ".4rem",
-              border: "solid 1px #E5E7EB",
-              borderRadius: "4px",
-              p: "2px 4px",
-            }}
-          >
-            <SvgColor
-              color="#000"
-              width={12}
-              src="/assets/images/icons/document.svg"
-            />
-            {item.downloads_count ?? 0}
-          </Typography>
+          )}
         </Box>
 
         <Button
