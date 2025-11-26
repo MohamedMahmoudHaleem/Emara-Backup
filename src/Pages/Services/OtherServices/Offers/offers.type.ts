@@ -56,10 +56,8 @@ export type OfferDetails = OfferListItem & {
 };
 
 export type OffersIndexResponse = {
-  success: boolean;
-  code: number;
-  message: string;
-  data: OffersListResponse;
+  counts: OffersCounts;
+  offers: OfferListItem[];
   meta: OffersMeta;
 };
 

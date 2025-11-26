@@ -1,6 +1,6 @@
 import { Box, Grid, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { getOffersService } from "@/services/offers";
 import useDebounce from "@/utils/hooks/useDebounce";
@@ -10,11 +10,7 @@ import CustomCard from "../../../../Components/CustomCard";
 import CustomPagination from "../../../../Components/CustomTable/CustomPagination";
 import TableTopBar from "../../../../Components/CustomTable/TableTopBar";
 import SectionTitle from "../../../../Components/SectionTitle";
-import {
-  type OfferListItem,
-  type OffersIndexResponse,
-  type OffersMeta,
-} from "./offers.type";
+import { type OffersIndexResponse } from "./offers.type";
 import OffersCard from "./OffersCard";
 
 const statisticsConfig = [
@@ -25,7 +21,7 @@ const statisticsConfig = [
   },
   {
     key: "discount" as const,
-    title: "متوسط الخصم",
+    title: "متوسط التوفير",
     icon: "/assets/images/icons/averageOffer.svg",
   },
   {
@@ -49,35 +45,7 @@ export default function Offers() {
       placeholderData: (previousData) => previousData,
     });
 
-  const totalCount = data?.data?.counts?.total ?? 0;
-  const discountCount = data?.data?.counts?.discount ?? 0;
-  const specialCount = data?.data?.counts?.special ?? 0;
-
-  const offers = (data?.data?.offers as OfferListItem[] | undefined) ?? [];
-  const meta: OffersMeta = {
-    current_page: data?.meta?.current_page ?? 1,
-    last_page: data?.meta?.last_page ?? 1,
-    total: data?.meta?.total ?? offers.length,
-    per_page: data?.meta?.per_page ?? (offers.length || 1),
-  };
-
-  const cards = useMemo(
-    () =>
-      statisticsConfig.map((item) => {
-        const value =
-          item.key === "total"
-            ? totalCount
-            : item.key === "discount"
-            ? discountCount
-            : specialCount;
-
-        return {
-          ...item,
-          count: value,
-        };
-      }),
-    [totalCount, discountCount, specialCount]
-  );
+  const { offers, counts, meta } = data ?? {};
 
   useEffect(() => {
     if (!isError) {
@@ -115,13 +83,17 @@ export default function Offers() {
         />
       </Box>
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
-        {cards.map((item) => (
+        {statisticsConfig.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.key}>
             <CustomCard
-              count={item.count}
+              count={
+                item.key === "discount"
+                  ? `${counts?.[item.key] || ""}%`
+                  : counts?.[item.key]
+              }
               title={item.title}
               icon={item.icon}
-              isLoading={isLoading && offers.length === 0}
+              isLoading={isLoading}
             />
           </Grid>
         ))}
@@ -134,20 +106,20 @@ export default function Offers() {
         filters={[]}
       />
       <Grid container spacing={2}>
-        {isTableLoading && offers.length === 0 ? (
+        {isTableLoading && offers?.length === 0 ? (
           <Grid size={{ xs: 12 }}>
             <Typography sx={{ textAlign: "center", py: 4 }}>
               جاري تحميل العروض...
             </Typography>
           </Grid>
-        ) : offers.length === 0 ? (
+        ) : offers?.length === 0 ? (
           <Grid size={{ xs: 12 }}>
             <Typography sx={{ textAlign: "center", py: 4 }}>
               لا توجد عروض متاحة حالياً.
             </Typography>
           </Grid>
         ) : (
-          offers.map((offer) => (
+          offers?.map((offer) => (
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={offer.id}>
               <OffersCard offer={offer} />
             </Grid>
@@ -156,10 +128,10 @@ export default function Offers() {
       </Grid>
 
       <CustomPagination
-        page={meta.current_page}
-        totalPages={meta.last_page}
-        totalItems={meta.total}
-        itemsPerPage={meta.per_page}
+        page={meta?.current_page ?? 0}
+        totalPages={meta?.last_page ?? 0}
+        totalItems={meta?.total ?? 0}
+        itemsPerPage={meta?.per_page ?? 0}
         onPageChange={handlePageChange}
       />
     </Box>
