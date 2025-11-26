@@ -4,6 +4,7 @@ import SectionTitle from "@/Components/SectionTitle";
 import { Box, Button, Stack, Typography } from "@mui/material";
 
 import StatusChip, { StatusType } from "@/Components/StatusChip";
+import { useNavigate } from "react-router-dom";
 import MainInformation from "./components/MainInformation";
 import { QuestionsBuilder } from "./components/QuestionsBuilder";
 import { useQuestionnaireForm } from "./use-questionnaire-form";
@@ -17,6 +18,8 @@ export default function CreateQuestionnaire({
   mode = "create",
   questionnaireId,
 }: CreateQuestionnaireProps = {}) {
+  const nav = useNavigate();
+
   const {
     control,
     questions,
@@ -26,7 +29,6 @@ export default function CreateQuestionnaire({
     handleDuplicateQuestion,
     handleRemoveQuestion,
     handleFormSubmit,
-    handleReset,
     crumbs,
     pageTitle,
     pageDescription,
@@ -105,7 +107,7 @@ export default function CreateQuestionnaire({
               <Button
                 variant="outlined"
                 type="button"
-                onClick={handleReset}
+                onClick={() => nav(-1)}
                 disabled={isSubmitting}
               >
                 إلغاء
