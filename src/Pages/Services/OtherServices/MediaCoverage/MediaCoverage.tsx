@@ -238,7 +238,7 @@ export default function MediaCoverage() {
               },
               {
                 type: "date-time-range",
-                label: "تاريخ و وقت الضيافة",
+                label: "تاريخ و وقت التغطية الإعلامية",
                 children: [
                   { name: "coverage_at_from", label: "من" },
                   { name: "coverage_at_to", label: "إلى" },

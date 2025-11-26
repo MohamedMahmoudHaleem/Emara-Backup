@@ -224,7 +224,7 @@ export default function ClinicAppointments() {
           },
           {
             type: "date-time-range",
-            label: "تاريخ و وقت الضيافة",
+            label: "تاريخ و وقت حجز الموعد",
             children: [
               { name: "created_at_from", label: "من" },
               { name: "created_at_to", label: "إلى" },

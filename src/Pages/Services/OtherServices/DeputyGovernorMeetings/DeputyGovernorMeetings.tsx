@@ -186,7 +186,7 @@ export default function DeputyGovernorMeetings() {
           },
           {
             type: "date-time-range",
-            label: "تاريخ و وقت التغطية الإعلامية",
+            label: "موعد المقابلة",
             children: [
               { name: "coverage_at_from", label: "من" },
               { name: "coverage_at_to", label: "إلى" },
