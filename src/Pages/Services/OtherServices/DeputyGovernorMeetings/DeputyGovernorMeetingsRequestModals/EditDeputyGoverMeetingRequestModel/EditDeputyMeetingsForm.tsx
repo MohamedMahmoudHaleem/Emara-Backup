@@ -12,25 +12,45 @@ import { TDeputyGovernorMeetingRequest } from "../../deputyGovernorMeetings.type
 import DeputyGovernorMeetingRequestForm from "../DeputyGovernorMeetingRequestForm";
 
 const schema = yup.object({
-  employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
+  employee_name: yup
+    .string()
+    .trim()
+    .max(255, "اسم الموظف طويل جداً")
+    .optional(),
 
-  employee_number: yup.string().max(255, "رقم الموظف طويل جداً").optional(),
+  employee_number: yup
+    .string()
+    .trim()
+    .max(255, "رقم الموظف طويل جداً")
+    .optional(),
 
-  job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
+  job_title: yup
+    .string()
+    .trim()
+    .max(255, "المسمى الوظيفي طويل جداً")
+    .optional(),
 
   hired_at: yup.date().optional(),
 
-  location: yup.string().max(255, "العنوان طويل جداً").optional(),
+  location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
 
-  phone: yup.string().max(255, "رقم الهاتف طويل جداً").optional(),
+  phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
 
   interview_started_at: yup.date().optional(),
 
   interview_ended_at: yup.date().optional(),
 
-  interview_topic: yup.string().max(255, "موضوع المقابلة طويل جداً").optional(),
+  interview_topic: yup
+    .string()
+    .trim()
+    .max(255, "موضوع المقابلة طويل جداً")
+    .optional(),
 
-  interview_reason: yup.string().max(255, "سبب المقابلة طويل جداً").optional(),
+  interview_reason: yup
+    .string()
+    .trim()
+    .max(255, "سبب المقابلة طويل جداً")
+    .optional(),
 
   attachments: yup
     .array(

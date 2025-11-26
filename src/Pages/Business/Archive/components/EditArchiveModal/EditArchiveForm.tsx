@@ -11,30 +11,15 @@ import { TArchiveRequest } from "../../archive.types";
 import ArchiveRequestForm from "../ArchiveRequestForm";
 
 const schema = yup.object({
-  file_name: yup.string().max(255, "اسم الملف طويل جداً").optional(),
-  type: yup
-    .string()
-    .optional()
-    .oneOf(
-      [
-        "annual_reports",
-        "policies",
-        "financial",
-        "contracts",
-        "administrative_decisions",
-        "other",
-      ],
-      "نوع الأرشفة غير صالح"
-    ),
-  status: yup
-    .string()
-    .optional()
-    .oneOf(["archived", "unarchived"], "حالة الملف غير صالحة"),
+  file_name: yup.string().trim().max(255, "اسم الملف طويل جداً").optional(),
+  type: yup.string().trim().optional(),
+  status: yup.string().trim().optional(),
   archived_at: yup
     .string()
+    .trim()
     .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
     .required("التاريخ مطلوب"),
-  description: yup.string().max(1000, "الوصف طويل جداً").optional(),
+  description: yup.string().trim().max(1000, "الوصف طويل جداً").optional(),
   attachment: yup
     .mixed()
     .optional()

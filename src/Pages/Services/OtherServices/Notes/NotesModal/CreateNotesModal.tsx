@@ -15,8 +15,8 @@ type props = {
   onClose: () => void;
 };
 const schema = yup.object({
-  title: yup.string().required("مطلوب"),
-  description: yup.string().required("مطلوب"),
+  title: yup.string().trim().required("مطلوب"),
+  description: yup.string().trim().required("مطلوب"),
   type: yup.string().trim().required("مطلوب"),
   is_pinned: yup.boolean().optional(),
   is_favorite: yup.boolean().optional(),

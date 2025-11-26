@@ -12,17 +12,28 @@ import { TWorkCardRequest } from "../../workCard.type";
 import WorkCardRequestForm from "../WorkCardRequestForm";
 
 const schema = yup.object({
-  employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
+  employee_name: yup
+    .string()
+    .trim()
+    .max(255, "اسم الموظف طويل جداً")
+    .optional(),
 
-  employee_number: yup.string().max(255, "رقم الموظف طويل جداً").optional(),
+  employee_number: yup
+    .string()
+    .trim()
+    .max(255, "رقم الموظف طويل جداً")
+    .optional(),
 
-  job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
+  job_title: yup
+    .string()
+    .trim()
+    .max(255, "المسمى الوظيفي طويل جداً")
+    .optional(),
 
   hired_at: yup.date().required("تاريخ التعيين مطلوب"),
 
-  type: yup.string().optional().oneOf(["replacement", "create_new", "renewal"]),
-
-  description: yup.string().max(255, "الوصف طويل جداً").optional(),
+  type: yup.string().trim().optional(),
+  description: yup.string().trim().max(255, "الوصف طويل جداً").optional(),
 
   attachments: yup
     .array(

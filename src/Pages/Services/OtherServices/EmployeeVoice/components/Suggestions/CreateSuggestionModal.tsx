@@ -36,22 +36,19 @@ const typeOptions = [
 const schema: yup.ObjectSchema<CreateSuggestionFormValues> = yup.object({
   title: yup
     .string()
+    .trim()
     .max(255, "العنوان طويل للغاية")
     .required("عنوان المبادرة مطلوب"),
-  type: yup
-    .string()
-    .oneOf(
-      typeOptions.map((option) => option.value),
-      "نوع المبادرة غير صالح"
-    )
-    .required("نوع المبادرة مطلوب"),
+  type: yup.string().trim().required("نوع المبادرة مطلوب"),
 
   description: yup
     .string()
+    .trim()
     .max(1000, "الوصف طويل للغاية")
     .required("الوصف مطلوب"),
   impact: yup
     .string()
+    .trim()
     .max(1000, "الأثر طويل للغاية")
     .required("الأثر المتوقع مطلوب"),
   attachments: yup

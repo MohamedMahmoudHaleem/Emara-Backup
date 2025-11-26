@@ -13,33 +13,15 @@ import ArchiveRequestForm from "./ArchiveRequestForm";
 const schema = yup.object({
   file_name: yup
     .string()
+    .trim()
     .max(255, "اسم الملف طويل جداً")
     .required("اسم الملف مطلوب"),
 
-  type: yup
-    .string()
-    .required("نوع الأرشفة مطلوب")
-    .oneOf(
-      [
-        "annual_reports",
-        "policies",
-        "financial",
-        "contracts",
-        "administrative_decisions",
-        "other",
-      ],
-      "نوع الأرشفة غير صالح"
-    ),
+  type: yup.string().trim().required("نوع الأرشفة مطلوب"),
+  status: yup.string().trim().required("حالة الملف مطلوبة"),
+  archived_at: yup.date().required("تاريخ الأرشفة مطلوب"),
 
-  status: yup
-    .string()
-    .required("حالة الملف مطلوبة")
-    .oneOf(["archived", "unarchived"], "حالة الملف غير صالحة"),
-  archived_at: yup
-    .date()
-    .required("تاريخ الأرشفة مطلوب"),
-
-  description: yup.string().max(1000, "الوصف طويل جداً").optional(),
+  description: yup.string().trim().max(1000, "الوصف طويل جداً").optional(),
 
   attachment: yup
     .mixed()

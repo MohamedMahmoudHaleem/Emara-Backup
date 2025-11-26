@@ -43,10 +43,12 @@ const TooltipBox = styled(Box)(() => ({
 const schema: yup.ObjectSchema<ShareFileFormValues> = yup.object({
   title: yup
     .string()
+    .trim()
     .max(255, "العنوان طويل للغاية")
     .required("عنوان الملف مطلوب"),
   description: yup
     .string()
+    .trim()
     .max(1000, "الوصف طويل للغاية")
     .required("الوصف مطلوب"),
   attachment: yup

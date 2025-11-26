@@ -11,7 +11,7 @@ import * as yup from "yup";
 import { TWebExAppMeetingRequest } from "../../WebExAppTypes";
 import WebExAppRequestForm from "../WebExAppRequestForm";
 const schema = yup.object({
-  title: yup.string().optional(),
+  title: yup.string().trim().optional(),
   meeting_at: yup.object({
     date: yup.date().optional(),
     time: yup.date().optional(),

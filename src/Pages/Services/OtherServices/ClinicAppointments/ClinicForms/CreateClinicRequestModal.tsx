@@ -17,6 +17,7 @@ const schema = yup.object({
   }),
   reason: yup
     .string()
+    .trim()
     .max(255, "سبب الحجز طويل جداً")
     .required("سبب الحجز مطلوب"),
 });

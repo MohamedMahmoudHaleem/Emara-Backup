@@ -13,12 +13,12 @@ import { ITask } from "../../types/tasks.type";
 import TaskForm from "../TaskForm";
 
 const schema = yup.object({
-  title: yup.string().required("هذا الحقل مطلوب"),
-  description: yup.string().optional(),
+  title: yup.string().trim().required("هذا الحقل مطلوب"),
+  description: yup.string().trim().optional(),
   assigned_to_id: yup.number().required("هذا الحقل مطلوب"),
   reviewer_id: yup.number().required("هذا الحقل مطلوب"),
   deadline: yup.date().required("هذا الحقل مطلوب"),
-  status: yup.string().required("هذا الحقل مطلوب"),
+  status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup
     .array(
       yup

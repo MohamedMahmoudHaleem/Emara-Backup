@@ -12,28 +12,27 @@ import { TMaintenanceRequest } from "../../maintenance.type";
 import MaintenanceRequestForm from "../MaintenanceRequestForm";
 
 const schema = yup.object({
-  employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
-  employee_number: yup.string().max(255, "رقم الموظف طويل جداً").optional(),
-  job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
-  hired_at: yup.date().required("تاريخ التعيين مطلوب"),
-  location: yup.string().max(255, "العنوان طويل جداً").optional(),
-  phone: yup.string().max(255, "رقم الهاتف طويل جداً").optional(),
-  type: yup
+  employee_name: yup
     .string()
-    .optional()
-    .oneOf(
-      [
-        "personal_device",
-        "earphones",
-        "system_update",
-        "air_conditioner",
-        "windows_and_doors",
-        "other",
-      ],
-      "invalid_type"
-    ),
-  level: yup.string().optional().oneOf(["urgent", "normal"], "invalid_level"),
-  description: yup.string().max(255, "الوصف طويل جداً").optional(),
+    .trim()
+    .max(255, "اسم الموظف طويل جداً")
+    .optional(),
+  employee_number: yup
+    .string()
+    .trim()
+    .max(255, "رقم الموظف طويل جداً")
+    .optional(),
+  job_title: yup
+    .string()
+    .trim()
+    .max(255, "المسمى الوظيفي طويل جداً")
+    .optional(),
+  hired_at: yup.date().required("تاريخ التعيين مطلوب"),
+  location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
+  phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
+  type: yup.string().trim().optional(),
+  level: yup.string().trim().optional(),
+  description: yup.string().trim().max(255, "الوصف طويل جداً").optional(),
   attachments: yup
     .array(
       yup

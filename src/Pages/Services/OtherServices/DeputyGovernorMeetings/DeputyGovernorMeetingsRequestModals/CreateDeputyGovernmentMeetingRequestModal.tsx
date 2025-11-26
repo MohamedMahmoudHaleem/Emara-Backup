@@ -13,38 +13,45 @@ import DeputyGovernorMeetingRequestForm from "./DeputyGovernorMeetingRequestForm
 const schema = yup.object({
   employee_name: yup
     .string()
+    .trim()
     .max(255, "اسم الموظف طويل جداً")
     .required("اسم الموظف مطلوب"),
 
   employee_number: yup
     .string()
+    .trim()
     .max(255, "رقم الموظف طويل جداً")
     .required("رقم الموظف مطلوب"),
 
   job_title: yup
     .string()
+    .trim()
     .max(255, "المسمى الوظيفي طويل جداً")
     .required("المسمى الوظيفي مطلوب"),
 
   hired_at: yup.date().required("تاريخ التعيين مطلوب"),
   location: yup
     .string()
+    .trim()
     .max(255, "العنوان طويل جداً")
     .required("العنوان مطلوب"),
 
   phone: yup
     .string()
+    .trim()
     .max(255, "رقم الهاتف طويل جداً")
     .required("رقم الهاتف مطلوب"),
   interview_started_at: yup.date().required("وقت بداية المقابلة مطلوب"),
   interview_ended_at: yup.date().required("وقت انتهاء المقابلة مطلوب"),
   interview_topic: yup
     .string()
+    .trim()
     .max(255, "موضوع المقابلة طويل جداً")
     .required("موضوع المقابلة مطلوب"),
 
   interview_reason: yup
     .string()
+    .trim()
     .max(255, "سبب المقابلة طويل جداً")
     .required("سبب المقابلة مطلوب"),
   attachments: yup

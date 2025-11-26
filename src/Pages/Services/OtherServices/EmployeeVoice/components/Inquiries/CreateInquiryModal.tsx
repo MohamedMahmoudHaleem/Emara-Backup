@@ -33,17 +33,13 @@ const typeOptions = [
 const schema: yup.ObjectSchema<CreateInquiryFormValues> = yup.object({
   title: yup
     .string()
+    .trim()
     .max(255, "العنوان طويل للغاية")
     .required("عنوان الاستفسار مطلوب"),
-  type: yup
-    .string()
-    .oneOf(
-      typeOptions.map((option) => option.value),
-      "نوع الاستفسار غير صالح"
-    )
-    .required("نوع الاستفسار مطلوب"),
+  type: yup.string().trim().required("نوع الاستفسار مطلوب"),
   description: yup
     .string()
+    .trim()
     .max(1000, "الوصف طويل للغاية")
     .required("الوصف مطلوب"),
 });
