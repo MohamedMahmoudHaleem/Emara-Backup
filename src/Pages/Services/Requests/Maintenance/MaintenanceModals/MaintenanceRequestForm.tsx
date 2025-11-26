@@ -2,6 +2,7 @@ import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
 import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { TMaintenanceRequestForm } from "../maintenance.type";
@@ -17,6 +18,7 @@ export default function MaintenanceRequestForm({
   btnClick,
   isLoading,
 }: Props) {
+  const { enums } = useEnums();
   const {
     control,
     register,
@@ -114,15 +116,9 @@ export default function MaintenanceRequestForm({
               <CustomSelect
                 {...field}
                 label="نوع الصيانة"
-                options={[
-                  { label: "الجهاز الشخصي", value: "personal_device" },
-                  { label: "نوافذ و أبواب", value: "windows_and_doors" },
-                  { label: "مُكيف", value: "air_conditioner" },
-                  { label: "تحديث النظام", value: "system_update" },
-                  { label: "سماعات الأذن", value: "earphones" },
-                  { label: "أخرى", value: "other" },
-                ]}
+                options={enums?.maintenance_requests?.type}
                 helperText={errors?.type?.message}
+                required
                 error={!!errors?.type?.message}
               />
             )}
@@ -136,11 +132,9 @@ export default function MaintenanceRequestForm({
               <CustomSelect
                 {...field}
                 label="مستوى الأهمية"
-                options={[
-                  { label: "عادية", value: "normal" },
-                  { label: "عاجلة", value: "urgent" },
-                ]}
+                options={enums?.maintenance_requests?.level}
                 helperText={errors?.level?.message}
+                required
                 error={!!errors?.level?.message}
               />
             )}
@@ -156,6 +150,7 @@ export default function MaintenanceRequestForm({
                 label="وصف الطلب"
                 placeholder="اكتب وصفًا مختصرًا للطلب"
                 rows={4}
+                required
                 multiline
                 {...field}
                 helperText={errors?.description?.message}
@@ -168,7 +163,6 @@ export default function MaintenanceRequestForm({
         <Grid size={{ xs: 12 }}>
           <FileInput
             id="attachments"
-            label="المرفقات (PDF, PNG, JPG)"
             control={control}
             errorMessage={errors?.attachments?.message}
             multiple

@@ -48,6 +48,7 @@ export default function MeetingForm({
             control={control}
             render={({ field }) => (
               <CustomInput
+                required
                 {...field}
                 label="عنوان الاجتماع"
                 fullWidth
@@ -65,6 +66,7 @@ export default function MeetingForm({
               <FormControl fullWidth>
                 <CustomSelect
                   {...field}
+                  required
                   label="طريقة عقد الاجتماع"
                   displayEmpty
                   options={type}
@@ -80,7 +82,7 @@ export default function MeetingForm({
             name="scheduled_at.date"
             control={control}
             render={({ field }) => (
-              <DateInput {...field} label="تاريخ الاجتماع" />
+              <DateInput {...field} label="تاريخ الاجتماع" required />
             )}
           />
         </Grid>
@@ -94,7 +96,7 @@ export default function MeetingForm({
                 {...field}
                 label="وقت الاجتماع"
                 required
-                placeholder="11:00AM"
+                placeholder="وقت الاجتماع"
               />
             )}
           />
@@ -109,6 +111,7 @@ export default function MeetingForm({
                 <CustomSelect
                   {...field}
                   displayEmpty
+                  required
                   options={duration}
                   placeholder="اختر المدة"
                   label="مدة الاجتماع"
@@ -126,6 +129,7 @@ export default function MeetingForm({
               render={({ field }) => (
                 <CustomInput
                   {...field}
+                  required
                   fullWidth
                   placeholder="قاعة الاجتماعات - غرفة B-12"
                   label="مكان الاجتماع"
@@ -143,6 +147,7 @@ export default function MeetingForm({
               render={({ field }) => (
                 <CustomInput
                   {...field}
+                  required
                   fullWidth
                   placeholder="https://meeting-link.com"
                   label="رابط الاجتماع"
@@ -159,6 +164,7 @@ export default function MeetingForm({
             render={({ field }) => (
               <AsyncAutoComplete
                 {...field}
+                required
                 fetchItems={getUsersService}
                 label="المشاركون "
                 getOptionLabel={(option) => option?.name}

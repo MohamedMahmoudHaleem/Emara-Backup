@@ -17,15 +17,15 @@ import EditNotesModal from "./NotesModal/EditNotesModal/EditNotesModal";
 const NotesCounts = {
   total: {
     title: "إجمالي الملاحظات",
-    icon: "/assets/images/icons/note.svg",
+    icon: "/assets/images/icons/notes/sticky-note.svg",
   },
   pinned: {
     title: "الملاحظات المفضلة",
-    icon: "/assets/images/icons/calendar.svg",
+    icon: "/assets/images/icons/Astar.svg",
   },
   favorite: {
     title: "الملاحظات المثبتة",
-    icon: "/assets/images/icons/reload.svg",
+    icon: "/assets/images/icons/notes/pin.svg",
   },
 };
 

@@ -37,6 +37,7 @@ export default function TaskForm({
         fullWidth
         label="اسم المهمة"
         placeholder="اسم المهمة"
+        required
       />
 
       <Grid container sx={{ my: 2 }} spacing={2}>
@@ -50,6 +51,7 @@ export default function TaskForm({
                 fetchItems={getUsersService}
                 label="المسؤول عن المهمة"
                 renderLabel={(option) => option.name}
+                required
               />
             )}
           />
@@ -59,7 +61,12 @@ export default function TaskForm({
             name="deadline"
             control={control}
             render={({ field }) => (
-              <DateInput {...field} label="تاريخ الإستحقاق" />
+              <DateInput
+                {...field}
+                label="تاريخ الإستحقاق"
+                disablePast
+                required
+              />
             )}
           />
         </Grid>
@@ -74,6 +81,7 @@ export default function TaskForm({
             fetchItems={getUsersService}
             label="المتابع المباشر للمهمة"
             renderLabel={(option) => option.name}
+            required
             sx={{ mb: 2 }}
           />
         )}
@@ -92,7 +100,6 @@ export default function TaskForm({
         id="attachments"
         multiple
         control={control}
-        label="المرفقات (PDF, PNG, JPG)"
         errorMessage={errors?.attachments?.message}
         accept={{
           "application/pdf": [".pdf"],

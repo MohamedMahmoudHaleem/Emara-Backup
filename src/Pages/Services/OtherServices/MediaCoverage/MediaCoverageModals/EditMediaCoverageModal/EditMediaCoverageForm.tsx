@@ -19,6 +19,7 @@ const schema = yup.object({
   }),
   reason_for_coverage: yup
     .string()
+    .trim()
     .max(255, "سبب التغطية طويل جداً")
     .required("سبب التغطية مطلوب"),
 

@@ -22,15 +22,15 @@ import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 
 const schema = yup.object({
-  title: yup.string().required("عنوان البطاقة مطلوب"),
+  title: yup.string().trim().required("عنوان البطاقة مطلوب"),
   user_ids: yup
     .array()
     .of(yup.number().required())
     .min(1, "يرجى اختيار مستلم واحد على الأقل")
     .required("المستلمون مطلوبون"),
-  type: yup.string().required("نوع البطاقة مطلوب"),
-  template: yup.string().required("نوع القالب مطلوب"),
-  message: yup.string().required("الرسالة مطلوبة"),
+  type: yup.string().trim().required("نوع البطاقة مطلوب"),
+  template: yup.string().trim().required("نوع القالب مطلوب"),
+  message: yup.string().trim().required("الرسالة مطلوبة"),
   is_public: yup.boolean(),
   is_mailable: yup.boolean(),
 });

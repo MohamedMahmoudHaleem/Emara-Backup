@@ -1,7 +1,14 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Box, Button, Grid, IconButton, Stack, styled } from "@mui/material";
+import {
+  Box,
+  Button,
+  Checkbox,
+  FormControlLabel,
+  Grid,
+  Stack,
+} from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 
@@ -14,39 +21,15 @@ import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { type ShareFileFormValues } from "../shareFiles.types";
 
-const TooltipBox = styled(Box)(() => ({
-  position: "absolute",
-  bottom: "-45px",
-  left: "50%",
-  transform: "translateX(-50%)",
-  backgroundColor: "#1F2A37",
-  color: "#FFFFFF",
-  padding: "6px 12px",
-  borderRadius: "6px",
-  fontSize: "12px",
-  whiteSpace: "nowrap",
-  zIndex: 1000,
-  "&::before": {
-    content: '""',
-    position: "absolute",
-    top: "-6px",
-    left: "50%",
-    transform: "translateX(-50%)",
-    width: 0,
-    height: 0,
-    borderLeft: "6px solid transparent",
-    borderRight: "6px solid transparent",
-    borderBottom: "6px solid #1F2A37",
-  },
-}));
-
 const schema: yup.ObjectSchema<ShareFileFormValues> = yup.object({
   title: yup
     .string()
+    .trim()
     .max(255, "العنوان طويل للغاية")
     .required("عنوان الملف مطلوب"),
   description: yup
     .string()
+    .trim()
     .max(1000, "الوصف طويل للغاية")
     .required("الوصف مطلوب"),
   attachment: yup
@@ -76,7 +59,6 @@ const defaultValues: ShareFileFormValues = {
 export default function UploadFileModal({ open, onClose }: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
-  const [showTooltip, setShowTooltip] = useState(false);
 
   const methods = useForm<ShareFileFormValues>({
     resolver: yupResolver(schema),
@@ -156,74 +138,12 @@ export default function UploadFileModal({ open, onClose }: Props) {
       }
     >
       <FormProvider {...methods}>
-        <Box sx={{ position: "absolute", top: 20, right: 200 }}>
-          <Controller
-            name="is_favorite"
-            control={control}
-            render={({ field }) => (
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 1,
-                  position: "relative",
-                  pb: 6,
-                }}
-              >
-                <Box
-                  sx={{
-                    position: "relative",
-                    display: "flex",
-                    alignItems: "center",
-                    width: "fit-content",
-                  }}
-                  onMouseEnter={() => setShowTooltip(true)}
-                  onMouseLeave={() => setShowTooltip(false)}
-                >
-                  <IconButton
-                    onClick={() => field.onChange(!field.value)}
-                    sx={{
-                      border: `1px solid ${
-                        field.value ? "#F79009" : "#E5E7EB"
-                      }`,
-                      borderRadius: "4px",
-                      width: "40px",
-                      height: "40px",
-                      padding: "8px",
-                      "&:hover": {
-                        borderColor: field.value ? "#F79009" : "#D1D5DB",
-                        backgroundColor: "transparent",
-                      },
-                    }}
-                  >
-                    <SvgColor
-                      src="/assets/images/icons/Astar.svg"
-                      width={20}
-                      color={field.value ? "#F79009" : "#6C737F"}
-                    />
-                  </IconButton>
-                  {showTooltip && <TooltipBox>إضافة كمفضلة</TooltipBox>}
-                </Box>
-                <Box
-                  sx={{
-                    width: "100%",
-                    height: "1px",
-                    borderTop: "1px dashed #E5E7EB",
-                    position: "absolute",
-                    bottom: 0,
-                    left: 0,
-                  }}
-                />
-              </Box>
-            )}
-          />
-        </Box>
         <Box component="form" onSubmit={onSubmit}>
           <Grid container spacing={2}>
             <Grid size={{ xs: 12 }}>
               <FileInput
                 id="attachment"
-                label="الملف"
+                required
                 control={control}
                 accept={{
                   "application/pdf": [".pdf"],
@@ -236,6 +156,7 @@ export default function UploadFileModal({ open, onClose }: Props) {
             <Grid size={{ xs: 12 }}>
               <CustomInput
                 fullWidth
+                required
                 label="عنوان الملف"
                 placeholder="أدخل عنوان الملف"
                 {...register("title")}
@@ -252,12 +173,33 @@ export default function UploadFileModal({ open, onClose }: Props) {
                   <CustomInput
                     fullWidth
                     label="الوصف"
+                    required
                     placeholder="أدخل وصف الملف"
                     rows={4}
                     multiline
                     {...field}
                     helperText={errors?.description?.message}
                     error={!!errors?.description?.message}
+                  />
+                )}
+              />
+            </Grid>
+
+            <Grid size={{ xs: 12 }}>
+              <Controller
+                name="is_favorite"
+                control={control}
+                render={({ field }) => (
+                  <FormControlLabel
+                    {...field}
+                    onChange={(_, checked) => {
+                      field.onChange(checked);
+                    }}
+                    control={
+                      <Checkbox checked={field?.value} sx={{ p: 0, mr: 1 }} />
+                    }
+                    label={"إضافة كمفضلة"}
+                    style={{ margin: 0 }}
                   />
                 )}
               />

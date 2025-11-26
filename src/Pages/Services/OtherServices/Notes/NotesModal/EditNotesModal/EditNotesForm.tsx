@@ -11,8 +11,8 @@ import { TNote } from "../../note.type";
 import NotesForm from "../NotesForm";
 
 const schema = yup.object({
-  title: yup.string().optional(),
-  description: yup.string().optional(),
+  title: yup.string().trim().optional(),
+  description: yup.string().trim().optional(),
   type: yup.string().trim().optional(),
   is_pinned: yup.boolean().optional(),
   is_favorite: yup.boolean().optional(),

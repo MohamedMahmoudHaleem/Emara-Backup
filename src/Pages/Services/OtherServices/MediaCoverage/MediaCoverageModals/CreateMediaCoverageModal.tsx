@@ -25,6 +25,7 @@ const schema = yup.object({
   }),
   reason_for_coverage: yup
     .string()
+    .trim()
     .max(255, "سبب التغطية طويل جداً")
     .required("سبب التغطية مطلوب"),
   number_of_people: yup
@@ -79,7 +80,7 @@ export default function CreateMediaCoverageModal({ open, onClose }: Props) {
     <CustomModal
       open={open}
       onClose={onClose}
-      title={"طلب تغطية جديد"}
+      title={"طلب تغطية إعلامية جديد"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
     >
       <FormProvider {...methods}>

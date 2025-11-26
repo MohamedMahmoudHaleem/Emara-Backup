@@ -36,22 +36,19 @@ const typeOptions = [
 const schema: yup.ObjectSchema<CreateSuggestionFormValues> = yup.object({
   title: yup
     .string()
+    .trim()
     .max(255, "العنوان طويل للغاية")
     .required("عنوان المبادرة مطلوب"),
-  type: yup
-    .string()
-    .oneOf(
-      typeOptions.map((option) => option.value),
-      "نوع المبادرة غير صالح"
-    )
-    .required("نوع المبادرة مطلوب"),
+  type: yup.string().trim().required("نوع المبادرة مطلوب"),
 
   description: yup
     .string()
+    .trim()
     .max(1000, "الوصف طويل للغاية")
     .required("الوصف مطلوب"),
   impact: yup
     .string()
+    .trim()
     .max(1000, "الأثر طويل للغاية")
     .required("الأثر المتوقع مطلوب"),
   attachments: yup
@@ -323,6 +320,7 @@ export default function CreateSuggestionModal({
                     control={control}
                     render={({ field }) => (
                       <CustomSelect
+                        required
                         label="نوع المبادرة"
                         options={typeOptions}
                         value={field.value}
@@ -344,6 +342,7 @@ export default function CreateSuggestionModal({
                         fullWidth
                         label="وصف المبادرة"
                         placeholder="أدخل وصف المبادرة"
+                        required
                         rows={4}
                         multiline
                         {...field}
@@ -362,7 +361,8 @@ export default function CreateSuggestionModal({
                     render={({ field }) => (
                       <CustomInput
                         fullWidth
-                        label="الأثر المتوقع"
+                        required
+                        label="الأثر المتوقع لهذا الاقتراح"
                         placeholder="أدخل الأثر المتوقع"
                         rows={4}
                         multiline
@@ -378,7 +378,6 @@ export default function CreateSuggestionModal({
                 <Grid size={{ xs: 12 }}>
                   <FileInput
                     id="attachments"
-                    label="المرفقات"
                     control={control}
                     multiple
                     accept={{

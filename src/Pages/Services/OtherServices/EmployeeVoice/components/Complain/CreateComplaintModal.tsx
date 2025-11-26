@@ -41,24 +41,22 @@ const priorityOptions = [
 const schema: yup.ObjectSchema<CreateComplaintFormValues> = yup.object({
   title: yup
     .string()
+    .trim()
     .max(255, "العنوان طويل للغاية")
     .required("عنوان الشكوى مطلوب"),
   type: yup
     .string()
-    .oneOf(
-      typeOptions.map((option) => option.value),
-      "نوع الشكوى غير صالح"
-    )
+    .trim()
+
     .required("نوع الشكوى مطلوب"),
   priority: yup
     .string()
-    .oneOf(
-      priorityOptions.map((option) => option.value),
-      "مستوى الأهمية غير صالح"
-    )
+    .trim()
+
     .required("مستوى الأهمية مطلوب"),
   description: yup
     .string()
+    .trim()
     .max(1000, "الوصف طويل للغاية")
     .required("الوصف مطلوب"),
   attachments: yup
@@ -333,6 +331,7 @@ export default function ComplaintModal({
                         label="نوع الشكوى"
                         options={typeOptions}
                         value={field.value}
+                        required
                         onChange={(value) => field.onChange(value)}
                         error={!!errors?.type?.message}
                         helperText={errors?.type?.message}
@@ -350,6 +349,7 @@ export default function ComplaintModal({
                       <CustomSelect
                         label="مستوى الأهمية"
                         options={priorityOptions}
+                        required
                         value={field.value}
                         onChange={(value) => field.onChange(value)}
                         error={!!errors?.priority?.message}
@@ -369,6 +369,7 @@ export default function ComplaintModal({
                         fullWidth
                         label="وصف الشكوى"
                         placeholder="أدخل وصف الشكوى"
+                        required
                         rows={4}
                         multiline
                         {...field}
@@ -383,7 +384,6 @@ export default function ComplaintModal({
                 <Grid size={{ xs: 12 }}>
                   <FileInput
                     id="attachments"
-                    label="المرفقات"
                     control={control}
                     multiple
                     accept={{

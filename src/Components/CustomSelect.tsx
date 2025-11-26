@@ -69,7 +69,7 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
             color="text.primary"
           >
             {required && !disabled && (
-              <Typography component="span" color="error" ml={0.5}>
+              <Typography component="span" color="error" mr={0.5}>
                 *
               </Typography>
             )}

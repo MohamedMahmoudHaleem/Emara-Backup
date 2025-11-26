@@ -15,23 +15,29 @@ type Props = {
 };
 
 const schema = yup.object().shape({
-  title: yup.string().required("عنوان الاجتماع مطلوب"),
-  type: yup.string().required("طريقة الاجتماع مطلوبة"),
+  title: yup.string().trim().required("عنوان الاجتماع مطلوب"),
+  type: yup.string().trim().required("طريقة الاجتماع مطلوبة"),
   scheduled_at: yup.object({
     date: yup.date().required("تاريخ الاجتماع مطلوب"),
     time: yup.date().required("وقت الاجتماع مطلوب"),
   }),
-  duration: yup.string().required("مدة الاجتماع مطلوبة"),
-  location: yup.string().when("type", {
-    is: (val: string) => val === "offline" || val === "hybrid",
-    then: (schema) => schema.required("مكان الاجتماع مطلوب"),
-  }),
-  meeting_link: yup.string().when("type", {
-    is: (val: string) => val === "online" || val === "hybrid",
-    then: (schema) => schema.required("رابط الاجتماع مطلوب"),
-  }),
-  reminder: yup.string().required("التذكير مطلوب"),
-  description: yup.string().required("الوصف مطلوب"),
+  duration: yup.string().trim().required("مدة الاجتماع مطلوبة"),
+  location: yup
+    .string()
+    .trim()
+    .when("type", {
+      is: (val: string) => val === "offline" || val === "hybrid",
+      then: (schema) => schema.required("مكان الاجتماع مطلوب"),
+    }),
+  meeting_link: yup
+    .string()
+    .trim()
+    .when("type", {
+      is: (val: string) => val === "online" || val === "hybrid",
+      then: (schema) => schema.required("رابط الاجتماع مطلوب"),
+    }),
+  reminder: yup.string().trim().required("التذكير مطلوب"),
+  description: yup.string().trim().required("الوصف مطلوب"),
   user_ids: yup.array().of(yup.number()).min(1, "برجاء اختيار المشاركين"),
 });
 

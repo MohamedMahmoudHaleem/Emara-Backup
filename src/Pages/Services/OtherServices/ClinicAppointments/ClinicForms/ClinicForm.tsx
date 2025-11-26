@@ -34,6 +34,7 @@ export default function ClinicForm({
               <DateInput
                 {...field}
                 label="تاريخ حجز الموعد"
+                disablePast
                 required
                 helperText={errors.reserved_at?.date?.message}
                 error={!!errors.reserved_at?.date}
@@ -51,6 +52,7 @@ export default function ClinicForm({
               <TimeInput
                 {...field}
                 label="وقت حجز الموعد"
+                disablePast
                 required
                 helperText={errors?.reserved_at?.time?.message}
                 error={!!errors?.reserved_at?.time}

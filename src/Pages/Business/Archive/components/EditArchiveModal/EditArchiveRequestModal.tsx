@@ -1,7 +1,8 @@
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
-import { Box, Chip, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 
+import StatusChip from "@/Components/StatusChip";
 import { showArchiveService } from "@/services/archives";
 import { useQuery } from "@tanstack/react-query";
 import { TArchiveRequest } from "../../archive.types";
@@ -29,30 +30,16 @@ export default function EditArchiveRequestModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title={"تعديل ملف مؤرشف"}
+      title={"عرض الملف"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
       underTitleContent={
-        <Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-            <Typography color="#6C737F">رقم الملف: {request?.id}</Typography>
-            {request?.status && (
-              <Chip
-                label={request?.status?.label}
-                size="small"
-                sx={{
-                  bgcolor: "#FFF4E5",
-                  color: "#F79009",
-                  fontSize: "12px",
-                  height: "24px",
-                  fontWeight: "800",
-                }}
-              />
-            )}
-          </Box>
-          <Typography color="#6C737F">
-            تاريخ الأرشفة: {request?.archived_at?.human}
-          </Typography>
-        </Box>
+        <StatusChip
+          status={request?.status?.value}
+          text={request?.status?.label}
+          {...(request?.status?.value === "archived"
+            ? { backgroundColor: "#F9FAFB", color: "#1F2A37" }
+            : { backgroundColor: "#ECFDF3", color: "#085D3A" })}
+        />
       }
     >
       {isLoading ? (

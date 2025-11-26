@@ -12,17 +12,28 @@ import { TWorkCardRequest } from "../../workCard.type";
 import WorkCardRequestForm from "../WorkCardRequestForm";
 
 const schema = yup.object({
-  employee_name: yup.string().max(255, "اسم الموظف طويل جداً").optional(),
+  employee_name: yup
+    .string()
+    .trim()
+    .max(255, "اسم الموظف طويل جداً")
+    .optional(),
 
-  employee_number: yup.string().max(255, "رقم الموظف طويل جداً").optional(),
+  employee_number: yup
+    .string()
+    .trim()
+    .max(255, "رقم الموظف طويل جداً")
+    .optional(),
 
-  job_title: yup.string().max(255, "المسمى الوظيفي طويل جداً").optional(),
+  job_title: yup
+    .string()
+    .trim()
+    .max(255, "المسمى الوظيفي طويل جداً")
+    .optional(),
 
   hired_at: yup.date().required("تاريخ التعيين مطلوب"),
 
-  type: yup.string().optional().oneOf(["replacement", "create_new", "renewal"]),
-
-  description: yup.string().max(255, "الوصف طويل جداً").optional(),
+  type: yup.string().trim().optional(),
+  description: yup.string().trim().max(255, "الوصف طويل جداً").optional(),
 
   attachments: yup
     .array(
@@ -33,7 +44,7 @@ const schema = yup.object({
           "file_size_must_be_less_than_2MB",
           "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
           (value: any) => {
-            if (!value) return true;
+            if (!value || value?.id) return true;
             return value && value.size <= 2 * 1024 * 1024;
           }
         )
@@ -70,6 +81,7 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
   const onSubmit = handleSubmit((data) => {
     mutate(data);
   });
+
   const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();

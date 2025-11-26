@@ -71,7 +71,7 @@ export default function Circulars() {
 
         <SectionTitle
           title="التعاميم"
-          description="جميع التعاميم الصادرة والمعتمدة"
+          description="التعاميم الرسمية الصادرة عن الإدارات المختصة داخل الإمارة"
         />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>

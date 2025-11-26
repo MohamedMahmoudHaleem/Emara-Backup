@@ -114,6 +114,7 @@ export default function TechnicalSupportRequestForm({
             render={({ field }) => (
               <CustomSelect
                 {...field}
+                required
                 label="نوع المشكلة"
                 options={[
                   { label: "الأجهزة", value: "devices" },
@@ -137,6 +138,7 @@ export default function TechnicalSupportRequestForm({
             render={({ field }) => (
               <CustomSelect
                 {...field}
+                required
                 label="مستوى الأهمية"
                 options={[
                   { label: "عادية", value: "normal" },
@@ -158,6 +160,7 @@ export default function TechnicalSupportRequestForm({
                 label="وصف الطلب"
                 placeholder="اكتب وصفًا مختصرًا للطلب"
                 rows={4}
+                required
                 multiline
                 {...field}
                 helperText={errors?.description?.message as string}
@@ -170,7 +173,6 @@ export default function TechnicalSupportRequestForm({
         <Grid size={{ xs: 12 }}>
           <FileInput
             id="attachments"
-            label="المرفقات (PDF, PNG, JPG)"
             control={control}
             errorMessage={errors?.attachments?.message as string}
             multiple

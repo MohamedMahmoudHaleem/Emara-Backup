@@ -9,10 +9,12 @@ export const getOffersService = async ({
   page: number;
   q?: string;
 }) => {
-  return await getRequest({
+  const { data, meta } = await getRequest({
     endPoint: offersApi,
     query: { page, q },
   });
+
+  return { ...data, meta };
 };
 
 export const getOfferDetailsService = async ({ id }: { id: number }) => {

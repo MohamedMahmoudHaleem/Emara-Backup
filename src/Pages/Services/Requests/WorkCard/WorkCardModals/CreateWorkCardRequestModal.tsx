@@ -21,27 +21,30 @@ type Props = {
 const schema = yup.object({
   employee_name: yup
     .string()
+    .trim()
     .max(255, "اسم الموظف طويل جداً")
     .required("اسم الموظف مطلوب"),
 
   employee_number: yup
     .string()
+    .trim()
     .max(255, "رقم الموظف طويل جداً")
     .required("رقم الموظف مطلوب"),
 
   job_title: yup
     .string()
+    .trim()
     .max(255, "المسمى الوظيفي طويل جداً")
     .required("المسمى الوظيفي مطلوب"),
 
   hired_at: yup.date().required("تاريخ التعيين مطلوب"),
 
-  type: yup
+  type: yup.string().trim().required("نوع الطلب مطلوب"),
+  description: yup
     .string()
-    .required("نوع الطلب مطلوب")
-    .oneOf(["replacement", "create_new", "renewal"]),
-
-  description: yup.string().max(255, "الوصف طويل جداً").required("الوصف مطلوب"),
+    .trim()
+    .max(255, "الوصف طويل جداً")
+    .required("الوصف مطلوب"),
 
   attachments: yup
     .array(

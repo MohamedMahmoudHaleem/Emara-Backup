@@ -38,6 +38,7 @@ const schema = yup.object({
 
   reason_for_hospitality: yup
     .string()
+    .trim()
     .max(255, "سبب الضيافة طويل جداً")
     .optional(),
 });

@@ -11,7 +11,7 @@ export const getGuidelinesService = async ({
   q?: string;
   filters?: Record<string, any>;
 }) => {
-  return await getRequest({
+  const { data, meta } = await getRequest({
     endPoint: regulationsApi,
     query: {
       page,
@@ -19,6 +19,7 @@ export const getGuidelinesService = async ({
       filters,
     },
   });
+  return { ...data, meta };
 };
 
 export const exportGuidelinesService = async (

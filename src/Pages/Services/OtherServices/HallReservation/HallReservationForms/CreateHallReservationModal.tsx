@@ -12,13 +12,14 @@ import { IHallReservationForm } from "../types/hallReservation.type";
 import HallReservationForm from "./HallReservationForm";
 
 const schema = yup.object({
-  hall_name: yup.string().required("اسم القاعة مطلوب"),
+  hall_name: yup.string().trim().required("اسم القاعة مطلوب"),
   reserved_at: yup.object({
     date: yup.date().required("تاريخ الحجز مطلوب"),
     time: yup.date().required("وقت الحجز مطلوب"),
   }),
   reason: yup
     .string()
+    .trim()
     .max(255, "سبب الحجز طويل جداً")
     .required("سبب الحجز مطلوب"),
   people_count: yup

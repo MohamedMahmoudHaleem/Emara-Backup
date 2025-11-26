@@ -1,6 +1,5 @@
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
-import { SvgColor } from "@/Components/SvgColor";
 import { exportSalariesService, getSalariesService } from "@/services/salaries";
 
 import { formatFilters } from "@/utils/helpers/formatFilters";
@@ -50,14 +49,7 @@ export default function Salaries() {
           borderRadius: "16px",
         }}
       >
-        <Box
-          sx={{
-            mt: 2,
-            mb: 0,
-            display: "flex",
-            gap: "1rem",
-          }}
-        >
+        <Box sx={{ display: "flex", gap: "1rem" }}>
           <Box
             sx={{
               bgcolor: "#fff",
@@ -105,7 +97,6 @@ export default function Salaries() {
                     color: "#161616",
                     fontWeight: "700",
                     pt: ".2rem",
-                    pb: "1.4rem",
                     display: "flex",
                     gap: ".2rem",
                   }}
@@ -113,11 +104,6 @@ export default function Salaries() {
                   {main?.amounts?.basic?.riyal?.toLocaleString("ar-SA") || "—"}
 
                   <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
-                </Typography>
-                <Typography
-                  sx={{ fontSize: "14px", color: "#384250", fontWeight: "700" }}
-                >
-                  شهادة التعريف بالراتب
                 </Typography>
               </Box>
             </Grid>
@@ -132,7 +118,6 @@ export default function Salaries() {
                     color: "#161616",
                     fontWeight: "700",
                     pt: ".2rem",
-                    pb: "1.4rem",
                     display: "flex",
                     gap: ".2rem",
                   }}
@@ -140,11 +125,6 @@ export default function Salaries() {
                   {main?.amounts?.adjustments?.riyal?.toLocaleString("ar-SA") ||
                     "—"}
                   <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
-                </Typography>
-                <Typography
-                  sx={{ fontSize: "14px", color: "#384250", fontWeight: "700" }}
-                >
-                  شهادة التعريف بالراتب
                 </Typography>
               </Box>
             </Grid>
@@ -159,28 +139,12 @@ export default function Salaries() {
                     color: "#161616",
                     fontWeight: "700",
                     pt: ".2rem",
-                    pb: "1.4rem",
                     display: "flex",
                     gap: ".2rem",
                   }}
                 >
                   {main?.amounts?.net?.riyal?.toLocaleString("ar-SA") || "—"}
                   <img src={"/assets/images/icons/SAR.svg"} alt="PDF" />
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "14px",
-                    color: "#1B8354",
-                    fontWeight: "700",
-                    display: "flex",
-                    gap: ".4rem",
-                  }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/download.svg"
-                    color="#1B8354"
-                  />
-                  تحميل شهادة تعريف الراتب
                 </Typography>
               </Box>
             </Grid>

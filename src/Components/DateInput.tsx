@@ -35,8 +35,8 @@ export default forwardRef(function DateInput(
       {label && (
         <InputLabel style={{ marginBottom: 8 }}>
           <Typography variant="body2" color="text.primary">
-            {required && (
-              <Typography component="span" color="error" ml={0.5}>
+            {required && !disabled && (
+              <Typography component="span" color="error" mr={0.5}>
                 *
               </Typography>
             )}

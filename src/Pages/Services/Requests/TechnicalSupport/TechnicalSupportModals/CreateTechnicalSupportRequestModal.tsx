@@ -13,45 +13,33 @@ import TechnicalSupportRequestForm from "./TechnicalSupportRequestForm";
 const schema = yup.object({
   employee_name: yup
     .string()
+    .trim()
     .max(255, "اسم الموظف طويل جداً")
     .required("اسم الموظف مطلوب"),
   employee_number: yup
     .string()
+    .trim()
     .max(255, "رقم الموظف طويل جداً")
     .required("رقم الموظف مطلوب"),
   job_title: yup
     .string()
+    .trim()
     .max(255, "المسمى الوظيفي طويل جداً")
     .required("المسمى الوظيفي مطلوب"),
   hired_at: yup.date().required("تاريخ التعيين مطلوب"),
   location: yup
     .string()
+    .trim()
     .max(255, "العنوان طويل جداً")
     .required("العنوان مطلوب"),
   phone: yup
     .string()
+    .trim()
     .max(255, "رقم الهاتف طويل جداً")
     .required("رقم الهاتف مطلوب"),
-  type: yup
-    .string()
-    .required("نوع المشكلة مطلوب")
-    .oneOf(
-      [
-        "devices",
-        "software",
-        "networks",
-        "email",
-        "password",
-        "access_permissions",
-        "other",
-      ],
-      "invalid_type"
-    ),
-  level: yup
-    .string()
-    .required("مستوى الأهمية مطلوب")
-    .oneOf(["urgent", "normal"], "invalid_level"),
-  description: yup.string().required("الوصف مطلوب"),
+  type: yup.string().trim().required("نوع المشكلة مطلوب"),
+  level: yup.string().trim().required("مستوى الأهمية مطلوب"),
+  description: yup.string().trim().required("الوصف مطلوب"),
   attachments: yup
     .array(
       yup

@@ -72,7 +72,7 @@ export default function Policies() {
 
         <SectionTitle
           title="السياسات"
-          description="جميع السياسات الصادرة والمعتمدة"
+          description="السياسات داخل الإمارة"
         />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
