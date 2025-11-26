@@ -60,7 +60,7 @@ const schema = yup.object({
           "file_size_must_be_less_than_2MB",
           "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
           (value: any) => {
-            if (!value) return true;
+            if (!value || value?.id) return true;
             return value && value.size <= 2 * 1024 * 1024;
           }
         )
@@ -105,7 +105,7 @@ export default function EditDeputyMeetingsForm({
       interview_ended_at: request?.interview_ended_at?.time
         ? parseTimeStringToDate(request.interview_ended_at.time)
         : undefined,
-      attachments: undefined,
+      attachments: request?.attachments || undefined,
       deleted_attachment_ids: [],
     },
     disabled: !isEditing,
