@@ -92,7 +92,6 @@ export default function TaskForm({
         id="attachments"
         multiple
         control={control}
-        label="المرفقات (PDF, PNG, JPG)"
         errorMessage={errors?.attachments?.message}
         accept={{
           "application/pdf": [".pdf"],

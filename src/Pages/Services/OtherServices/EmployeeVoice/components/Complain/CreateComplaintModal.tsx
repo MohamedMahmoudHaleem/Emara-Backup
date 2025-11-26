@@ -383,7 +383,6 @@ export default function ComplaintModal({
                 <Grid size={{ xs: 12 }}>
                   <FileInput
                     id="attachments"
-                    label="المرفقات"
                     control={control}
                     multiple
                     accept={{

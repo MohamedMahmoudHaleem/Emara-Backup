@@ -131,7 +131,6 @@ export default function WorkCardRequestForm({
         <Grid size={{ xs: 12 }}>
           <FileInput
             id="attachments"
-            label="المرفقات (PDF, PNG, JPG)"
             control={control}
             errorMessage={errors?.attachments?.message}
             multiple

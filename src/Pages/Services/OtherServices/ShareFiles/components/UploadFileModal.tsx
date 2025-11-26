@@ -223,7 +223,6 @@ export default function UploadFileModal({ open, onClose }: Props) {
             <Grid size={{ xs: 12 }}>
               <FileInput
                 id="attachment"
-                label="الملف"
                 control={control}
                 accept={{
                   "application/pdf": [".pdf"],

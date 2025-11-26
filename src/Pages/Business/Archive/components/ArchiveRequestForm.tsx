@@ -36,7 +36,6 @@ export default function ArchiveRequestForm({
         <Grid size={{ xs: 12 }}>
           <FileInput
             id="attachment"
-            label="المرفق (PDF, PNG, JPG)"
             control={control}
             required
             errorMessage={errors?.attachment?.message}
