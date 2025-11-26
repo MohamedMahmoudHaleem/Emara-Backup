@@ -1,9 +1,11 @@
 import ExportButton from "@/Components/ExportButton";
+import StatusChip from "@/Components/StatusChip";
 import {
   deleteArchiveService,
   exportArchiveService,
   getArchivesService,
 } from "@/services/archives";
+import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -17,7 +19,6 @@ import { useState } from "react";
 import { TArchiveRequest } from "./archive.types";
 import CreateArchiveModal from "./components/CreateArchiveModal";
 import EditArchiveRequestModal from "./components/EditArchiveModal/EditArchiveRequestModal";
-import useDebounce from "@/utils/hooks/useDebounce";
 
 const archiveCounts = {
   total: {
@@ -133,12 +134,26 @@ export default function Archive() {
         setSearchText={setSearch}
         title="كشف الملفات"
         columns={[
-          { key: "id", label: "رقم الملف" },
-          { key: "archived_at.human", label: "تاريخ الأرشفة" },
           { key: "file_name", label: "اسم الملف" },
-          { key: "type.label", label: "نوع الأرشفة" },
           { key: "size.human", label: "الحجم" },
+          { key: "type.label", label: "نوع الأرشفة" },
+          { key: "archived_at.human", label: "تاريخ الأرشفة" },
           { key: "status.label", label: "الحالة" },
+          {
+            key: "status.value",
+            label: "الحالة",
+            renderValue: ({ status }) => {
+              return (
+                <StatusChip
+                  status={status?.value}
+                  text={status?.label}
+                  {...(status?.value === "archived"
+                    ? { backgroundColor: "#F9FAFB", color: "#1F2A37" }
+                    : { backgroundColor: "#ECFDF3", color: "#085D3A" })}
+                />
+              );
+            },
+          },
           {
             key: "actions",
             label: "الإجراءات",
