@@ -40,7 +40,7 @@ export default forwardRef(function TimeInput(
       {label && (
         <InputLabel sx={{ mb: 1 }}>
           <Typography variant="body2" color="text.primary">
-            {required && (
+            {required && !disabled && (
               <Typography component="span" color="error" mr={0.5}>
                 *
               </Typography>

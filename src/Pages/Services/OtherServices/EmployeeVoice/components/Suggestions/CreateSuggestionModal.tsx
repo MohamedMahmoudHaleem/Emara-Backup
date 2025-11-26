@@ -320,6 +320,7 @@ export default function CreateSuggestionModal({
                     control={control}
                     render={({ field }) => (
                       <CustomSelect
+                        required
                         label="نوع المبادرة"
                         options={typeOptions}
                         value={field.value}
@@ -341,6 +342,7 @@ export default function CreateSuggestionModal({
                         fullWidth
                         label="وصف المبادرة"
                         placeholder="أدخل وصف المبادرة"
+                        required
                         rows={4}
                         multiline
                         {...field}
@@ -359,6 +361,7 @@ export default function CreateSuggestionModal({
                     render={({ field }) => (
                       <CustomInput
                         fullWidth
+                        required
                         label="الأثر المتوقع لهذا الاقتراح"
                         placeholder="أدخل الأثر المتوقع"
                         rows={4}

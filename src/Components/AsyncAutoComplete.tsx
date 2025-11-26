@@ -29,9 +29,7 @@ export type FetchResponse = {
   meta: { current_page: number | null; next_page: number | null };
 };
 
-export type AsyncAutocompleteProps<
-  Multiple extends boolean | undefined = false
-> = {
+export type AsyncAutocompleteProps<Multiple extends boolean | undefined = false> = {
   label?: string;
   name?: string;
   /** The form field value (id or array of ids) */
@@ -54,14 +52,13 @@ export type AsyncAutocompleteProps<
   ) => void;
   getOptionLabel?: (option: Option) => string;
   isOptionEqualToValue?: (option: Option, value: Option) => boolean;
+  required?: boolean;
 } & Omit<
   React.ComponentProps<typeof Autocomplete<Option, Multiple, false, false>>,
   "renderInput" | "options" | "onChange" | "multiple" | "value"
 >;
 
-export function AsyncAutoComplete<
-  Multiple extends boolean | undefined = false
->({
+export function AsyncAutoComplete<Multiple extends boolean | undefined = false>({
   label,
   placeholder,
   name,
@@ -76,6 +73,8 @@ export function AsyncAutoComplete<
   isOptionEqualToValue = (o, v) => o.id === v.id,
   onChange,
   getOptionKey,
+  required,
+  disabled,
   ...props
 }: AsyncAutocompleteProps<Multiple>) {
   const [search, setSearch] = useState("");
@@ -143,6 +142,11 @@ export function AsyncAutoComplete<
       {label && (
         <InputLabel sx={{ mb: 1 }}>
           <Typography variant="body2" color="text.primary">
+            {required && !disabled && (
+              <Typography component="span" color="error" mr={0.5}>
+                *
+              </Typography>
+            )}
             {label}
           </Typography>
         </InputLabel>
@@ -173,7 +177,7 @@ export function AsyncAutoComplete<
             if (!enableSearch) return;
             if (reason === "input") setSearch(newValue.trim());
           }}
-          readOnly={!enableSearch}
+          readOnly={!enableSearch || disabled}
           renderValue={(values, getItemProps) =>
             (Array.isArray(values) ? values : [values]).map(
               (option: any, index: number) => {

@@ -269,6 +269,7 @@ export default function CreateInquiryModal({
                     render={({ field }) => (
                       <CustomSelect
                         label="نوع الاستفسار"
+                        required
                         options={typeOptions}
                         value={field.value}
                         onChange={(value) => field.onChange(value)}
@@ -287,6 +288,7 @@ export default function CreateInquiryModal({
                     render={({ field }) => (
                       <CustomInput
                         fullWidth
+                        required
                         label="وصف الاستفسار"
                         placeholder="أدخل وصف الاستفسار"
                         rows={4}

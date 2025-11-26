@@ -118,6 +118,7 @@ export default function MaintenanceRequestForm({
                 label="نوع الصيانة"
                 options={enums?.maintenance_requests?.type}
                 helperText={errors?.type?.message}
+                required
                 error={!!errors?.type?.message}
               />
             )}
@@ -133,6 +134,7 @@ export default function MaintenanceRequestForm({
                 label="مستوى الأهمية"
                 options={enums?.maintenance_requests?.level}
                 helperText={errors?.level?.message}
+                required
                 error={!!errors?.level?.message}
               />
             )}
@@ -148,6 +150,7 @@ export default function MaintenanceRequestForm({
                 label="وصف الطلب"
                 placeholder="اكتب وصفًا مختصرًا للطلب"
                 rows={4}
+                required
                 multiline
                 {...field}
                 helperText={errors?.description?.message}

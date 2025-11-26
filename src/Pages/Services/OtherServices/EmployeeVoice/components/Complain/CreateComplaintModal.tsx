@@ -331,6 +331,7 @@ export default function ComplaintModal({
                         label="نوع الشكوى"
                         options={typeOptions}
                         value={field.value}
+                        required
                         onChange={(value) => field.onChange(value)}
                         error={!!errors?.type?.message}
                         helperText={errors?.type?.message}
@@ -348,6 +349,7 @@ export default function ComplaintModal({
                       <CustomSelect
                         label="مستوى الأهمية"
                         options={priorityOptions}
+                        required
                         value={field.value}
                         onChange={(value) => field.onChange(value)}
                         error={!!errors?.priority?.message}
@@ -367,6 +369,7 @@ export default function ComplaintModal({
                         fullWidth
                         label="وصف الشكوى"
                         placeholder="أدخل وصف الشكوى"
+                        required
                         rows={4}
                         multiline
                         {...field}
