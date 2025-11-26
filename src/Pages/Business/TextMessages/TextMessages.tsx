@@ -55,7 +55,7 @@ export default function TextMessages() {
   const { counts, text_messages, meta } = data || {};
 
   const { enums } = useEnums();
-  console.log(enums,"enums");
+  
   
 
   return (
