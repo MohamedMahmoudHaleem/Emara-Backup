@@ -59,7 +59,7 @@ export default function TaskForm({
             name="deadline"
             control={control}
             render={({ field }) => (
-              <DateInput {...field} label="تاريخ الإستحقاق" />
+              <DateInput {...field} label="تاريخ الإستحقاق" disablePast />
             )}
           />
         </Grid>
