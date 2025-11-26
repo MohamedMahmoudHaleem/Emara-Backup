@@ -33,7 +33,7 @@ const schema = yup.object({
           "file_size_must_be_less_than_2MB",
           "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
           (value: any) => {
-            if (!value) return true;
+            if (!value || value?.id) return true;
             return value && value.size <= 2 * 1024 * 1024;
           }
         )
@@ -70,6 +70,7 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
   const onSubmit = handleSubmit((data) => {
     mutate(data);
   });
+
   const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
