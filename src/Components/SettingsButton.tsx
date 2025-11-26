@@ -14,6 +14,7 @@ type Props = {
     onClick?: () => void;
     icon?: string;
     color?: string;
+    loading?: boolean;
   }[];
   btnSx?: SxProps;
 };
@@ -66,7 +67,7 @@ export default function SettingsButton({ menuItems, btnSx }: Props) {
           horizontal: "left",
         }}
       >
-        {menuItems?.map(({ label, onClick, icon, color }) => (
+        {menuItems?.map(({ label, onClick, icon, color, loading }) => (
           <MenuItem
             onClick={(e) => {
               e.preventDefault();
@@ -74,6 +75,7 @@ export default function SettingsButton({ menuItems, btnSx }: Props) {
               handleClose(onClick)();
             }}
             key={label}
+            disabled={loading}
           >
             {icon && <SvgColor src={icon} color={color} width={24} />}
             <Typography ml="8px" color={color}>

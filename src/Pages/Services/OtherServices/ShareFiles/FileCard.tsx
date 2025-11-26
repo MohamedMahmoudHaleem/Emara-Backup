@@ -10,7 +10,7 @@ import SettingsButton from "@Components/SettingsButton";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Avatar, Box, IconButton, styled, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { type ShareFile } from "./shareFiles.types";
 
 const AttendingBox = styled(Box)(() => ({
@@ -50,8 +50,9 @@ type Props = {
 };
 
 export default function FileCard({ file, onRefetch }: Props) {
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const toast = useToaster();
+
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const deleteMutation = useMutation({
     mutationFn: () => deleteShareFileService({ id: file.id }),
@@ -100,18 +101,33 @@ export default function FileCard({ file, onRefetch }: Props) {
     },
   });
 
-  const menuItems = [
-    ...(file.actions.is_deletable
-      ? [
-          {
-            label: "حذف الملف",
-            icon: "/assets/images/icons/delete.svg",
-            color: "#B54708",
-            onClick: () => setDeleteDialogOpen(true),
-          },
-        ]
-      : []),
-  ];
+  const menuItems = useMemo(
+    () => [
+      ...(file.actions.is_deletable
+        ? [
+            {
+              label: "حذف الملف",
+              icon: "/assets/images/icons/delete.svg",
+              color: "#B54708",
+              onClick: () => setDeleteDialogOpen(true),
+            },
+          ]
+        : []),
+      ...(file.actions.is_favoritable || file.actions.is_unfavoritable
+        ? [
+            {
+              icon: file.is_favorite
+                ? "/assets/images/icons/Astar.svg"
+                : "/assets/images/icons/star.svg",
+              label: file.is_favorite ? "حذف من المفضلة" : "اضافة للمفضلة",
+              onClick: () => favoriteMutation.mutate(),
+              loading: favoriteMutation.isPending,
+            },
+          ]
+        : []),
+    ],
+    [file.actions, file.is_favorite, favoriteMutation]
+  );
 
   const fileExtension = file.attachment.extension.toUpperCase();
 
@@ -125,7 +141,6 @@ export default function FileCard({ file, onRefetch }: Props) {
           height: "100%",
         }}
       >
-        {/* Top Section: Settings on left, File type icon on right */}
         <Box
           display={"flex"}
           alignItems={"center"}
@@ -151,7 +166,6 @@ export default function FileCard({ file, onRefetch }: Props) {
           {menuItems.length > 0 && <SettingsButton menuItems={menuItems} />}
         </Box>
 
-        {/* Middle Section: Title, Description, File Size */}
         <Typography fontWeight={700} variant="h6" mb={1}>
           {file.title}
         </Typography>
@@ -168,7 +182,6 @@ export default function FileCard({ file, onRefetch }: Props) {
           </Typography>
         </Box>
 
-        {/* User Info */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
           <Avatar
             src={file.user.avatar?.url}
@@ -182,14 +195,12 @@ export default function FileCard({ file, onRefetch }: Props) {
           </Typography>
         </Box>
 
-        {/* Bottom Section: Buttons on left, User on right */}
         <Box
           display={"flex"}
           alignItems={"center"}
           justifyContent={"space-between"}
         >
           <Box display="flex" alignItems="center" gap={1}>
-            {/* Date Button */}
             <AttendingBox>
               <SvgColor src="/assets/images/icons/calendar.svg" width={14} />
               <Typography fontWeight={500} variant="caption">
@@ -197,13 +208,8 @@ export default function FileCard({ file, onRefetch }: Props) {
               </Typography>
             </AttendingBox>
 
-            {/* Favorite Button */}
-            {(file.actions.is_favoritable || file.actions.is_unfavoritable) && (
-              <FavoriteButton
-                isFavorite={file.is_favorite}
-                onClick={() => favoriteMutation.mutate()}
-                loading={favoriteMutation.isPending}
-              >
+            {file.is_favorite && (
+              <FavoriteButton isFavorite={file.is_favorite}>
                 <SvgColor
                   width={14}
                   src="/assets/images/icons/Astar.svg"
