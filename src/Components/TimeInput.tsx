@@ -31,6 +31,7 @@ export default forwardRef(function TimeInput(
     value,
     onChange,
     placeholder,
+    disablePast,
     ...props
   }: Props,
   ref: Ref<HTMLInputElement> | undefined
@@ -58,6 +59,7 @@ export default forwardRef(function TimeInput(
           disabled={isDisabled}
           value={value}
           onChange={onChange}
+          disablePast={disablePast}
           ampm
           slots={{
             openPickerIcon: () => (
@@ -82,12 +84,19 @@ export default forwardRef(function TimeInput(
                 minHeight: "40px",
                 "&.Mui-focused .MuiPickersOutlinedInput-notchedOutline": {
                   border: "1px solid #9DA4AE",
-                  borderBottom: "2px solid #0D121C",
+                  borderBottom: "2px solid #0D121C !important",
                 },
                 "&:hover .MuiPickersOutlinedInput-notchedOutline": {
                   border: "1px solid #9DA4AE",
-                  borderBottom: "2px solid #0D121C",
+                  borderBottom: "2px solid #0D121C !important",
                 },
+                ...(!error
+                  ? {
+                      "& fieldset": {
+                        borderColor: "#9DA4AE !important",
+                      },
+                    }
+                  : {}),
               },
             },
           }}
