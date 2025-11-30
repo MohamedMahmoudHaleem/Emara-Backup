@@ -14,21 +14,21 @@ import ModelCard from "./components/ModelCard";
 import { IEmirateModel } from "./emirateModel.type";
 
 const countCards = {
-  downloads: {
-    title: "عدد التحميلات",
-    icon: "/assets/images/icons/reject.svg",
+  total: {
+    title: " إجمالي النماذج",
+    icon: "/assets/images/icons/files.svg",
   },
   latest: {
     title: "المُضافة حديثًا",
-    icon: "/assets/images/icons/timing.svg",
+    icon: "/assets/images/icons/upload.svg",
   },
   most_used: {
     title: "الأكثر استخدامًا",
-    icon: "/assets/images/icons/clock.svg",
+    icon: "/assets/images/icons/Astar.svg",
   },
-  total: {
-    title: " إجمالي النماذج",
-    icon: "/assets/images/icons/calendar.svg",
+  downloads: {
+    title: "عدد التحميلات",
+    icon: "/assets/images/icons/download.svg",
   },
 };
 

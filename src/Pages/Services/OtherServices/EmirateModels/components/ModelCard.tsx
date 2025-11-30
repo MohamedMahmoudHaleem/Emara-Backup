@@ -4,13 +4,14 @@ import { downloadFile } from "@/services/downloadFile";
 import { downloadModelService } from "@/services/emirateModels";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Typography } from "@mui/material";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { IEmirateModel } from "../emirateModel.type";
 
 type Props = { model: IEmirateModel };
 
 export default function ModelCard({ model }: Props) {
   const toast = useToaster();
+  const queryClient = useQueryClient();
 
   const { mutate, isPending } = useMutation({
     mutationFn: async () =>
@@ -19,6 +20,7 @@ export default function ModelCard({ model }: Props) {
         name: model.attachment.file_name,
       }),
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-emirate-models"] });
       toast.success({
         title: "تحميل النموذج",
         msg: "تم تحميل النموذج بنجاح",
