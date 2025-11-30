@@ -58,7 +58,7 @@ export type TArchiveRequestForm = {
   file_name: string;
   type: ArchiveTypeValue;
   status: ArchiveStatusValue;
-  archived_at: string;
+  archived_at: Date;
   description?: string;
   attachment: File | IAttachment | null;
   deleted_attachment_ids?: number[] | null;

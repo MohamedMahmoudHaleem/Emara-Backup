@@ -48,10 +48,9 @@ export default function Archive() {
   }>({ open: false });
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
-  const openArchiveRequestModal = (
-    data?: TArchiveRequest,
-    isEditing?: boolean
-  ) => setOpenRequestModal({ open: true, request: data, isEditing });
+  const openArchiveRequestModal = (data?: TArchiveRequest) =>
+    setOpenRequestModal({ open: true, request: data });
+  
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);

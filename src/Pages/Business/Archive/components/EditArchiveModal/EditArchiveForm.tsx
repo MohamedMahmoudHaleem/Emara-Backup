@@ -1,10 +1,10 @@
 import { updateArchiveService } from "@/services/archives";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { formatDateServer } from "@/utils/helpers/formatDateServer";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TArchiveRequest } from "../../archive.types";
@@ -15,9 +15,8 @@ const schema = yup.object({
   type: yup.string().trim().optional(),
   status: yup.string().trim().optional(),
   archived_at: yup
-    .string()
-    .trim()
-    .matches(/^\d{4}-\d{2}-\d{2}$/, "تنسيق التاريخ يجب أن يكون YYYY-MM-DD")
+    .date()
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("التاريخ مطلوب"),
   description: yup.string().trim().max(1000, "الوصف طويل جداً").optional(),
   attachment: yup
@@ -39,11 +38,9 @@ interface Props {
   onClose: () => void;
 }
 
-export default function EditArchiveForm({ request, editing, onClose }: Props) {
+export default function EditArchiveForm({ request, onClose }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
-
-  const [isEditing, setIsEditing] = useState(editing);
 
   const methods = useForm({
     resolver: yupResolver(schema),
@@ -51,11 +48,11 @@ export default function EditArchiveForm({ request, editing, onClose }: Props) {
       file_name: request?.file_name || "",
       type: request?.type?.value || "",
       status: request?.status?.value || "",
-      archived_at: request?.archived_at?.string,
+      archived_at: formatDateServer(request?.archived_at?.string),
       description: request?.description || "",
       attachment: request?.attachment,
     },
-    disabled: !isEditing,
+    disabled: true,
   });
   const { handleSubmit } = methods;
 
@@ -103,9 +100,10 @@ export default function EditArchiveForm({ request, editing, onClose }: Props) {
         <ArchiveRequestForm
           isLoading={isPending}
           onClose={onClose}
-          {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
-            : { btnText: "حفظ التغييرات" })}
+          {...{
+            btnClick: () => window?.open(request?.attachment?.url),
+            btnText: "تحميل الملف",
+          }}
         />
       </form>
     </FormProvider>

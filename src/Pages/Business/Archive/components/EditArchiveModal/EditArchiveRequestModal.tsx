@@ -12,7 +12,6 @@ type Props = {
   open: {
     open: boolean;
     request?: TArchiveRequest | null;
-    isEditing?: boolean;
   };
   onClose: () => void;
 };
@@ -45,11 +44,7 @@ export default function EditArchiveRequestModal({ open, onClose }: Props) {
       {isLoading ? (
         <Typography>جاري التحميل</Typography>
       ) : (
-        <EditArchiveForm
-          request={request}
-          editing={open?.isEditing}
-          onClose={onClose}
-        />
+        <EditArchiveForm request={request} onClose={onClose} />
       )}
     </CustomModal>
   );
