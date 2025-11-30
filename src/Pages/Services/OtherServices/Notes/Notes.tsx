@@ -19,11 +19,11 @@ const NotesCounts = {
     title: "إجمالي الملاحظات",
     icon: "/assets/images/icons/notes/sticky-note.svg",
   },
-  pinned: {
+  favorite: {
     title: "الملاحظات المفضلة",
     icon: "/assets/images/icons/Astar.svg",
   },
-  favorite: {
+  pinned: {
     title: "الملاحظات المثبتة",
     icon: "/assets/images/icons/notes/pin.svg",
   },
