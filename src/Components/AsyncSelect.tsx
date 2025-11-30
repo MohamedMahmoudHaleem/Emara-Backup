@@ -31,6 +31,7 @@ type PaginatedSelectProps = {
   renderValue?: (option: any) => string | number;
   error?: boolean;
   helperText?: string;
+  required?: boolean;
 } & Omit<SelectProps, "value" | "onChange">;
 
 export function AsyncSelect({
@@ -44,6 +45,7 @@ export function AsyncSelect({
   renderLabel,
   renderValue,
   helperText,
+  required,
   ...props
 }: PaginatedSelectProps) {
   const {
@@ -107,11 +109,18 @@ export function AsyncSelect({
 
   return (
     <>
-      <InputLabel style={{ marginBottom: 8 }}>
-        <Typography variant="body2" color="text.primary">
-          {label}
-        </Typography>
-      </InputLabel>
+      {label && (
+        <InputLabel style={{ marginBottom: 8 }}>
+          <Typography variant="body2" color="text.primary">
+            {required && !disabled && (
+              <Typography component="span" color="error" mr={0.5}>
+                *
+              </Typography>
+            )}
+            {label}
+          </Typography>
+        </InputLabel>
+      )}
       <FormControl error={error} sx={{ width: 1 }} disabled={isDisabled}>
         <Select
           value={value || ""}

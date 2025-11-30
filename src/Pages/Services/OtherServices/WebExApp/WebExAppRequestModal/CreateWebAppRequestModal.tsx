@@ -13,8 +13,14 @@ import WebExAppRequestForm from "./WebExAppRequestForm";
 const schema = yup.object({
   title: yup.string().trim().required("عنوان الاستفسار مطلوب"),
   meeting_at: yup.object({
-    date: yup.date().required("تاريخ الاستفسار مطلوب"),
-    time: yup.date().required("وقت الاستفسار مطلوب"),
+    date: yup
+      .date()
+      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .required("تاريخ الاستفسار مطلوب"),
+    time: yup
+      .date()
+      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .required("وقت الاستفسار مطلوب"),
   }),
 });
 type Props = {

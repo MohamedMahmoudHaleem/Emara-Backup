@@ -38,6 +38,8 @@ export default function TaskForm({
         label="اسم المهمة"
         placeholder="اسم المهمة"
         required
+        error={!!errors?.title}
+        helperText={errors?.title?.message}
       />
 
       <Grid container sx={{ my: 2 }} spacing={2}>
@@ -52,6 +54,8 @@ export default function TaskForm({
                 label="المسؤول عن المهمة"
                 renderLabel={(option) => option.name}
                 required
+                error={!!errors?.assigned_to_id}
+                helperText={errors?.assigned_to_id?.message}
               />
             )}
           />
@@ -66,6 +70,8 @@ export default function TaskForm({
                 label="تاريخ الإستحقاق"
                 disablePast
                 required
+                error={!!errors?.deadline}
+                helperText={errors?.deadline?.message}
               />
             )}
           />
@@ -83,6 +89,8 @@ export default function TaskForm({
             renderLabel={(option) => option.name}
             required
             sx={{ mb: 2 }}
+            error={!!errors?.reviewer_id}
+            helperText={errors?.reviewer_id?.message}
           />
         )}
       />
@@ -94,6 +102,8 @@ export default function TaskForm({
         {...register("description")}
         rows={4}
         multiline
+        error={!!errors?.description}
+        helperText={errors?.description?.message}
       />
 
       <FileInput

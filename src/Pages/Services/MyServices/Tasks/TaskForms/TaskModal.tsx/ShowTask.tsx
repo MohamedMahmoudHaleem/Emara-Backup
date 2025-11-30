@@ -17,7 +17,10 @@ const schema = yup.object({
   description: yup.string().trim().optional(),
   assigned_to_id: yup.number().required("هذا الحقل مطلوب"),
   reviewer_id: yup.number().required("هذا الحقل مطلوب"),
-  deadline: yup.date().required("هذا الحقل مطلوب"),
+  deadline: yup
+    .date()
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .required("هذا الحقل مطلوب"),
   status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup
     .array(

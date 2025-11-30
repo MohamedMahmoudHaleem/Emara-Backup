@@ -26,7 +26,10 @@ const schema = yup.object({
     .trim()
     .max(255, "المسمى الوظيفي طويل جداً")
     .required("المسمى الوظيفي مطلوب"),
-  hired_at: yup.date().required("تاريخ التعيين مطلوب"),
+  hired_at: yup
+    .date()
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .required("تاريخ التعيين مطلوب"),
   location: yup
     .string()
     .trim()

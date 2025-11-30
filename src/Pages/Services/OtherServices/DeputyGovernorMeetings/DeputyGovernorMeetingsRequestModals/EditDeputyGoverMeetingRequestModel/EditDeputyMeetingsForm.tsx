@@ -30,15 +30,24 @@ const schema = yup.object({
     .max(255, "المسمى الوظيفي طويل جداً")
     .optional(),
 
-  hired_at: yup.date().optional(),
+  hired_at: yup
+    .date()
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .optional(),
 
   location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
 
   phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
 
-  interview_started_at: yup.date().optional(),
+  interview_started_at: yup
+    .date()
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .optional(),
 
-  interview_ended_at: yup.date().optional(),
+  interview_ended_at: yup
+    .date()
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .optional(),
 
   interview_topic: yup
     .string()

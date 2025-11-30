@@ -12,8 +12,14 @@ import ClinicForm from "./ClinicForm";
 
 const schema = yup.object({
   reserved_at: yup.object({
-    date: yup.date().required("تاريخ الحجز مطلوب"),
-    time: yup.date().required("وقت الحجز مطلوب"),
+    date: yup
+      .date()
+      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .required("تاريخ الحجز مطلوب"),
+    time: yup
+      .date()
+      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .required("وقت الحجز مطلوب"),
   }),
   reason: yup
     .string()

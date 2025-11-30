@@ -22,8 +22,14 @@ const schema = yup.object().shape({
   title: yup.string().trim().required("عنوان الاجتماع مطلوب"),
   type: yup.string().trim().required("طريقة الاجتماع مطلوبة"),
   scheduled_at: yup.object({
-    date: yup.date().optional(),
-    time: yup.date().optional(),
+    date: yup
+      .date()
+      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .optional(),
+    time: yup
+      .date()
+      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .optional(),
   }),
   duration: yup.string().trim().required("مدة الاجتماع مطلوبة"),
   location: yup

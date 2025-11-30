@@ -14,8 +14,14 @@ import HallReservationForm from "./../HallReservationForm";
 const schema = yup.object({
   hall_name: yup.string().trim().required("اسم القاعة مطلوب"),
   reserved_at: yup.object({
-    date: yup.date().optional(),
-    time: yup.date().optional(),
+    date: yup
+      .date()
+      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .optional(),
+    time: yup
+      .date()
+      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .optional(),
   }),
   reason: yup
     .string()

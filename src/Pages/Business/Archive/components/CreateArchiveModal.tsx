@@ -19,7 +19,10 @@ const schema = yup.object({
 
   type: yup.string().trim().required("نوع الأرشفة مطلوب"),
   status: yup.string().trim().required("حالة الملف مطلوبة"),
-  archived_at: yup.date().required("تاريخ الأرشفة مطلوب"),
+  archived_at: yup
+    .date()
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .required("تاريخ الأرشفة مطلوب"),
 
   description: yup.string().trim().max(1000, "الوصف طويل جداً").optional(),
 
