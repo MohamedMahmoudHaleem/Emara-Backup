@@ -87,12 +87,22 @@ export default function EmirateModels() {
           setSearchText={setSearch}
           filters={[
             {
+              type: "text",
+              label: "اسم النموذج",
+              name: "title",
+            },
+            {
               type: "date-range",
               label: "تاريخ التحديث",
               children: [
                 { name: "updated_at_from", label: "من" },
                 { name: "updated_at_to", label: "إلى" },
               ],
+            },
+            {
+              type: "text",
+              label: "الإدارة",
+              name: "department",
             },
             {
               name: "is_most_used",
