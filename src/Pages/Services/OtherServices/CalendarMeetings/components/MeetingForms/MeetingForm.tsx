@@ -7,6 +7,7 @@ import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getUsersService } from "@/services/users";
 import { Box, Button, FormControl, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
+import { IMeetingForm } from "../types/meeting";
 
 type Props = {
   onClose: () => void;
@@ -35,7 +36,11 @@ export default function MeetingForm({
     },
   } = useEnums();
 
-  const { control, watch } = useFormContext();
+  const {
+    control,
+    watch,
+    formState: { errors },
+  } = useFormContext<IMeetingForm>();
 
   const selectedType = watch("type");
 
@@ -53,6 +58,8 @@ export default function MeetingForm({
                 label="عنوان الاجتماع"
                 fullWidth
                 placeholder="اجتماع متابعة المشاريع"
+                error={!!errors.title}
+                helperText={errors?.title?.message}
               />
             )}
           />
@@ -71,6 +78,8 @@ export default function MeetingForm({
                   displayEmpty
                   options={type}
                   placeholder="اختر طريقة الاجتماع"
+                  error={!!errors.type}
+                  helperText={errors?.type?.message}
                 />
               </FormControl>
             )}
@@ -82,7 +91,13 @@ export default function MeetingForm({
             name="scheduled_at.date"
             control={control}
             render={({ field }) => (
-              <DateInput {...field} label="تاريخ الاجتماع" required />
+              <DateInput
+                {...field}
+                label="تاريخ الاجتماع"
+                required
+                error={!!errors.scheduled_at?.date}
+                helperText={errors?.scheduled_at?.date?.message}
+              />
             )}
           />
         </Grid>
@@ -97,6 +112,8 @@ export default function MeetingForm({
                 label="وقت الاجتماع"
                 required
                 placeholder="وقت الاجتماع"
+                error={!!errors.scheduled_at?.time}
+                helperText={errors?.scheduled_at?.time?.message}
               />
             )}
           />
@@ -115,6 +132,8 @@ export default function MeetingForm({
                   options={duration}
                   placeholder="اختر المدة"
                   label="مدة الاجتماع"
+                  error={!!errors.duration}
+                  helperText={errors?.duration?.message}
                 />
               </FormControl>
             )}
@@ -133,6 +152,8 @@ export default function MeetingForm({
                   fullWidth
                   placeholder="قاعة الاجتماعات - غرفة B-12"
                   label="مكان الاجتماع"
+                  error={!!errors.location}
+                  helperText={errors?.location?.message}
                 />
               )}
             />
@@ -142,7 +163,7 @@ export default function MeetingForm({
         {(selectedType === "online" || selectedType === "hybrid") && (
           <Grid size={{ md: 12 }}>
             <Controller
-              name="meeting_link"
+              name="link"
               control={control}
               render={({ field }) => (
                 <CustomInput
@@ -151,6 +172,8 @@ export default function MeetingForm({
                   fullWidth
                   placeholder="https://meeting-link.com"
                   label="رابط الاجتماع"
+                  error={!!errors.link}
+                  helperText={errors?.link?.message}
                 />
               )}
             />
@@ -171,6 +194,8 @@ export default function MeetingForm({
                 getOptionKey={(option) => option?.id}
                 multiple
                 placeholder="اختر المشاركين"
+                error={!!errors.user_ids}
+                helperText={errors?.user_ids?.message}
               />
             )}
           />
@@ -188,6 +213,8 @@ export default function MeetingForm({
                   options={duration}
                   placeholder="اختر وقت التذكير"
                   label="تذكير بالاجتماع"
+                  error={!!errors.reminder}
+                  helperText={errors?.reminder?.message}
                 />
               </FormControl>
             )}
@@ -206,6 +233,8 @@ export default function MeetingForm({
                 rows={3}
                 placeholder="هذا النص هو مثال لوصف الاجتماع..."
                 label="وصف الاجتماع"
+                error={!!errors.description}
+                helperText={errors?.description?.message}
               />
             )}
           />

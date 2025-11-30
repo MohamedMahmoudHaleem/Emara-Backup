@@ -32,9 +32,10 @@ const schema = yup.object().shape({
       is: (val: string) => val === "offline" || val === "hybrid",
       then: (schema) => schema.required("مكان الاجتماع مطلوب"),
     }),
-  meeting_link: yup
+  link: yup
     .string()
     .trim()
+    .url("رابط الاجتماع غير صالح")
     .when("type", {
       is: (val: string) => val === "online" || val === "hybrid",
       then: (schema) => schema.required("رابط الاجتماع مطلوب"),
@@ -55,7 +56,7 @@ export default function CreateMeetingModal({ open, onClose }: Props) {
       type: "",
       duration: "",
       location: "",
-      meeting_link: "",
+      link: "",
       reminder: "",
       description: "",
       user_ids: [],

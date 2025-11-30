@@ -36,9 +36,10 @@ const schema = yup.object().shape({
       is: (val: string) => val === "offline" || val === "hybrid",
       then: (schema) => schema.required("مكان الاجتماع مطلوب"),
     }),
-  meeting_link: yup
+  link: yup
     .string()
     .trim()
+    .url("رابط الاجتماع غير صالح")
     .when("type", {
       is: (val: string) => val === "online" || val === "hybrid",
       then: (schema) => schema.required("رابط الاجتماع مطلوب"),
@@ -73,7 +74,7 @@ export default function EditMeetingForm({
       },
       duration: meetingData?.duration || "",
       location: meetingData?.location || "",
-      meeting_link: meetingData?.meeting_link || "",
+      link: meetingData?.link || "",
       reminder: meetingData?.reminder || "",
       description: meetingData?.description || "",
       user_ids: meetingData?.users?.map((user: IUser) => user?.id) || [],

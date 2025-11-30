@@ -17,3 +17,20 @@ export interface Meeting {
   location?: string;
   [key: string]: any;
 }
+
+export interface IMeetingForm {
+  id: number;
+  title: string;
+  description?: string;
+  scheduled_at: {
+    date: Date;
+    time: Date;
+  };
+  reminder?: number;
+  type: string;
+  duration?: number;
+  location?: string;
+  link?: string;
+  user_ids: number[];
+  [key: string]: any;
+}
