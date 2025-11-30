@@ -393,7 +393,7 @@ export default function ComplaintModal({
                       "application/pdf": [".pdf"],
                       "image/*": [".png", ".jpg", ".jpeg"],
                     }}
-                    errorMessage={errors?.attachments?.message}
+                    errorMessage={errors?.attachments?.[0]?.message}
                     disabled={isReadOnly}
                     setDeletedFiles={
                       isEditMode
