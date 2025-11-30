@@ -219,6 +219,9 @@ export default function ComplaintModal({
         queryClient.invalidateQueries({
           queryKey: ["employee-voice-complaints"],
         });
+        queryClient.invalidateQueries({
+          queryKey: ["employee-voice-counts"],
+        });
         toast.success({
           title: isEditMode ? "تم تحديث الشكوى" : "تم إرسال الشكوى بنجاح",
           msg: isEditMode

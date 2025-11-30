@@ -211,6 +211,9 @@ export default function CreateSuggestionModal({
         queryClient.invalidateQueries({
           queryKey: ["employee-voice-suggestions"],
         });
+        queryClient.invalidateQueries({
+          queryKey: ["employee-voice-counts"],
+        });
         toast.success({
           title: isEditMode ? "تم تحديث المبادرة" : "تم إرسال المبادرة بنجاح",
           msg: isEditMode

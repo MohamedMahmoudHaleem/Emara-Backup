@@ -110,6 +110,9 @@ export default function Complain() {
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-complaints"],
       });
+      queryClient.invalidateQueries({
+        queryKey: ["employee-voice-counts"],
+      });
       setDeleteComplaintId(null);
     },
     onError: () => {

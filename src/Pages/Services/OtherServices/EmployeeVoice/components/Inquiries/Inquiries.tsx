@@ -107,6 +107,9 @@ export default function Inquiries() {
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-inquiries"],
       });
+      queryClient.invalidateQueries({
+        queryKey: ["employee-voice-counts"],
+      });
       setDeleteInquiryId(null);
     },
     onError: () => {

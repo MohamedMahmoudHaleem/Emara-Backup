@@ -108,6 +108,9 @@ export default function Suggestions() {
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-suggestions"],
       });
+      queryClient.invalidateQueries({
+        queryKey: ["employee-voice-counts"],
+      });
       setDeleteSuggestionId(null);
     },
     onError: () => {

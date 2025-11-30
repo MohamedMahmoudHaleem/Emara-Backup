@@ -159,6 +159,9 @@ export default function CreateInquiryModal({
         queryClient.invalidateQueries({
           queryKey: ["employee-voice-inquiries"],
         });
+        queryClient.invalidateQueries({
+          queryKey: ["employee-voice-counts"],
+        });
         toast.success({
           title: isEditMode ? "تم تحديث الاستفسار" : "تم إرسال الاستفسار بنجاح",
           msg: isEditMode
