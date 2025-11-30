@@ -4,7 +4,6 @@ import {
   Chip,
   CircularProgress,
   FormControl,
-  FormHelperText,
   InputLabel,
   TextField,
   Typography,
@@ -267,9 +266,6 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
           }
           {...props}
         />
-        {error && (
-          <FormHelperText>{helperText || "هذا الحقل مطلوب"}</FormHelperText>
-        )}
       </FormControl>
     </>
   );
