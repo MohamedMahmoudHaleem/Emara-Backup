@@ -22,10 +22,7 @@ const schema = yup.object().shape({
       .date()
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ الاجتماع مطلوب"),
-    time: yup
-      .date()
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
-      .required("وقت الاجتماع مطلوب"),
+    time: yup.date().required("وقت الاجتماع مطلوب"),
   }),
   duration: yup.string().trim().required("مدة الاجتماع مطلوبة"),
   location: yup

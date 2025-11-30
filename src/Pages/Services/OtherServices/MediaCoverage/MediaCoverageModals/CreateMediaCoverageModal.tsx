@@ -24,10 +24,7 @@ const schema = yup.object({
       .date()
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ التغطية مطلوب"),
-    time: yup
-      .date()
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
-      .required("وقت التغطية مطلوب"),
+    time: yup.date().required("وقت التغطية مطلوب"),
   }),
   reason_for_coverage: yup
     .string()

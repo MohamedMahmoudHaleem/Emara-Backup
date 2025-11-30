@@ -17,10 +17,7 @@ const schema = yup.object({
       .date()
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ الاستفسار مطلوب"),
-    time: yup
-      .date()
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
-      .required("وقت الاستفسار مطلوب"),
+    time: yup.date().required("وقت الاستفسار مطلوب"),
   }),
 });
 type Props = {

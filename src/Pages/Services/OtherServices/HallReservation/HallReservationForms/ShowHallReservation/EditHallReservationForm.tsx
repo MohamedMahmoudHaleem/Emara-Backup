@@ -18,10 +18,7 @@ const schema = yup.object({
       .date()
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .optional(),
-    time: yup
-      .date()
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
-      .optional(),
+    time: yup.date().optional(),
   }),
   reason: yup
     .string()

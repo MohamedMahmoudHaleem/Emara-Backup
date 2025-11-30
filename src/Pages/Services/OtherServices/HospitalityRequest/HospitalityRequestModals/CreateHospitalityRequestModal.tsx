@@ -24,10 +24,7 @@ const schema = yup.object({
       .date()
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ الضيافة مطلوب"),
-    time: yup
-      .date()
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
-      .required("وقت الضيافة مطلوب"),
+    time: yup.date().required("وقت الضيافة مطلوب"),
   }),
   number_of_people: yup
     .number()
