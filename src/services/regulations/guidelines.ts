@@ -16,7 +16,7 @@ export const getGuidelinesService = async ({
     query: {
       page,
       q,
-      filters,
+      ...filters,
     },
   });
   return { ...data, meta };

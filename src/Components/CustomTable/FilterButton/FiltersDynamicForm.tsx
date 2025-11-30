@@ -289,7 +289,7 @@ export default function FiltersDynamicForm({
           startIcon={<img src="/assets/images/icons/close.svg" />}
           size="small"
           onClick={() => {
-            setValue(undefined);
+            // setValue(undefined);
             reset(
               value
                 ? Object.keys(value)?.reduce(
@@ -298,7 +298,7 @@ export default function FiltersDynamicForm({
                   )
                 : undefined
             );
-            handlePageChange?.(1);
+            // handlePageChange?.(1);
           }}
           color="inherit"
           sx={{ width: "fit-content" }}

@@ -28,7 +28,12 @@ export default function FilterButton({
       <Badge
         color="error"
         variant="dot"
-        invisible={!(value && Object.values(value)?.some((v) => v))}
+        invisible={
+          !(
+            value &&
+            Object.values(value)?.some((v) => v !== undefined && v !== "")
+          )
+        }
       >
         <Button
           sx={{
