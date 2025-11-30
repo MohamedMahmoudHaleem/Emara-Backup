@@ -51,6 +51,13 @@ export default function ShowTask({ onClose, task, editing }: Props) {
       const formData = new FormData();
 
       Object.entries(submitData).forEach(([key, value]) => {
+         if (key === "attachments") {
+           return appendFormData(
+             formData,
+             key,
+             value?.filter((v: any) => !v?.id)
+           );
+         }
         appendFormData(formData, key, value);
       });
 
