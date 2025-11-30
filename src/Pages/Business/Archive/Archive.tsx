@@ -138,7 +138,6 @@ export default function Archive() {
           { key: "size.human", label: "الحجم" },
           { key: "type.label", label: "نوع الأرشفة" },
           { key: "archived_at.human", label: "تاريخ الأرشفة" },
-          { key: "status.label", label: "الحالة" },
           {
             key: "status.value",
             label: "الحالة",
