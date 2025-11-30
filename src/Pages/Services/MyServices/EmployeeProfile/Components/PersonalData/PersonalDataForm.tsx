@@ -16,12 +16,11 @@ const schema = yup.object({
     .string()
     .trim()
     .required("رقم الجوال مطلوب")
-    .test("valid-phone", "رقم الجوال غير صالح", (value) => {
-      if (!value) return false;
-      const cleaned = value.replace(/[^\d+]/g, "");
-      return /^\+?[1-9]\d{7,14}$/.test(cleaned);
-    }),
+    .matches(/^\+?\d+$/, "رقم الجوال غير صالح")
+    .min(8, "رقم الجوال غير صالح")
+    .max(15, "رقم الجوال غير صالح"),
 });
+
 
 type Props = { userData: TObject };
 
