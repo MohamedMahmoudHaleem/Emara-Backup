@@ -1,7 +1,6 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   exportGuidelinesService,
   getGuidelinesService,
@@ -35,8 +34,6 @@ const cards = [
 ];
 
 export default function Guidelines() {
-  const { enums } = useEnums();
-
   const [page, setPage] = useState<number>(1);
   const [filters, setFilters] = useState<Record<string, any>>();
   const [search, setSearch] = useState<string>();
@@ -100,10 +97,9 @@ export default function Guidelines() {
               name: "title",
             },
             {
-              type: "select",
+              type: "text",
               label: "الإدارة",
-              name: "type",
-              options: enums?.regulations.type,
+              name: "department",
             },
             {
               name: "is_most_used",

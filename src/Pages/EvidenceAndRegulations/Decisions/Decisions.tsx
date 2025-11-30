@@ -1,7 +1,6 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   exportDecisionsService,
   getDecisionsService,
@@ -17,7 +16,6 @@ import { useMemo, useState } from "react";
 import DecisionsList from "./components/DecisionsList";
 
 export default function Decisions() {
-  const { enums } = useEnums();
   const [search, setSearch] = useState<string>("");
   const q = useDebounce(search);
   const [filters, setFilters] = useState<Record<string, any>>();
@@ -106,10 +104,9 @@ export default function Decisions() {
               name: "title",
             },
             {
-              type: "select",
+              type: "text",
               label: "الإدارة",
-              name: "type",
-              options: enums?.regulations.type,
+              name: "department",
             },
             {
               name: "is_most_used",
