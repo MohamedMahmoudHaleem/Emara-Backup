@@ -128,7 +128,7 @@ export default function TechnicalSupport() {
         title="كشف الدعم الفني"
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at.human", label: "تاريخ الطلب" },
+          { key: "created_at.string", label: "تاريخ الطلب" },
           { key: "employee_number", label: "رقم الموظف" },
           { key: "job_title", label: "المسمي الوظيفي" },
           { key: "type.label", label: "نوع المشكلة" },
