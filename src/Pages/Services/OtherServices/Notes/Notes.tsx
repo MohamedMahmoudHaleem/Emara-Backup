@@ -110,7 +110,7 @@ export default function Notes() {
             type: "text",
           },
           {
-            name: "status",
+            name: "type",
             label: " نوع الملاحظة",
             type: "select",
             options: enums?.notes?.type,
