@@ -1,11 +1,11 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
-  Box,
-  Button,
-  Checkbox,
-  FormControlLabel,
-  Grid,
-  Stack,
+    Box,
+    Button,
+    Checkbox,
+    FormControlLabel,
+    Grid,
+    Stack,
 } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
@@ -16,6 +16,7 @@ import CustomInput from "@/Components/CustomInput";
 import CustomModal from "@/Components/CustomModal";
 import FileInput from "@/Components/FileInput/FileInput";
 import { SvgColor } from "@/Components/SvgColor";
+import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { createShareFileService } from "@/services/shareFiles";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -145,10 +146,7 @@ export default function UploadFileModal({ open, onClose }: Props) {
                 id="attachment"
                 required
                 control={control}
-                accept={{
-                  "application/pdf": [".pdf"],
-                  "image/*": [".png", ".jpg", ".jpeg"],
-                }}
+                accept={ACCEPTED_FILE_TYPES}
                 errorMessage={errors?.attachment?.message}
               />
             </Grid>

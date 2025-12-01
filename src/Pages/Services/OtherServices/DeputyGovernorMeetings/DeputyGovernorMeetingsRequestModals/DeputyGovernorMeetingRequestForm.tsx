@@ -1,5 +1,6 @@
 import DateInput from "@/Components/DateInput";
 import TimeInput from "@/Components/TimeInput";
+import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import CustomInput from "@Components/CustomInput";
 import FileInput from "@Components/FileInput/FileInput";
 import { Box, Button, Grid, Typography } from "@mui/material";
@@ -194,10 +195,7 @@ export default function DeputyGovernorMeetingRequestForm({
             control={control}
             errorMessage={errors?.attachments?.message}
             multiple
-            accept={{
-              "application/pdf": [".pdf"],
-              "image/*": [".png", ".jpg", ".jpeg"],
-            }}
+            accept={ACCEPTED_FILE_TYPES}
             setDeletedFiles={(id: number) =>
               setValue("deleted_attachment_ids", [
                 ...(watch("deleted_attachment_ids") || []),

@@ -1,11 +1,11 @@
 import {
-  Box,
-  Button,
-  FormControl,
-  FormHelperText,
-  Grid,
-  type SxProps,
-  Typography,
+    Box,
+    Button,
+    FormControl,
+    FormHelperText,
+    Grid,
+    type SxProps,
+    Typography,
 } from "@mui/material";
 import { type Accept, useDropzone } from "react-dropzone";
 import { type Control, Controller } from "react-hook-form";
@@ -199,7 +199,7 @@ const ControllerRenderer = ({
               <Box textAlign="start">
                 <Typography variant="body2">
                   الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ
-                  المدعومة .jpg و .png و .pdf.
+                  المدعومة .jpg, .png, .pdf, .doc, .ppt, .svg, .excel, .webp.
                 </Typography>
               </Box>
             )}

@@ -11,18 +11,19 @@ import FileInput from "@/Components/FileInput/FileInput";
 import Loader from "@/Components/Loader";
 import { SvgColor } from "@/Components/SvgColor";
 import {
-  createComplaintService,
-  getComplaintDetailsService,
-  updateComplaintService,
+    createComplaintService,
+    getComplaintDetailsService,
+    updateComplaintService,
 } from "@/services/employeeVoice/complaints";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { type IAttachment } from "@/types/attachment.type";
 import {
-  type ComplaintDetailsResponse,
-  type CreateComplaintFormValues,
+    type ComplaintDetailsResponse,
+    type CreateComplaintFormValues,
 } from "./complain.types";
 
 const typeOptions = [
@@ -386,10 +387,7 @@ export default function ComplaintModal({
                     id="attachments"
                     control={control}
                     multiple
-                    accept={{
-                      "application/pdf": [".pdf"],
-                      "image/*": [".png", ".jpg", ".jpeg"],
-                    }}
+                    accept={ACCEPTED_FILE_TYPES}
                     errorMessage={errors?.attachments?.message}
                     disabled={isReadOnly}
                     setDeletedFiles={

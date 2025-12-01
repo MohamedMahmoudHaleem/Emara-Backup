@@ -1,5 +1,6 @@
 import CustomModal from "@/Components/CustomModal";
 import { SvgColor } from "@/Components/SvgColor";
+import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
 import { createDeputyGovernorMeetingRequestService } from "@/services/deputyGovernorMeetings";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
@@ -65,6 +66,14 @@ const schema = yup.object({
           (value: any) => {
             if (!value) return true;
             return value && value.size <= 2 * 1024 * 1024;
+          }
+        )
+        .test(
+          "file_format",
+          "صيغة الملف غير مدعومة",
+          (value: any) => {
+            if (!value) return true;
+            return value && SUPPORTED_FORMATS.includes(value.type);
           }
         )
     )
