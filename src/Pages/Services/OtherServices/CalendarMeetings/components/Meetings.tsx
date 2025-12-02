@@ -145,7 +145,7 @@ export default function Meetings({
                   status={
                     {
                       todo: "urgent",
-                      upcoming: "underReview",
+                      upcoming: "upcoming",
                       done: "completed",
                     }[item?.status?.value as string] as StatusType
                   }
