@@ -6,6 +6,7 @@ import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import SectionTitle from "@/Components/SectionTitle";
 import { getShareFilesService } from "@/services/shareFiles";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
@@ -17,6 +18,7 @@ export default function ShareFiles() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
+  const [filters, setFilters] = useState<Record<string, any>>();
   const toast = useToaster();
   const queryClient = useQueryClient();
 
@@ -28,8 +30,9 @@ export default function ShareFiles() {
       getShareFilesService({
         page: currentPage,
         q,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["share-files", currentPage, q],
+    queryKey: ["share-files", currentPage, q, filters],
   });
 
   useEffect(() => {
@@ -126,6 +129,28 @@ export default function ShareFiles() {
         hasSearch
         searchText={search}
         setSearchText={handleSearchChange}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+          {
+            type: "text",
+            label: "اسم الملف",
+            name: "title",
+          },
+          {
+            type: "checkbox",
+            label: "إضافة كمفضلة",
+            name: "is_favorite",
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
       />
 
       <Grid container spacing={2}>
