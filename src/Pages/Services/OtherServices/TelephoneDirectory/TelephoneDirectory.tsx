@@ -13,6 +13,7 @@ import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 
 // Types
@@ -66,7 +67,7 @@ export default function TelephoneDirectory() {
 
   const [messageOpen, setMessageOpen] = useState<{ employeeId: number }>();
   const [currentPage, setCurrentPage] = useState(1);
-
+  const [filters, setFilters] = useState<Record<string, any>>();
   const openMessage = useCallback(
     (v: number) => setMessageOpen({ employeeId: v }),
     []
@@ -74,8 +75,13 @@ export default function TelephoneDirectory() {
   const closeMessage = useCallback(() => setMessageOpen(undefined), []);
 
   const { data, isLoading } = useQuery<TelephoneDirectoryResponse>({
-    queryFn: () => getTelephoneDirectoryService({ page: currentPage, q }),
-    queryKey: ["get-telephone-directory", currentPage, q],
+    queryFn: () =>
+      getTelephoneDirectoryService({
+        page: currentPage,
+        q,
+        filters: formatFilters(filters),
+      }),
+    queryKey: ["get-telephone-directory", currentPage, q, filters],
   });
 
   const { counts, contacts, meta } = data ?? {};
@@ -111,8 +117,6 @@ export default function TelephoneDirectory() {
       </Grid>
 
       <CustomTable
-        searchText={search}
-        setSearchText={setSearch}
         isLoading={isLoading}
         handlePageChange={setCurrentPage}
         title="دليل الموظفين"
@@ -135,10 +139,29 @@ export default function TelephoneDirectory() {
           },
         ]}
         rows={contacts ?? []}
+        hasSearch
+        searchText={search}
+        setSearchText={setSearch}
+        filters={[
+          {
+            type: "text",
+            name: "employee_name",
+            label: "اسم الموظف",
+          },
+          {
+            type: "text",
+            name: "job_title",
+            label: "المسمى الوظيفي",
+          },
+          { type: "text", name: "phone", label: "رقم الهاتف" },
+          { type: "text", name: "email", label: "البريد الإلكتروني" },
+          { type: "text", name: "management", label: "الإدارة" },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
         hasPagination
         totalPagesCount={meta?.last_page ?? 1}
         page={meta?.current_page ?? 1}
-        hasSearch
         buttons={<ExportButton service={exportTelephoneDirectoryService} />}
       />
     </Box>
