@@ -16,10 +16,10 @@ import UpcomingEvents from "./components/UpcomingEvents";
 
 const greetingsCount = {
   total: {
-    title: "إجمالي الاجتماعات",
+    title: "إجمالي البطاقات ",
     icon: "/assets/images/icons/gift-card.svg",
   },
-  sent: { title: "البطاقات المُرسلة", icon: "/assets/images/icons/timing.svg" },
+  sent: { title: "البطاقات المُرسلة", icon: "/assets/images/icons/chat/send.svg" },
   received: {
     title: "البطاقات المُستلمة",
     icon: "/assets/images/icons/mailOpen.svg",
