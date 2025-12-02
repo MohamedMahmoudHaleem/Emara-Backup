@@ -5,6 +5,7 @@ import { Box, Grid } from "@mui/material";
 
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getModelsService } from "@/services/emirateModels";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
@@ -14,25 +15,26 @@ import ModelCard from "./components/ModelCard";
 import { IEmirateModel } from "./emirateModel.type";
 
 const countCards = {
-  downloads: {
-    title: "عدد التحميلات",
-    icon: "/assets/images/icons/reject.svg",
+  total: {
+    title: " إجمالي النماذج",
+    icon: "/assets/images/icons/files .svg",
   },
   latest: {
     title: "المُضافة حديثًا",
-    icon: "/assets/images/icons/timing.svg",
+    icon: "/assets/images/icons/upload.svg",
   },
   most_used: {
     title: "الأكثر استخدامًا",
-    icon: "/assets/images/icons/clock.svg",
+    icon: "/assets/images/icons/Astar.svg",
   },
-  total: {
-    title: " إجمالي النماذج",
-    icon: "/assets/images/icons/calendar.svg",
+  downloads: {
+    title: "عدد التحميلات",
+    icon: "/assets/images/icons/download.svg",
   },
 };
 
 export default function EmirateModels() {
+  const { enums } = useEnums();
   const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState<Record<string, any>>();
   const [search, setSearch] = useState<string>();
@@ -87,12 +89,23 @@ export default function EmirateModels() {
           setSearchText={setSearch}
           filters={[
             {
+              name: "title",
+              type: "text",
+              label: "اسم النموذج",
+            },
+            {
               type: "date-range",
               label: "تاريخ التحديث",
               children: [
                 { name: "updated_at_from", label: "من" },
                 { name: "updated_at_to", label: "إلى" },
               ],
+            },
+            {
+              type: "select",
+              name: "department",
+              label: "الإدارة",
+              options: enums?.emirate_forms?.department,
             },
             {
               name: "is_most_used",
