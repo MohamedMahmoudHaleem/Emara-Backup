@@ -32,6 +32,7 @@ export default function WebExAppRequestForm({
               <CustomInput
                 required
                 fullWidth
+                label="عنوان الاجتماع"
                 placeholder="عنوان الاجتماع"
                 {...field}
                 sx={{ height: "56px" }}

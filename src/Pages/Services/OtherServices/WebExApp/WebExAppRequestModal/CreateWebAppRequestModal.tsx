@@ -61,7 +61,7 @@ export default function CreateWebAppRequestModal({ open, onClose }: Props) {
     <CustomModal
       open={open}
       onClose={onClose}
-      title={"طلب موعد مقابلة"}
+      title={"طلب اجتماع WebEx"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
     >
       <FormProvider {...methods}>
