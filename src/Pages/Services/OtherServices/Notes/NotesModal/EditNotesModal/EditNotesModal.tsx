@@ -26,7 +26,7 @@ export default function EditNotesModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title="تعديل طلب الضيافة"
+      title={open?.isEditing ? "تعديل الملاحظة" : "عرض الملاحظة"}
       icon={<SvgColor src="/assets/images/icons/file.svg" />}
     >
       {isLoading ? (
