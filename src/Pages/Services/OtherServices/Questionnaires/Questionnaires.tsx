@@ -122,7 +122,7 @@ export default function Questionnaires() {
                 <SvgColor width={20} src="/assets/images/icons/plus.svg" />
               }
             >
-              إضافة استبيان جديد
+            طلب استبيان جديد
             </Button>
           }
         />
