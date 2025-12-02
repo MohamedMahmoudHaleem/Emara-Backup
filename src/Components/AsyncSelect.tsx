@@ -44,6 +44,7 @@ export function AsyncSelect({
   renderLabel,
   renderValue,
   helperText,
+  required,
   ...props
 }: PaginatedSelectProps) {
   const {
@@ -61,7 +62,6 @@ export function AsyncSelect({
     retry: 1,
     initialPageParam: 1,
   });
-
   const observerRef = useRef<HTMLDivElement | null>(null);
 
   const items = useMemo(
@@ -109,6 +109,11 @@ export function AsyncSelect({
     <>
       <InputLabel style={{ marginBottom: 8 }}>
         <Typography variant="body2" color="text.primary">
+          {required && !disabled && (
+            <Typography component="span" color="error" mr={0.5}>
+              *
+            </Typography>
+          )}
           {label}
         </Typography>
       </InputLabel>
