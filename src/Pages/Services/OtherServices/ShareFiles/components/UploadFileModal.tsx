@@ -129,7 +129,7 @@ export default function UploadFileModal({ open, onClose }: Props) {
     <CustomModal
       open={open}
       onClose={onClose}
-      title="رفع ملف جديد"
+      title="إضافة ملف جديد"
       icon={
         <SvgColor
           src="/assets/images/icons/document.svg"
