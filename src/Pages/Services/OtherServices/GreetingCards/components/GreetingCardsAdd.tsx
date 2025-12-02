@@ -14,7 +14,6 @@ import {
   Checkbox,
   FormControl,
   Grid,
-  TextField,
   Typography,
 } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -99,25 +98,15 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
         <form onSubmit={onSubmit}>
           <Grid container spacing={3} sx={{ py: "1rem" }}>
             <Grid size={12}>
-              <Typography
-                component="label"
-                sx={{
-                  display: "block",
-                  mb: 1,
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  color: "#161616",
-                }}
-              >
-                عنوان البطاقة
-              </Typography>
               <Controller
                 name="title"
                 control={control}
                 render={({ field }) => (
-                  <TextField
+                  <CustomInput
+                    required
                     {...field}
                     fullWidth
+                    label="عنوان البطاقة"
                     placeholder="مبروك التكريم"
                     variant="outlined"
                     error={!!errors.title}
@@ -133,6 +122,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                 render={({ field }) => (
                   <AsyncAutoComplete
                     {...field}
+                    required
                     label="المُرسل إليه"
                     fetchItems={getUsersService}
                     getOptionLabel={(option: any) => option.name}
@@ -151,6 +141,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                 render={({ field }) => (
                   <FormControl fullWidth error={!!errors.type}>
                     <CustomSelect
+                      required
                       label="نوع البطاقة"
                       error={!!errors.type}
                       {...field}
@@ -169,6 +160,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                 render={({ field }) => (
                   <FormControl fullWidth error={!!errors.template}>
                     <CustomSelect
+                      required
                       label="نوع القالب"
                       error={!!errors.template}
                       {...field}
@@ -186,7 +178,8 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                 control={control}
                 render={({ field }) => (
                   <CustomInput
-                    label="الرسالة"
+                    label="رسالة التهنئة"
+                    required
                     {...field}
                     fullWidth
                     placeholder="اكتب رسالتك هنا"
