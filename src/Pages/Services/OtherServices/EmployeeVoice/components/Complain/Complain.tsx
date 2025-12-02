@@ -32,7 +32,7 @@ const statusValues: StatusType[] = [
   "approved",
   "rejected",
   "presence",
-  "coming",
+  "upcoming",
 ];
 
 function isKnownStatus(value?: string): value is StatusType {
