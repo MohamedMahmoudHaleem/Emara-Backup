@@ -29,7 +29,7 @@ export default function ShowMeetingModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title="تعديل الاجتماع"
+      title="عرض الاجتماع"
       icon={<img src="/assets/images/icons/file.svg" alt="file" />}
     >
       {isLoading ? (
