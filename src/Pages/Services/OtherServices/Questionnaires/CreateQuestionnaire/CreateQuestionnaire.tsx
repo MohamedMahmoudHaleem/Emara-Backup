@@ -99,9 +99,24 @@ export default function CreateQuestionnaire({
             readOnly={isReadOnly}
           />
 
-          {isReadOnly ? null : (
+          {isReadOnly ? (
+            <Button
+              variant="contained"
+              onClick={() => nav("edit")}
+              sx={{ mt: 4, maxWidth: "150px" }}
+              fullWidth
+            >
+              تعديل
+            </Button>
+          ) : (
             <Stack direction="row" spacing={2} gap={2} sx={{ mt: 4 }}>
-              <Button variant="contained" type="submit" disabled={isSubmitting}>
+              <Button
+                variant="contained"
+                type="submit"
+                disabled={isSubmitting}
+                sx={{ maxWidth: "150px" }}
+                fullWidth
+              >
                 {submitLabel}
               </Button>
               <Button
@@ -109,6 +124,8 @@ export default function CreateQuestionnaire({
                 type="button"
                 onClick={() => nav(-1)}
                 disabled={isSubmitting}
+                sx={{ maxWidth: "150px" }}
+                fullWidth
               >
                 إلغاء
               </Button>

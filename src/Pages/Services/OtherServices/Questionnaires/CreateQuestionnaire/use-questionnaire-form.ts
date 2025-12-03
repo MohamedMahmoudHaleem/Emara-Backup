@@ -39,6 +39,7 @@ export function useQuestionnaireForm({
   const isEditMode = mode === "edit";
   const isViewMode = mode === "view";
   const isReadOnly = mode === "view";
+
   const navigate = useNavigate();
   const toast = useToaster();
   const queryClient = useQueryClient();
@@ -273,7 +274,7 @@ export function useQuestionnaireForm({
     : isEditMode
     ? "قم بتعديل تفاصيل الإستبيان الخاصة بك"
     : "أنشىء الإستبيان الخاصة بك";
-  const submitLabel = isEditMode ? "تعديل" : "إرسال";
+  const submitLabel = isEditMode ? "حفظ التغييرات" : "إرسال";
   const crumbs = [
     { name: "الرئيسية", path: "/" },
     { name: "الخدمات", path: "/services" },
