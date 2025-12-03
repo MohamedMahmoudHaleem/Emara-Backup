@@ -123,7 +123,7 @@ export default function CreateInquiryModal({
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل بيانات الاستفسار.",
     });
   }, [isDetailsError, toast]);
@@ -174,13 +174,13 @@ export default function CreateInquiryModal({
       }
 
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: response?.message ?? "تعذر إرسال الاستفسار. حاول مرة أخرى.",
       });
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر إرسال الاستفسار. حاول مرة أخرى.",
       });
     },

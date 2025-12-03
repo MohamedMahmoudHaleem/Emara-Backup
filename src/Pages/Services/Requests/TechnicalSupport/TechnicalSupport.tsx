@@ -79,7 +79,7 @@ export default function TechnicalSupport() {
       handleCloseDeleteModal();
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

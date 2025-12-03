@@ -77,7 +77,7 @@ export default function Inquiries() {
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل الاقتراحات. حاول مرة أخرى.",
     });
   }, [isError, toast]);
@@ -114,7 +114,7 @@ export default function Inquiries() {
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر حذف الاقتراح. حاول مرة أخرى.",
       });
     },

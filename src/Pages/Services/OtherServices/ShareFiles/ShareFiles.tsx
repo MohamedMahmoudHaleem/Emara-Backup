@@ -35,7 +35,7 @@ export default function ShareFiles() {
   useEffect(() => {
     if (isError) {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر تحميل الملفات.",
       });
     }

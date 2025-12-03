@@ -108,13 +108,13 @@ export default function UploadFileModal({ open, onClose }: Props) {
       }
 
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: response?.message ?? "تعذر رفع الملف. حاول مرة أخرى.",
       });
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر رفع الملف. حاول مرة أخرى.",
       });
     },

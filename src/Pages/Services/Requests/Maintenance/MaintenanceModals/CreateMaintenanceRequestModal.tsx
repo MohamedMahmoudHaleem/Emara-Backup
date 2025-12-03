@@ -113,7 +113,7 @@ export default function CreateMaintenanceRequestModal({
       }
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

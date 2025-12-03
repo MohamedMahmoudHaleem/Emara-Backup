@@ -80,7 +80,7 @@ export default function HallReservation() {
       handleCloseDeleteModal();
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

@@ -65,7 +65,7 @@ export default function EmployeeVoice() {
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل إحصائيات صوت الموظف.",
     });
   }, [isError, toast]);

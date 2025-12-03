@@ -58,7 +58,7 @@ export default function CreateNotesModal({ open, onClose }: props) {
       }
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
   return (

@@ -28,7 +28,7 @@ export default function ModelCard({ model }: Props) {
     },
     onError: (error) => {
       console.error(error);
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

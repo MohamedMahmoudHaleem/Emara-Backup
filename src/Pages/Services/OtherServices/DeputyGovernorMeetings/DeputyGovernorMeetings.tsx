@@ -77,7 +77,7 @@ export default function DeputyGovernorMeetings() {
       handleCloseDeleteModal();
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

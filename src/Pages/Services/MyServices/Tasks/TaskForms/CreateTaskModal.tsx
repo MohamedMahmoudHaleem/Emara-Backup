@@ -66,7 +66,7 @@ export default function CreateTaskModal({ open, onClose }: Props) {
       }
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

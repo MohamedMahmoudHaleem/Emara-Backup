@@ -101,7 +101,7 @@ export default function CreateWorkCardRequestModal({ open, onClose }: Props) {
       }
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

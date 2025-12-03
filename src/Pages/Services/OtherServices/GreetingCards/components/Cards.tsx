@@ -76,7 +76,7 @@ export default function Cards({ data, isLoading }: CardsProps) {
       closeDelete();
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

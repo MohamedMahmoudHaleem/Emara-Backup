@@ -161,7 +161,7 @@ export default function CreateSuggestionModal({
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل بيانات المبادرة.",
     });
   }, [isDetailsError, toast]);
@@ -226,13 +226,13 @@ export default function CreateSuggestionModal({
       }
 
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: response?.message ?? "تعذر إرسال المبادرة. حاول مرة أخرى.",
       });
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر إرسال المبادرة. حاول مرة أخرى.",
       });
     },

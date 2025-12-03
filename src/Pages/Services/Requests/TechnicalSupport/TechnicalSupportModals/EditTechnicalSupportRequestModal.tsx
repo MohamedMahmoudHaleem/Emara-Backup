@@ -157,7 +157,7 @@ export default function EditTechnicalSupportRequestModal({
       }
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

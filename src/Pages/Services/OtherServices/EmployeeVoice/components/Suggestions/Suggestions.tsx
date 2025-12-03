@@ -78,7 +78,7 @@ export default function Suggestions() {
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل المبادرات. حاول مرة أخرى.",
     });
   }, [isError, toast]);
@@ -115,7 +115,7 @@ export default function Suggestions() {
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر حذف المبادرة. حاول مرة أخرى.",
       });
     },

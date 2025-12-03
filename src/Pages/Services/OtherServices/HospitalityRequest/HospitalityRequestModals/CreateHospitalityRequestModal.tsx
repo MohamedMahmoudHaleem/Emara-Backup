@@ -78,7 +78,7 @@ export default function CreateHospitalityRequestModal({
       }
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

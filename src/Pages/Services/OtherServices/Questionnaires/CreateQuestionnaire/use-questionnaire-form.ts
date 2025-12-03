@@ -64,7 +64,7 @@ export function useQuestionnaireForm({
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل بيانات الإستبيان.",
     });
   }, [isDetailsError, toast]);
@@ -139,7 +139,7 @@ export function useQuestionnaireForm({
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: isEditMode
           ? "تعذر تحديث الإستبيان. حاول مرة أخرى."
           : "تعذر إنشاء الإستبيان. حاول مرة أخرى.",

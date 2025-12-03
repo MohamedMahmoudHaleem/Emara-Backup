@@ -53,7 +53,7 @@ export default function Offers() {
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل العروض. حاول مرة أخرى.",
     });
   }, [isError, toast]);

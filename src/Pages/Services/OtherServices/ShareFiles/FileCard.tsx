@@ -66,7 +66,7 @@ export default function FileCard({ file, onRefetch }: Props) {
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر حذف الملف. حاول مرة أخرى.",
       });
     },
@@ -89,13 +89,13 @@ export default function FileCard({ file, onRefetch }: Props) {
         return;
       }
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: response?.message ?? "تعذر تحديث حالة المفضلة.",
       });
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر تحديث حالة المفضلة. حاول مرة أخرى.",
       });
     },

@@ -77,7 +77,7 @@ export default function ShowTask({ onClose, task, editing }: Props) {
       }
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

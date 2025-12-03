@@ -123,7 +123,7 @@ export default function EditMaintenanceForm({
       }
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
   return (

@@ -1,14 +1,14 @@
 import { Box, Card, Typography } from "@mui/material";
-import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 
-import CustomModal from "../../../../Components/CustomModal";
 import { getOfferDetailsService } from "@/services/offers";
 import useToaster from "@/utils/hooks/useSnackbar";
-import { type OfferDetails } from "./offers.type";
-import Ratings from "./components/Ratings";
+import CustomModal from "../../../../Components/CustomModal";
 import { SvgColor } from "../../../../Components/SvgColor";
 import TitleChip from "../../../../Components/TitleChip";
+import Ratings from "./components/Ratings";
+import { type OfferDetails } from "./offers.type";
 
 type Props = { open: boolean; onClose: () => void; offerId: number };
 
@@ -30,7 +30,7 @@ export default function OfferDetailsModal({ open, onClose, offerId }: Props) {
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل تفاصيل العرض.",
     });
   }, [isError, toast]);

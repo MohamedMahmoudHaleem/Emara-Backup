@@ -89,8 +89,8 @@ export default function Questionnaires() {
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
-        msg: "حدث خطأ ما أثناء حذف الإستبيان.",
+        title: "حدث خطأ غير متوقع",
+        msg: "حدث خطأ غير متوقع أثناء حذف الإستبيان.",
       });
       setOpenDeleteModal(false);
       setDeleteId(null);

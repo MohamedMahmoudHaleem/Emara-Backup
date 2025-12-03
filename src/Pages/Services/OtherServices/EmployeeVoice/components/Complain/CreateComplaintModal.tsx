@@ -169,7 +169,7 @@ export default function ComplaintModal({
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل بيانات الشكوى.",
     });
   }, [isDetailsError, toast]);
@@ -234,13 +234,13 @@ export default function ComplaintModal({
       }
 
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: response?.message ?? "تعذر إرسال الشكوى. حاول مرة أخرى.",
       });
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر إرسال الشكوى. حاول مرة أخرى.",
       });
     },

@@ -57,7 +57,7 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
       handleCloseDeleteModal();
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

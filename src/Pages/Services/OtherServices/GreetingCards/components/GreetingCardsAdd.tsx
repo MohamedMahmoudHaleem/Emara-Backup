@@ -77,11 +77,11 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
         reset();
         onClose();
       } else {
-        toast.error({ msg: data?.message || "حدث خطأ ما" });
+        toast.error({ msg: data?.message || "حدث خطأ غير متوقع" });
       }
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

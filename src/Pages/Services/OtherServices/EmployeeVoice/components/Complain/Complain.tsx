@@ -80,7 +80,7 @@ export default function Complain() {
     }
 
     toast.error({
-      title: "حدث خطأ ما",
+      title: "حدث خطأ غير متوقع",
       msg: "تعذر تحميل طلبات الشكاوى. حاول مرة أخرى.",
     });
   }, [isError, toast]);
@@ -117,7 +117,7 @@ export default function Complain() {
     },
     onError: () => {
       toast.error({
-        title: "حدث خطأ ما",
+        title: "حدث خطأ غير متوقع",
         msg: "تعذر حذف الشكوى. حاول مرة أخرى.",
       });
     },

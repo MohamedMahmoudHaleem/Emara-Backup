@@ -1,4 +1,5 @@
 import ExportButton from "@/Components/ExportButton";
+import StatusChip from "@/Components/StatusChip";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   deleteMaintenanceRequestService,
@@ -19,7 +20,6 @@ import { useState } from "react";
 import CreateMaintenanceRequestModal from "./MaintenanceModals/CreateMaintenanceRequestModal";
 import EditMaintenanceRequestModal from "./MaintenanceModals/EditMaintenanceModal/EditMaintenanceRequestModal";
 import { TMaintenanceRequest } from "./maintenance.type";
-import StatusChip from "@/Components/StatusChip";
 
 const maintenanceCounts = {
   total: {
@@ -77,7 +77,7 @@ export default function Maintenance() {
       handleCloseDeleteModal();
     },
     onError: () => {
-      toast.error({ msg: "حدث خطأ ما" });
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 
