@@ -17,7 +17,7 @@ import { IEmirateModel } from "./emirateModel.type";
 const countCards = {
   total: {
     title: " إجمالي النماذج",
-    icon: "/assets/images/icons/files .svg",
+    icon: "/assets/images/icons/files.svg",
   },
   latest: {
     title: "المُضافة حديثًا",
