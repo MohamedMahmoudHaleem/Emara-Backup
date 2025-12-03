@@ -2,7 +2,7 @@ import DeleteDialogue from "@/Components/DeleteDialogue";
 import SettingsButton from "@/Components/SettingsButton";
 import StatusChip, { StatusType } from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
-import { deleteMeetingsRequestService } from "@/services/meetings";
+import { cancelMeetingsRequestService } from "@/services/meetings";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Grid, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -28,7 +28,7 @@ export default function Meetings({
   const { mutate, isPending } = useMutation({
     mutationFn: async () => {
       if (deleteOpen)
-        return await deleteMeetingsRequestService({
+        return await cancelMeetingsRequestService({
           id: deleteOpen,
         });
     },
@@ -46,6 +46,32 @@ export default function Meetings({
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
+
+  const getMenuItems = useCallback(
+    (item: Meeting) => [
+      ...(item?.actions?.is_editable
+        ? [
+            {
+              label: "تعديل",
+              icon: "/assets/images/icons/edit.svg",
+              onClick: () => openMeetingModal(item, true),
+            },
+          ]
+        : []),
+      ...(item?.actions?.is_cancelable
+        ? [
+            {
+              label: "إلغاء الإجتماع",
+              icon: "/assets/images/icons/delete.svg",
+              color: "#B54708",
+              onClick: () => openDelete(item?.id),
+            },
+          ]
+        : []),
+    ],
+    [openMeetingModal, openDelete]
+  );
+
   return (
     <Box>
       <DeleteDialogue
@@ -58,169 +84,163 @@ export default function Meetings({
       />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-        {meetings.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
-            <Box
-              sx={{
-                bgcolor: "#F9FAFB",
-                p: "16px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "1.2rem",
-                cursor: "pointer",
-              }}
-              onClick={() => openMeetingModal(item)}
-            >
+        {meetings?.map((item) => {
+          const menuItems = getMenuItems(item);
+          return (
+            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
               <Box
                 sx={{
+                  bgcolor: "#F9FAFB",
+                  p: "16px",
                   display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
+                  flexDirection: "column",
+                  gap: "1.2rem",
+                  cursor: "pointer",
                 }}
+                onClick={() => openMeetingModal(item)}
               >
                 <Box
                   sx={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 4,
-                    backgroundColor: "white",
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "center",
-                    boxSizing: "content-box",
+                    justifyContent: "space-between",
                   }}
                 >
-                  <SvgColor
-                    color="#067647"
-                    width={22}
-                    src="/assets/images/icons/news.svg"
+                  <Box
+                    sx={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 4,
+                      backgroundColor: "white",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      boxSizing: "content-box",
+                    }}
+                  >
+                    <SvgColor
+                      color="#067647"
+                      width={22}
+                      src="/assets/images/icons/news.svg"
+                    />
+                  </Box>
+                  {menuItems?.length > 0 ? (
+                    <SettingsButton menuItems={menuItems} />
+                  ) : (
+                    <div />
+                  )}
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: ".5rem",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      color: "#1F2A37",
+                      fontSize: "18px",
+                      fontWeight: "700",
+                    }}
+                  >
+                    {item?.title}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "#1F2A37",
+                      fontSize: "16px",
+                      fontWeight: "400",
+                    }}
+                  >
+                    {item?.description}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: "flex", gap: ".5rem" }}>
+                  <StatusChip status={"urgent"} text={item?.type?.label} />
+
+                  <StatusChip
+                    status={
+                      {
+                        todo: "urgent",
+                        upcoming: "underReview",
+                        done: "completed",
+                        rejected: "rejected",
+                      }[item?.status?.value as string] as StatusType
+                    }
+                    text={item?.status?.label}
                   />
                 </Box>
-                <SettingsButton
-                  menuItems={[
-                    {
-                      label: "تعديل",
-                      icon: "/assets/images/icons/edit.svg",
-                      onClick: () => openMeetingModal(item, true),
-                    },
-                    {
-                      label: "إلغاء الإجتماع",
-                      icon: "/assets/images/icons/delete.svg",
-                      color: "#B54708",
-                      onClick: () => openDelete(item?.id),
-                    },
-                  ]}
-                />
-              </Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: ".5rem",
-                }}
-              >
-                <Typography
-                  sx={{
-                    color: "#1F2A37",
-                    fontSize: "18px",
-                    fontWeight: "700",
-                  }}
-                >
-                  {item?.title}
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "#1F2A37",
-                    fontSize: "16px",
-                    fontWeight: "400",
-                  }}
-                >
-                  {item?.description}
-                </Typography>
-              </Box>
-              <Box sx={{ display: "flex", gap: ".5rem" }}>
-                <StatusChip status={"urgent"} text={item?.type?.label} />
 
-                <StatusChip
-                  status={
-                    {
-                      todo: "urgent",
-                      upcoming: "underReview",
-                      done: "completed",
-                    }[item?.status?.value as string] as StatusType
-                  }
-                  text={item?.status?.label}
-                />
+                <Box sx={{ display: "flex", gap: ".3rem" }}>
+                  <Typography
+                    sx={{
+                      fontSize: "12px",
+                      color: "#1F2A37",
+                      fontWeight: "400",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: ".2rem",
+                      mt: ".4rem",
+                      border: "solid 1px #E5E7EB",
+                      borderRadius: "4px",
+                      p: "2px 4px",
+                    }}
+                  >
+                    <SvgColor
+                      color="#000"
+                      width={12}
+                      src="/assets/images/icons/calendar.svg"
+                    />
+                    {item?.scheduled_date}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: "12px",
+                      color: "#1F2A37",
+                      fontWeight: "400",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: ".2rem",
+                      mt: ".4rem",
+                      border: "solid 1px #E5E7EB",
+                      borderRadius: "4px",
+                      p: "2px 4px",
+                    }}
+                  >
+                    <SvgColor
+                      color="#000"
+                      width={12}
+                      src="/assets/images/icons/timing.svg"
+                    />
+                    {item?.scheduled_time}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: "12px",
+                      color: "#1F2A37",
+                      fontWeight: "400",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: ".2rem",
+                      mt: ".4rem",
+                      border: "solid 1px #E5E7EB",
+                      borderRadius: "4px",
+                      p: "2px 4px",
+                    }}
+                  >
+                    <SvgColor
+                      color="#000"
+                      width={12}
+                      src="/assets/images/icons/bell.svg"
+                    />
+                    {item?.reminder?.label}
+                  </Typography>
+                </Box>
               </Box>
-
-              <Box sx={{ display: "flex", gap: ".3rem" }}>
-                <Typography
-                  sx={{
-                    fontSize: "12px",
-                    color: "#1F2A37",
-                    fontWeight: "400",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".2rem",
-                    mt: ".4rem",
-                    border: "solid 1px #E5E7EB",
-                    borderRadius: "4px",
-                    p: "2px 4px",
-                  }}
-                >
-                  <SvgColor
-                    color="#000"
-                    width={12}
-                    src="/assets/images/icons/calendar.svg"
-                  />
-                  {item?.scheduled_date}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "12px",
-                    color: "#1F2A37",
-                    fontWeight: "400",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".2rem",
-                    mt: ".4rem",
-                    border: "solid 1px #E5E7EB",
-                    borderRadius: "4px",
-                    p: "2px 4px",
-                  }}
-                >
-                  <SvgColor
-                    color="#000"
-                    width={12}
-                    src="/assets/images/icons/timing.svg"
-                  />
-                  {item?.scheduled_time}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "12px",
-                    color: "#1F2A37",
-                    fontWeight: "400",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".2rem",
-                    mt: ".4rem",
-                    border: "solid 1px #E5E7EB",
-                    borderRadius: "4px",
-                    p: "2px 4px",
-                  }}
-                >
-                  <SvgColor
-                    color="#000"
-                    width={12}
-                    src="/assets/images/icons/bell.svg"
-                  />
-                  {item?.reminder?.label}
-                </Typography>
-              </Box>
-            </Box>
-          </Grid>
-        ))}
+            </Grid>
+          );
+        })}
       </Grid>
     </Box>
   );

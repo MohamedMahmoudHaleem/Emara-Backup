@@ -64,3 +64,11 @@ export const deleteMeetingsRequestService = async ({ id }: { id: number }) => {
   });
   return data;
 };
+
+export const cancelMeetingsRequestService = async ({ id }: { id: number }) => {
+  const data = await putRequest({
+    endPoint: meetingsApi,
+    params: `${id}/cancel`,
+  });
+  return data;
+};
