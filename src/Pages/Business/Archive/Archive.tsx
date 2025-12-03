@@ -132,7 +132,7 @@ export default function Archive() {
       <CustomTable
         searchText={search}
         setSearchText={setSearch}
-        title="كشف الملفات"
+        title= "الملفات"
         columns={[
           { key: "file_name", label: "اسم الملف" },
           { key: "size.human", label: "الحجم" },
