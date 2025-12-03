@@ -177,52 +177,46 @@ export default function ComplaintModal({
   }, [isDetailsError, toast]);
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (formValues: CreateComplaintFormValues) => {
-      if (isReadOnly) {
-        return null;
-      }
-
+    mutationFn: (formValues: CreateComplaintFormValues) => {
       const formData = new FormData();
 
-      appendFormData(formData, "title", formValues.title);
-      appendFormData(formData, "type", formValues.type);
-      appendFormData(formData, "priority", formValues.priority);
-      appendFormData(formData, "description", formValues.description);
+      const submitData = {
+        ...formValues,
+        attachments:
+          formValues.attachments?.filter(
+            (attachment): attachment is File => attachment instanceof File
+          ) ?? [],
+        deletedAttachmentIds: isEditMode
+          ? formValues.deletedAttachmentIds ?? []
+          : [],
+      };
 
-      const newFiles =
-        formValues.attachments?.filter(
-          (attachment): attachment is File => attachment instanceof File
-        ) ?? [];
-
-      newFiles.forEach((file, index) => {
-        formData.append(`attachments[${index}]`, file as Blob);
+      Object.entries(submitData).forEach(([key, value]) => {
+        appendFormData(formData, key, value);
       });
 
       if (isEditMode) {
-        formValues.deletedAttachmentIds?.forEach((id, index) => {
-          formData.append(`deleted_attachment_ids[${index}]`, String(id));
-        });
-
-        return await updateComplaintService({
+        return updateComplaintService({
           id: complaintId as number,
           payload: formData,
         });
       }
 
-      return await createComplaintService({ payload: formData });
+      return createComplaintService({ payload: formData });
     },
-    onSuccess: (response) => {
-      if (!response) {
-        onClose();
-        return;
-      }
-
-      if (response?.code === 200 || response?.success) {
+    onSuccess: (data: any) => {
+      if (data?.code === 200 || data?.success) {
+        if (isEditMode) {
+          queryClient.invalidateQueries({
+            queryKey: ["employee-voice-complaint", complaintId],
+          });
+        } else {
+          queryClient.invalidateQueries({
+            queryKey: ["employee-voice-counts"],
+          });
+        }
         queryClient.invalidateQueries({
           queryKey: ["employee-voice-complaints"],
-        });
-        queryClient.invalidateQueries({
-          queryKey: ["employee-voice-counts"],
         });
         toast.success({
           title: isEditMode ? "تم تحديث الشكوى" : "تم إرسال الشكوى بنجاح",
@@ -232,13 +226,12 @@ export default function ComplaintModal({
         });
         reset(defaultValues);
         onClose();
-        return;
+      } else {
+        toast.error({
+          title: "حدث خطأ غير متوقع",
+          msg: data?.message ?? "تعذر إرسال الشكوى. حاول مرة أخرى.",
+        });
       }
-
-      toast.error({
-        title: "حدث خطأ غير متوقع",
-        msg: response?.message ?? "تعذر إرسال الشكوى. حاول مرة أخرى.",
-      });
     },
     onError: (err: any) => {
       handleFormErrors(err, setError);

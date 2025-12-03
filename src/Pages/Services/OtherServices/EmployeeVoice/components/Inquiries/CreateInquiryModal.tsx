@@ -85,6 +85,7 @@ export default function CreateInquiryModal({
     control,
     handleSubmit,
     reset,
+    setError,
     formState: { errors },
   } = methods;
 
@@ -130,11 +131,7 @@ export default function CreateInquiryModal({
   }, [isDetailsError, toast]);
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (formValues: CreateInquiryFormValues) => {
-      if (isReadOnly) {
-        return null;
-      }
-
+    mutationFn: (formValues: CreateInquiryFormValues) => {
       const payload = {
         title: formValues.title.trim(),
         type: formValues.type,
@@ -142,21 +139,16 @@ export default function CreateInquiryModal({
       };
 
       if (isEditMode) {
-        return await updateInquiryService({
+        return updateInquiryService({
           id: inquiryId as number,
           payload,
         });
       }
 
-      return await createInquiryService({ payload });
+      return createInquiryService({ payload });
     },
-    onSuccess: (response) => {
-      if (!response) {
-        onClose();
-        return;
-      }
-
-      if (response?.code === 200 || response?.success) {
+    onSuccess: (data: any) => {
+      if (data?.code === 200 || data?.success) {
         queryClient.invalidateQueries({
           queryKey: ["employee-voice-inquiries"],
         });
@@ -171,16 +163,15 @@ export default function CreateInquiryModal({
         });
         reset(defaultValues);
         onClose();
-        return;
+      } else {
+        toast.error({
+          title: "حدث خطأ غير متوقع",
+          msg: data?.message ?? "تعذر إرسال الاستفسار. حاول مرة أخرى.",
+        });
       }
-
-      toast.error({
-        title: "حدث خطأ غير متوقع",
-        msg: response?.message ?? "تعذر إرسال الاستفسار. حاول مرة أخرى.",
-      });
     },
     onError: (err: any) => {
-      handleFormErrors(err, methods.setError);
+      handleFormErrors(err, setError);
       toast.error({
         title: "حدث خطأ غير متوقع",
         msg: "تعذر إرسال الاستفسار. حاول مرة أخرى.",

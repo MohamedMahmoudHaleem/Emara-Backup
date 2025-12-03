@@ -169,47 +169,35 @@ export default function CreateSuggestionModal({
   }, [isDetailsError, toast]);
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (formValues: CreateSuggestionFormValues) => {
-      if (isReadOnly) {
-        return null;
-      }
-
+    mutationFn: (formValues: CreateSuggestionFormValues) => {
       const formData = new FormData();
 
-      appendFormData(formData, "title", formValues.title);
-      appendFormData(formData, "type", formValues.type);
-      appendFormData(formData, "description", formValues.description);
-      appendFormData(formData, "impact", formValues.impact);
+      const submitData = {
+        ...formValues,
+        attachments:
+          formValues.attachments?.filter(
+            (attachment): attachment is File => attachment instanceof File
+          ) ?? [],
+        deletedAttachmentIds: isEditMode
+          ? formValues.deletedAttachmentIds ?? []
+          : [],
+      };
 
-      const newFiles =
-        formValues.attachments?.filter(
-          (attachment): attachment is File => attachment instanceof File
-        ) ?? [];
-
-      newFiles.forEach((file, index) => {
-        formData.append(`attachments[${index}]`, file as Blob);
+      Object.entries(submitData).forEach(([key, value]) => {
+        appendFormData(formData, key, value);
       });
 
       if (isEditMode) {
-        formValues.deletedAttachmentIds?.forEach((id, index) => {
-          formData.append(`deleted_attachment_ids[${index}]`, String(id));
-        });
-
-        return await updateSuggestionService({
+        return updateSuggestionService({
           id: suggestionId as number,
           payload: formData,
         });
       }
 
-      return await createSuggestionService({ payload: formData });
+      return createSuggestionService({ payload: formData });
     },
-    onSuccess: (response) => {
-      if (!response) {
-        onClose();
-        return;
-      }
-
-      if (response?.code === 200 || response?.success) {
+    onSuccess: (data: any) => {
+      if (data?.code === 200 || data?.success) {
         queryClient.invalidateQueries({
           queryKey: ["employee-voice-suggestions"],
         });
@@ -224,13 +212,12 @@ export default function CreateSuggestionModal({
         });
         reset(defaultValues);
         onClose();
-        return;
+      } else {
+        toast.error({
+          title: "حدث خطأ غير متوقع",
+          msg: data?.message ?? "تعذر إرسال المبادرة. حاول مرة أخرى.",
+        });
       }
-
-      toast.error({
-        title: "حدث خطأ غير متوقع",
-        msg: response?.message ?? "تعذر إرسال المبادرة. حاول مرة أخرى.",
-      });
     },
     onError: (err: any) => {
       handleFormErrors(err, setError);
