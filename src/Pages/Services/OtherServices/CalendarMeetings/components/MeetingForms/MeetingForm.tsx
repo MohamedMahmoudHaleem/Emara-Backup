@@ -188,7 +188,7 @@ export default function MeetingForm({
               <AsyncAutoComplete
                 {...field}
                 required
-                fetchItems={getUsersService}
+                fetchItems={({ page }) => getUsersService({ page, me: false })}
                 label="المشاركون "
                 getOptionLabel={(option) => option?.name}
                 getOptionKey={(option) => option?.id}
