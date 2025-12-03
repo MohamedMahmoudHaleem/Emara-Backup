@@ -1,5 +1,6 @@
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getNotesService } from "@/services/notes";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
@@ -48,7 +49,12 @@ export default function Notes() {
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
   const { data } = useQuery({
-    queryFn: () => getNotesService({ page: currentPage, q, filters }),
+    queryFn: () =>
+      getNotesService({
+        page: currentPage,
+        q,
+        filters: formatFilters(filters),
+      }),
     queryKey: ["get-notes", currentPage, q, filters],
   });
 
