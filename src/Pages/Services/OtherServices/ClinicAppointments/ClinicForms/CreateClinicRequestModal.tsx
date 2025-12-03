@@ -14,9 +14,10 @@ const schema = yup.object({
   reserved_at: yup.object({
     date: yup
       .date()
+      .typeError("التاريخ غير صالح")
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ الحجز مطلوب"),
-    time: yup.date().required("وقت الحجز مطلوب"),
+    time: yup.date().typeError("التاريخ غير صالح").required("وقت الحجز مطلوب"),
   }),
   reason: yup
     .string()

@@ -19,6 +19,7 @@ const schema = yup.object({
   reviewer_id: yup.number().required("هذا الحقل مطلوب"),
   deadline: yup
     .date()
+    .typeError("التاريخ غير صالح")
     .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("هذا الحقل مطلوب"),
   status: yup.string().trim().required("هذا الحقل مطلوب"),

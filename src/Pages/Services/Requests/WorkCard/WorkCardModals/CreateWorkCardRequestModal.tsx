@@ -39,6 +39,7 @@ const schema = yup.object({
 
   hired_at: yup
     .date()
+    .typeError("التاريخ غير صالح")
     .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("تاريخ التعيين مطلوب"),
 

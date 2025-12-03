@@ -21,6 +21,7 @@ const schema = yup.object({
   status: yup.string().trim().required("حالة الملف مطلوبة"),
   archived_at: yup
     .date()
+    .typeError("التاريخ غير صالح")
     .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("تاريخ الأرشفة مطلوب"),
 

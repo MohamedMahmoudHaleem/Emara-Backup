@@ -15,9 +15,10 @@ const schema = yup.object({
   meeting_at: yup.object({
     date: yup
       .date()
+      .typeError("التاريخ غير صالح")
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .optional(),
-    time: yup.date().optional(),
+    time: yup.date().typeError("التاريخ غير صالح").optional(),
   }),
 });
 interface Props {

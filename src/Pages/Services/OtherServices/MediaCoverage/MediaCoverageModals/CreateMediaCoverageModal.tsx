@@ -22,9 +22,13 @@ const schema = yup.object({
   coverage_at: yup.object({
     date: yup
       .date()
+      .typeError("التاريخ غير صالح")
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ التغطية مطلوب"),
-    time: yup.date().required("وقت التغطية مطلوب"),
+    time: yup
+      .date()
+      .typeError("التاريخ غير صالح")
+      .required("وقت التغطية مطلوب"),
   }),
   reason_for_coverage: yup
     .string()

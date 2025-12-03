@@ -22,9 +22,13 @@ const schema = yup.object({
   reserved_at: yup.object({
     date: yup
       .date()
+      .typeError("التاريخ غير صالح")
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ الضيافة مطلوب"),
-    time: yup.date().required("وقت الضيافة مطلوب"),
+    time: yup
+      .date()
+      .typeError("التاريخ غير صالح")
+      .required("وقت الضيافة مطلوب"),
   }),
   number_of_people: yup
     .number()

@@ -20,9 +20,13 @@ const schema = yup.object().shape({
   scheduled_at: yup.object({
     date: yup
       .date()
+      .typeError("التاريخ غير صالح")
       .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ الاجتماع مطلوب"),
-    time: yup.date().required("وقت الاجتماع مطلوب"),
+    time: yup
+      .date()
+      .typeError("التاريخ غير صالح")
+      .required("وقت الاجتماع مطلوب"),
   }),
   duration: yup.string().trim().required("مدة الاجتماع مطلوبة"),
   location: yup

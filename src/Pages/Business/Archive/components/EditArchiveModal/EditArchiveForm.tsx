@@ -16,6 +16,7 @@ const schema = yup.object({
   status: yup.string().trim().optional(),
   archived_at: yup
     .date()
+    .typeError("التاريخ غير صالح")
     .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("التاريخ مطلوب"),
   description: yup.string().trim().max(1000, "الوصف طويل جداً").optional(),
