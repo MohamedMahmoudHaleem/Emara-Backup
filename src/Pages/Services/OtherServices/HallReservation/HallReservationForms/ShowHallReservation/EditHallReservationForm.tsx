@@ -1,6 +1,7 @@
 import { editHallReservationService } from "@/services/hallReservation";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -65,7 +66,7 @@ export default function EditHallReservationForm({
     disabled: !isEditing,
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError } = methods;
   const onSubmit = handleSubmit((data) => mutate(data));
 
   const { mutate, isPending } = useMutation({
@@ -98,7 +99,8 @@ export default function EditHallReservationForm({
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });

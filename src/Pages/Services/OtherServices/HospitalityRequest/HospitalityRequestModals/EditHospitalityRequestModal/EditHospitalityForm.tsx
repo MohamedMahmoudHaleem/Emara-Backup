@@ -1,6 +1,7 @@
 import { editHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -80,7 +81,7 @@ export default function EditHospitalityForm({
     disabled: !isEditing,
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError } = methods;
   const onSubmit = handleSubmit((data) => mutate(data));
 
   const { mutate, isPending } = useMutation({
@@ -113,7 +114,8 @@ export default function EditHospitalityForm({
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });

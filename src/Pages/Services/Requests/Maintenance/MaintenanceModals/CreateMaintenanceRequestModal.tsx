@@ -1,6 +1,7 @@
 import { createMaintenanceRequestService } from "@/services/maintenance";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -84,7 +85,7 @@ export default function CreateMaintenanceRequestModal({
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setError } = methods;
 
   const onSubmit = handleSubmit((data) => {
     mutate(data);
@@ -100,7 +101,7 @@ export default function CreateMaintenanceRequestModal({
 
       return createMaintenanceRequestService({ sendData: formData });
     },
-    onSuccess: (data) => {
+    onSuccess: (data: any) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
         toast.success({
@@ -113,7 +114,8 @@ export default function CreateMaintenanceRequestModal({
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });

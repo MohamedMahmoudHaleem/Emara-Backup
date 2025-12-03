@@ -1,6 +1,7 @@
 import { editTaskService } from "@/services/tasks";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Slider, Typography } from "@mui/material";
@@ -52,13 +53,13 @@ export default function ShowTask({ onClose, task, editing }: Props) {
       const formData = new FormData();
 
       Object.entries(submitData).forEach(([key, value]) => {
-         if (key === "attachments") {
-           return appendFormData(
-             formData,
-             key,
-             value?.filter((v: any) => !v?.id)
-           );
-         }
+        if (key === "attachments") {
+          return appendFormData(
+            formData,
+            key,
+            value?.filter((v: any) => !v?.id)
+          );
+        }
         appendFormData(formData, key, value);
       });
 
@@ -77,7 +78,8 @@ export default function ShowTask({ onClose, task, editing }: Props) {
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
@@ -97,7 +99,7 @@ export default function ShowTask({ onClose, task, editing }: Props) {
     disabled: isPending || !isEditing,
   });
 
-  const { handleSubmit, reset, control } = methods;
+  const { handleSubmit, reset, control, setError } = methods;
 
   const onSubmit = handleSubmit((data) => {
     mutate(data);

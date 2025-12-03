@@ -16,6 +16,7 @@ import {
   updateComplaintService,
 } from "@/services/employeeVoice/complaints";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
@@ -126,6 +127,7 @@ export default function ComplaintModal({
     handleSubmit,
     reset,
     setValue,
+    setError,
     watch,
     formState: { errors },
   } = methods;
@@ -189,11 +191,11 @@ export default function ComplaintModal({
 
       const newFiles =
         formValues.attachments?.filter(
-          (attachment) => attachment instanceof File
+          (attachment): attachment is File => attachment instanceof File
         ) ?? [];
 
       newFiles.forEach((file, index) => {
-        formData.append(`attachments[${index}]`, file);
+        formData.append(`attachments[${index}]`, file as Blob);
       });
 
       if (isEditMode) {
@@ -238,11 +240,9 @@ export default function ComplaintModal({
         msg: response?.message ?? "تعذر إرسال الشكوى. حاول مرة أخرى.",
       });
     },
-    onError: () => {
-      toast.error({
-        title: "حدث خطأ غير متوقع",
-        msg: "تعذر إرسال الشكوى. حاول مرة أخرى.",
-      });
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
 

@@ -6,6 +6,7 @@ import { IDateTime } from "@/types/dateTime.type";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { formatDateServer } from "@/utils/helpers/formatDateServer";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -105,7 +106,7 @@ export default function EditTechnicalSupportRequestModal({
     },
     disabled: !isEditing,
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError } = methods;
 
   useEffect(() => {
     if (!isLoading && request) {
@@ -157,7 +158,8 @@ export default function EditTechnicalSupportRequestModal({
         toast.error(res?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });

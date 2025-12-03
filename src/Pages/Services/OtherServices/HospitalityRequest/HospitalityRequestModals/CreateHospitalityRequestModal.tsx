@@ -2,6 +2,7 @@ import { SvgColor } from "@/Components/SvgColor";
 import { createHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import CustomModal from "@Components/CustomModal";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -53,7 +54,7 @@ export default function CreateHospitalityRequestModal({
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setError } = methods;
   const onSubmit = handleSubmit((data) => mutate(data));
 
   const { mutate, isPending } = useMutation({
@@ -81,7 +82,8 @@ export default function CreateHospitalityRequestModal({
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });

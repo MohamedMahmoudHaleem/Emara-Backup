@@ -3,6 +3,7 @@ import { SvgColor } from "@/Components/SvgColor";
 import { createWebExRequestService } from "@/services/webEx";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -34,7 +35,7 @@ export default function CreateWebAppRequestModal({ open, onClose }: Props) {
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setError } = methods;
 
   const onSubmit = handleSubmit((data) => {
     mutate(data);
@@ -62,6 +63,13 @@ export default function CreateWebAppRequestModal({ open, onClose }: Props) {
           msg: data?.message,
         });
       }
+    },
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
+      toast.error({
+        title: "حدث خطأ",
+        msg: err?.response?.data?.message || "حدث خطأ غير متوقع",
+      });
     },
   });
   return (

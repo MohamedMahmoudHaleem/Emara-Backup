@@ -1,6 +1,7 @@
 import { createTechnicalSupportRequestService } from "@/services/technicalSupport";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -76,7 +77,7 @@ export default function CreateTechnicalSupportRequestModal({
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setError } = methods;
 
   const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
@@ -99,7 +100,8 @@ export default function CreateTechnicalSupportRequestModal({
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });

@@ -8,6 +8,7 @@ import {
   getQuestionnaireDetailsService,
   updateQuestionnaireService,
 } from "@/services/questionnaires";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -86,7 +87,7 @@ export function useQuestionnaireForm({
     [createModeDefaults, editInitialValues, isEditMode, isViewMode]
   );
 
-  const { control, handleSubmit, reset, watch, setValue } =
+  const { control, handleSubmit, reset, watch, setValue, setError } =
     useForm<CreateQuestionnaireFormValues>({
       resolver: yupResolver(questionnaireFormSchema),
       defaultValues: formDefaultValues,
@@ -137,7 +138,8 @@ export function useQuestionnaireForm({
 
       navigate("/services/other-services/questionnaires");
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({
         title: "حدث خطأ غير متوقع",
         msg: isEditMode

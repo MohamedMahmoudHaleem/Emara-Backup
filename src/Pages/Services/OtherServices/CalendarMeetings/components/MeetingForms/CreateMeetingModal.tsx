@@ -7,6 +7,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 
 import { createMeetingsService } from "@/services/meetings";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import MeetingForm from "./MeetingForm";
 
 type Props = {
@@ -67,7 +68,7 @@ export default function CreateMeetingModal({ open, onClose }: Props) {
     },
   });
 
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setError } = methods;
 
   const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: any) => {
@@ -88,7 +89,8 @@ export default function CreateMeetingModal({ open, onClose }: Props) {
       reset();
       onClose();
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ أثناء الإرسال" });
     },
   });

@@ -18,6 +18,7 @@ import FileInput from "@/Components/FileInput/FileInput";
 import { SvgColor } from "@/Components/SvgColor";
 import { createShareFileService } from "@/services/shareFiles";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { type ShareFileFormValues } from "../shareFiles.types";
 
@@ -70,6 +71,7 @@ export default function UploadFileModal({ open, onClose }: Props) {
     control,
     handleSubmit,
     reset,
+    setError,
     formState: { errors },
   } = methods;
 
@@ -112,7 +114,8 @@ export default function UploadFileModal({ open, onClose }: Props) {
         msg: response?.message ?? "تعذر رفع الملف. حاول مرة أخرى.",
       });
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({
         title: "حدث خطأ غير متوقع",
         msg: "تعذر رفع الملف. حاول مرة أخرى.",

@@ -2,6 +2,7 @@ import { editWorkCardRequestService } from "@/services/workCard";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { formatDateServer } from "@/utils/helpers/formatDateServer";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -81,7 +82,7 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
     disabled: !isEditing,
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError } = methods;
   const onSubmit = handleSubmit((data) => {
     mutate(data);
   });
@@ -118,7 +119,8 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ ما" });
     },
   });

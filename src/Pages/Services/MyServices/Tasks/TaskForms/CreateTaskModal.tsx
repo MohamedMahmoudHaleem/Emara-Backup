@@ -1,6 +1,7 @@
 import { createTaskService } from "@/services/tasks";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import CustomModal from "@Components/CustomModal";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -66,7 +67,8 @@ export default function CreateTaskModal({ open, onClose }: Props) {
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
@@ -76,7 +78,7 @@ export default function CreateTaskModal({ open, onClose }: Props) {
     disabled: isPending,
   });
 
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setError } = methods;
 
   useEffect(() => {
     reset({ status: open?.status || "todo" });

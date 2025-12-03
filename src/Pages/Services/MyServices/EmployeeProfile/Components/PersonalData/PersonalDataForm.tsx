@@ -3,6 +3,7 @@ import DateInput from "@/Components/DateInput";
 import { editProfileService } from "@/services/profile";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Button, Grid, Typography } from "@mui/material";
@@ -21,7 +22,6 @@ const schema = yup.object({
     .max(15, "رقم الجوال غير صالح"),
 });
 
-
 type Props = { userData: TObject };
 
 export default function PersonalDataForm({ userData }: Props) {
@@ -34,6 +34,7 @@ export default function PersonalDataForm({ userData }: Props) {
     handleSubmit,
     control,
     reset,
+    setError,
     formState: { errors },
   } = useForm({
     resolver: yupResolver(schema),
@@ -61,7 +62,8 @@ export default function PersonalDataForm({ userData }: Props) {
       queryClient.invalidateQueries({ queryKey: ["get-personal-data"] });
       setIsEditing(false);
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ أثناء التحديث" });
     },
   });

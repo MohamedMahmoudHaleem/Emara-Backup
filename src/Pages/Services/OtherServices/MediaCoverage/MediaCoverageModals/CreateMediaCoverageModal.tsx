@@ -2,6 +2,7 @@ import { SvgColor } from "@/Components/SvgColor";
 import { createMediaCoverageService } from "@/services/mediaCoverage";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import CustomModal from "@Components/CustomModal";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -50,7 +51,7 @@ export default function CreateMediaCoverageModal({ open, onClose }: Props) {
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setError } = methods;
   const onSubmit = handleSubmit((data) => mutate(data));
 
   const { mutate, isPending } = useMutation({
@@ -78,7 +79,8 @@ export default function CreateMediaCoverageModal({ open, onClose }: Props) {
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });

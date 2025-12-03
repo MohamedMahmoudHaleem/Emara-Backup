@@ -14,6 +14,7 @@ import {
   getInquiryDetailsService,
   updateInquiryService,
 } from "@/services/employeeVoice/inquiries";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -178,7 +179,8 @@ export default function CreateInquiryModal({
         msg: response?.message ?? "تعذر إرسال الاستفسار. حاول مرة أخرى.",
       });
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, methods.setError);
       toast.error({
         title: "حدث خطأ غير متوقع",
         msg: "تعذر إرسال الاستفسار. حاول مرة أخرى.",

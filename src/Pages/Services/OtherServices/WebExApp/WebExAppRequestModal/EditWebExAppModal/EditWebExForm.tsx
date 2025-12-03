@@ -1,6 +1,7 @@
 import { editWebExRequestService } from "@/services/webEx";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -46,7 +47,7 @@ export default function EditWebExForm({ request, editing, onClose }: Props) {
     },
     disabled: !isEditing,
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError } = methods;
   const onSubmit = handleSubmit((data) => {
     mutate(data);
   });
@@ -77,8 +78,9 @@ export default function EditWebExForm({ request, editing, onClose }: Props) {
         toast.error({ title: "حدث خطأ", msg: data?.message });
       }
     },
-    onError: () => {
-      toast.error({ msg: "حدث خطاء ما" });
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
+      toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
   return (

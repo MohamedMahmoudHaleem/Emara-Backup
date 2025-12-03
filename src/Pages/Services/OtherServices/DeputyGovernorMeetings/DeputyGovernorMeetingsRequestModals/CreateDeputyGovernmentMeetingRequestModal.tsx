@@ -3,6 +3,7 @@ import { SvgColor } from "@/Components/SvgColor";
 import { createDeputyGovernorMeetingRequestService } from "@/services/deputyGovernorMeetings";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -98,7 +99,7 @@ export default function CreateDeputyGovernmentMeetingRequestModal({
   const methods = useForm({
     resolver: yupResolver(schema),
   });
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, setError } = methods;
 
   const onSubmit = handleSubmit((data) => {
     mutate(data);
@@ -129,7 +130,8 @@ export default function CreateDeputyGovernmentMeetingRequestModal({
         toast.error(data?.message);
       }
     },
-    onError: () => {
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
