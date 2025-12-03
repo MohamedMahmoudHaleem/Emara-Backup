@@ -122,7 +122,7 @@ export default function Questionnaires() {
                 <SvgColor width={20} src="/assets/images/icons/plus.svg" />
               }
             >
-            طلب استبيان جديد
+              طلب استبيان جديد
             </Button>
           }
         />
@@ -231,6 +231,11 @@ export default function Questionnaires() {
           searchText={search}
           setSearchText={setSearch}
           filters={[
+            {
+              type: "text",
+              name: "title",
+              label: "عنوان الاستبيان",
+            },
             {
               type: "date-range",
               label: "تاريخ الطلب",
