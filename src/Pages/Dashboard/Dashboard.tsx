@@ -1,15 +1,19 @@
+import DashboardSummary from "./components/DashboardSummary";
+import LatestRegulations from "./components/LatestRegulations";
 import PerformanceOverview from "./components/PerformanceOverview/PerformanceOverview";
 import TopServices from "./components/TopServices/TopServices";
-import WelcomeUser from "./components/WelcomeUser/WelcomeUser";
-import NewlyAddedPoliciesAndDecisions from "./NewlyAddedPoliciesAndDecisions/NewlyAddedPoliciesAndDecisions";
+import WelcomeHeader from "./components/WelcomeHeader";
 
 export default function Dashboard() {
   return (
     <>
-      <WelcomeUser />
+      <WelcomeHeader />
+      <DashboardSummary />
+
       <PerformanceOverview />
+
       <TopServices />
-      <NewlyAddedPoliciesAndDecisions />
+      <LatestRegulations />
     </>
   );
 }

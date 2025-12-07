@@ -2,7 +2,7 @@ import CustomCard from "@/Components/CustomCard";
 import { SvgColor } from "@/Components/SvgColor";
 import { Box, Grid, IconButton, styled, Typography } from "@mui/material";
 
-const newlyAddedPoliciesAndDecisionsData = [
+const latestRegulationsData = [
   {
     id: 1,
 
@@ -36,7 +36,7 @@ const StyleIcon = styled(Box)(({ theme }) => ({
   gap: "6px",
   width: "fit-content",
 }));
-export default function NewlyAddedPoliciesAndDecisions() {
+export default function LatestRegulations() {
   return (
     <>
       <Box
@@ -70,7 +70,7 @@ export default function NewlyAddedPoliciesAndDecisions() {
         </Box>
       </Box>
       <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
-        {newlyAddedPoliciesAndDecisionsData.map((item) => (
+        {latestRegulationsData.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
             <CustomCard icon={item.icon}>
               <Typography variant="h6">{item.title}</Typography>

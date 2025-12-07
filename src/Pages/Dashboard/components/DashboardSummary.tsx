@@ -28,7 +28,7 @@ const cardData = [
   },
 ];
 
-export default function WelcomeCustomCard() {
+export default function DashboardSummary() {
   return (
     <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
       {cardData.map((item) => (
