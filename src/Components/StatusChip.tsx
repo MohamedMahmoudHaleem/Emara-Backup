@@ -5,9 +5,10 @@ export type StatusType =
   | "under_review"
   | "completed"
   | "rejected"
+  | "canceled"
   | "normal"
   | "presence"
-  | "coming"
+  | "upcoming"
   | "pending"
   | "approved"
   | "under_review"; // Add all your statuses
@@ -24,9 +25,10 @@ const STATUS_DATA: Record<StatusType, StatusData> = {
   completed: { backgroundColor: "#ECFDF3", color: "#085D3A" },
   approved: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
   rejected: { backgroundColor: "#FFEBEE", color: "#F44336" },
+  canceled: { backgroundColor: "#FEF3F2", color: "#912018" },
   normal: { backgroundColor: "#E3F2FD", color: "#1976D2" },
   presence: { backgroundColor: "#EFF8FF", color: "#1849A9" },
-  coming: { backgroundColor: "#FFFAEB", color: "#93370D" },
+  upcoming: { backgroundColor: "#FFFAEB", color: "#93370D" },
 };
 const STATUS_LOCALIZATION = {
   urgent: "عاجلة",
@@ -35,9 +37,10 @@ const STATUS_LOCALIZATION = {
   completed: "مكتمل",
   approved: "معتمد",
   rejected: "مرفوض",
+  canceled: "ملغى",
   normal: "عاديه",
   presence: "حضورى",
-  coming: "قادم",
+  upcoming: "قادم",
 };
 
 export default function StatusChip({
@@ -45,11 +48,13 @@ export default function StatusChip({
   text,
   color,
   backgroundColor,
+  removeDot,
 }: {
   status: StatusType;
   text?: string;
   color?: string;
   backgroundColor?: string;
+  removeDot?: boolean;
 }) {
   return (
     <Box
@@ -66,14 +71,16 @@ export default function StatusChip({
         gap: 0.5,
       }}
     >
-      <Box
-        sx={{
-          width: 10,
-          height: 10,
-          borderRadius: "50%",
-          bgcolor: color || STATUS_DATA[status]?.color,
-        }}
-      />
+      {!removeDot && (
+        <Box
+          sx={{
+            width: 10,
+            height: 10,
+            borderRadius: "50%",
+            bgcolor: color || STATUS_DATA[status]?.color,
+          }}
+        />
+      )}
 
       <Typography
         variant="caption"

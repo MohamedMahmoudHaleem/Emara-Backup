@@ -1,4 +1,5 @@
 import DateInput from "@/Components/DateInput";
+import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import CustomInput from "@Components/CustomInput";
 import CustomSelect from "@Components/CustomSelect";
 import FileInput from "@Components/FileInput/FileInput";
@@ -176,10 +177,7 @@ export default function TechnicalSupportRequestForm({
             control={control}
             errorMessage={errors?.attachments?.message as string}
             multiple
-            accept={{
-              "application/pdf": [".pdf"],
-              "image/*": [".png", ".jpg", ".jpeg"],
-            }}
+            accept={ACCEPTED_FILE_TYPES}
             setDeletedFiles={(id: number) =>
               setValue("deleted_attachment_ids", [
                 ...(watch("deleted_attachment_ids") || []),

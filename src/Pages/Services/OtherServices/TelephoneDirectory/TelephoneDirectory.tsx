@@ -13,9 +13,9 @@ import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
-import useDebounce from "@/utils/hooks/useDebounce";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { formatFilters } from "@/utils/helpers/formatFilters";
+import useDebounce from "@/utils/hooks/useDebounce";
 
 // Types
 interface Contact {
@@ -64,7 +64,6 @@ const workCardData = [
 
 export default function TelephoneDirectory() {
   const [filters, setFilters] = useState<Record<string, any>>();
-
   const [search, setSearch] = useState<string>();
   const q = useDebounce(search);
 
@@ -90,8 +89,7 @@ export default function TelephoneDirectory() {
   const { counts, contacts, meta } = data ?? {};
 
   const { enums } = useEnums();
-  console.log("enums..",enums);
-  
+  console.log("enums..", enums);
 
   return (
     <Box>
@@ -124,36 +122,6 @@ export default function TelephoneDirectory() {
       </Grid>
 
       <CustomTable
-        filters={[
-          {
-            name: "employee_name",
-            label: "اسم الموظف",
-            type: "text",
-          },
-
-          {
-            name: "job_title",
-            label: "المسمى الوظيفي",
-            type: "select",
-            options: enums?.employee_voice?.inquiries?.type,
-          },
-          {
-            name: "phone",
-            label: "رقم الهاتف",
-            type: "number",
-          },
-          {
-            name: "email",
-            label: "البريد الإلكتروني",
-            type: "text",
-          },
-           {
-            name: "management",
-            label: "الإدارة",
-            type: "select",
-            options: enums?.employee_voice?.complaints?.type,
-          },
-        ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
         searchText={search}
@@ -180,10 +148,25 @@ export default function TelephoneDirectory() {
           },
         ]}
         rows={contacts ?? []}
+        hasSearch
+        filters={[
+          {
+            type: "text",
+            name: "employee_name",
+            label: "اسم الموظف",
+          },
+          {
+            type: "text",
+            name: "job_title",
+            label: "المسمى الوظيفي",
+          },
+          { type: "text", name: "phone", label: "رقم الهاتف" },
+          { type: "text", name: "email", label: "البريد الإلكتروني" },
+          { type: "text", name: "management", label: "الإدارة" },
+        ]}
         hasPagination
         totalPagesCount={meta?.last_page ?? 1}
         page={meta?.current_page ?? 1}
-        hasSearch
         buttons={<ExportButton service={exportTelephoneDirectoryService} />}
       />
     </Box>

@@ -2,6 +2,7 @@ import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
 import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
+import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
@@ -134,10 +135,7 @@ export default function WorkCardRequestForm({
             control={control}
             errorMessage={errors?.attachments?.message}
             multiple
-            accept={{
-              "application/pdf": [".pdf"],
-              "image/*": [".png", ".jpg", ".jpeg"],
-            }}
+            accept={ACCEPTED_FILE_TYPES}
             setDeletedFiles={(id: number) =>
               setValue("deleted_attachment_ids", [
                 ...(watch("deleted_attachment_ids") || []),

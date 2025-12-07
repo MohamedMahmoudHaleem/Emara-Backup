@@ -194,7 +194,7 @@ export default function Cards({ data, isLoading }: CardsProps) {
                       width={12}
                       src="/assets/images/icons/calendar.svg"
                     />
-                    {item.template.label}
+                    {item.template?.created_at?.human}
                   </Typography>
                   <Typography
                     sx={{

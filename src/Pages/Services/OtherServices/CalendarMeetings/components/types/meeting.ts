@@ -10,7 +10,7 @@ export interface Meeting {
   title: string;
   description?: string;
   scheduled_at: IDateTime;
-  reminder?: Option;
+  reminder?: "30" | "60" | "90" | "120" | "180";
   status: Option & { value: "todo" | "upcoming" | "done" };
   type?: Option;
   duration?: Option;

@@ -14,6 +14,14 @@ interface AnnualCalendarProps {
   openMeetingModal?: (meeting: Meeting, isEditing?: boolean) => void;
 }
 
+export const duration = {
+  "30": "30 دقيقة",
+  "60": "ساعة",
+  "90": "ساعة و30 دقيقة",
+  "120": "ساعتان",
+  "180": "3 ساعات",
+};
+
 export default function Meetings({
   meetings,
   openMeetingModal = () => {},
@@ -86,6 +94,7 @@ export default function Meetings({
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {meetings?.map((item) => {
           const menuItems = getMenuItems(item);
+
           return (
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
               <Box
@@ -157,21 +166,19 @@ export default function Meetings({
                   </Typography>
                 </Box>
                 <Box sx={{ display: "flex", gap: ".5rem" }}>
-                  <StatusChip status={"urgent"} text={item?.type?.label} />
-
                   <StatusChip
                     status={
                       {
                         todo: "urgent",
-                        upcoming: "underReview",
+                        upcoming: "upcoming",
                         done: "completed",
-                        rejected: "rejected",
                       }[item?.status?.value as string] as StatusType
                     }
                     text={item?.status?.label}
                   />
-                </Box>
 
+                  <StatusChip removeDot status={"urgent"} text={item?.type?.label} />
+                </Box>
                 <Box sx={{ display: "flex", gap: ".3rem" }}>
                   <Typography
                     sx={{
@@ -192,7 +199,7 @@ export default function Meetings({
                       width={12}
                       src="/assets/images/icons/calendar.svg"
                     />
-                    {item?.scheduled_date}
+                    {item?.scheduled_at?.date}
                   </Typography>
                   <Typography
                     sx={{
@@ -213,29 +220,31 @@ export default function Meetings({
                       width={12}
                       src="/assets/images/icons/timing.svg"
                     />
-                    {item?.scheduled_time}
+                    {item?.scheduled_at?.time}
                   </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: "12px",
-                      color: "#1F2A37",
-                      fontWeight: "400",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: ".2rem",
-                      mt: ".4rem",
-                      border: "solid 1px #E5E7EB",
-                      borderRadius: "4px",
-                      p: "2px 4px",
-                    }}
-                  >
-                    <SvgColor
-                      color="#000"
-                      width={12}
-                      src="/assets/images/icons/bell.svg"
-                    />
-                    {item?.reminder?.label}
-                  </Typography>
+                  {item?.reminder && (
+                    <Typography
+                      sx={{
+                        fontSize: "12px",
+                        color: "#1F2A37",
+                        fontWeight: "400",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: ".2rem",
+                        mt: ".4rem",
+                        border: "solid 1px #E5E7EB",
+                        borderRadius: "4px",
+                        p: "2px 4px",
+                      }}
+                    >
+                      <SvgColor
+                        color="#000"
+                        width={12}
+                        src="/assets/images/icons/bell.svg"
+                      />
+                      {item?.reminder && duration[item?.reminder]}
+                    </Typography>
+                  )}
                 </Box>
               </Box>
             </Grid>

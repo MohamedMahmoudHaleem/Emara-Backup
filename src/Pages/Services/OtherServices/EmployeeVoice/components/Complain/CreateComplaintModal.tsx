@@ -20,6 +20,7 @@ import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { type IAttachment } from "@/types/attachment.type";
 import {
   type ComplaintDetailsResponse,
@@ -382,10 +383,7 @@ export default function ComplaintModal({
                     id="attachments"
                     control={control}
                     multiple
-                    accept={{
-                      "application/pdf": [".pdf"],
-                      "image/*": [".png", ".jpg", ".jpeg"],
-                    }}
+                    accept={ACCEPTED_FILE_TYPES}
                     errorMessage={errors?.attachments?.[0]?.message}
                     disabled={isReadOnly}
                     setDeletedFiles={

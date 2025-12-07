@@ -222,7 +222,7 @@ export default function Inquiries() {
             }
             onClick={() => handleOpenModal("create")}
           >
-            طلب اقتراح جديد
+            طلب استفسار جديد
           </Button>
         }
       />

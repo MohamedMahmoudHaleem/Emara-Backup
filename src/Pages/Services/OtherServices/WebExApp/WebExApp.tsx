@@ -130,7 +130,7 @@ export default function WebExApp() {
         ))}
       </Grid>
       <CustomTable
-        title="الرسائل"
+        title="كشف طلبات الاجتماعات"
         columns={[
           { key: "id", label: "رقم الطلب" },
           { key: "created_at.date", label: "تاريخ الطلب" },

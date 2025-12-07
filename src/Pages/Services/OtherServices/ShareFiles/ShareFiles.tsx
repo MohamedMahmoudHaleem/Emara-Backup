@@ -6,13 +6,13 @@ import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import SectionTitle from "@/Components/SectionTitle";
 import { getShareFilesService } from "@/services/shareFiles";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
 import UploadFileModal from "./components/UploadFileModal";
 import FileCard from "./FileCard";
 import { type ShareFilesResponse } from "./shareFiles.types";
-import { formatFilters } from "@/utils/helpers/formatFilters";
 
 export default function ShareFiles() {
   const [filters, setFilters] = useState<Record<string, any>>();
@@ -139,17 +139,15 @@ export default function ShareFiles() {
               { name: "created_at_to", label: "إلى" },
             ],
           },
-
           {
-            name: "title",
-            label: "اسم الملف",
             type: "text",
+            label: "اسم الملف",
+            name: "title",
           },
-
           {
-            name: "is_favorite",
-            label: " إضافة كمفضلة",
             type: "checkbox",
+            label: "إضافة كمفضلة",
+            name: "is_favorite",
           },
         ]}
         setFiltersValue={setFilters}

@@ -3,9 +3,9 @@ import { SvgColor } from "@/Components/SvgColor";
 import { Box, Grid, Typography } from "@mui/material";
 import { DateCalendar, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { DemoContainer, DemoItem } from "@mui/x-date-pickers/internals/demo";
 import { ar } from "date-fns/locale";
 import { Meeting } from "./types/meeting";
+import { duration } from "./Meetings";
 
 interface AnnualCalendarProps {
   scheduled: Meeting[];
@@ -33,11 +33,7 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
               dateAdapter={AdapterDateFns}
               adapterLocale={ar}
             >
-              <DemoContainer components={["DateCalendar", "DateCalendar"]}>
-                <DemoItem>
-                  <DateCalendar defaultValue={new Date("2022-04-17")} />
-                </DemoItem>
-              </DemoContainer>
+              <DateCalendar defaultValue={new Date("2022-04-17")} />
             </LocalizationProvider>
           </Box>
         </Grid>
@@ -138,7 +134,7 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
                             width={12}
                             src="/assets/images/icons/calendar.svg"
                           />
-                          {meeting?.scheduled_date}
+                          {meeting?.scheduled_at?.date}
                         </Typography>
                         <Typography
                           sx={{
@@ -159,29 +155,31 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
                             width={12}
                             src="/assets/images/icons/timing.svg"
                           />
-                          {meeting?.scheduled_time}
+                          {meeting?.scheduled_at?.time}
                         </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: "12px",
-                            color: "#1F2A37",
-                            fontWeight: "400",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".2rem",
-                            mt: ".4rem",
-                            border: "solid 1px #E5E7EB",
-                            borderRadius: "4px",
-                            p: "2px 4px",
-                          }}
-                        >
-                          <SvgColor
-                            color="#000"
-                            width={12}
-                            src="/assets/images/icons/bell.svg"
-                          />
-                          {meeting?.duration?.label}
-                        </Typography>
+                        {meeting?.reminder && (
+                          <Typography
+                            sx={{
+                              fontSize: "12px",
+                              color: "#1F2A37",
+                              fontWeight: "400",
+                              display: "flex",
+                              alignItems: "center",
+                              gap: ".2rem",
+                              mt: ".4rem",
+                              border: "solid 1px #E5E7EB",
+                              borderRadius: "4px",
+                              p: "2px 4px",
+                            }}
+                          >
+                            <SvgColor
+                              color="#000"
+                              width={12}
+                              src="/assets/images/icons/bell.svg"
+                            />
+                            {meeting?.reminder && duration[meeting?.reminder]}
+                          </Typography>
+                        )}
                       </Box>
                     </Box>
 
@@ -192,18 +190,20 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
                       }}
                     >
                       <StatusChip
-                        status={"urgent"}
-                        text={meeting?.type?.label}
-                      />
-                      <StatusChip
                         status={
                           {
                             todo: "urgent",
-                            upcoming: "underReview",
+                            upcoming: "upcoming",
                             done: "completed",
                           }[meeting?.status?.value as string] as StatusType
                         }
                         text={meeting?.status?.label}
+                      />
+
+                      <StatusChip
+                        removeDot
+                        status={"urgent"}
+                        text={meeting?.type?.label}
                       />
                     </Box>
                   </Box>

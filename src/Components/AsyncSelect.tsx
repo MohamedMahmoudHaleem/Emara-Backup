@@ -63,7 +63,6 @@ export function AsyncSelect({
     retry: 1,
     initialPageParam: 1,
   });
-
   const observerRef = useRef<HTMLDivElement | null>(null);
 
   const items = useMemo(
