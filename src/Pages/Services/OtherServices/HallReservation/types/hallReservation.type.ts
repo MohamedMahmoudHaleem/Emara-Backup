@@ -2,7 +2,7 @@ import { IDateTime } from "@/types/dateTime.type";
 
 export interface IHallReservation {
   id: number;
-  hall_name: string;
+  hall: { id: string; name: string };
   reserved_at: IDateTime;
   people_count: number;
   reason: string;
@@ -14,7 +14,7 @@ export interface IHallReservation {
 }
 
 export interface IHallReservationForm {
-  hall_name: string;
+  hall_id: string;
   reserved_at: {
     date: Date;
     time: Date;

@@ -13,7 +13,7 @@ import { IHallReservation } from "../../types/hallReservation.type";
 import HallReservationForm from "./../HallReservationForm";
 
 const schema = yup.object({
-  hall_name: yup.string().trim().required("اسم القاعة مطلوب"),
+  hall_id: yup.string().trim().required("اسم القاعة مطلوب"),
   reserved_at: yup.object({
     date: yup
       .date()
@@ -53,7 +53,7 @@ export default function EditHallReservationForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      hall_name: request?.hall_name || "",
+      hall_id: request?.hall?.id || "",
       reserved_at: {
         date: request?.reserved_at?.string
           ? new Date(request?.reserved_at?.string)

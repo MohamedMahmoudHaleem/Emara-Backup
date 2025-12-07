@@ -164,7 +164,7 @@ export default function HallReservation() {
         columns={[
           { key: "id", label: "رقم الطلب" },
           { key: "created_at.date", label: "تاريخ الطلب" },
-          { key: "hall_name", label: "اسم القاعة" },
+          { key: "hall.name", label: "اسم القاعة" },
           { key: "reserved_at.date", label: "تاريخ حجز القاعة" },
           { key: "reserved_at.time", label: "وقت حجز القاعة" },
           { key: "people_count", label: "عدد أشخاص" },

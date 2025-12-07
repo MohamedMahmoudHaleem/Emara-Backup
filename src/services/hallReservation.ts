@@ -7,6 +7,7 @@ import {
 } from "@utils/connection/network";
 
 const hallReservationAPI = "hall-reservation-requests";
+const hallsAPI = "halls";
 
 export const getHallReservationService = async ({
   page,
@@ -76,4 +77,11 @@ export const deleteHallReservationService = async ({ id }: { id: number }) => {
     params: id,
   });
   return data;
+};
+
+export const getHallsService = async ({ page }: { page?: number }) => {
+  return await getRequest({
+    endPoint: hallsAPI,
+    query: { page },
+  });
 };

@@ -1,6 +1,8 @@
+import { AsyncSelect } from "@/Components/AsyncSelect";
 import CustomInput from "@/Components/CustomInput";
 import DateInput from "@/Components/DateInput";
 import TimeInput from "@/Components/TimeInput";
+import { getHallsService } from "@/services/hallReservation";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { IHallReservationForm } from "../types/hallReservation.type";
@@ -30,10 +32,18 @@ export default function HallReservationForm({
           <Box>
             <Typography variant="body2" sx={{ mb: 1 }}></Typography>
             <Controller
-              name="hall_name"
+              name="hall_id"
               control={control}
               render={({ field }) => (
-                <CustomInput required fullWidth {...field} label="اسم القاعة" />
+                <AsyncSelect
+                  fetchItems={getHallsService}
+                  renderLabel={(hall) => hall?.name}
+                  renderValue={(hall) => hall?.id}
+                  required
+                  fullWidth
+                  {...field}
+                  label="اسم القاعة"
+                />
               )}
             />
           </Box>
