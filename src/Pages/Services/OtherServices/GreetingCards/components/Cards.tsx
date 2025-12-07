@@ -1,5 +1,6 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import { deleteGreetingCardService } from "@/services/greetingCards";
+import { IDateTime } from "@/types/dateTime.type";
 import useToaster from "@/utils/hooks/useSnackbar";
 import SettingsButton from "@Components/SettingsButton";
 import StatusChip from "@Components/StatusChip";
@@ -44,6 +45,7 @@ export interface GreetingCard {
   to: Recipient[];
   from: Recipient | null;
   actions: GreetingCardActions;
+  created_at: IDateTime;
 }
 
 interface CardsProps {
@@ -90,6 +92,7 @@ export default function Cards({ data, isLoading }: CardsProps) {
         onDelete={deleteArchiveRequest.mutate}
         loading={deleteArchiveRequest.isPending}
       />
+
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {isLoading ? (
           <Skeleton variant="rectangular" width={100} height={100} />
@@ -194,7 +197,7 @@ export default function Cards({ data, isLoading }: CardsProps) {
                       width={12}
                       src="/assets/images/icons/calendar.svg"
                     />
-                    {item.template?.created_at?.human}
+                    {item?.created_at?.date}
                   </Typography>
                   <Typography
                     sx={{
