@@ -1,30 +1,22 @@
 import CustomCard from "@/Components/CustomCard";
 import { SvgColor } from "@/Components/SvgColor";
-import { Box, Grid, IconButton, styled, Typography } from "@mui/material";
+import { downloadAttachmentService } from "@/services/attachment";
+import { downloadFile } from "@/services/downloadFile";
+import useToaster from "@/utils/hooks/useSnackbar";
+import {
+  Box,
+  CardActionArea,
+  Grid,
+  IconButton,
+  styled,
+  Typography,
+} from "@mui/material";
+import { useMutation } from "@tanstack/react-query";
 
-const latestRegulationsData = [
-  {
-    id: 1,
-
-    icon: "/assets/images/icons/document.svg",
-    title: "سياسة الإجازات",
-  },
-  {
-    id: 2,
-    icon: "/assets/images/icons/document.svg",
-    title: "سياسة السلوك المهني ",
-  },
-  {
-    id: 3,
-    icon: "/assets/images/icons/document.svg",
-    title: "قرار تحسين بيئة العمل",
-  },
-  {
-    id: 4,
-    icon: "/assets/images/icons/document.svg",
-    title: "قرار توزيع المهام",
-  },
-];
+interface IRegulationItem {
+  label: string;
+  value: number;
+}
 
 const StyleIcon = styled(Box)(({ theme }) => ({
   display: "flex",
@@ -36,7 +28,14 @@ const StyleIcon = styled(Box)(({ theme }) => ({
   gap: "6px",
   width: "fit-content",
 }));
-export default function LatestRegulations() {
+
+export default function LatestRegulations({
+  regulations,
+  isLoading,
+}: {
+  regulations?: IRegulationItem[];
+  isLoading?: boolean;
+}) {
   return (
     <>
       <Box
@@ -70,22 +69,59 @@ export default function LatestRegulations() {
         </Box>
       </Box>
       <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
-        {latestRegulationsData.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
-            <CustomCard icon={item.icon}>
-              <Typography variant="h6">{item.title}</Typography>
-
-              <IconButton sx={{ alignSelf: "end" }}>
-                <SvgColor
-                  src="/assets/images/icons/open.svg"
-                  width={12}
-                  color="#1B8354"
-                />
-              </IconButton>
-            </CustomCard>
+        {regulations?.map((item) => (
+          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item?.value}>
+            <Regulation isLoading={isLoading} item={item} />
           </Grid>
         ))}
       </Grid>
     </>
   );
 }
+
+const Regulation = ({
+  isLoading,
+  item,
+}: {
+  isLoading?: boolean;
+  item: IRegulationItem;
+}) => {
+  const toast = useToaster();
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () =>
+      await downloadFile({
+        service: () => downloadAttachmentService({ id: item?.value }),
+        name: item?.label,
+      }),
+    onSuccess: () => {
+      toast.success({
+        title: "تحميل الملف",
+        msg: "تم تحميل الملف بنجاح",
+      });
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error({ msg: "حدث خطأ غير متوقع" });
+    },
+  });
+
+  return (
+    <CardActionArea sx={{ p: 0, borderRadius: "8px" }} onClick={() => mutate()}>
+      <CustomCard
+        icon={"/assets/images/icons/document.svg"}
+        isLoading={isLoading || isPending}
+      >
+        <Typography variant="h6">{item?.label}</Typography>
+
+        <IconButton sx={{ alignSelf: "end" }}>
+          <SvgColor
+            src="/assets/images/icons/open.svg"
+            width={12}
+            color="#1B8354"
+          />
+        </IconButton>
+      </CustomCard>
+    </CardActionArea>
+  );
+};

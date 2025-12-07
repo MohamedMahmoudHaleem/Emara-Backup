@@ -3,32 +3,38 @@ import { Grid } from "@mui/material";
 
 const cardData = [
   {
-    id: 1,
+    id: "leave_balances",
     icon: "airplane.svg",
     counts: 14,
     text: "رصيد الإجازات",
   },
   {
-    id: 2,
+    id: "leave_requests",
     icon: "files.svg",
     counts: 14,
     text: "طلبات الإجازات",
   },
   {
-    id: 3,
-    icon: "mail.svg",
+    id: "upcoming_meetings",
+    icon: "calendar.svg",
     counts: 14,
-    text: "مراسلات الواردة",
+    text: "اجتماعات قادمة",
   },
   {
-    id: 4,
+    id: "tasks",
     icon: "list.svg",
     counts: 7,
     text: "المهام",
   },
 ];
 
-export default function DashboardSummary() {
+export default function DashboardSummary({
+  counts,
+  isLoading,
+}: {
+  counts?: Record<string, number>;
+  isLoading?: boolean;
+}) {
   return (
     <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
       {cardData.map((item) => (
@@ -36,7 +42,8 @@ export default function DashboardSummary() {
           <CustomCard
             icon={`/assets/images/icons/${item.icon}`}
             title={item.text}
-            count={item.counts}
+            count={counts?.[item?.id]}
+            isLoading={isLoading}
           />
         </Grid>
       ))}
