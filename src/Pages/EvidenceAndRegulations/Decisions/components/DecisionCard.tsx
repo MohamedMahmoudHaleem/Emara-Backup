@@ -1,5 +1,5 @@
+import { downloadAttachmentService } from "@/services/attachment";
 import { downloadFile } from "@/services/downloadFile";
-import { downloadDecisionService } from "@/services/regulations/decisions";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid, Typography } from "@mui/material";
@@ -15,7 +15,7 @@ export function DecisionCard({ item }: Props) {
   const { mutate, isPending } = useMutation({
     mutationFn: async () =>
       await downloadFile({
-        service: () => downloadDecisionService({ id: item?.id }),
+        service: () => downloadAttachmentService({ id: item?.id }),
         name: item?.attachment?.file_name,
       }),
     onSuccess: () => {

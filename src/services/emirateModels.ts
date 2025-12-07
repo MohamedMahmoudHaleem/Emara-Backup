@@ -18,11 +18,3 @@ export const getModelsService = async ({
   return data;
 };
 
-export const downloadModelService = async ({ id }: { id: number }) => {
-  const data = await getRequest({
-    endPoint: modelsApi,
-    params: id + "/download",
-    options: { responseType: "blob" },
-  });
-  return data;
-};

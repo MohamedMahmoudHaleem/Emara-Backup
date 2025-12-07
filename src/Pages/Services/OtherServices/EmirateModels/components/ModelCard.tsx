@@ -1,7 +1,7 @@
 import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
+import { downloadAttachmentService } from "@/services/attachment";
 import { downloadFile } from "@/services/downloadFile";
-import { downloadModelService } from "@/services/emirateModels";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -16,7 +16,7 @@ export default function ModelCard({ model }: Props) {
   const { mutate, isPending } = useMutation({
     mutationFn: async () =>
       await downloadFile({
-        service: () => downloadModelService({ id: model?.id }),
+        service: () => downloadAttachmentService({ id: model?.id }),
         name: model.attachment.file_name,
       }),
     onSuccess: () => {

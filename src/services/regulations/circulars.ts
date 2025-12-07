@@ -30,11 +30,4 @@ export const exportCircularsService = async (filters?: Record<string, any>) => {
   });
 };
 
-export const downloadCircularService = async ({ id }: { id: number }) => {
-  const data = await getRequest({
-    endPoint: circularsApi,
-    params: id + "/download",
-    options: { responseType: "blob" },
-  });
-  return data;
-};
+
