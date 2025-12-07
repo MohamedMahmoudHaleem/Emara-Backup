@@ -46,4 +46,14 @@ export type IFilter =
       }) => Promise<FetchResponse>;
       getOptionLabel: (option: any) => string;
       getOptionKey: (option: any) => string;
+    }
+  | {
+      name: string;
+      type: "async-select";
+      label: string;
+      options?: never;
+      children?: never;
+      service: ({ page }: { page?: number }) => Promise<FetchResponse>;
+      getOptionLabel: (option: any) => string;
+      getOptionKey: (option: any) => string;
     };

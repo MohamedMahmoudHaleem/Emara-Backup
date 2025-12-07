@@ -96,7 +96,7 @@ export default function ModelCard({ model }: Props) {
         </Typography>
       </Box>
       <Box sx={{ display: "flex", gap: ".5rem" }}>
-        <StatusChip status="urgent" text={model.department} />
+        <StatusChip status="urgent" text={model?.department?.name} />
       </Box>
 
       <Box sx={{ display: "flex", gap: ".3rem" }}>

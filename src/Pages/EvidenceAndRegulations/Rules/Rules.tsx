@@ -1,6 +1,7 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
+import { getDepartmentsService } from "@/services/department";
 import {
   exportRulesService,
   getRulesService,
@@ -100,9 +101,12 @@ export default function Rules() {
               name: "title",
             },
             {
-              type: "text",
+              type: "async-select",
               label: "الإدارة",
-              name: "department",
+              name: "department_id",
+              getOptionLabel: (option: any) => option.name,
+              getOptionKey: (option: any) => option.id,
+              service: getDepartmentsService,
             },
             {
               name: "is_most_used",

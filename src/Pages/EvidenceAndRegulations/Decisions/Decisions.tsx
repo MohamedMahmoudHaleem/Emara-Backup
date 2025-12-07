@@ -14,6 +14,7 @@ import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import DecisionsList from "./components/DecisionsList";
+import { getDepartmentsService } from "@/services/department";
 
 export default function Decisions() {
   const [search, setSearch] = useState<string>("");
@@ -104,9 +105,12 @@ export default function Decisions() {
               name: "title",
             },
             {
-              type: "text",
+              type: "async-select",
               label: "الإدارة",
-              name: "department",
+              name: "department_id",
+              getOptionLabel: (option: any) => option.name,
+              getOptionKey: (option: any) => option.id,
+              service: getDepartmentsService,
             },
             {
               name: "is_most_used",

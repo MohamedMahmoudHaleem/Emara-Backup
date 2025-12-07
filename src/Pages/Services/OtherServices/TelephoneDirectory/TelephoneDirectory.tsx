@@ -13,7 +13,7 @@ import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import { getDepartmentsService } from "@/services/department";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 
@@ -88,9 +88,6 @@ export default function TelephoneDirectory() {
 
   const { counts, contacts, meta } = data ?? {};
 
-  const { enums } = useEnums();
-  console.log("enums..", enums);
-
   return (
     <Box>
       <TelephoneDirectoryModal open={messageOpen} onClose={closeMessage} />
@@ -135,7 +132,7 @@ export default function TelephoneDirectory() {
           { key: "id", label: "رقم الموظف" },
           { key: "phone", label: "رقم الهاتف" },
           { key: "email", label: "البريد الإلكتروني" },
-          { key: "department", label: "الإدارة" },
+          { key: "department.name", label: "الإدارة" },
           {
             key: "actions",
             label: "الإجراءات",
@@ -162,7 +159,14 @@ export default function TelephoneDirectory() {
           },
           { type: "text", name: "phone", label: "رقم الهاتف" },
           { type: "text", name: "email", label: "البريد الإلكتروني" },
-          { type: "text", name: "management", label: "الإدارة" },
+          {
+            type: "async-select",
+            label: "الإدارة",
+            name: "department_id",
+            getOptionLabel: (option: any) => option.name,
+            getOptionKey: (option: any) => option.id,
+            service: getDepartmentsService,
+          },
         ]}
         hasPagination
         totalPagesCount={meta?.last_page ?? 1}

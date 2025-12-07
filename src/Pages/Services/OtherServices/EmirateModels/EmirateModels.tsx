@@ -5,6 +5,7 @@ import { Box, Grid } from "@mui/material";
 
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
+import { getDepartmentsService } from "@/services/department";
 import { getModelsService } from "@/services/emirateModels";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
@@ -100,9 +101,12 @@ export default function EmirateModels() {
               ],
             },
             {
-              type: "text",
+              type: "async-select",
               label: "الإدارة",
-              name: "department",
+              name: "department_id",
+              getOptionLabel: (option: any) => option.name,
+              getOptionKey: (option: any) => option.id,
+              service: getDepartmentsService,
             },
             {
               name: "is_most_used",

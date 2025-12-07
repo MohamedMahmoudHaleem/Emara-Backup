@@ -1,4 +1,5 @@
 import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
+import { AsyncSelect } from "@/Components/AsyncSelect";
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
 import DateInput from "@/Components/DateInput";
@@ -182,6 +183,25 @@ export default function FiltersDynamicForm({
                               getOptionLabel={getOptionLabel}
                               getOptionKey={getOptionKey}
                               placeholder={label}
+                            />
+                          )}
+                        </>
+                      )}
+                    />
+                  ),
+                  "async-select": name && (
+                    <Controller
+                      name={name}
+                      control={control}
+                      render={({ field }) => (
+                        <>
+                          {service && (
+                            <AsyncSelect
+                              {...field}
+                              fetchItems={service}
+                              label={label}
+                              renderLabel={getOptionLabel}
+                              renderValue={getOptionKey}
                             />
                           )}
                         </>
