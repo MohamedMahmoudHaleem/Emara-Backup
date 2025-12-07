@@ -20,6 +20,7 @@ import { useState } from "react";
 import { TDeputyGovernorMeetingRequest } from "./deputyGovernorMeetings.type";
 import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/CreateDeputyGovernmentMeetingRequestModal";
 import EditDeputyGovernorMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/EditDeputyGoverMeetingRequestModel/EditDeputyGovernorMeetingRequestModal";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 
 const DeputyGovernorMeetingsCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -97,6 +98,9 @@ export default function DeputyGovernorMeetings() {
     ],
   });
 
+    const { enums } = useEnums();
+  
+
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -166,6 +170,36 @@ export default function DeputyGovernorMeetings() {
         ))}
       </Grid>
       <CustomTable
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+            {
+            name: "interview_topic",
+            label: "موضوع المقابلة",
+            type: "text",
+          },
+          {
+            type: "date-time-range",
+            label: "موعد المقابلة",
+            children: [
+              { name: "coverage_at_from", label: "من" },
+              { name: "coverage_at_to", label: "إلى" },
+            ],
+          },
+        
+          {
+            name: "status",
+            label: "حالة الطلب",
+            type: "select",
+            options: enums?.deputy_governor_meeting?.status,
+          },
+        ]}
         title="كشف طلبات لقاء وكيل الإمارة"
         columns={[
           { key: "id", label: "رقم الطلب" },
@@ -236,7 +270,7 @@ export default function DeputyGovernorMeetings() {
         hasSearch
         searchText={search}
         setSearchText={setSearch}
-        filters={[]}
+     
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={<ExportButton service={exportDeputyGovernorMeetingsService} />}

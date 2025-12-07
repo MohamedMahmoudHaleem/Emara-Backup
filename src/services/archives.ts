@@ -17,6 +17,8 @@ export const getArchivesService = async ({
   perPage,
   status,
   q,
+  filters,
+
 }: ArchiveListQuery = {}) => {
   const data: ArchiveListResponse = await getRequest({
     endPoint: archivesApi,
@@ -25,6 +27,7 @@ export const getArchivesService = async ({
       per_page: perPage,
       status,
       q,
+       ...filters 
     },
   });
 

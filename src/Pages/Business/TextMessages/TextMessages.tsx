@@ -13,6 +13,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TextMessageModal from "./TextMessageModal";
 import { ITextMessage } from "./message.type";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 
 const messagesCount = {
   total: {
@@ -30,7 +32,9 @@ const messagesCount = {
 };
 
 export default function TextMessages() {
-    const [search, setSearch] = useState<string>();
+  const [filters, setFilters] = useState<Record<string, any>>();
+
+  const [search, setSearch] = useState<string>();
   const q = useDebounce(search);
   const [selectedMessage, setSelectedMessage] = useState<ITextMessage>();
   const [currentPage, setCurrentPage] = useState(1);
@@ -39,11 +43,20 @@ export default function TextMessages() {
   const closeMessage = useCallback(() => setSelectedMessage(undefined), []);
 
   const { data, isLoading } = useQuery({
-    queryFn: async () => getTextMessagesService({ page: currentPage,q }),
-    queryKey: ["get-text-messages", currentPage,q],
+    queryFn: async () =>
+      getTextMessagesService({
+        page: currentPage,
+        q,
+        filters: formatFilters(filters),
+      }),
+    queryKey: ["get-text-messages", currentPage, q, filters],
   });
 
   const { counts, text_messages, meta } = data || {};
+
+  const { enums } = useEnums();
+  
+  
 
   return (
     <Box>
@@ -81,6 +94,31 @@ export default function TextMessages() {
       </Grid>
 
       <CustomTable
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الإرسال",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+
+          {
+            name: "title",
+            label: "  عنوان الرسالة",
+            type: "text",
+          },
+          {
+            name: "sender_name",
+            label: "اسم المرسل",
+            type: "select",
+            options: enums?.employee_voice?.complaints?.type,
+          },
+         
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
         searchText={search}
         setSearchText={setSearch}
         title="الرسائل"
@@ -128,7 +166,7 @@ export default function TextMessages() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-        filters={[]}
+     
         buttons={<ExportButton service={exportTextMessagesDetailsService} />}
       />
     </Box>

@@ -18,6 +18,8 @@ import { useState } from "react";
 import CreateClinicRequestModal from "./ClinicForms/CreateClinicRequestModal";
 import ShowClinicRequestModal from "./ClinicForms/ShowClinic/ShowClinicRequestModal";
 import { IClinic } from "./types/clinic.type";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 
 const clinicCounts = {
   total: {
@@ -35,6 +37,8 @@ const clinicCounts = {
 };
 
 export default function ClinicAppointments() {
+  const [filters, setFilters] = useState<Record<string, any>>();
+
   const toast = useToaster();
   const queryClient = useQueryClient();
 
@@ -78,11 +82,13 @@ export default function ClinicAppointments() {
     queryFn: async () =>
       getClinicService({
         page: currentPage,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-clinic", currentPage],
+    queryKey: ["get-clinic", currentPage, filters],
   });
 
   const { counts, clinic_requests, meta } = data || {};
+  const { enums } = useEnums();
 
   return (
     <>
@@ -207,7 +213,33 @@ export default function ClinicAppointments() {
         totalPagesCount={meta?.last_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
-        filters={[]}
+        filters={[
+          {
+            type: "date-range",
+            label: "تاريخ الطلب",
+            children: [
+              { name: "reserved_at_from", label: "من" },
+              { name: "reserved_at_to", label: "إلى" },
+            ],
+          },
+          {
+            type: "date-time-range",
+            label: "تاريخ و وقت حجز الموعد",
+            children: [
+              { name: "created_at_from", label: "من" },
+              { name: "created_at_to", label: "إلى" },
+            ],
+          },
+
+          {
+            name: "status",
+            label: "حالة الطلب",
+            type: "select",
+            options: enums?.clinic_requests?.status,
+          },
+        ]}
+        setFiltersValue={setFilters}
+        filtersValue={filters}
         buttons={<ExportButton service={exportClinicService} />}
       />
     </>
