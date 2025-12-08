@@ -1,6 +1,10 @@
 import { IAttachment } from "@/types/attachment.type";
 import { Box, IconButton, Typography } from "@mui/material";
 import { SvgColor } from "../SvgColor";
+import { useMutation } from "@tanstack/react-query";
+import { downloadFile } from "@/services/downloadFile";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { downloadAttachmentService } from "@/services/attachment";
 
 type Props = {
   file: IAttachment | File;
@@ -8,29 +12,31 @@ type Props = {
   onDelete?: () => void;
 };
 
-// function isIAttachment(file: IAttachment | File): file is IAttachment {
-//   return "file_name" in file;
-// }
+function isIAttachment(file: IAttachment | File): file is IAttachment {
+  return "file_name" in file;
+}
 
 export default function FileCard({ file, readOnly, onDelete }: Props) {
-  // const { mutate, isPending } = useMutation({
-  //   mutationFn: async () =>
-  //     isIAttachment(file) &&
-  //     (await downloadAttachment({
-  //       url: file?.url,
-  //       name: file?.file_name,
-  //     })),
-  //   onSuccess: () => {
-  //     toast.success({
-  //       title: "تحميل النموذج",
-  //       msg: "تم تحميل النموذج بنجاح",
-  //     });
-  //   },
-  //   onError: (error) => {
-  //     console.error(error);
-  //     toast.error({ msg: "حدث خطأ غير متوقع" });
-  //   },
-  // });
+  const toast = useToaster();
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () =>
+      isIAttachment(file) &&
+      (await downloadFile({
+        service: () => downloadAttachmentService({ id: file?.id }),
+        name: file.file_name,
+      })),
+    onSuccess: () => {
+      toast.success({
+        title: "تحميل النموذج",
+        msg: "تم تحميل النموذج بنجاح",
+      });
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error({ msg: "حدث خطأ غير متوقع" });
+    },
+  });
 
   return (
     <Box
@@ -100,11 +106,10 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
 
           {!(file instanceof File) && file?.id && (
             <IconButton
-              // loading={isPending}
+              loading={isPending}
               size="small"
               sx={{ p: "6px" }}
-              onClick={() => window.open(file?.url)}
-              // onClick={() => mutate()}
+              onClick={() => mutate()}
             >
               <SvgColor
                 width={13}
