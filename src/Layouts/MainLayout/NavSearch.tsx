@@ -20,7 +20,7 @@ export default function NavSearch() {
 
   const [searchValue, setSearchValue] = useState("");
 
-  const debounce = useDebounce(searchValue);
+  const debounce = useDebounce(searchValue, 200);
 
   const getNavItems = useCallback(
     (navData: NavItem[], navParent?: NavItem): NavItem[] => {
