@@ -75,11 +75,11 @@ export function RuleCard({ item }: Props) {
             {item.title}
           </Typography>
 
-          {item.type?.label && (
+          {item.department?.name && (
             <Typography
               sx={{ color: "#1F2A37", fontSize: "14px", fontWeight: "400" }}
             >
-              {item.type?.label}
+              {item.department?.name}
             </Typography>
           )}
         </Box>
