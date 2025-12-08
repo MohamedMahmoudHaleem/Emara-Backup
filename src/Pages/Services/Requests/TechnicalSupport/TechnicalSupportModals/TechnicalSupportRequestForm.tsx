@@ -81,6 +81,7 @@ export default function TechnicalSupportRequestForm({
             render={({ field }) => (
               <DateInput
                 label="تاريخ التعيين"
+                disablePast={false}
                 {...field}
                 helperText={errors?.hired_at?.message as string}
                 error={!!errors?.hired_at?.message}

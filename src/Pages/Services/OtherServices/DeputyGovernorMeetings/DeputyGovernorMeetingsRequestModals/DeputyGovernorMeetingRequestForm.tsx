@@ -83,6 +83,7 @@ export default function DeputyGovernorMeetingRequestForm({
                 {...field}
                 label="تاريخ التعيين"
                 required
+                disablePast={false}
                 helperText={errors?.hired_at?.message}
                 error={!!errors?.hired_at?.message}
                 sx={{ width: "fullWidth" }}

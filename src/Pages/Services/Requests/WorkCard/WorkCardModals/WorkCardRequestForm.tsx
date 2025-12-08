@@ -83,6 +83,7 @@ export default function WorkCardRequestForm({
             render={({ field }) => (
               <DateInput
                 label="تاريخ التعيين"
+                disablePast={false}
                 {...field}
                 helperText={errors?.hired_at?.message}
                 error={!!errors?.hired_at?.message}

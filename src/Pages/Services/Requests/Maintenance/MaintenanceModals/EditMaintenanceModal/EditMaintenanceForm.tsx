@@ -32,7 +32,6 @@ const schema = yup.object({
   hired_at: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("تاريخ التعيين مطلوب"),
   location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
   phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
