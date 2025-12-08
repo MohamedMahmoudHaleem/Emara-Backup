@@ -1,164 +1,73 @@
-import CustomCard from "@Components/CustomCard";
+import { getNotesChartService } from "@/services/dashboard";
 import { Box, Button, Typography } from "@mui/material";
-
-// import { AreaChart } from "@mui/x-charts/AreaChart";
-import { areaElementClasses, LineChart, type LineSeries } from "@mui/x-charts";
+import { BarChart } from "@mui/x-charts";
 import { axisClasses } from "@mui/x-charts/ChartsAxis";
-
-interface Series extends LineSeries {
-  label: string;
-}
-
-// Sample data mimicking the task percentages
-const chartData = [
-  { month: "محرم", notExecuted: 5, inProgress: 18, executed: 35 },
-  { month: "صفر", notExecuted: 7, inProgress: 16, executed: 34 },
-  { month: "ربيع الاول", notExecuted: 10, inProgress: 14, executed: 33 },
-  { month: "ربيع الثاني", notExecuted: 10, inProgress: 14, executed: 33 },
-  { month: "جماد", notExecuted: 12, inProgress: 18, executed: 32 },
-  { month: "رجب", notExecuted: 14, inProgress: 17, executed: 33 },
-  { month: "شعبان", notExecuted: 13, inProgress: 17, executed: 34 },
-  { month: "رمضان", notExecuted: 15, inProgress: 19, executed: 36 },
-];
-
-const valueFormatter = (value: number) => `${value}%`;
-// The names of the keys in the data objects
-const seriesNames = {
-  notExecuted: "لم تنفذ بعد",
-  inProgress: "قيد التنفيذ",
-  executed: "تم التنفيذ",
-};
-
-// The keys for the data
-const chartSeries: Series[] = [
-  {
-    dataKey: "notExecuted",
-    label: seriesNames.notExecuted,
-    color: "#B8EACB",
-    stack: "1",
-    area: true,
-    showMark: false,
-  },
-  {
-    dataKey: "inProgress",
-    label: seriesNames.inProgress,
-    color: "#1B8354",
-    stack: "1",
-    area: true,
-    showMark: false,
-  },
-  {
-    dataKey: "executed",
-    label: seriesNames.executed,
-    color: "#074D31",
-    stack: "1",
-    area: true,
-    showMark: false,
-  },
-];
+import { useQuery } from "@tanstack/react-query";
 
 function NotesLineChart() {
+  const { data, isPending } = useQuery({
+    queryFn: getNotesChartService,
+    queryKey: ["get-notes-chart"],
+  });
+
   return (
     <Box
       sx={{
         width: "100%",
         height: 350,
-        p: 2,
+        pt: 2,
         direction: "rtl",
       }}
     >
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          mb: 2,
-        }}
-      >
-        {/* Legend (Left aligned/Inline) */}
-        <Box
-          sx={{
-            width: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "left",
-            gap: 2,
-          }}
-        >
-          {chartSeries.map((series) => (
-            <Box
-              key={series.dataKey}
-              sx={{ display: "flex", alignItems: "center", direction: "rtl" }}
-            >
-              <Box
-                sx={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: "50%",
-                  bgcolor: series.color,
-                  ml: 0.5,
-                }}
-              />
-              <Typography variant="caption">{series?.label}</Typography>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-
-      <LineChart
+      <BarChart
+        direction="rtl"
         hideLegend={true}
-        dataset={chartData}
+        dataset={data ?? []}
+        series={[{ dataKey: "value", color: "#B8EACB" }]}
         xAxis={[
           {
-            scaleType: "band",
-            dataKey: "month",
-            label: "الشهر",
-            // Adjust for RTL layout of labels
-            data: chartData.map((item) => item.month).reverse(),
-            tickLabelStyle: {
-              direction: "rtl",
-            },
+            dataKey: "label",
+            tickLabelStyle: { direction: "rtl", display: "none" },
           },
         ]}
-        yAxis={[
-          {
-            label: "المهام %",
-            valueFormatter,
-            position: "right",
-            // Adjust axis label position for RTL/Arabic
-            // labelStyle: { transform: "translateX(-10px)" },
-          },
-        ]}
-        series={chartSeries}
-        grid={{ vertical: false, horizontal: true }}
-        margin={{ top: 10, right: 30, bottom: 40, left: 30 }}
-        slotProps={{}}
-        // Customizing the axis styles to match the MUI x chart default appearance
+        yAxis={[{ tickLabelStyle: { display: "none" } }]}
         sx={{
           [`.${axisClasses.right} .${axisClasses.label}`]: {
             transform: "translate(9px, 0)",
             fontWeight: 700,
           },
-          // Hide axis lines/borders
           [`.${axisClasses.root} line`]: {
             stroke: "none",
           },
           [`.${axisClasses.root} .MuiChartsAxis-line`]: {
             stroke: "none",
           },
-          [`& .${areaElementClasses.root}`]: {
-            fill: "url('#chart-gradient')",
-            filter: "none",
+          "& .MuiBarElement-root": {
+            fill: "url(#barCapGradient)",
           },
+        }}
+        loading={isPending}
+        localeText={{
+          noData: "لا يوجد بيانات",
+          loading: "جار تحميل البيانات ...",
         }}
       >
         <defs>
-          <linearGradient id="chart-gradient" gradientTransform="rotate(90)">
-            <stop offset="5%" stopColor="#074D3121" />
-            <stop offset="95%" stopColor="#B8EACB22" />
+          <linearGradient id="barCapGradient" x1="0" x2="0" y1="0" y2="1">
+            {/* top 2px → dark green */}
+            <stop offset="0%" stopColor="#1B8354A3" />
+            <stop offset="3%" stopColor="#1B8354A3" />
+
+            {/* next 2px → white */}
+            <stop offset="3%" stopColor="#ffffff" />
+            <stop offset="6%" stopColor="#ffffff" />
+
+            {/* rest → bar fill */}
+            <stop offset="6%" stopColor="#cfe7df" />
+            <stop offset="100%" stopColor="#cfe7df" />
           </linearGradient>
         </defs>
-      </LineChart>
+      </BarChart>
     </Box>
   );
 }
@@ -166,30 +75,28 @@ function NotesLineChart() {
 export default function NotesChart({ title }: { title: string }) {
   return (
     <Box>
-      <CustomCard>
-        <Box
-          sx={{
-            width: "100%",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
+      <Box
+        sx={{
+          width: "100%",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+          {title}
+        </Typography>
+        <Button
+          variant="outlined"
+          endIcon={
+            <img src="/assets/images/icons/chevron-down.svg" alt="arrow" />
+          }
+          startIcon={<img src="/assets/images/icons/filter.svg" alt="" />}
         >
-          <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
-            {title}
-          </Typography>
-          <Button
-            variant="outlined"
-            endIcon={
-              <img src="/assets/images/icons/chevron-down.svg" alt="arrow" />
-            }
-            startIcon={<img src="/assets/images/icons/filter.svg" alt="" />}
-          >
-            شهري
-          </Button>
-        </Box>
-        <NotesLineChart />
-      </CustomCard>
+          شهري
+        </Button>
+      </Box>
+      <NotesLineChart />
     </Box>
   );
 }
