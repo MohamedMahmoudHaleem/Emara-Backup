@@ -89,8 +89,8 @@ export default function ShowTask({ onClose, task, editing }: Props) {
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      title: task?.title,
-      description: task?.description,
+      title: task?.title ?? "",
+      description: task?.description ?? "",
       assigned_to_id: task?.assigned_to?.id,
       reviewer_id: task?.reviewer?.id,
       deadline: new Date(task?.deadline?.string),

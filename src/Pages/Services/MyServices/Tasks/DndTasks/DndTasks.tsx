@@ -7,14 +7,13 @@ import {
   DragOverlay,
   type DragStartEvent,
   type DropAnimation,
-  KeyboardSensor,
   PointerSensor,
   closestCorners,
   defaultDropAnimation,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+import { arrayMove } from "@dnd-kit/sortable";
 import Grid from "@mui/material/Grid";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -66,10 +65,10 @@ const DndTasks = ({
       activationConstraint: {
         distance: 0.1,
       },
-    }),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
     })
+    // useSensor(KeyboardSensor, {
+    //   coordinateGetter: sortableKeyboardCoordinates,
+    // })
   );
 
   const handleDragStart = ({ active }: DragStartEvent) => {
