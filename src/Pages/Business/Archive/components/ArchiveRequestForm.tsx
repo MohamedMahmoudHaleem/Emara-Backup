@@ -103,7 +103,7 @@ export default function ArchiveRequestForm({
             render={({ field }) => (
               <DateInput
                 {...field}
-                label="تاريخ الأرشفة"
+                label="التاريخ"
                 required
                 helperText={errors?.archived_at?.message}
                 error={!!errors?.archived_at?.message}
