@@ -16,8 +16,8 @@ export default function ModelCard({ model }: Props) {
   const { mutate, isPending } = useMutation({
     mutationFn: async () =>
       await downloadFile({
-        service: () => downloadAttachmentService({ id: model?.id }),
-        name: model.attachment.file_name,
+        service: () => downloadAttachmentService({ id: model?.attachment?.id }),
+        name: model?.attachment?.file_name,
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-emirate-models"] });
