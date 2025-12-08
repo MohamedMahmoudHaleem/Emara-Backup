@@ -79,7 +79,7 @@ function ProgressLayers({ completed, inProgress }: ChartProps) {
   );
 }
 
-export default function AttendingPieChart({ title }: { title: string }) {
+export default function TasksChart({ title }: { title: string }) {
   return (
     <Box
       sx={{

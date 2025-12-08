@@ -57,7 +57,7 @@ const chartSeries: Series[] = [
   },
 ];
 
-function TaskPercentageChart() {
+function NotesLineChart() {
   return (
     <Box
       sx={{
@@ -163,7 +163,7 @@ function TaskPercentageChart() {
   );
 }
 
-export default function TasksPercentageChart({ title }: { title: string }) {
+export default function NotesChart({ title }: { title: string }) {
   return (
     <Box>
       <CustomCard>
@@ -188,7 +188,7 @@ export default function TasksPercentageChart({ title }: { title: string }) {
             شهري
           </Button>
         </Box>
-        <TaskPercentageChart />
+        <NotesLineChart />
       </CustomCard>
     </Box>
   );
