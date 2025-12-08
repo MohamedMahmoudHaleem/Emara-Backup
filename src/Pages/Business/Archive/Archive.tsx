@@ -21,6 +21,9 @@ import CreateArchiveModal from "./components/CreateArchiveModal";
 import EditArchiveRequestModal from "./components/EditArchiveModal/EditArchiveRequestModal";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { formatFilters } from "@/utils/helpers/formatFilters";
+import { IAttachment } from "@/types/attachment.type";
+import { downloadFile } from "@/services/downloadFile";
+import { downloadAttachmentService } from "@/services/attachment";
 
 const archiveCounts = {
   total: {
@@ -54,7 +57,7 @@ export default function Archive() {
 
   const openArchiveRequestModal = (data?: TArchiveRequest) =>
     setOpenRequestModal({ open: true, request: data });
-  
+
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
@@ -138,7 +141,7 @@ export default function Archive() {
       <CustomTable
         searchText={search}
         setSearchText={setSearch}
-        title= "الملفات"
+        title="الملفات"
         columns={[
           { key: "file_name", label: "اسم الملف" },
           { key: "size.human", label: "الحجم" },
@@ -180,15 +183,7 @@ export default function Archive() {
                   </IconButton>
                 )}
                 {row.attachment?.url && (
-                  <IconButton
-                    component="a"
-                    href={row.attachment.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    download
-                  >
-                    <img src="/assets/images/icons/download.svg" alt="تحميل" />
-                  </IconButton>
+                  <DownloadButton attachment={row?.attachment} />
                 )}
               </Box>
             ),
@@ -209,7 +204,7 @@ export default function Archive() {
               { name: "created_at_to", label: "إلى" },
             ],
           },
-          
+
           {
             name: "file_name",
             label: " اسم الملف",
@@ -262,3 +257,35 @@ export default function Archive() {
     </Box>
   );
 }
+
+const DownloadButton = ({ attachment }: { attachment: IAttachment }) => {
+  const toast = useToaster();
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () =>
+      await downloadFile({
+        service: () => downloadAttachmentService({ id: attachment?.id }),
+        name: attachment?.file_name,
+      }),
+    onSuccess: () => {
+      toast.success({
+        title: "تحميل الملف",
+        msg: "تم تحميل الملف بنجاح",
+      });
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error({ msg: "حدث خطأ غير متوقع" });
+    },
+  });
+
+  return (
+    <IconButton
+      sx={{ width: 36, height: 36, display: "grid", placeItems: "center" }}
+      onClick={() => mutate()}
+      loading={isPending}
+    >
+      <img src="/assets/images/icons/download.svg" alt="تحميل" />
+    </IconButton>
+  );
+};
