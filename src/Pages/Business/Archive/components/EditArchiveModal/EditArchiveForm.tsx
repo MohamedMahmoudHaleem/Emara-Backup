@@ -76,9 +76,6 @@ export default function EditArchiveForm({ request, onClose }: Props) {
       const formData = new FormData();
 
       Object.entries(submitData).forEach(([key, value]) => {
-        if (key === "attachment" && value?.id) {
-          return;
-        }
         appendFormData(formData, key, value);
       });
 

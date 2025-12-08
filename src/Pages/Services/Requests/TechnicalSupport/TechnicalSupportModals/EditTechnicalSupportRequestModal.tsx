@@ -131,13 +131,6 @@ export default function EditTechnicalSupportRequestModal({
     mutationFn: (submitData: TObject) => {
       const formData = new FormData();
       Object.entries(submitData).forEach(([key, value]) => {
-        if (key === "attachments") {
-          return appendFormData(
-            formData,
-            key,
-            (value as any)?.filter((v: any) => !v?.id)
-          );
-        }
         appendFormData(formData, key, value);
       });
 
