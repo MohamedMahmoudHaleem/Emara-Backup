@@ -49,12 +49,10 @@ const schema = yup.object({
   interview_started_at: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("وقت بداية المقابلة مطلوب"),
   interview_ended_at: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("وقت انتهاء المقابلة مطلوب"),
   interview_topic: yup
     .string()
@@ -80,14 +78,10 @@ const schema = yup.object({
             return value && value.size <= 2 * 1024 * 1024;
           }
         )
-        .test(
-          "file_format",
-          "صيغة الملف غير مدعومة",
-          (value: any) => {
-            if (!value) return true;
-            return value && SUPPORTED_FORMATS.includes(value.type);
-          }
-        )
+        .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+          if (!value) return true;
+          return value && SUPPORTED_FORMATS.includes(value.type);
+        })
     )
 
     .required("يجب إرفاق ملف واحد على الأقل"),

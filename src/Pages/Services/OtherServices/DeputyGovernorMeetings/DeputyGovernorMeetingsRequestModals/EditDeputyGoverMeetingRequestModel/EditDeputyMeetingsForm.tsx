@@ -45,13 +45,11 @@ const schema = yup.object({
   interview_started_at: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .optional(),
 
   interview_ended_at: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .optional(),
 
   interview_topic: yup
