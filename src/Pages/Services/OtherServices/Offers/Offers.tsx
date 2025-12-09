@@ -13,6 +13,7 @@ import SectionTitle from "../../../../Components/SectionTitle";
 import { type OffersIndexResponse } from "./offers.type";
 import OffersCard from "./OffersCard";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 
 const statisticsConfig = [
   {
@@ -43,8 +44,13 @@ export default function Offers() {
 
   const { data, isLoading, isFetching, isError } =
     useQuery<OffersIndexResponse>({
-      queryFn: () => getOffersService({ page: currentPage, q }),
-      queryKey: ["offers", currentPage, q],
+      queryFn: () =>
+        getOffersService({
+          page: currentPage,
+          q,
+          filters: formatFilters(filters),
+        }),
+      queryKey: ["offers", currentPage, q, filters],
       placeholderData: (previousData) => previousData,
     });
 

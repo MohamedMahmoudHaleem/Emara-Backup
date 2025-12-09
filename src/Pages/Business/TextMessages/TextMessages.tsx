@@ -14,7 +14,6 @@ import { useCallback, useState } from "react";
 import TextMessageModal from "./TextMessageModal";
 import { ITextMessage } from "./message.type";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 
 const messagesCount = {
   total: {
@@ -53,10 +52,6 @@ export default function TextMessages() {
   });
 
   const { counts, text_messages, meta } = data || {};
-
-  const { enums } = useEnums();
-  
-  
 
   return (
     <Box>
@@ -112,10 +107,8 @@ export default function TextMessages() {
           {
             name: "sender_name",
             label: "اسم المرسل",
-            type: "select",
-            options: enums?.employee_voice?.complaints?.type,
+            type: "text",
           },
-         
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
@@ -166,7 +159,6 @@ export default function TextMessages() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-     
         buttons={<ExportButton service={exportTextMessagesDetailsService} />}
       />
     </Box>
