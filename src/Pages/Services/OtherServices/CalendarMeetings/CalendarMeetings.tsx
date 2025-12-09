@@ -15,6 +15,7 @@ import CreateMeetingModal from "./components/MeetingForms/CreateMeetingModal";
 import ShowMeetingModal from "./components/MeetingForms/ShowMeeting/ShowMeetingModal";
 import Meetings from "./components/Meetings";
 import { Meeting } from "./components/types/meeting";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 
 interface MeetingsResponse {
   counts: Record<string, number>;
@@ -62,7 +63,7 @@ export default function CalendarMeetings() {
   const handleCloseModal = () => setOpenMeetingModal({ open: false });
 
   const { data, isPending } = useQuery<MeetingsResponse>({
-    queryFn: () => getMeetingsService({ q, filters }),
+    queryFn: () => getMeetingsService({ q, filters: formatFilters(filters) }),
     queryKey: ["get-meetings", q, filters],
   });
   const { counts, meetings, scheduled } = data || {};
