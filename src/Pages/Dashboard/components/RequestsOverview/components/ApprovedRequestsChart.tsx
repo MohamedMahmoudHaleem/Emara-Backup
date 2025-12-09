@@ -1,38 +1,8 @@
 import { getApprovedRequestsChartService } from "@/services/dashboard";
 import { Box, Button, Typography } from "@mui/material";
-import { areaElementClasses, LineChart, type LineSeries } from "@mui/x-charts";
+import { areaElementClasses, LineChart } from "@mui/x-charts";
 import { axisClasses } from "@mui/x-charts/ChartsAxis";
 import { useQuery } from "@tanstack/react-query";
-
-interface Series extends LineSeries {
-  label: string;
-}
-
-const chartData = [
-  { month: "محرم", notExecuted: 5 },
-  { month: "صفر", notExecuted: 7 },
-  { month: "ربيع الاول", notExecuted: 10 },
-  { month: "ربيع الثاني", notExecuted: 10 },
-  { month: "جماد", notExecuted: 12 },
-  { month: "رجب", notExecuted: 14 },
-  { month: "شعبان", notExecuted: 13 },
-  { month: "رمضان", notExecuted: 15 },
-];
-
-const seriesNames = {
-  notExecuted: "لم تنفذ بعد",
-};
-
-const chartSeries: Series[] = [
-  {
-    dataKey: "notExecuted",
-    label: seriesNames.notExecuted,
-    color: "#1B8354",
-    stack: "1",
-    area: true,
-    curve: "bumpX",
-  },
-];
 
 function NotesLineChart() {
   const { data, isPending } = useQuery({
@@ -40,31 +10,41 @@ function NotesLineChart() {
     queryKey: ["get-approved-requests-chart"],
   });
 
-  console.log(data, isPending);
-
   return (
     <Box
       sx={{
         width: "100%",
         height: 350,
-        p: 2,
+        py: 2,
         direction: "rtl",
       }}
     >
       <LineChart
         hideLegend={true}
-        dataset={chartData}
-        // xAxis={[
-        //   {
-        //     // dataKey: "month",
-        //     tickLabelStyle: { direction: "rtl", display: "none" },
-        //   },
-        // ]}
-        yAxis={[
-          { dataKey: "notExecuted", tickLabelStyle: { display: "none" } },
+        dataset={data ?? []}
+        loading={isPending}
+        localeText={{
+          noData: "لا يوجد بيانات",
+          loading: "جار تحميل البيانات ...",
+        }}
+        xAxis={[
+          {
+            dataKey: "label",
+            scaleType: "band",
+            tickLabelStyle: { direction: "rtl", display: "none" },
+          },
         ]}
-        series={chartSeries}
+        yAxis={[{ tickLabelStyle: { display: "none" } }]}
+        series={[
+          {
+            dataKey: "value",
+            color: "#1B8354",
+            area: true,
+            curve: "bumpX",
+          },
+        ]}
         sx={{
+          width: 1,
           [`.${axisClasses.root} line`]: {
             stroke: "none",
           },
