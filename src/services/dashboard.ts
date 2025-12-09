@@ -2,6 +2,10 @@ import { getRequest } from "@/utils/connection/network";
 
 const statisticsAPI = "statistics";
 
+interface IChartsParams {
+  period?: string;
+}
+
 export const getSummaryService = async () => {
   const { data } = await getRequest({
     endPoint: statisticsAPI,
@@ -9,34 +13,40 @@ export const getSummaryService = async () => {
   return data;
 };
 
-export const getNotesChartService = async () => {
+export const getNotesChartService = async ({ period }: IChartsParams) => {
   const { data } = await getRequest({
     endPoint: statisticsAPI,
     params: "notes-chart",
+    query: { period },
   });
   return data;
 };
 
-export const getTasksChartService = async () => {
+export const getTasksChartService = async ({ period }: IChartsParams) => {
   const { data } = await getRequest({
     endPoint: statisticsAPI,
     params: "tasks-chart",
+    query: { period },
   });
   return data;
 };
 
-export const getRequestsChartService = async () => {
+export const getRequestsChartService = async ({ period }: IChartsParams) => {
   const { data } = await getRequest({
     endPoint: statisticsAPI,
     params: "requests-chart",
+    query: { period },
   });
   return data;
 };
 
-export const getApprovedRequestsChartService = async () => {
+export const getApprovedRequestsChartService = async ({
+  period,
+}: IChartsParams) => {
   const { data } = await getRequest({
     endPoint: statisticsAPI,
     params: "approved-requests-chart",
+    query: { period },
   });
   return data;
 };

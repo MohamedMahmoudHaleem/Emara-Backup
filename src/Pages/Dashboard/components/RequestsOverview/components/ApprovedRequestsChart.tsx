@@ -1,13 +1,15 @@
+import FilterSelect from "@/Pages/Dashboard/FilterSelect";
 import { getApprovedRequestsChartService } from "@/services/dashboard";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { areaElementClasses, LineChart } from "@mui/x-charts";
 import { axisClasses } from "@mui/x-charts/ChartsAxis";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
-function NotesLineChart() {
+function NotesLineChart({ period }: { period?: string }) {
   const { data, isPending } = useQuery({
-    queryFn: getApprovedRequestsChartService,
-    queryKey: ["get-approved-requests-chart"],
+    queryFn: () => getApprovedRequestsChartService({ period }),
+    queryKey: ["get-approved-requests-chart", period],
   });
 
   return (
@@ -69,6 +71,7 @@ function NotesLineChart() {
 }
 
 export default function NotesChart({ title }: { title: string }) {
+  const [period, setPeriod] = useState<string>();
   return (
     <Box>
       <Box
@@ -82,17 +85,10 @@ export default function NotesChart({ title }: { title: string }) {
         <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
           {title}
         </Typography>
-        <Button
-          variant="outlined"
-          endIcon={
-            <img src="/assets/images/icons/chevron-down.svg" alt="arrow" />
-          }
-          startIcon={<img src="/assets/images/icons/filter.svg" alt="" />}
-        >
-          شهري
-        </Button>
+
+        <FilterSelect value={period} setValue={setPeriod} />
       </Box>
-      <NotesLineChart />
+      <NotesLineChart period={period} />
     </Box>
   );
 }

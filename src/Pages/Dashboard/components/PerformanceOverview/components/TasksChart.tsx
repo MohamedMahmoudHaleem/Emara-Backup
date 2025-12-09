@@ -1,10 +1,10 @@
-import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Button } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { PieChart, PieSeries } from "@mui/x-charts/PieChart";
 import { getTasksChartService } from "../../../../../services/dashboard";
 import { useQuery } from "@tanstack/react-query";
+import FilterSelect from "@/Pages/Dashboard/FilterSelect";
+import { useState } from "react";
 
 const TaskChart = ({
   series,
@@ -46,10 +46,10 @@ const TaskChart = ({
   );
 };
 
-function ProgressLayers() {
+function ProgressLayers({ period }: { period?: string }) {
   const { data, isPending } = useQuery({
-    queryFn: getTasksChartService,
-    queryKey: ["get-tasks-chart"],
+    queryFn: () => getTasksChartService({ period }),
+    queryKey: ["get-tasks-chart", period],
   });
 
   const total = data?.completed + data?.uncompleted;
@@ -148,6 +148,7 @@ function ProgressLayers() {
 }
 
 export default function TasksChart({ title }: { title: string }) {
+  const [period, setPeriod] = useState<string>();
   return (
     <Box
       sx={{
@@ -169,16 +170,10 @@ export default function TasksChart({ title }: { title: string }) {
           {title}
         </Typography>
 
-        <Button
-          variant="outlined"
-          endIcon={<SvgColor src="/assets/images/icons/chevron-down.svg" />}
-          startIcon={<img src="/assets/images/icons/filter.svg" alt="" />}
-        >
-          شهري
-        </Button>
+        <FilterSelect value={period} setValue={setPeriod} />
       </Box>
 
-      <ProgressLayers />
+      <ProgressLayers period={period} />
 
       <Box
         sx={{

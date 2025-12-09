@@ -1,13 +1,15 @@
+import FilterSelect from "@/Pages/Dashboard/FilterSelect";
 import { getNotesChartService } from "@/services/dashboard";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { BarChart } from "@mui/x-charts";
 import { axisClasses } from "@mui/x-charts/ChartsAxis";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
-function NotesLineChart() {
+function NotesLineChart({ period }: { period?: string }) {
   const { data, isPending } = useQuery({
-    queryFn: getNotesChartService,
-    queryKey: ["get-notes-chart"],
+    queryFn: () => getNotesChartService({ period }),
+    queryKey: ["get-notes-chart", period],
   });
 
   return (
@@ -43,7 +45,7 @@ function NotesLineChart() {
             stroke: "none",
           },
           "& .MuiBarElement-root": {
-            fill: "url(#barCapGradient)",
+            fill: "url(#barCapPattern)",
           },
         }}
         loading={isPending}
@@ -53,19 +55,18 @@ function NotesLineChart() {
         }}
       >
         <defs>
-          <linearGradient id="barCapGradient" x1="0" x2="0" y1="0" y2="1">
-            {/* top 2px → dark green */}
-            <stop offset="0%" stopColor="#1B8354A3" />
-            <stop offset="3%" stopColor="#1B8354A3" />
+          <pattern
+            id="barCapPattern"
+            patternUnits="objectBoundingBox"
+            width="1"
+            height="1"
+          >
+            <rect x="0" y="0" width="100%" height="6" fill="#1B8354A3" />
 
-            {/* next 2px → white */}
-            <stop offset="3%" stopColor="#ffffff" />
-            <stop offset="6%" stopColor="#ffffff" />
+            <rect x="0" y="6" width="100%" height="6" fill="#ffffff" />
 
-            {/* rest → bar fill */}
-            <stop offset="6%" stopColor="#cfe7df" />
-            <stop offset="100%" stopColor="#cfe7df" />
-          </linearGradient>
+            <rect x="0" y="12" width="100%" height="100%" fill="#cfe7df" />
+          </pattern>
         </defs>
       </BarChart>
     </Box>
@@ -73,6 +74,7 @@ function NotesLineChart() {
 }
 
 export default function NotesChart({ title }: { title: string }) {
+  const [period, setPeriod] = useState<string>();
   return (
     <Box>
       <Box
@@ -86,17 +88,10 @@ export default function NotesChart({ title }: { title: string }) {
         <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
           {title}
         </Typography>
-        <Button
-          variant="outlined"
-          endIcon={
-            <img src="/assets/images/icons/chevron-down.svg" alt="arrow" />
-          }
-          startIcon={<img src="/assets/images/icons/filter.svg" alt="" />}
-        >
-          شهري
-        </Button>
+
+        <FilterSelect value={period} setValue={setPeriod} />
       </Box>
-      <NotesLineChart />
+      <NotesLineChart period={period} />
     </Box>
   );
 }

@@ -1,15 +1,15 @@
+import FilterSelect from "@/Pages/Dashboard/FilterSelect";
 import { getRequestsChartService } from "@/services/dashboard";
-import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Button } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
-function RequestsPie() {
+function RequestsPie({ period }: { period?: string }) {
   const { data, isPending } = useQuery({
-    queryFn: getRequestsChartService,
-    queryKey: ["get-requests-chart"],
+    queryFn: () => getRequestsChartService({ period }),
+    queryKey: ["get-requests-chart", period],
   });
 
   return (
@@ -48,6 +48,7 @@ function RequestsPie() {
 }
 
 export default function RequestsChart({ title }: { title: string }) {
+  const [period, setPeriod] = useState<string>();
   return (
     <Box
       sx={{
@@ -69,16 +70,10 @@ export default function RequestsChart({ title }: { title: string }) {
           {title}
         </Typography>
 
-        <Button
-          variant="outlined"
-          endIcon={<SvgColor src="/assets/images/icons/chevron-down.svg" />}
-          startIcon={<img src="/assets/images/icons/filter.svg" alt="" />}
-        >
-          شهري
-        </Button>
+        <FilterSelect value={period} setValue={setPeriod} />
       </Box>
 
-      <RequestsPie />
+      <RequestsPie period={period} />
     </Box>
   );
 }
