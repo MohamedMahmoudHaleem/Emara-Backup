@@ -1,13 +1,10 @@
 import { Box, IconButton } from "@mui/material";
+import { EditorContent, useEditor, type Content } from "@tiptap/react";
+import { useEffect } from "react";
+
 import Underline from "@tiptap/extension-underline";
-import {
-  EditorContent,
-  useEditor,
-  type Content,
-  type Extensions,
-} from "@tiptap/react";
+import { Placeholder } from "@tiptap/extensions/placeholder";
 import StarterKit from "@tiptap/starter-kit";
-import { useEffect, useMemo } from "react";
 
 import { SvgColor } from "@/Components/SvgColor";
 
@@ -15,9 +12,9 @@ type RichTextEditorProps = {
   value?: string;
   initialContent?: Content;
   onChange?: (value: string) => void;
-  extensions?: Extensions;
   minHeight?: number;
   editable?: boolean;
+  placeholderText?: string;
 };
 
 const activeStyles = {
@@ -29,64 +26,46 @@ export function RichTextEditor({
   value,
   initialContent,
   onChange,
-  extensions,
   minHeight = 100,
   editable = true,
+  placeholderText = "الوصف العام للإستبيان",
 }: RichTextEditorProps) {
-  const resolvedExtensions = useMemo(() => {
-    if (extensions && extensions.length > 0) {
-      return extensions;
-    }
-
-    return [StarterKit, Underline];
-  }, [extensions]);
-
   const editor = useEditor({
-    extensions: resolvedExtensions,
+    extensions: [
+      StarterKit,
+      Underline,
+      Placeholder.configure({
+        placeholder: placeholderText,
+        emptyEditorClass: "is-editor-empty",
+      }),
+    ],
     content: value ?? initialContent,
     editable,
     onUpdate: ({ editor }) => {
-      if (!onChange) {
-        return;
-      }
-
-      onChange(editor.getHTML());
+      onChange?.(editor.getHTML());
     },
     editorProps: {
       attributes: {
-        style: `min-height: ${minHeight}px; border: none; padding: 12px;`,
+        style: `min-height: ${minHeight}px; border: none; padding: 12px; outline: none;`,
+        class: "tiptap-editor", // Helps styling placeholder
       },
     },
   });
 
+  // Update editable status
   useEffect(() => {
-    if (!editor) {
-      return;
-    }
-
-    editor.setEditable(editable);
+    editor?.setEditable(editable);
   }, [editable, editor]);
 
+  // Sync external value → editor
   useEffect(() => {
-    if (!editor) {
-      return;
+    if (!editor || value === undefined) return;
+    if (value !== editor.getHTML()) {
+      editor.commands.setContent(value);
     }
+  }, [value, editor]);
 
-    if (value === undefined) {
-      return;
-    }
-
-    const currentContent = editor.getHTML();
-    if (currentContent === value) {
-      return;
-    }
-
-    editor.commands.setContent(value);
-  }, [editor, value]);
-
-  if (!editor) {
-    return null;
-  }
+  if (!editor) return null;
 
   const buttons = [
     {
@@ -129,14 +108,7 @@ export function RichTextEditor({
         mt: 2,
       }}
     >
-      <Box
-        sx={{
-          borderBottom: 1,
-          borderColor: "divider",
-          pb: 1,
-          px: 1,
-        }}
-      >
+      <Box sx={{ borderBottom: 1, borderColor: "divider", pb: 1, px: 1 }}>
         {buttons.map(({ key, icon, handler }) => (
           <IconButton
             key={key}
@@ -148,6 +120,7 @@ export function RichTextEditor({
           </IconButton>
         ))}
       </Box>
+
       <EditorContent editor={editor} style={{ minHeight }} />
     </Box>
   );
