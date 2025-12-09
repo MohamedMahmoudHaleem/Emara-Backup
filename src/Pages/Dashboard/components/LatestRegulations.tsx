@@ -3,14 +3,7 @@ import { SvgColor } from "@/Components/SvgColor";
 import { downloadAttachmentService } from "@/services/attachment";
 import { downloadFile } from "@/services/downloadFile";
 import useToaster from "@/utils/hooks/useSnackbar";
-import {
-  Box,
-  CardActionArea,
-  Grid,
-  IconButton,
-  styled,
-  Typography,
-} from "@mui/material";
+import { Box, CardActionArea, Grid, styled, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 
 interface IRegulationItem {
@@ -107,20 +100,34 @@ const Regulation = ({
   });
 
   return (
-    <CardActionArea sx={{ p: 0, borderRadius: "8px" }} onClick={() => mutate()}>
+    <CardActionArea
+      sx={{ p: 0, borderRadius: "8px", height: 1 }}
+      onClick={() => mutate()}
+    >
       <CustomCard
         icon={"/assets/images/icons/document.svg"}
         isLoading={isLoading || isPending}
+        style={{ height: "100%" }}
       >
-        <Typography variant="h6">{item?.label}</Typography>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            height: 1,
+            width: 1,
+          }}
+        >
+          <Typography variant="h6">{item?.label}</Typography>
 
-        <IconButton sx={{ alignSelf: "end" }}>
-          <SvgColor
-            src="/assets/images/icons/open.svg"
-            width={12}
-            color="#1B8354"
-          />
-        </IconButton>
+          <Box sx={{ alignSelf: "end" }}>
+            <SvgColor
+              src="/assets/images/icons/open.svg"
+              width={12}
+              color="#1B8354"
+            />
+          </Box>
+        </Box>
       </CustomCard>
     </CardActionArea>
   );

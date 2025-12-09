@@ -5,6 +5,7 @@ import LatestRegulations from "./components/LatestRegulations";
 import PerformanceOverview from "./components/PerformanceOverview/PerformanceOverview";
 import TopServices from "./components/TopServices/TopServices";
 import WelcomeHeader from "./components/WelcomeHeader";
+import RequestsOverview from "./components/RequestsOverview/RequestsOverview";
 
 export default function Dashboard() {
   const { data, isLoading } = useQuery({
@@ -20,6 +21,9 @@ export default function Dashboard() {
       <PerformanceOverview />
 
       <TopServices />
+
+      <RequestsOverview />
+
       <LatestRegulations
         regulations={data?.latest_regulations}
         isLoading={isLoading}

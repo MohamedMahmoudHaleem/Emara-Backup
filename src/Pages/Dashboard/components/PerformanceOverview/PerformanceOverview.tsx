@@ -2,11 +2,10 @@ import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, Skeleton, styled, Typography } from "@mui/material";
 import { lazy, Suspense } from "react";
 
-const AttendingPieChart = lazy(() => import("./components/AttendingPieChart"));
-const TasksPercentageChart = lazy(
-  () => import("./components/TasksPercentageChart")
-);
-const StyleIcon = styled(Box)(({ theme }) => ({
+const TasksChart = lazy(() => import("./components/TasksChart"));
+const NotesChart = lazy(() => import("./components/NotesChart"));
+
+const IconBox = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -30,13 +29,14 @@ export default function PerformanceOverview() {
           mt: 8,
         }}
       >
-        <StyleIcon>
+        <IconBox>
           <SvgColor
             src="/assets/images/icons/performance.svg"
             width="18px"
             color="#067647"
           />
-        </StyleIcon>
+        </IconBox>
+
         <Box
           sx={{
             width: "100%",
@@ -51,15 +51,16 @@ export default function PerformanceOverview() {
           <Button variant="outlined">عرض الكل</Button>
         </Box>
       </Box>
+
       <Suspense
         fallback={<Skeleton variant="rounded" width={"100%"} height={350} />}
       >
         <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
           <Grid size={{ xs: 12, lg: 8 }}>
-            <TasksPercentageChart title="نسبة الملاحظات الأخيرة" />
+            <NotesChart title="نسبة الملاحظات الأخيرة" />
           </Grid>
           <Grid size={{ xs: 12, lg: 4 }}>
-            <AttendingPieChart title="نسبة إنجاز المهام" />
+            <TasksChart title="نسبة إنجاز المهام" />
           </Grid>
         </Grid>
       </Suspense>
