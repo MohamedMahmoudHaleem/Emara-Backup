@@ -154,9 +154,13 @@ export default function FiltersDynamicForm({
                       name={name}
                       control={control}
                       render={({ field }) => (
-                        <FormControl {...field}>
+                        <FormControl>
                           <FormLabel id="rate-label">{label}</FormLabel>
-                          <RadioGroup aria-labelledby="rate-label" name={name}>
+                          <RadioGroup
+                            {...field}
+                            aria-labelledby="rate-label"
+                            name={name}
+                          >
                             {[1, 2, 3, 4, 5].map((value) => (
                               <FormControlLabel
                                 value={value}
