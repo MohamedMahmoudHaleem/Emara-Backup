@@ -23,7 +23,7 @@ function NotesLineChart({ period }: { period?: string }) {
     >
       <LineChart
         hideLegend={true}
-        dataset={data ?? []}
+        dataset={data ? [...data]?.reverse() : []}
         loading={isPending}
         localeText={{
           noData: "لا يوجد بيانات",
