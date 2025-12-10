@@ -165,6 +165,13 @@ const getTheme = (fontSize?: number) =>
           },
         },
       },
+      MuiSelect: {
+        defaultProps: {
+          MenuProps: {
+            sx: { mt: 1 },
+          },
+        },
+      },
     },
   });
 

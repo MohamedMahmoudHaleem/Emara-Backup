@@ -85,12 +85,21 @@ export default function FunctionalData() {
             </Typography>
           </Box>
         </Box>
+
         <Grid container spacing={3}>
-          {/* تاريخ التعيين */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label="تاريخ التعيين"
+              label="رقم الوظيفة"
+              value={data?.employment_details?.job_number || "-"}
+              disabled
+            />
+          </Grid>
+
+          <Grid size={{ md: 12, lg: 6 }}>
+            <CustomInput
+              fullWidth
+              label="تاريخ اول تعيين بالجهة الحكومية"
               value={
                 data?.employment_details?.hired_at?.string?.split(" ")[0] || "-"
               }
@@ -98,17 +107,6 @@ export default function FunctionalData() {
             />
           </Grid>
 
-          {/* الدرجة الوظيفية */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="الدرجة الوظيفية"
-              value={data?.employment_details?.grade?.label || "-"}
-              disabled
-            />
-          </Grid>
-
-          {/* المؤهل */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
@@ -118,27 +116,33 @@ export default function FunctionalData() {
             />
           </Grid>
 
-          {/* القسم */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label="القسم"
+              label="القسم/ الإدارة"
               value={data?.employment_details?.department || "-"}
               disabled
             />
           </Grid>
 
-          {/* رقم الموظف */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label="رقم الموظف"
-              value={data?.employment_details?.employee_number || "-"}
+              label="المنطقة"
+              value={data?.employment_details?.district || "-"}
               disabled
             />
           </Grid>
 
-          {/* الوظيفة */}
+          <Grid size={{ md: 12, lg: 6 }}>
+            <CustomInput
+              fullWidth
+              label="المدينة"
+              value={data?.employment_details?.city || "-"}
+              disabled
+            />
+          </Grid>
+
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
@@ -148,42 +152,16 @@ export default function FunctionalData() {
             />
           </Grid>
 
-          {/* تاريخ آخر تعيين */}
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label="تاريخ آخر تعيين"
-              value={
-                data?.employment_details?.last_hired_at?.string?.split(
-                  " "
-                )[0] || "-"
-              }
-              disabled
-            />
-          </Grid>
-
-          {/* المرتبة */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="المرتبة"
-              value={data?.employment_details?.rank?.label || "-"}
-              disabled
-            />
-          </Grid>
-
-          {/* رقم الوظيفة */}
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="رقم الوظيفة"
-              value={data?.employment_details?.job_number || "-"}
+              label="فئة الموظف/ الدرجة/ المرتبة"
+              value={data?.employment_details?.grade?.label || "-"}
               disabled
             />
           </Grid>
         </Grid>
       </Box>
-      {/* =============================================== */}
 
       <Box sx={{ my: 8 }}>
         <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
@@ -358,10 +336,8 @@ export default function FunctionalData() {
         </Box>
       </Box>
 
-      {/* =============================================== */}
       <Documents />
 
-      {/* =============================================== */}
       <Box>
         <Box sx={{ mt: 8, mb: 0, display: "flex", gap: "1rem" }}>
           <Box
@@ -398,7 +374,7 @@ export default function FunctionalData() {
             </Typography>
           </Box>
         </Box>
-        {/* ------------------------------------------------------------------ */}
+
         <Box sx={{ bgcolor: "bg.secondary", p: "24px", borderRadius: "16px" }}>
           <Typography sx={{ color: "#161616", fontSize: "16px" }}>
             الدرجة الحالية: السابعة

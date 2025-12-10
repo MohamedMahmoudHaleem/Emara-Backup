@@ -144,6 +144,15 @@ export default function PersonalDataForm({ userData }: Props) {
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
+              label="رقم الهوية"
+              value={userData?.national_id || ""}
+              disabled
+            />
+          </Grid>
+
+          <Grid size={{ md: 12, lg: 6 }}>
+            <CustomInput
+              fullWidth
               label="اسم الموظف"
               value={userData?.name || ""}
               disabled
@@ -162,7 +171,7 @@ export default function PersonalDataForm({ userData }: Props) {
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label="الجنسية"
+              label="العنوان الوطني للموظف"
               value={userData?.nationality?.label || ""}
               disabled
             />
@@ -171,17 +180,8 @@ export default function PersonalDataForm({ userData }: Props) {
           <Grid size={{ md: 12, lg: 6 }}>
             <CustomInput
               fullWidth
-              label="مكان الإقامة"
+              label="محل الإقامة"
               value={userData?.address || ""}
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="رقم الهوية"
-              value={userData?.national_id || ""}
               disabled
             />
           </Grid>

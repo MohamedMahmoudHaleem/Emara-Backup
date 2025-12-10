@@ -100,3 +100,10 @@
     margin: 2rem 0;
   }
 }
+.tiptap p.is-editor-empty:first-child::before {
+  color: #535353;
+  content: attr(data-placeholder);
+  float: right;
+  height: 0;
+  pointer-events: none;
+}

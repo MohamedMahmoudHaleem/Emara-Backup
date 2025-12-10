@@ -55,7 +55,7 @@ export default function MainInformation({
           <>
             <RichTextEditor
               value={field.value}
-              initialContent="<p dir='rtl' style='text-align: right;'>الوصف العام للإستبيان</p>"
+              placeholderText="الوصف العام للإستبيان"
               onChange={field.onChange}
               minHeight={120}
               editable={!readOnly}
