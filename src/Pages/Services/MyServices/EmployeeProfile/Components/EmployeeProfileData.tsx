@@ -113,7 +113,7 @@ export default function EmployeeProfileData() {
                       color: "#161616",
                     }}
                   >
-                    الرقم الوظيفي
+                    رقم الملف
                   </Typography>
                   <Typography sx={{ color: "#384250" }}>
                     {" "}

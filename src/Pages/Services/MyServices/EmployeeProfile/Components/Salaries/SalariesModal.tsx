@@ -20,7 +20,6 @@ export default function SalariesModal({ open, onClose, salaryId }: Props) {
     enabled: !!salaryId,
   });
 
-  const deduction = 0;
 
   return (
     <CustomModal
@@ -137,28 +136,6 @@ export default function SalariesModal({ open, onClose, salaryId }: Props) {
           <Box sx={{ borderTop: "1px solid #D2D6DB" }} />
 
           <Grid container spacing={2} sx={{ pt: 3 }}>
-            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
-              <Box>
-                <Typography sx={{ fontSize: "14px", color: "#384250" }}>
-                  الإستقطاع للراتب
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "24px",
-                    color: "#161616",
-                    fontWeight: "700",
-                    pt: ".2rem",
-                    pb: "1.4rem",
-                    display: "flex",
-                    gap: ".2rem",
-                  }}
-                >
-                  {deduction.toLocaleString("ar-SA")}
-                  <img src={"/assets/images/icons/SAR.svg"} alt="SAR" />
-                </Typography>
-              </Box>
-            </Grid>
-
             <Grid size={{ xs: 12, sm: 6, md: 6 }}>
               <Box>
                 <Typography sx={{ fontSize: "14px", color: "#384250" }}>
