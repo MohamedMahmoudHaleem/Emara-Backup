@@ -26,11 +26,11 @@ export default function LoginCallback() {
   useEffect(() => {
     if (isError) {
       toast.error({ msg: (error as any)?.response?.data?.message });
-      console.error("Error logging in", error);
+      localStorage.removeItem("code_verifier");
     }
     if (data) {
       localStorage.setItem("token", data?.access_token);
-
+      localStorage.removeItem("code_verifier");
       navigate(location?.state?.redirectUrl || "/");
     }
   }, [data, location?.state?.redirectUrl, navigate, error, isError, toast]);

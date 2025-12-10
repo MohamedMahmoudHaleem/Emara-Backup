@@ -9,7 +9,7 @@ export default function Login() {
   const { mutate: login, isPending } = useMutation({
     mutationFn: loginService,
     onSuccess: (data) => {
-      cookieStore.set("code_verifier", data?.code_verifier);
+      localStorage.setItem("code_verifier", data?.code_verifier);
 
       const isDev = import.meta.env.MODE === "development";
       if (isDev) {

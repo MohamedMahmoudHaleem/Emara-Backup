@@ -11,13 +11,13 @@ export const loginService = async () => {
 };
 
 export const loginCallbackService = async ({ code }: { code: string }) => {
-  const code_verifier = await cookieStore.get("code_verifier");
+  const code_verifier = localStorage.getItem("code_verifier");
   if (!code_verifier || !code) return null;
 
   const { data } = await postRequest({
     endPoint: loginAPI,
     params: "callback",
-    body: { code_verifier: code_verifier?.value, code },
+    body: { code_verifier: code_verifier, code },
   });
   return data;
 };
