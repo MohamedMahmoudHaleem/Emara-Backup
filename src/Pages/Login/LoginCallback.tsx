@@ -1,4 +1,5 @@
 import { loginCallbackService } from "@/services/auth";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { LinearProgress } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
@@ -7,11 +8,12 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 export default function LoginCallback() {
   const location = useLocation();
   const navigate = useNavigate();
+  const toast = useToaster();
 
   const [searchParams] = useSearchParams();
   const code = searchParams.get("code");
 
-  const { data } = useQuery({
+  const { data, error, isError } = useQuery({
     queryFn: async () =>
       code &&
       loginCallbackService({
@@ -22,12 +24,16 @@ export default function LoginCallback() {
   });
 
   useEffect(() => {
+    if (isError) {
+      toast.error({ msg: (error as any)?.response?.data?.message });
+      console.error("Error logging in", error);
+    }
     if (data) {
       localStorage.setItem("token", data?.access_token);
 
       navigate(location?.state?.redirectUrl || "/");
     }
-  }, [data, location?.state?.redirectUrl, navigate]);
+  }, [data, location?.state?.redirectUrl, navigate, error, isError, toast]);
 
   return (
     <LinearProgress
