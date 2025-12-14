@@ -49,7 +49,13 @@ export default function PerformanceOverview() {
           <Typography variant="subtitle1" fontWeight={700}>
             نظرة على الأداء
           </Typography>
-          <Button variant="outlined" component={Link} to="/services/my-services/tasks">عرض الكل</Button>
+          <Button
+            variant="outlined"
+            component={Link}
+            to="/services/my-services/tasks"
+          >
+            عرض الكل
+          </Button>
         </Box>
       </Box>
 
