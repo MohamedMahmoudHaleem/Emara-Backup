@@ -91,13 +91,13 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
       </Box>
       <SortableContext
         id={id}
-        items={tasks}
+        items={tasks?.map((task) => task.id)}
         strategy={verticalListSortingStrategy}
       >
         <div ref={setNodeRef}>
           {tasks.map((task) => (
             <Box key={task.id} sx={{ mb: 2 }}>
-              <SortableTaskItem id={task.id}>
+              <SortableTaskItem id={task.id} status={id}>
                 <TaskItem task={task} />
               </SortableTaskItem>
             </Box>
