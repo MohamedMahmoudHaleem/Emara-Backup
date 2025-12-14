@@ -1,10 +1,10 @@
+import FilterSelect from "@/Pages/Dashboard/FilterSelect";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { PieChart, PieSeries } from "@mui/x-charts/PieChart";
-import { getTasksChartService } from "../../../../../services/dashboard";
 import { useQuery } from "@tanstack/react-query";
-import FilterSelect from "@/Pages/Dashboard/FilterSelect";
 import { useState } from "react";
+import { getTasksChartService } from "../../../../../services/dashboard";
 
 const TaskChart = ({
   series,
@@ -56,12 +56,12 @@ function ProgressLayers({ period }: { period?: string }) {
 
   const completedData = [
     { id: 0, value: data?.completed, color: "#1B8354" },
-    { id: 1, value: total ?? 0 - data?.completed, color: "transparent" },
+    { id: 1, value: (total ?? 0) - data?.completed, color: "transparent" },
   ];
 
   const inProgressData = [
     { id: 0, value: data?.uncompleted, color: "#B8EACB" },
-    { id: 1, value: total ?? 0 - data?.uncompleted, color: "transparent" },
+    { id: 1, value: (total ?? 0) - data?.uncompleted, color: "transparent" },
   ];
 
   return (
