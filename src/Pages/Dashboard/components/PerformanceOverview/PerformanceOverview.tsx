@@ -1,6 +1,7 @@
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, Skeleton, styled, Typography } from "@mui/material";
 import { lazy, Suspense } from "react";
+import { Link } from "react-router-dom";
 
 const TasksChart = lazy(() => import("./components/TasksChart"));
 const NotesChart = lazy(() => import("./components/NotesChart"));
@@ -48,7 +49,7 @@ export default function PerformanceOverview() {
           <Typography variant="subtitle1" fontWeight={700}>
             نظرة على الأداء
           </Typography>
-          <Button variant="outlined">عرض الكل</Button>
+          <Button variant="outlined" component={Link} to="/services/my-services/tasks">عرض الكل</Button>
         </Box>
       </Box>
 
