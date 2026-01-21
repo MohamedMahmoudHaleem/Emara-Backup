@@ -4,7 +4,6 @@ import {
   Button,
   Checkbox,
   FormControlLabel,
-  IconButton,
   InputAdornment,
   Typography,
 } from "@mui/material";
@@ -114,18 +113,25 @@ export default function Login() {
           helperText={errors.password?.message}
           slotProps={{
             input: {
+              style: { paddingLeft: 0 },
               endAdornment: (
                 <InputAdornment position="end">
-                  <IconButton
+                  <Button
                     size="small"
+                    variant="text"
                     onClick={() => setShowPassword(!showPassword)}
+                    sx={{
+                      backgroundColor: "#F3F4F6",
+                      "&:hover": { backgroundColor: "#F3F4F6" },
+                      minWidth:"52px"
+                    }}
                   >
                     {showPassword ? (
                       <img src="/assets/images/icons/eye.svg" alt="" />
                     ) : (
                       <img src="/assets/images/icons/eye-off.svg" alt="" />
                     )}
-                  </IconButton>
+                  </Button>
                 </InputAdornment>
               ),
             },
@@ -149,8 +155,7 @@ export default function Login() {
             component={Link}
             to={"/forgotPassword"}
             sx={{
-              display: "block",
-              fontWeight: "normal",
+              fontWeight: "medium",
               textDecoration: "none",
               color: "primary.main",
             }}

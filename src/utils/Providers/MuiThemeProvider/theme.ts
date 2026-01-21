@@ -67,6 +67,7 @@ const getTheme = (fontSize?: number) =>
             borderRadius: "4px",
             height: "40px",
             boxShadow: "none",
+            "&:hover": { boxShadow: "none", backgroundColor: "#166A45" },
           },
           outlined: {
             borderColor: "#E0E0E0",
