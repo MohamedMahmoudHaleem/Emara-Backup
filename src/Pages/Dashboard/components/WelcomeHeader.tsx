@@ -29,7 +29,7 @@ const attendingDate = [
   },
   {
     icon: "clock.svg",
-    text: "وقت الحضور",
+    text: "الساعة",
     time: "10:00 صباحا",
     timing: "بتوقيت السعوديه",
   },
