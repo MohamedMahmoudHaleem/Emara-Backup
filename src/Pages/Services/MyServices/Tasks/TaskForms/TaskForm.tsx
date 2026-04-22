@@ -7,6 +7,7 @@ import { getUsersService } from "@/services/users";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { ITaskForm } from "../types/tasks.type";
+import SubTaskForm from "./Subtask/SubTaskForm";
 
 type Props = {
   onClose: () => void;
@@ -120,6 +121,9 @@ export default function TaskForm({
           ])
         }
       />
+
+      <SubTaskForm />
+
       {inputs}
 
       <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>
