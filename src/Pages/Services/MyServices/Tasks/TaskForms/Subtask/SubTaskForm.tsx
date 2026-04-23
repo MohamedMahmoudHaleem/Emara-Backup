@@ -2,10 +2,11 @@ import { SvgColor } from "@/Components/SvgColor";
 import { Box, Button, Typography } from "@mui/material";
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
 import Subtask from "./Subtask";
+import { ISubTaskForm } from "../../types/tasks.type";
 
 export default function SubTaskForm() {
   const { control } = useFormContext<{
-    sub_tasks: { title?: string }[];
+    sub_tasks: Partial<ISubTaskForm>[];
   }>();
 
   const { fields, append, remove } = useFieldArray({
@@ -14,6 +15,7 @@ export default function SubTaskForm() {
   });
 
   const subTasks = useWatch({ control, name: "sub_tasks" });
+
   return (
     <>
       <Box
@@ -39,7 +41,7 @@ export default function SubTaskForm() {
             backgroundColor: "#F3F4F6",
             color: "#000",
           }}
-          onClick={() => append({})}
+          onClick={() => append({ status: "not_done" })}
         >
           إنشاء مهمة فرعية
         </Button>

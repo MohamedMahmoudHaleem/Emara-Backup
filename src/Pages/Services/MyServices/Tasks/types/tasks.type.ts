@@ -37,3 +37,16 @@ export interface ITaskForm {
   attachments?: File[] | null;
   deleted_attachment_ids?: number[] | null;
 }
+
+export interface ISubTaskForm {
+  id?: string;
+  title: string;
+  description?: string;
+  status: string;
+  completion_percentage: number;
+  deadline: Date;
+  reviewer_id: number;
+  assigned_to_id: number;
+  attachments?: File[] | null;
+  deleted_attachment_ids?: number[] | null;
+}
