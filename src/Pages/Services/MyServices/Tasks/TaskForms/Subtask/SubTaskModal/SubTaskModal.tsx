@@ -1,5 +1,5 @@
 import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
-import { createTaskService } from "@/services/tasks";
+import { editTaskService } from "@/services/tasks";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
@@ -12,16 +12,17 @@ import * as yup from "yup";
 import TaskForm from "./SubTaskForm";
 
 const schema = yup.object({
-  title: yup.string().trim().required("هذا الحقل مطلوب"),
-  description: yup.string().trim().optional(),
+  title: yup.string().required("هذا الحقل مطلوب"),
+  description: yup.string().nullable().optional(),
   assigned_to_id: yup.number().optional(),
   reviewer_id: yup.number().optional(),
   deadline: yup
     .date()
+    .nullable()
     .typeError("التاريخ غير صالح")
     .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .optional(),
-  status: yup.string().trim().required("هذا الحقل مطلوب"),
+  status: yup.string().nullable().required("هذا الحقل مطلوب"),
   attachments: yup
     .array(
       yup
@@ -43,7 +44,7 @@ const schema = yup.object({
 });
 
 type Props = {
-  open?: { subTask: { title: string; status: string }; index: number };
+  open?: { subTask: { title: string; status: string; id?: number } };
   onClose: () => void;
   formSubmit?: (submitData: TObject) => void;
 };
@@ -53,14 +54,14 @@ export default function SubTaskModal({ open, onClose, formSubmit }: Props) {
   const toast = useToaster();
 
   const { mutate, isPending } = useMutation({
-    mutationFn: (submitData: TObject) => {
+    mutationFn: async (submitData: TObject) => {
       const formData = new FormData();
 
       Object.entries(submitData).forEach(([key, value]) => {
         appendFormData(formData, key, value);
       });
-
-      return createTaskService({ sendData: formData });
+      if (open?.subTask?.id)
+        return editTaskService({ sendData: formData, id: open?.subTask?.id });
     },
     onSuccess: (data) => {
       if (data?.code === 200) {
@@ -101,7 +102,7 @@ export default function SubTaskModal({ open, onClose, formSubmit }: Props) {
     <CustomModal
       open={!!open}
       onClose={onClose}
-      title="إنشاء مهمة"
+      title="إنشاء مهمة فرعية"
       paperSx={{ maxWidth: "700px" }}
       icon={
         <img src="/assets/images/icons/list.svg" style={{ width: 20 }} alt="" />

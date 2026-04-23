@@ -3,9 +3,12 @@ import { Avatar, Box, Typography } from "@mui/material";
 import { UseFieldArrayRemove } from "react-hook-form";
 import SubTaskTitleInput from "./SubTaskTitleInput";
 import StatusSelect from "./StatusSelect";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { deleteTaskService } from "@/services/tasks";
+import useToaster from "@/utils/hooks/useSnackbar";
 
 type Props = {
-  subTask?: { title: string; status: string };
+  subTask?: { title: string; status: string; id?: number };
   remove: UseFieldArrayRemove;
   index: number;
   setIsEditingSub: any;
@@ -17,21 +20,46 @@ export default function Subtask({
   index,
   setIsEditingSub,
 }: Props) {
+  const queryClient = useQueryClient();
+  const toast = useToaster();
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async () => {
+      if (subTask?.id)
+        return await deleteTaskService({
+          id: subTask?.id,
+        });
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["show-task", ] });
+      toast.success({
+        title: "تم تحديث الطلب بنجاح",
+        msg: "تم تحديث طلب صيانة.",
+      });
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ غير متوقع" });
+    },
+  });
+  
+
   const menuItems = [
     {
       label: "تعديل",
       icon: "/assets/images/icons/edit.svg",
       onClick: () => setIsEditingSub({ subTask, index }),
+      isPending,
     },
     {
       label: "حذف",
       icon: "/assets/images/icons/delete.svg",
       color: "#B54708",
-      onClick: () => remove(index),
+      onClick: () => (subTask?.id ? mutate() : remove(index)),
+      isPending,
     },
   ];
 
-  console.log({ subTask });
 
   return (
     <Box sx={{ mb: 2 }}>

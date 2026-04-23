@@ -17,6 +17,7 @@ export interface ITask {
   assigned_to: IUser;
   attachments: IAttachment[];
   actions: IActions;
+  subtasks: any;
 }
 
 export type Status = "todo" | "in_progress" | "done";
