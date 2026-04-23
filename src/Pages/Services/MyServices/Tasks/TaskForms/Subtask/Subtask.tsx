@@ -69,59 +69,36 @@ export default function Subtask({ title, remove, index }: Props) {
                   done: "#ECFDF3",
                 }[status],
               }}
+              renderValue={(v) => (
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <Box
+                    sx={{
+                      width: 10,
+                      height: 10,
+                      backgroundColor: {
+                        not_done: "#4D5761",
+                        pending: "#175CD3",
+                        under_review: "#DBA102",
+                        done: "#067647",
+                      }[v],
+                      borderRadius: "50%",
+                    }}
+                  ></Box>
+                  {
+                    {
+                      not_done: "لم تنفذ بعد",
+                      pending: "قيد التنفيذ",
+                      under_review: "تحت المراجعة",
+                      done: "مكتملة",
+                    }[v]
+                  }
+                </Box>
+              )}
             >
-              <MenuItem value="not_done">
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <Box
-                    sx={{
-                      width: 10,
-                      height: 10,
-                      backgroundColor: "#4D5761",
-                      borderRadius: "50%",
-                    }}
-                  ></Box>
-                  لم تنفذ بعد
-                </Box>
-              </MenuItem>
-              <MenuItem value={"pending"}>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <Box
-                    sx={{
-                      width: 10,
-                      height: 10,
-                      backgroundColor: "#175CD3",
-                      borderRadius: "50%",
-                    }}
-                  ></Box>
-                  قيد التنفيذ
-                </Box>
-              </MenuItem>
-              <MenuItem value={"under_review"}>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <Box
-                    sx={{
-                      width: 10,
-                      height: 10,
-                      backgroundColor: "#DBA102",
-                      borderRadius: "50%",
-                    }}
-                  ></Box>
-                  تحت المراجعة
-                </Box>
-              </MenuItem>
-              <MenuItem value={"done"}>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <Box
-                    sx={{
-                      width: 10,
-                      height: 10,
-                      backgroundColor: "#067647",
-                      borderRadius: "50%",
-                    }}
-                  ></Box>
-                  مكتملة
-                </Box>
-              </MenuItem>
+              <MenuItem value="not_done">لم تنفذ بعد</MenuItem>
+              <MenuItem value={"pending"}>قيد التنفيذ</MenuItem>
+              <MenuItem value={"under_review"}>تحت المراجعة</MenuItem>
+              <MenuItem value={"done"}>مكتملة</MenuItem>
             </Select>
 
             {menuItems?.length > 0 && (
