@@ -111,6 +111,7 @@ export default function ShowTask({ onClose, task, editing }: Props) {
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-tasks"] });
+        queryClient.invalidateQueries({ queryKey: ["show-task", task?.id] });
         toast.success({
           title: "تم إرسال الطلب بنجاح",
           msg: "تم تعديل المهمة.",

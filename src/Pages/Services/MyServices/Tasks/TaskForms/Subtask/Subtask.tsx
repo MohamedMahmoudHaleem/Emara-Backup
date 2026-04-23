@@ -8,7 +8,7 @@ import { deleteTaskService } from "@/services/tasks";
 import useToaster from "@/utils/hooks/useSnackbar";
 
 type Props = {
-  subTask?: { title: string; status: string; id?: number };
+  subTask?: { title: string; status: string; id?: number } | any;
   remove: UseFieldArrayRemove;
   index: number;
   setIsEditingSub: any;
@@ -32,7 +32,10 @@ export default function Subtask({
     },
 
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["show-task", ] });
+      if (subTask?.task_id)
+        queryClient.invalidateQueries({
+          queryKey: ["show-task", subTask?.task_id],
+        });
       toast.success({
         title: "تم تحديث الطلب بنجاح",
         msg: "تم تحديث طلب صيانة.",
@@ -60,7 +63,6 @@ export default function Subtask({
     },
   ];
 
-
   return (
     <Box sx={{ mb: 2 }}>
       {subTask?.title ? (
@@ -77,15 +79,41 @@ export default function Subtask({
           <Typography fontWeight={700}>{subTask?.title}</Typography>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <Avatar
-              src={"/assets/images/Image.svg"}
-              style={{
-                width: 32,
-                height: 32,
-                marginLeft: 5,
-                border: "2px solid #E5E7EB",
-              }}
-            />
+            <Box sx={{ display: "flex", alignItems: "center", gap: -4 }}>
+              {subTask?.user?.avatar?.url && (
+                <Avatar
+                  src={subTask?.user?.avatar?.url}
+                  style={{
+                    width: 32,
+                    height: 32,
+                    marginLeft: -10,
+                    border: "2px solid #E5E7EB",
+                  }}
+                />
+              )}
+              {subTask?.reviewer?.avatar?.url && (
+                <Avatar
+                  src={subTask?.user?.avatar?.url}
+                  style={{
+                    width: 32,
+                    height: 32,
+                    marginLeft: -10,
+                    border: "2px solid #E5E7EB",
+                  }}
+                />
+              )}
+
+              {subTask?.assigned_to?.avatar?.url && (
+                <Avatar
+                  src={subTask?.user?.avatar?.url}
+                  style={{
+                    width: 32,
+                    height: 32,
+                    border: "2px solid #E5E7EB",
+                  }}
+                />
+              )}
+            </Box>
 
             <StatusSelect index={index} />
 
