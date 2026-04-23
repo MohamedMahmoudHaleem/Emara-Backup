@@ -1,6 +1,6 @@
 import SettingsButton from "@/Components/SettingsButton";
 import { Avatar, Box, Typography } from "@mui/material";
-import { UseFieldArrayRemove } from "react-hook-form";
+import { UseFieldArrayRemove, useFormContext } from "react-hook-form";
 import SubTaskTitleInput from "./SubTaskTitleInput";
 import StatusSelect from "./StatusSelect";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -22,6 +22,7 @@ export default function Subtask({
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
+const { setValue, watch } = useFormContext();
 
   const { mutate, isPending } = useMutation({
     mutationFn: async () => {
@@ -32,10 +33,17 @@ export default function Subtask({
     },
 
     onSuccess: () => {
-      if (subTask?.task_id)
+      if (subTask?.task_id) {
+        setValue(
+          "subtasks",
+          watch("subtasks")?.filter(
+            (sub: any) => !sub?.id || sub?.id !== subTask?.id,
+          ),
+        );
         queryClient.invalidateQueries({
           queryKey: ["show-task", subTask?.task_id],
         });
+      }
       toast.success({
         title: "تم تحديث الطلب بنجاح",
         msg: "تم تحديث طلب صيانة.",
