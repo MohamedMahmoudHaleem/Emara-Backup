@@ -34,9 +34,9 @@ export default function StatusSelect({ index }: Props) {
               width: 10,
               height: 10,
               backgroundColor: {
-                not_done: "#4D5761",
-                todo: "#175CD3",
-                in_progress: "#DBA102",
+                todo: "#4D5761",
+                in_progress: "#175CD3",
+                under_review: "#DBA102",
                 done: "#067647",
               }[v],
               borderRadius: "50%",
@@ -44,18 +44,18 @@ export default function StatusSelect({ index }: Props) {
           ></Box>
           {
             {
-              not_done: "لم تنفذ بعد",
-              todo: "قيد التنفيذ",
-              in_progress: "تحت المراجعة",
+              todo: "لم تنفذ بعد",
+              in_progress: "قيد التنفيذ",
+              under_review: "تحت المراجعة",
               done: "مكتملة",
             }[v]
           }
         </Box>
       )}
     >
-      {/* <MenuItem value="not_done">لم تنفذ بعد</MenuItem> */}
-      <MenuItem value={"todo"}>قيد التنفيذ</MenuItem>
-      <MenuItem value={"in_progress"}>تحت المراجعة</MenuItem>
+      <MenuItem value="todo">لم تنفذ بعد</MenuItem>
+      <MenuItem value={"in_progress"}>قيد التنفيذ</MenuItem>
+      <MenuItem value={"under_review"}>تحت المراجعة</MenuItem>
       <MenuItem value={"done"}>مكتملة</MenuItem>
     </Select>
   );
