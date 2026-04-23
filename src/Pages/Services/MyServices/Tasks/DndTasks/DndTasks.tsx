@@ -198,7 +198,7 @@ const DndTasks = ({
     >
       <Grid container spacing={4}>
         {Object.keys(boardSections).map((boardSectionKey) => (
-          <Grid size={4} key={boardSectionKey}>
+          <Grid size={3} key={boardSectionKey}>
             <BoardSection
               id={boardSectionKey}
               title={boardSectionKey}

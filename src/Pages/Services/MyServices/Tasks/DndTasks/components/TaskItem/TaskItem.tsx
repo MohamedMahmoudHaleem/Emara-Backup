@@ -176,8 +176,9 @@ const TaskItem = ({ task }: TaskItemProps) => {
               variant="caption"
               color={
                 {
-                  todo: "#1570EF",
-                  in_progress: "#DBA102",
+                  todo: "#9DA4AE",
+                  in_progress: "#1570EF",
+                  under_review: "#DBA102",
                   done: "#079455",
                 }[task?.status?.value]
               }

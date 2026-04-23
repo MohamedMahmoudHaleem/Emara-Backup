@@ -17,8 +17,9 @@ const StatusLinearProgress = styled(LinearProgress, {
     [`& .${linearProgressClasses.bar}`]: {
       borderRadius: 4,
       backgroundColor: {
-        todo: "#1570EF",
-        in_progress: "#DBA102",
+        todo: "#E5E7EB",
+        in_progress: "#1570EF",
+        under_review: "#DBA102",
         done: "#079455",
       }[status],
     },
