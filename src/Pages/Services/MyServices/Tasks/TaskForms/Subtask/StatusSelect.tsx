@@ -7,8 +7,8 @@ export default function StatusSelect({ index }: Props) {
   const { register } = useFormContext();
   return (
     <Select
-      {...register(`sub_tasks.${index}.status`)}
-      defaultValue="not_done"
+      {...register(`subtasks.${index}.status`)}
+      defaultValue="todo"
       sx={{
         borderRadius: "9999px",
         "& .MuiOutlinedInput-notchedOutline": {
@@ -22,8 +22,8 @@ export default function StatusSelect({ index }: Props) {
         },
         backgroundColor: {
           not_done: "#E5E7EB",
-          pending: "#EFF8FF",
-          under_review: "#FFFAEB",
+          todo: "#EFF8FF",
+          in_progress: "#FFFAEB",
           done: "#ECFDF3",
         }[status],
       }}
@@ -35,8 +35,8 @@ export default function StatusSelect({ index }: Props) {
               height: 10,
               backgroundColor: {
                 not_done: "#4D5761",
-                pending: "#175CD3",
-                under_review: "#DBA102",
+                todo: "#175CD3",
+                in_progress: "#DBA102",
                 done: "#067647",
               }[v],
               borderRadius: "50%",
@@ -45,17 +45,17 @@ export default function StatusSelect({ index }: Props) {
           {
             {
               not_done: "لم تنفذ بعد",
-              pending: "قيد التنفيذ",
-              under_review: "تحت المراجعة",
+              todo: "قيد التنفيذ",
+              in_progress: "تحت المراجعة",
               done: "مكتملة",
             }[v]
           }
         </Box>
       )}
     >
-      <MenuItem value="not_done">لم تنفذ بعد</MenuItem>
-      <MenuItem value={"pending"}>قيد التنفيذ</MenuItem>
-      <MenuItem value={"under_review"}>تحت المراجعة</MenuItem>
+      {/* <MenuItem value="not_done">لم تنفذ بعد</MenuItem> */}
+      <MenuItem value={"todo"}>قيد التنفيذ</MenuItem>
+      <MenuItem value={"in_progress"}>تحت المراجعة</MenuItem>
       <MenuItem value={"done"}>مكتملة</MenuItem>
     </Select>
   );

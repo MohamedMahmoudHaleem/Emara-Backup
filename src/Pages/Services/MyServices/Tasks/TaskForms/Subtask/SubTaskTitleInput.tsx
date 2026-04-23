@@ -7,7 +7,6 @@ type Props = {
   index: number;
   remove: UseFieldArrayRemove;
   defaultValue?: string;
-  setIsEditing: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const titleError = "هذا الحقل مطلوب";
@@ -16,7 +15,6 @@ export default function SubTaskTitleInput({
   index,
   remove,
   defaultValue,
-  setIsEditing,
 }: Props) {
   const { setValue } = useFormContext();
   const [title, setTitle] = useState<string | undefined>(defaultValue);
@@ -26,8 +24,7 @@ export default function SubTaskTitleInput({
     if (!title?.trim()) {
       return setError(true);
     }
-    setValue(`sub_tasks.${index}.title`, title);
-    setIsEditing(false);
+    setValue(`subtasks.${index}.title`, title);
   };
 
   return (

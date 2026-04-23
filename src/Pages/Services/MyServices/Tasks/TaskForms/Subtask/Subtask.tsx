@@ -2,18 +2,26 @@ import SettingsButton from "@/Components/SettingsButton";
 import { Avatar, Box, Typography } from "@mui/material";
 import { UseFieldArrayRemove } from "react-hook-form";
 import SubTaskTitleInput from "./SubTaskTitleInput";
-import { useState } from "react";
 import StatusSelect from "./StatusSelect";
 
-type Props = { title?: string; remove: UseFieldArrayRemove; index: number };
+type Props = {
+  subTask?: { title: string; status: string };
+  remove: UseFieldArrayRemove;
+  index: number;
+  setIsEditingSub: any;
+};
 
-export default function Subtask({ title, remove, index }: Props) {
-  const [isEditing, setIsEditing] = useState(false);
+export default function Subtask({
+  subTask,
+  remove,
+  index,
+  setIsEditingSub,
+}: Props) {
   const menuItems = [
     {
       label: "تعديل",
       icon: "/assets/images/icons/edit.svg",
-      onClick: () => setIsEditing(true),
+      onClick: () => setIsEditingSub({ subTask, index }),
     },
     {
       label: "حذف",
@@ -23,9 +31,11 @@ export default function Subtask({ title, remove, index }: Props) {
     },
   ];
 
+  console.log({ subTask });
+
   return (
     <Box sx={{ mb: 2 }}>
-      {title && !isEditing ? (
+      {subTask?.title ? (
         <Box
           sx={{
             p: 2,
@@ -36,7 +46,7 @@ export default function Subtask({ title, remove, index }: Props) {
             alignItems: "center",
           }}
         >
-          <Typography fontWeight={700}>{title}</Typography>
+          <Typography fontWeight={700}>{subTask?.title}</Typography>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <Avatar
@@ -63,8 +73,7 @@ export default function Subtask({ title, remove, index }: Props) {
         <SubTaskTitleInput
           index={index}
           remove={remove}
-          defaultValue={title}
-          setIsEditing={setIsEditing}
+          defaultValue={subTask?.title}
         />
       )}
     </Box>
