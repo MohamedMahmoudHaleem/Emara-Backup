@@ -176,6 +176,9 @@ const getTheme = (fontSize?: number) =>
           },
         },
       },
+      MuiContainer: {
+        defaultProps: { maxWidth: "xl" },
+      },
     },
   });
 
