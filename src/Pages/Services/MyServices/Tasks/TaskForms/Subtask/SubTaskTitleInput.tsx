@@ -3,13 +3,23 @@ import { UseFieldArrayRemove, useFormContext } from "react-hook-form";
 import { Box, Button } from "@mui/material";
 import { useState } from "react";
 
-type Props = { index: number; remove: UseFieldArrayRemove };
+type Props = {
+  index: number;
+  remove: UseFieldArrayRemove;
+  defaultValue?: string;
+  setIsEditing: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
 const titleError = "هذا الحقل مطلوب";
 
-export default function SubTaskTitleInput({ index, remove }: Props) {
+export default function SubTaskTitleInput({
+  index,
+  remove,
+  defaultValue,
+  setIsEditing,
+}: Props) {
   const { setValue } = useFormContext();
-  const [title, setTitle] = useState<string>();
+  const [title, setTitle] = useState<string | undefined>(defaultValue);
   const [error, setError] = useState(false);
 
   const onSubmit = () => {
@@ -17,6 +27,7 @@ export default function SubTaskTitleInput({ index, remove }: Props) {
       return setError(true);
     }
     setValue(`sub_tasks.${index}.title`, title);
+    setIsEditing(false);
   };
 
   return (

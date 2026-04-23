@@ -57,6 +57,28 @@ const TaskItem = ({ task }: TaskItemProps) => {
     },
   });
 
+  const menuItems = [
+    ...(task?.actions?.is_editable
+      ? [
+          {
+            label: "تعديل المهمة",
+            icon: "/assets/images/icons/edit.svg",
+            onClick: () => openTask(true),
+          },
+        ]
+      : []),
+    ...(task?.actions?.is_deletable
+      ? [
+          {
+            label: "حذف المهمة",
+            icon: "/assets/images/icons/delete.svg",
+            color: "#B54708",
+            onClick: openDelete,
+          },
+        ]
+      : []),
+  ];
+
   return (
     <>
       <DeleteDialogue
@@ -97,29 +119,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
                 {task?.title}
               </Typography>
             </Box>
-            <SettingsButton
-              menuItems={[
-                ...(task?.actions?.is_editable
-                  ? [
-                      {
-                        label: "تعديل المهمة",
-                        icon: "/assets/images/icons/edit.svg",
-                        onClick: () => openTask(true),
-                      },
-                    ]
-                  : []),
-                ...(task?.actions?.is_deletable
-                  ? [
-                      {
-                        label: "حذف المهمة",
-                        icon: "/assets/images/icons/delete.svg",
-                        color: "#B54708",
-                        onClick: openDelete,
-                      },
-                    ]
-                  : []),
-              ]}
-            />
+            {menuItems?.length > 0 && <SettingsButton menuItems={menuItems} />}
           </Box>
           {task?.deadline?.human && (
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>

@@ -1,7 +1,7 @@
 import { SvgColor } from "@/Components/SvgColor";
-import { Avatar, Box, Button, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
-import SubTaskTitleInput from "./SubTaskTitleInput";
+import Subtask from "./Subtask";
 
 export default function SubTaskForm() {
   const { control } = useFormContext<{
@@ -49,42 +49,7 @@ export default function SubTaskForm() {
         {fields?.map((field, i) => {
           const title = subTasks[i]?.title;
           return (
-            <Box key={field?.id} sx={{ mb: 2 }}>
-              {title ? (
-                <Box
-                  sx={{
-                    p: 2,
-                    borderRadius: 16,
-                    backgroundColor: "#F9FAFB",
-                    display: "flex",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Avatar
-                      src={"/assets/images/Image.svg"}
-                      style={{
-                        width: 32,
-                        height: 32,
-                        marginLeft: 5,
-                        border: "2px solid #E5E7EB",
-                      }}
-                    />
-                    <Button>
-                      <img
-                        src="/assets/images/icons/drop.svg"
-                        style={{ rotate: "90deg" }}
-                        alt=""
-                      />
-                    </Button>
-                  </Box>
-
-                  <Typography fontWeight={700}>{title}</Typography>
-                </Box>
-              ) : (
-                <SubTaskTitleInput index={i} remove={remove} />
-              )}
-            </Box>
+            <Subtask key={field?.id} title={title} remove={remove} index={i} />
           );
         })}
       </Box>
