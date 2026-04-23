@@ -33,6 +33,7 @@ export default function Subtask({ title, remove, index }: Props) {
             backgroundColor: "#F9FAFB",
             display: "flex",
             justifyContent: "space-between",
+            alignItems: "center",
           }}
         >
           <Typography fontWeight={700}>{title}</Typography>
