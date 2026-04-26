@@ -20,6 +20,9 @@ import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { useQuery } from "@tanstack/react-query";
 import { ar } from "date-fns/locale/ar";
 import { useMemo, useState } from "react";
+import FullCalendar from "@fullcalendar/react";
+import dayGridPlugin from "@fullcalendar/daygrid";
+import arLocale from "@fullcalendar/core/locales/ar-sa";
 
 export default function Vacations() {
   const { enums } = useEnums();
@@ -108,7 +111,7 @@ export default function Vacations() {
             <VacationsCard
               title={candidateBalance?.annual?.type?.label ?? "إجازة سنوية"}
               availableBalance={String(
-                candidateBalance?.annual?.days?.remaining ?? 0
+                candidateBalance?.annual?.days?.remaining ?? 0,
               )}
               balanceUsed={String(candidateBalance?.annual?.days?.used ?? 0)}
               totalBalance={String(candidateBalance?.annual?.days?.total ?? 0)}
@@ -118,7 +121,7 @@ export default function Vacations() {
             <VacationsCard
               title={candidateBalance?.sick?.type?.label ?? "إجازة مرضية"}
               availableBalance={String(
-                candidateBalance?.sick?.days?.remaining ?? 0
+                candidateBalance?.sick?.days?.remaining ?? 0,
               )}
               balanceUsed={String(candidateBalance?.sick?.days?.used ?? 0)}
               totalBalance={String(candidateBalance?.sick?.days?.total ?? 0)}
@@ -128,11 +131,11 @@ export default function Vacations() {
             <VacationsCard
               title={candidateBalance?.emergency?.type?.label ?? "إجازة طارئة"}
               availableBalance={String(
-                candidateBalance?.emergency?.days?.remaining ?? 0
+                candidateBalance?.emergency?.days?.remaining ?? 0,
               )}
               balanceUsed={String(candidateBalance?.emergency?.days?.used ?? 0)}
               totalBalance={String(
-                candidateBalance?.emergency?.days?.total ?? 0
+                candidateBalance?.emergency?.days?.total ?? 0,
               )}
             />
           </Grid>
@@ -322,9 +325,9 @@ export default function Vacations() {
                               src="/assets/images/icons/calendar.svg"
                             />
                             {`${getArabicDate(
-                              leave?.started_at?.string ?? ""
+                              leave?.started_at?.string ?? "",
                             )} : ${getArabicDate(
-                              leave?.ended_at?.string ?? ""
+                              leave?.ended_at?.string ?? "",
                             )}`}
                           </Typography>
                         </Box>
@@ -339,12 +342,20 @@ export default function Vacations() {
                       </Box>
                     </Box>
                   </Grid>
-                )
+                ),
               )}
             </Grid>
           </Grid>
         </Grid>
       </Box>
+
+      <FullCalendar
+        plugins={[dayGridPlugin]}
+        initialView="dayGridMonth"
+        locale={arLocale}
+        timeZone="local"
+        height={"85dvh"}
+      />
 
       <Box sx={{ mt: 5 }}>
         <CustomTable
