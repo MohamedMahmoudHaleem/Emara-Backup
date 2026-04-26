@@ -197,7 +197,7 @@ const DndTasks = ({
       onDragEnd={handleDragEnd}
     >
       <Grid container spacing={4}>
-        {Object.keys(boardSections).map((boardSectionKey) => (
+        {Object.keys(boardSections ?? {}).map((boardSectionKey) => (
           <Grid size={3} key={boardSectionKey}>
             <BoardSection
               id={boardSectionKey}
