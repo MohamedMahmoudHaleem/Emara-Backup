@@ -1,14 +1,17 @@
 import { SvgColor } from "@/Components/SvgColor";
 import { Box, Button, Typography } from "@mui/material";
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
-import Subtask from "./Subtask";
+import Subtask from "./Subtask/Subtask";
 
 export default function SubTasks({
   setIsEditingSub,
 }: {
   setIsEditingSub: any;
 }) {
-  const { control } = useFormContext<{
+  const {
+    control,
+    formState: { disabled },
+  } = useFormContext<{
     subtasks: any[];
   }>();
 
@@ -46,6 +49,7 @@ export default function SubTasks({
             color: "#000",
           }}
           onClick={() => append({ status: "todo" })}
+          disabled={disabled}
         >
           إنشاء مهمة فرعية
         </Button>

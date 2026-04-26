@@ -6,7 +6,7 @@ import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { getUsersService } from "@/services/users";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
-import { ISubTaskForm } from "../../../types/tasks.type";
+import { ISubTaskForm } from "../../../../types/tasks.type";
 
 type Props = {
   onClose: () => void;
@@ -18,7 +18,7 @@ type Props = {
 export default function SubTaskForm({
   onClose,
   btnClick,
-  btnText = "إرسال",
+  btnText = "حفظ التغييرات",
   isLoading,
 }: Props) {
   const {

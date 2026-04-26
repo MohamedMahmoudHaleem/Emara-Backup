@@ -6,6 +6,7 @@ import StatusSelect from "./StatusSelect";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteTaskService } from "@/services/tasks";
 import useToaster from "@/utils/hooks/useSnackbar";
+import { useMemo } from "react";
 
 type Props = {
   subTask?: { title: string; status: string; id?: number } | any;
@@ -22,7 +23,11 @@ export default function Subtask({
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
-const { setValue, watch } = useFormContext();
+  const {
+    setValue,
+    watch,
+    formState: { disabled },
+  } = useFormContext();
 
   const { mutate, isPending } = useMutation({
     mutationFn: async () => {
@@ -53,7 +58,6 @@ const { setValue, watch } = useFormContext();
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
-  
 
   const menuItems = [
     {
@@ -70,6 +74,20 @@ const { setValue, watch } = useFormContext();
       isPending,
     },
   ];
+
+  const users = useMemo(
+    () =>
+      [
+        subTask?.user?.avatar?.url,
+        subTask?.reviewer?.avatar?.url,
+        subTask?.assigned_to?.avatar?.url,
+      ]?.filter((u) => u),
+    [
+      subTask?.user?.avatar?.url,
+      subTask?.reviewer?.avatar?.url,
+      subTask?.assigned_to?.avatar?.url,
+    ],
+  );
 
   return (
     <Box sx={{ mb: 2 }}>
@@ -88,9 +106,9 @@ const { setValue, watch } = useFormContext();
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: -4 }}>
-              {subTask?.user?.avatar?.url && (
+              {users?.map((u) => (
                 <Avatar
-                  src={subTask?.user?.avatar?.url}
+                  src={u}
                   style={{
                     width: 32,
                     height: 32,
@@ -98,34 +116,12 @@ const { setValue, watch } = useFormContext();
                     border: "2px solid #E5E7EB",
                   }}
                 />
-              )}
-              {subTask?.reviewer?.avatar?.url && (
-                <Avatar
-                  src={subTask?.user?.avatar?.url}
-                  style={{
-                    width: 32,
-                    height: 32,
-                    marginLeft: -10,
-                    border: "2px solid #E5E7EB",
-                  }}
-                />
-              )}
-
-              {subTask?.assigned_to?.avatar?.url && (
-                <Avatar
-                  src={subTask?.user?.avatar?.url}
-                  style={{
-                    width: 32,
-                    height: 32,
-                    border: "2px solid #E5E7EB",
-                  }}
-                />
-              )}
+              ))}
             </Box>
 
             <StatusSelect index={index} />
 
-            {menuItems?.length > 0 && (
+            {menuItems?.length > 0 && !disabled && (
               <SettingsButton
                 menuItems={menuItems}
                 btnSx={{ rotate: "90deg" }}

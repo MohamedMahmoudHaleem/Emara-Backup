@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import TaskForm from "./TaskForm";
-import SubTaskModal from "./Subtask/SubTaskModal/SubTaskModal";
+import SubTaskModal from "./Subtasks/Subtask/SubTaskModal/SubTaskModal";
 const subTaskSchema = yup.object({
   title: yup.string().trim().required("هذا الحقل مطلوب"),
   description: yup.string().trim().optional(),

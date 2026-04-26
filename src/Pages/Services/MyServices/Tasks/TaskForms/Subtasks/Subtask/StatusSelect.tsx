@@ -1,10 +1,16 @@
 import { Box, MenuItem, Select } from "@mui/material";
-import { useFormContext } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 
 type Props = { index: number };
 
 export default function StatusSelect({ index }: Props) {
-  const { register } = useFormContext();
+  const { register, control } = useFormContext();
+
+  const status: string = useWatch({
+    control,
+    name: `subtasks.${index}.status`,
+  });
+
   return (
     <Select
       {...register(`subtasks.${index}.status`)}
@@ -21,11 +27,12 @@ export default function StatusSelect({ index }: Props) {
           border: "none",
         },
         backgroundColor: {
-          not_done: "#E5E7EB",
-          todo: "#EFF8FF",
-          in_progress: "#FFFAEB",
+          todo: "#E5E7EB",
+          in_progress: "#EFF8FF",
+          under_review: "#FFFAEB",
           done: "#ECFDF3",
         }[status],
+        ml: 1,
       }}
       renderValue={(v: string) => (
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
