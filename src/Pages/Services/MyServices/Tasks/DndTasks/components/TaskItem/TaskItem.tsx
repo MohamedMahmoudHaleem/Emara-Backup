@@ -183,7 +183,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
                 }[task?.status?.value]
               }
             >
-              {task?.completion_percentage}%
+              {Math.round(task?.completion_percentage)}%
             </Typography>
           </Box>
 

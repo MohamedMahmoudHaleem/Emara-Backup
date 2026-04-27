@@ -5,7 +5,7 @@ import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Box, Slider, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
@@ -96,7 +96,6 @@ export default function ShowTask({ onClose, task, editing }: Props) {
       const formData = new FormData();
 
       Object.entries(submitData).forEach(([key, value]) => {
-        
         if (key === "subtasks")
           return appendFormData(
             formData,
@@ -163,8 +162,9 @@ export default function ShowTask({ onClose, task, editing }: Props) {
   const sliderColor = useMemo(
     () =>
       ({
-        todo: "#1570EF",
-        in_progress: "#DBA102",
+        todo: "#9DA4AE",
+        in_progress: "#1570EF",
+        under_review: "#DBA102",
         done: "#079455",
       })[task?.status?.value],
     [task?.status?.value],
@@ -204,38 +204,15 @@ export default function ShowTask({ onClose, task, editing }: Props) {
                         إنجاز المهمة
                       </Typography>
                       <Typography variant="caption" color={sliderColor}>
-                        {field?.value}%
+                        {Math.round(field?.value)}%
                       </Typography>
                     </Box>
 
-                    {field?.disabled ? (
-                      <StatusLinearProgress
-                        variant="determinate"
-                        value={field?.value}
-                        status={task?.status?.value}
-                      />
-                    ) : (
-                      <Slider
-                        aria-label="Small"
-                        valueLabelDisplay="auto"
-                        slotProps={{ thumb: { style: { display: "none" } } }}
-                        max={100}
-                        min={0}
-                        sx={{
-                          width: 1,
-                          "& .MuiSlider-track": {
-                            height: 8,
-                            backgroundColor: sliderColor,
-                            border: sliderColor,
-                          },
-                          "& .MuiSlider-rail": {
-                            height: 8,
-                            backgroundColor: "#E5E7EB",
-                          },
-                        }}
-                        {...field}
-                      />
-                    )}
+                    <StatusLinearProgress
+                      variant="determinate"
+                      value={field?.value}
+                      status={task?.status?.value}
+                    />
                   </Box>
                 )}
               />

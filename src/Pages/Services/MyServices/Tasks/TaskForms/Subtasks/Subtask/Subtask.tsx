@@ -119,7 +119,7 @@ export default function Subtask({
               ))}
             </Box>
 
-            <StatusSelect index={index} />
+            <StatusSelect index={index} subTask={subTask}/>
 
             {menuItems?.length > 0 && !disabled && (
               <SettingsButton

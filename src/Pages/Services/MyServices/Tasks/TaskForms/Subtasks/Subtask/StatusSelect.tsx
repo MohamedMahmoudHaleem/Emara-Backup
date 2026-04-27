@@ -1,19 +1,64 @@
+import { editTaskService } from "@/services/tasks";
 import { Box, MenuItem, Select } from "@mui/material";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useFormContext, useWatch } from "react-hook-form";
+import { ISubTask } from "../../../types/tasks.type";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { appendFormData } from "@/utils/helpers/appendFormData";
 
-type Props = { index: number };
+type Props = { index: number; subTask: ISubTask };
 
-export default function StatusSelect({ index }: Props) {
+export default function StatusSelect({ index, subTask }: Props) {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
   const { register, control } = useFormContext();
 
-  const status: string = useWatch({
+  const subTaskForm = useWatch({
     control,
-    name: `subtasks.${index}.status`,
+    name: `subtasks.${index}`,
+  });
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: async (submitData: { status: string }) => {
+      const formData = new FormData();
+
+      Object.entries({ ...subTaskForm, ...submitData }).forEach(
+        ([key, value]) => {
+          appendFormData(formData, key, value);
+        },
+      );
+      return editTaskService({ sendData: formData, id: subTask?.id });
+    },
+    onSuccess: (data) => {
+      if (data?.code === 200) {
+        queryClient.invalidateQueries({ queryKey: ["get-tasks"] });
+        queryClient.invalidateQueries({
+          queryKey: ["show-task", subTask?.task_id],
+        });
+        toast.success({
+          title: "تم إرسال الطلب بنجاح",
+          msg: "تم تعديل المهمة.",
+        });
+      } else {
+        toast.error(data?.message);
+      }
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ غير متوقع" });
+    },
   });
 
   return (
     <Select
-      {...register(`subtasks.${index}.status`)}
+      {...{
+        ...register(`subtasks.${index}.status`),
+        onChange: (v) => {
+          register(`subtasks.${index}.status`).onChange(v);
+          if (subTask?.id) mutate({ status: v?.target?.value as string });
+        },
+      }}
+      value={subTaskForm?.status}
+      disabled={isPending}
       defaultValue="todo"
       sx={{
         borderRadius: "9999px",
@@ -31,10 +76,10 @@ export default function StatusSelect({ index }: Props) {
           in_progress: "#EFF8FF",
           under_review: "#FFFAEB",
           done: "#ECFDF3",
-        }[status],
+        }[subTaskForm?.status as string],
         ml: 1,
       }}
-      renderValue={(v: string) => (
+      renderValue={(v: unknown) => (
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Box
             sx={{
@@ -45,7 +90,7 @@ export default function StatusSelect({ index }: Props) {
                 in_progress: "#175CD3",
                 under_review: "#DBA102",
                 done: "#067647",
-              }[v],
+              }[v as string],
               borderRadius: "50%",
             }}
           ></Box>
@@ -55,7 +100,7 @@ export default function StatusSelect({ index }: Props) {
               in_progress: "قيد التنفيذ",
               under_review: "تحت المراجعة",
               done: "مكتملة",
-            }[v]
+            }[v as string]
           }
         </Box>
       )}
