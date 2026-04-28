@@ -1,4 +1,4 @@
-import { getRequest } from "@/utils/connection/network";
+import { getRequest, postRequest, TBody } from "@/utils/connection/network";
 
 const newsApi = "news-articles";
 
@@ -17,6 +17,21 @@ export const getNewsService = async ({
     endPoint: newsApi,
     query: { page, q, ...filters },
     params: type,
+  });
+  return data;
+};
+
+export const createNewsService = async ({
+  type,
+  sendData,
+}: {
+  type: "governorate" | "emirate";
+  sendData: TBody;
+}) => {
+  const data = await postRequest({
+    endPoint: newsApi,
+    params: type,
+    body: sendData,
   });
   return data;
 };

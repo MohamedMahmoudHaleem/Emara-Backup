@@ -57,6 +57,28 @@ const TaskItem = ({ task }: TaskItemProps) => {
     },
   });
 
+  const menuItems = [
+    ...(task?.actions?.is_editable
+      ? [
+          {
+            label: "تعديل المهمة",
+            icon: "/assets/images/icons/edit.svg",
+            onClick: () => openTask(true),
+          },
+        ]
+      : []),
+    ...(task?.actions?.is_deletable
+      ? [
+          {
+            label: "حذف المهمة",
+            icon: "/assets/images/icons/delete.svg",
+            color: "#B54708",
+            onClick: openDelete,
+          },
+        ]
+      : []),
+  ];
+
   return (
     <>
       <DeleteDialogue
@@ -97,29 +119,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
                 {task?.title}
               </Typography>
             </Box>
-            <SettingsButton
-              menuItems={[
-                ...(task?.actions?.is_editable
-                  ? [
-                      {
-                        label: "تعديل المهمة",
-                        icon: "/assets/images/icons/edit.svg",
-                        onClick: () => openTask(true),
-                      },
-                    ]
-                  : []),
-                ...(task?.actions?.is_deletable
-                  ? [
-                      {
-                        label: "حذف المهمة",
-                        icon: "/assets/images/icons/delete.svg",
-                        color: "#B54708",
-                        onClick: openDelete,
-                      },
-                    ]
-                  : []),
-              ]}
-            />
+            {menuItems?.length > 0 && <SettingsButton menuItems={menuItems} />}
           </Box>
           {task?.deadline?.human && (
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -176,13 +176,14 @@ const TaskItem = ({ task }: TaskItemProps) => {
               variant="caption"
               color={
                 {
-                  todo: "#1570EF",
-                  in_progress: "#DBA102",
+                  todo: "#9DA4AE",
+                  in_progress: "#1570EF",
+                  under_review: "#DBA102",
                   done: "#079455",
                 }[task?.status?.value]
               }
             >
-              {task?.completion_percentage}%
+              {Math.round(task?.completion_percentage)}%
             </Typography>
           </Box>
 

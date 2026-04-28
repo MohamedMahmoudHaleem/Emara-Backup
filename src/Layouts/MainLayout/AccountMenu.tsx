@@ -3,6 +3,7 @@ import { SvgColor } from "@/Components/SvgColor";
 import styled from "@emotion/styled";
 import {
   Avatar,
+  Box,
   Button,
   ListItemIcon,
   ListItemText,
@@ -95,12 +96,12 @@ export default function AccountMenu() {
           >
             {profile?.name?.charAt(0)?.toUpperCase()}
           </Avatar>
-          <div>
+          <Box textAlign="start">
             <Typography fontWeight={700}>{profile?.name}</Typography>
-            <Typography variant="caption" color="textSecondary">
+            <Typography variant="caption" color="textSecondary" >
               {profile?.position}
             </Typography>
-          </div>
+          </Box>
         </MenuButton>
         <img
           style={{ marginTop: "5px", marginRight: "8px" }}

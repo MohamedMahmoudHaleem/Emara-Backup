@@ -4,14 +4,13 @@ import TimeInput from "@/Components/TimeInput";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { TMediaCoverageForm } from "../mediaCoverage.type";
-
 interface Props {
   btnText?: string;
   onClose?: () => void;
   btnClick?: () => void;
   isLoading: boolean;
 }
-export default function HospitalityRequestForm({
+export default function MediaCoverageRequestForm({
   onClose,
   btnText = "إرسال",
   btnClick,

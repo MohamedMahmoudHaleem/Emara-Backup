@@ -18,8 +18,8 @@ export default function Login() {
         const updatedUrl = url.replace(
           /redirect_uri=[^&]*/,
           `redirect_uri=${encodeURIComponent(
-            "http://localhost:5173/oauth/callback"
-          )}`
+            "http://localhost:5173/oauth/callback",
+          )}`,
         );
 
         window.location.href = updatedUrl;

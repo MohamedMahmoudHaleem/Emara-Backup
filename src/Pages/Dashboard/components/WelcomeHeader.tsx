@@ -21,16 +21,41 @@ const AttendingBox = styled(Box)(({ theme }) => ({
   border: "1px solid #E5E7EB",
 }));
 
+const formattedDate = new Intl.DateTimeFormat("ar-SA", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+})
+  .format(new Date())
+  .replace("، ", "،");
+
+const day = new Intl.DateTimeFormat("ar-EG", {
+  weekday: "long",
+}).format(new Date());
+
+const getHour = () => {
+  const date = new Date();
+
+  let hours = date.getHours();
+  const minutes = date.getMinutes().toString().padStart(2, "0");
+
+  const period = hours < 12 ? "صباحاً" : "مساءً";
+
+  hours = hours % 12 || 12;
+
+  return `${hours < 10 ? "0" : ""}${hours}:${minutes} ${period}`;
+};
+
 const attendingDate = [
   {
     icon: "calendar.svg",
-    day: "الأحد",
-    date: "5 اكتوبر،2025",
+    day: day,
+    date: formattedDate,
   },
   {
     icon: "clock.svg",
-    text: "وقت الحضور",
-    time: "10:00 صباحا",
+    text: "الساعة",
+    time: getHour(),
     timing: "بتوقيت السعوديه",
   },
 ];

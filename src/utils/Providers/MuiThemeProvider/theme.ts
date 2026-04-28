@@ -67,6 +67,7 @@ const getTheme = (fontSize?: number) =>
             borderRadius: "4px",
             height: "40px",
             boxShadow: "none",
+            "&:hover": { boxShadow: "none" },
           },
           outlined: {
             borderColor: "#E0E0E0",
@@ -75,6 +76,9 @@ const getTheme = (fontSize?: number) =>
               borderColor: "#BDBDBD",
               backgroundColor: "#F5F5F5",
             },
+          },
+          contained: {
+            "&:hover": { backgroundColor: "#166A45" },
           },
           endIcon: { margin: 0 },
           startIcon: { margin: 0 },
@@ -171,6 +175,9 @@ const getTheme = (fontSize?: number) =>
             sx: { mt: 1 },
           },
         },
+      },
+      MuiContainer: {
+        defaultProps: { maxWidth: "xl" },
       },
     },
   });

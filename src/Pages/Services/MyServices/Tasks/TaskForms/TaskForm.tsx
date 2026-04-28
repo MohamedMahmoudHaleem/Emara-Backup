@@ -7,6 +7,7 @@ import { getUsersService } from "@/services/users";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { ITaskForm } from "../types/tasks.type";
+import SubTasks from "./Subtasks/SubTasks";
 
 type Props = {
   onClose: () => void;
@@ -14,6 +15,7 @@ type Props = {
   btnText?: string;
   isLoading?: boolean;
   inputs?: React.ReactNode;
+  setIsEditingSub:any
 };
 
 export default function TaskForm({
@@ -22,6 +24,7 @@ export default function TaskForm({
   btnText = "إرسال",
   isLoading,
   inputs,
+  setIsEditingSub
 }: Props) {
   const {
     control,
@@ -120,6 +123,9 @@ export default function TaskForm({
           ])
         }
       />
+
+      <SubTasks setIsEditingSub={setIsEditingSub}/>
+
       {inputs}
 
       <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>

@@ -34,6 +34,7 @@ const DndTasks = ({
   const queryClient = useQueryClient();
   const [boardSections, setBoardSections] = useState(tasks);
   const [prevBoard, setPrevBoard] = useState<ITasks>();
+  const [activeSection, setActiveSection] = useState<null | string>(null);
 
   const [activeTaskId, setActiveTaskId] = useState<null | string>(null);
 
@@ -74,6 +75,11 @@ const DndTasks = ({
   const handleDragStart = ({ active }: DragStartEvent) => {
     setPrevBoard(boardSections);
     setActiveTaskId(active.id as string);
+    const activeContainer = findBoardSectionContainer(
+      boardSections,
+      active.id as string
+    );
+    setActiveSection(activeContainer as string);
   };
 
   const handleDragOver = ({ active, over }: DragOverEvent) => {
@@ -149,11 +155,14 @@ const DndTasks = ({
       (task) => task.id === over?.id
     );
 
-    if (activeIndex !== overIndex) {
+    if (activeSection !== overContainer) {
       mutate({
         status: overContainer,
         id: active.id,
       });
+    }
+
+    if (activeIndex !== overIndex) {
       setBoardSections((boardSection) => ({
         ...boardSection,
         [overContainer]: arrayMove(
@@ -188,8 +197,8 @@ const DndTasks = ({
       onDragEnd={handleDragEnd}
     >
       <Grid container spacing={4}>
-        {Object.keys(boardSections).map((boardSectionKey) => (
-          <Grid size={4} key={boardSectionKey}>
+        {Object.keys(boardSections ?? {}).map((boardSectionKey) => (
+          <Grid size={3} key={boardSectionKey}>
             <BoardSection
               id={boardSectionKey}
               title={boardSectionKey}

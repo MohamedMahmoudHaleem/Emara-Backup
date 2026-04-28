@@ -40,8 +40,9 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
           <Box
             sx={{
               backgroundColor: {
-                todo: "#175CD3",
-                in_progress: "#DBA102",
+                todo: "#6C737F",
+                in_progress: "#175CD3",
+                under_review: "#DBA102",
                 done: "#067647",
               }[title],
               width: 14,
@@ -57,13 +58,15 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
           sx={{
             border: "1px solid",
             backgroundColor: {
-              todo: "#EFF8FF",
-              in_progress: "#FFFAEB",
+              todo: "#F9FAFB",
+              in_progress: "#EFF8FF",
+              under_review: "#FFFAEB",
               done: "#ECFDF3",
             }[title],
             borderColor: {
-              todo: "#B2DDFF",
-              in_progress: "#FEDF89",
+              todo: "#E5E7EB",
+              in_progress: "#B2DDFF",
+              under_review: "#FEDF89",
               done: "#ABEFC6",
             }[title],
             width: 22,
@@ -77,8 +80,9 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
           <Typography
             color={
               {
-                todo: "#1849A9",
-                in_progress: "#93370D",
+                todo: "#1F2A37",
+                in_progress: "#1849A9",
+                under_review: "#93370D",
                 done: "#085D3A",
               }[title]
             }
@@ -91,13 +95,13 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
       </Box>
       <SortableContext
         id={id}
-        items={tasks}
+        items={tasks?.map((task) => task.id)}
         strategy={verticalListSortingStrategy}
       >
         <div ref={setNodeRef}>
           {tasks.map((task) => (
             <Box key={task.id} sx={{ mb: 2 }}>
-              <SortableTaskItem id={task.id}>
+              <SortableTaskItem id={task.id} status={id}>
                 <TaskItem task={task} />
               </SortableTaskItem>
             </Box>

@@ -4,9 +4,10 @@ import { CSS } from "@dnd-kit/utilities";
 type SortableTaskItemProps = {
   children: React.ReactNode;
   id: number;
+  status: string;
 };
 
-const SortableTaskItem = ({ children, id }: SortableTaskItemProps) => {
+const SortableTaskItem = ({ children, id, status }: SortableTaskItemProps) => {
   const {
     attributes,
     listeners,
@@ -14,7 +15,14 @@ const SortableTaskItem = ({ children, id }: SortableTaskItemProps) => {
     transform,
     transition,
     isDragging,
-  } = useSortable({ id });
+  } = useSortable({
+    id,
+    data: {
+      sortable: {
+        containerId: status,
+      },
+    },
+  });
 
   const style = {
     transform: CSS.Transform.toString(transform),

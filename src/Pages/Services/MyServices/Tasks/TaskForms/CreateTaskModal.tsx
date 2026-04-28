@@ -7,10 +7,41 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import CustomModal from "@Components/CustomModal";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import TaskForm from "./TaskForm";
+import SubTaskModal from "./Subtasks/Subtask/SubTaskModal/SubTaskModal";
+const subTaskSchema = yup.object({
+  title: yup.string().trim().required("هذا الحقل مطلوب"),
+  description: yup.string().trim().optional(),
+  assigned_to_id: yup.number().optional(),
+  reviewer_id: yup.number().optional(),
+  deadline: yup
+    .date()
+    .typeError("التاريخ غير صالح")
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .optional(),
+  status: yup.string().trim().required("هذا الحقل مطلوب"),
+  attachments: yup
+    .array(
+      yup
+        .mixed()
+        .test(
+          "file_size_must_be_less_than_2MB",
+          "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
+          (value: any) => {
+            if (!value) return true;
+            return value && value.size <= 2 * 1024 * 1024;
+          },
+        )
+        .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+          if (!value) return true;
+          return value && SUPPORTED_FORMATS.includes(value.type);
+        }),
+    )
+    .optional(),
+});
 
 const schema = yup.object({
   title: yup.string().trim().required("هذا الحقل مطلوب"),
@@ -33,18 +64,15 @@ const schema = yup.object({
           (value: any) => {
             if (!value) return true;
             return value && value.size <= 2 * 1024 * 1024;
-          }
+          },
         )
-        .test(
-          "file_format",
-          "صيغة الملف غير مدعومة",
-          (value: any) => {
-            if (!value) return true;
-            return value && SUPPORTED_FORMATS.includes(value.type);
-          }
-        )
+        .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+          if (!value) return true;
+          return value && SUPPORTED_FORMATS.includes(value.type);
+        }),
     )
     .optional(),
+  subtasks: yup.array(subTaskSchema).optional(),
 });
 
 type Props = { open?: { status?: string }; onClose: () => void };
@@ -52,6 +80,13 @@ type Props = { open?: { status?: string }; onClose: () => void };
 export default function CreateTaskModal({ open, onClose }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
+  const [isEditingSub, setIsEditingSub] = useState<{
+    subTask: {
+      title: string;
+      status: string;
+    };
+    index: number;
+  }>();
 
   const { mutate, isPending } = useMutation({
     mutationFn: (submitData: TObject) => {
@@ -87,7 +122,7 @@ export default function CreateTaskModal({ open, onClose }: Props) {
     disabled: isPending,
   });
 
-  const { handleSubmit, reset, setError } = methods;
+  const { handleSubmit, reset, setError, setValue } = methods;
 
   useEffect(() => {
     reset({ status: open?.status || "todo" });
@@ -107,9 +142,22 @@ export default function CreateTaskModal({ open, onClose }: Props) {
         <img src="/assets/images/icons/list.svg" style={{ width: 20 }} alt="" />
       }
     >
+      {isEditingSub && (
+        <SubTaskModal
+          open={isEditingSub}
+          formSubmit={(v: any) =>
+            setValue(`subtasks.${isEditingSub?.index}`, v)
+          }
+          onClose={() => setIsEditingSub(undefined)}
+        />
+      )}
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <TaskForm isLoading={isPending} onClose={onClose} />
+          <TaskForm
+            isLoading={isPending}
+            onClose={onClose}
+            setIsEditingSub={setIsEditingSub}
+          />
         </form>
       </FormProvider>
     </CustomModal>

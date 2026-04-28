@@ -17,6 +17,7 @@ type Props = {
     loading?: boolean;
   }[];
   btnSx?: SxProps;
+  disabled?: boolean;
 };
 
 export default function SettingsButton({ menuItems, btnSx }: Props) {

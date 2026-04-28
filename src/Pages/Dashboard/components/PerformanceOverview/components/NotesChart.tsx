@@ -11,7 +11,6 @@ function NotesLineChart({ period }: { period?: string }) {
     queryFn: () => getNotesChartService({ period }),
     queryKey: ["get-notes-chart", period],
   });
-console.log(data);
 
 return (
   <Box

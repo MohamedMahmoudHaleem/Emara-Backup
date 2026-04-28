@@ -4,12 +4,15 @@ import SectionTitle from "@/Components/SectionTitle";
 import { getNewsService } from "@/services/news";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import { IconButton, Typography } from "@mui/material";
+import { Button, IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import NewsModal from "../Components/NewsModal";
+import CreateNewsModal from "../Components/CreateNewsModal";
+import { SvgColor } from "@/Components/SvgColor";
 
 export default function News() {
+    const [addNewsOpen, setAddNewsOpen] = useState(false);
   const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
   const [filters, setFilters] = useState<Record<string, any>>();
   const [search, setSearch] = useState<string>();
@@ -36,6 +39,12 @@ export default function News() {
 
   return (
     <div>
+      <CreateNewsModal
+        type="emirate"
+        open={addNewsOpen}
+        onClose={() => setAddNewsOpen(false)}
+      />
+
       <NewsModal open={newsOpen} onClose={closeNews} />
 
       <BreadCrumbs
@@ -49,6 +58,17 @@ export default function News() {
         title="يومية الإمارة"
         description="الإطلاع على أالأخبار و اليوميات الخاصة بالإمارة"
         sx={{ my: 5 }}
+        button={
+          <Button
+            variant="contained"
+            startIcon={
+              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+            }
+            onClick={() => setAddNewsOpen(true)}
+          >
+            إضافة خبر
+          </Button>
+        }
       />
 
       <CustomTable
