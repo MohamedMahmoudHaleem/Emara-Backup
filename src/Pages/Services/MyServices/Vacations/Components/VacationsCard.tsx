@@ -35,6 +35,7 @@ const VacationsCard: React.FC<RewardCardProps> = ({
         }}
       >
         <Box
+          component={"span"}
           sx={{
             bgcolor: "#fff",
             width: "32px",
