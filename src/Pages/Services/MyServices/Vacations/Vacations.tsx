@@ -5,6 +5,7 @@ import VacationsCard from "./Components/VacationsCard";
 import Loader from "@/Components/Loader";
 import { downloadFile } from "@/services/downloadFile";
 import { exportLeavesService, getLeavesService } from "@/services/leaves";
+import { generateColor, getContrastHSL } from "@/utils/helpers/generateColor";
 import useToaster from "@/utils/hooks/useSnackbar";
 import arLocale from "@fullcalendar/core/locales/ar-sa";
 import dayGridPlugin from "@fullcalendar/daygrid";
@@ -13,6 +14,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 function vacationToEvent(item: any) {
+  const bgColor = generateColor(item?.reference_id);
   const endDate = new Date(item.ended_at.date);
   endDate.setDate(endDate.getDate() + 1);
 
@@ -22,6 +24,9 @@ function vacationToEvent(item: any) {
     start: item.started_at.date,
     end: endDate.toISOString().split("T")[0],
     allDay: true,
+    backgroundColor: bgColor,
+    borderColor: bgColor,
+    textColor: getContrastHSL(bgColor),
     extendedProps: {
       ...item,
     },
@@ -106,42 +111,16 @@ export default function Vacations() {
       ) : (
         <>
           <Grid container spacing={2}>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <VacationsCard
-                title={leavesData?.balances?.normal?.label ?? "إجازة سنوية"}
-                availableBalance={String(
-                  leavesData?.balances?.normal?.remaining ?? 0,
-                )}
-                balanceUsed={String(leavesData?.balances?.normal?.used ?? 0)}
-                totalBalance={String(leavesData?.balances?.normal?.total ?? 0)}
-              />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <VacationsCard
-                title={leavesData?.balances?.medical?.label ?? "إجازة مرضية"}
-                availableBalance={String(
-                  leavesData?.balances?.medical?.remaining ?? 0,
-                )}
-                balanceUsed={String(leavesData?.balances?.medical?.used ?? 0)}
-                totalBalance={String(leavesData?.balances?.medical?.total ?? 0)}
-              />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <VacationsCard
-                title={
-                  leavesData?.balances?.exceptional?.label ?? "إجازة طارئة"
-                }
-                availableBalance={String(
-                  leavesData?.balances?.exceptional?.remaining ?? 0,
-                )}
-                balanceUsed={String(
-                  leavesData?.balances?.exceptional?.used ?? 0,
-                )}
-                totalBalance={String(
-                  leavesData?.balances?.exceptional?.total ?? 0,
-                )}
-              />
-            </Grid>
+            {Object.values(leavesData?.balances)?.map((item: any) => (
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <VacationsCard
+                  title={item?.label ?? "إجازة سنوية"}
+                  availableBalance={String(item?.remaining ?? 0)}
+                  balanceUsed={String(item?.used ?? 0)}
+                  totalBalance={String(item?.total ?? 0)}
+                />
+              </Grid>
+            ))}
           </Grid>
 
           <Box sx={{ mt: 5 }}>
