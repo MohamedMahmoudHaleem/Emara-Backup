@@ -101,7 +101,7 @@ export default function FunctionalData() {
               fullWidth
               label="تاريخ اول تعيين بالجهة الحكومية"
               value={
-                data?.employment_details?.hired_at?.string?.split(" ")[0] || "-"
+                data?.employment_details?.government_hired_at?.string?.split(" ")[0] || "-"
               }
               disabled
             />
@@ -111,7 +111,7 @@ export default function FunctionalData() {
             <CustomInput
               fullWidth
               label="المؤهل"
-              value={data?.employment_details?.qualification || "-"}
+              value={data?.employment_details?.qualification?.label || "-"}
               disabled
             />
           </Grid>
@@ -120,7 +120,7 @@ export default function FunctionalData() {
             <CustomInput
               fullWidth
               label="القسم/ الإدارة"
-              value={data?.employment_details?.department || "-"}
+              value={data?.employment_details?.organization_unit?.label || "-"}
               disabled
             />
           </Grid>
@@ -129,7 +129,7 @@ export default function FunctionalData() {
             <CustomInput
               fullWidth
               label="المنطقة"
-              value={data?.employment_details?.district || "-"}
+              value={data?.employment_details?.district?.label || "-"}
               disabled
             />
           </Grid>
@@ -138,7 +138,7 @@ export default function FunctionalData() {
             <CustomInput
               fullWidth
               label="المدينة"
-              value={data?.employment_details?.city || "-"}
+              value={data?.employment_details?.city?.label || "-"}
               disabled
             />
           </Grid>

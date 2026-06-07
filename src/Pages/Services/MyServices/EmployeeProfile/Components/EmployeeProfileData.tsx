@@ -117,7 +117,7 @@ export default function EmployeeProfileData() {
                   </Typography>
                   <Typography sx={{ color: "#384250" }}>
                     {" "}
-                    {user?.job_number || "غير محدد"}
+                    {user?.file_number || "غير محدد"}
                   </Typography>
                 </Box>
               </Box>
