@@ -59,7 +59,7 @@ export default function Login() {
       // queryClient.invalidateQueries({ queryKey: ["showProfile"] });
     },
     onError: (error) => {
-      toast.error({ msg: "errors:login_failed" });
+      toast.error({ msg: "فشل تسجيل الدخول" });
       console.error("Error logging in", error);
     },
   });
