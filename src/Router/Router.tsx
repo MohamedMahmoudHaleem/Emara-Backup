@@ -20,11 +20,14 @@ const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
 const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications")
 );
+const Authorization = lazy(() => import("../Pages/Authorization/Authorization"));
+
 
 let IconsPage: React.LazyExoticComponent<() => React.ReactElement> | undefined;
 if (import.meta.env.DEV) {
   IconsPage = lazy(() => import("../Pages/IconsPage"));
 }
+
 
 const MainRouter = () => {
   return useRoutes([
@@ -52,6 +55,7 @@ const MainRouter = () => {
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },
         { path: "settings", element: <Settings /> },
+        { path: "roles", element: <Authorization /> },
       ],
     },
     {

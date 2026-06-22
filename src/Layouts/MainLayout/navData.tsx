@@ -5,6 +5,7 @@ export type NavItem =
       path: string;
       children?: never;
       type?: string;
+      Icon?: React.ReactNode;
     }
   | {
       label: string;
@@ -12,6 +13,7 @@ export type NavItem =
       children: NavItem[];
       path?: string;
       type?: string;
+      Icon?: React.ReactNode;
     };
 
 export const navData: NavItem[] = [
@@ -105,6 +107,17 @@ export const navData: NavItem[] = [
       { label: "السياسات", path: "/policies" },
       { label: "القواعد", path: "/rules" },
     ],
+  },
+  {
+    label: "الأدوار والصلاحيات",
+    path: "/roles",
+    Icon: (
+      <img
+        src={`/assets/images/icons/permissions.svg`}
+        style={{ maxWidth: "16px" }}
+        alt=""
+      />
+    ),
   },
 ];
 
