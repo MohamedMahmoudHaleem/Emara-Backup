@@ -7,27 +7,28 @@ import MainLayout from "../Layouts/MainLayout/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
+import { AbilitiesContextProvider } from "@/Contexts/AbilitiesContext";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
 const EvidenceAndRegulationsRouter = lazy(
-  () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter")
+  () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter"),
 );
 const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const NewsRouter = lazy(() => import("../Pages/News/NewsRouter"));
 const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
 const Notifications = lazy(
-  () => import("../Pages/Notifications/Notifications")
+  () => import("../Pages/Notifications/Notifications"),
 );
-const Authorization = lazy(() => import("../Pages/Authorization/Authorization"));
-
+const Authorization = lazy(
+  () => import("../Pages/Authorization/Authorization"),
+);
 
 let IconsPage: React.LazyExoticComponent<() => React.ReactElement> | undefined;
 if (import.meta.env.DEV) {
   IconsPage = lazy(() => import("../Pages/IconsPage"));
 }
-
 
 const MainRouter = () => {
   return useRoutes([
@@ -35,11 +36,13 @@ const MainRouter = () => {
       path: "/",
       element: (
         <ProtectedRoute>
-          <MainLayout>
-            <EnumsContextProvider>
-              <Outlet />
-            </EnumsContextProvider>
-          </MainLayout>
+          <AbilitiesContextProvider>
+            <MainLayout>
+              <EnumsContextProvider>
+                <Outlet />
+              </EnumsContextProvider>
+            </MainLayout>
+          </AbilitiesContextProvider>
         </ProtectedRoute>
       ),
       children: [

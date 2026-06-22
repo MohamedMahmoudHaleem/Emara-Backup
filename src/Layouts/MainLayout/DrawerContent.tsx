@@ -2,6 +2,7 @@ import { List, styled, Toolbar } from "@mui/material";
 import { navData } from "./navData";
 import NavItem from "./NavItem";
 import NavParentItem from "./NavParentItem";
+import { useAbilities } from "@/Contexts/AbilitiesContext";
 
 const DrawerContainer = styled("div")(({ theme }) => ({
   display: "flex",
@@ -12,6 +13,8 @@ const DrawerContainer = styled("div")(({ theme }) => ({
 }));
 
 const DrawerContent = () => {
+  const { abilities } = useAbilities();
+
   return (
     <div style={{ height: "100dvh" }}>
       <Toolbar>
@@ -19,12 +22,13 @@ const DrawerContent = () => {
       </Toolbar>
       <DrawerContainer>
         <List>
-          {navData.map((item) =>
-            item?.children ? (
+          {navData(abilities).map((item) =>
+            !item?.canView &&
+            typeof item?.canView === "boolean" ? null : item?.children ? (
               <NavParentItem key={item.label} {...item} />
             ) : (
               <NavItem key={item.label} {...item} />
-            )
+            ),
           )}
         </List>
       </DrawerContainer>

@@ -52,7 +52,6 @@ export default function Login() {
       if (!response?.access_token) {
         throw new Error("No token received");
       }
-
       localStorage.setItem("token", response.access_token);
 
       navigate(location?.state?.redirectUrl || "/");
@@ -68,7 +67,7 @@ export default function Login() {
     ({ email, password }: FieldValues) => {
       login({ email, password });
     },
-    [login]
+    [login],
   );
 
   return (
@@ -123,7 +122,7 @@ export default function Login() {
                     sx={{
                       backgroundColor: "#F3F4F6",
                       "&:hover": { backgroundColor: "#F3F4F6" },
-                      minWidth:"52px"
+                      minWidth: "52px",
                     }}
                   >
                     {showPassword ? (

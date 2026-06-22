@@ -2,10 +2,18 @@ import { delRequest, getRequest, postRequest, putRequest, TBody } from "@utils/c
 
 const permissionsAPI = "authorization/permissions";
 const rolesAPI = "authorization/roles";
+const abilitiesAPI = "abilities";
 
 export const getPermissionsService = async () => {
   const { data } = await getRequest({
     endPoint: permissionsAPI,
+  });
+  return data;
+};
+
+export const getAbilitiesService = async () => {
+  const { data } = await getRequest({
+    endPoint: abilitiesAPI,
   });
   return data;
 };

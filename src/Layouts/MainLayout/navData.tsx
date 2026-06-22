@@ -1,3 +1,5 @@
+import { TAbilities } from "@/Contexts/AbilitiesContext";
+
 export type NavItem =
   | {
       label: string;
@@ -6,6 +8,7 @@ export type NavItem =
       children?: never;
       type?: string;
       Icon?: React.ReactNode;
+      canView?: boolean;
     }
   | {
       label: string;
@@ -14,9 +17,10 @@ export type NavItem =
       path?: string;
       type?: string;
       Icon?: React.ReactNode;
+      canView?: boolean;
     };
 
-export const navData: NavItem[] = [
+export const navData = (abilities: TAbilities): NavItem[] => [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
   {
     label: "يومية الإمارة و المحافظات",
@@ -118,6 +122,7 @@ export const navData: NavItem[] = [
         alt=""
       />
     ),
+    canView: abilities?.authorization?.roles?.view_any,
   },
 ];
 
