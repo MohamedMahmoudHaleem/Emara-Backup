@@ -163,7 +163,11 @@ export default function PersonalDataForm({ userData }: Props) {
             <DateInput
               label="تاريخ الميلاد"
               disabled
-              value={new Date(userData?.birthdate?.string || "")}
+              value={
+                userData?.birthday?.string
+                  ? new Date(userData?.birthday?.string)
+                  : undefined
+              }
               sx={{ width: "fullWidth" }}
             />
           </Grid>
