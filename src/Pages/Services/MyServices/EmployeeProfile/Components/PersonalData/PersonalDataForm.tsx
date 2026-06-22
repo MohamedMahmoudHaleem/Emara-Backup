@@ -187,15 +187,6 @@ export default function PersonalDataForm({ userData }: Props) {
           </Grid>
 
           <Grid size={{ md: 12, lg: 6 }}>
-            <DateInput
-              label="تاريخ إصدار الهوية"
-              disabled
-              value={new Date(userData?.national_id_issued_at?.string || "")}
-              sx={{ width: "fullWidth" }}
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
             <Controller
               name="phone"
               control={control}
