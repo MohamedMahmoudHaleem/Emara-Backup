@@ -1,13 +1,13 @@
-import { getRequest } from "@utils/connection/network";
+import { delRequest, getRequest, postRequest, putRequest, TBody } from "@utils/connection/network";
 
 const permissionsAPI = "authorization/permissions";
 const rolesAPI = "authorization/roles";
 
 export const getPermissionsService = async () => {
-  const { data, meta } = await getRequest({
+  const { data } = await getRequest({
     endPoint: permissionsAPI,
   });
-  return { ...data, meta };
+  return data;
 };
 
 export const getRolesService = async ({ page }: { page: number }) => {
@@ -16,4 +16,47 @@ export const getRolesService = async ({ page }: { page: number }) => {
     query: { page },
   });
   return { data, meta };
+};
+
+export const createRoleService = async ({
+  sendData,
+}: {
+  sendData: TBody;
+}) => {
+  const data = await postRequest({
+    endPoint: rolesAPI,
+    body: sendData,
+  });
+  return data;
+};
+
+export const showRoleService = async ({ id }: { id: number }) => {
+  const { data } = await getRequest({
+    endPoint: rolesAPI,
+    params: id,
+  });
+  return data;
+};
+
+export const editRoleService = async ({
+  sendData,
+  id,
+}: {
+  sendData: TBody;
+  id: number;
+}) => {
+  const data = await putRequest({
+    endPoint: rolesAPI,
+    body: sendData,
+    params: id,
+  });
+  return data;
+};
+
+export const deleteRoleService = async ({ id }: { id: number }) => {
+  const data = await delRequest({
+    endPoint: rolesAPI,
+    params: id,
+  });
+  return data;
 };

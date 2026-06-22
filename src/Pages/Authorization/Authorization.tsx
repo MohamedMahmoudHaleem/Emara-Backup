@@ -2,13 +2,55 @@ import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
-import { getRolesService } from "@/services/authorization";
-import { Button } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
+import { deleteRoleService, getRolesService } from "@/services/authorization";
+import { Button, IconButton } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import CreateRoleModal from "./components/CreateRoleModal";
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { IRole } from "./types/role.type";
+import ShowRoleModal from "./components/ShowHallReservation/ShowRoleModal";
 
 export default function Authorization() {
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
   const [currentPage, setCurrentPage] = useState(1);
+  const [deleteModalOpen, setOpenDeleteModal] = useState<number | null>(null);
+
+  const [roleModalOpen, setRoleModalOpen] = useState<{
+    open: boolean;
+    role?: IRole | null;
+    isEditing?: boolean;
+  }>({ open: false });
+
+  const openRoleModal = (data?: IRole, isEditing?: boolean) =>
+    setRoleModalOpen({ open: true, role: data, isEditing });
+
+  const handleCloseModal = () => setRoleModalOpen({ open: false });
+
+  const handleDeleteRole = (id: number) => setOpenDeleteModal(id);
+
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
+
+  const deleteRole = useMutation({
+    mutationFn: async () => {
+      if (deleteModalOpen)
+        return await deleteRoleService({ id: deleteModalOpen });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-roles"] });
+      toast.success({
+        title: "تم الحذف بنجاح",
+        msg: "تم حذف الدور.",
+      });
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ غير متوقع" });
+    },
+  });
 
   const { data, isLoading } = useQuery({
     queryFn: async () =>
@@ -37,7 +79,7 @@ export default function Authorization() {
             startIcon={
               <SvgColor width={20} src="/assets/images/icons/plus.svg" />
             }
-            // onClick={() => setAddNewsOpen(true)}
+            onClick={() => openRoleModal()}
           >
             إضافة دور
           </Button>
@@ -46,25 +88,81 @@ export default function Authorization() {
 
       <CustomTable
         isLoading={isLoading}
-        // title="يومية الإمارة و المحافظات"
         columns={[
           { key: "id", label: "الرقم" },
           { key: "name", label: "الاسم" },
-          //   {
-          //     key: "actions",
-          //     label: "الإجراءات",
-          //     renderValue: (row) => (
-          //       <IconButton onClick={() => openNews(row)}>
-          //         <img src="/assets/images/icons/eye.svg" alt="" />
-          //       </IconButton>
-          //     ),
-          //   },
+          {
+            key: "actions",
+            label: "الإجراءات",
+            renderValue: (row: any) => {
+              return (
+                <>
+                  {row?.abilities?.view && (
+                    <IconButton
+                      onClick={() => {
+                        openRoleModal(row);
+                      }}
+                    >
+                      <SvgColor
+                        width={18}
+                        src="/assets/images/icons/eye.svg"
+                        color="black"
+                      />
+                    </IconButton>
+                  )}
+                  {row?.abilities?.update && (
+                    <IconButton
+                      onClick={() => {
+                        openRoleModal(row, true);
+                      }}
+                    >
+                      <SvgColor
+                        width={18}
+                        src="/assets/images/icons/edit.svg"
+                        color="black"
+                      />
+                    </IconButton>
+                  )}
+                  {row?.abilities?.delete && (
+                    <IconButton onClick={() => handleDeleteRole(row?.id)}>
+                      <SvgColor
+                        width={18}
+                        src="/assets/images/icons/delete.svg"
+                        color="black"
+                      />
+                    </IconButton>
+                  )}
+                </>
+              );
+            },
+          },
         ]}
         rows={data?.data || []}
         hasPagination
         totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
+      />
+
+      <CreateRoleModal
+        open={roleModalOpen?.open && !roleModalOpen?.role}
+        onClose={handleCloseModal}
+      />
+      <ShowRoleModal
+        open={
+          roleModalOpen?.role?.id && roleModalOpen
+            ? roleModalOpen
+            : { open: false }
+        }
+        onClose={handleCloseModal}
+      />
+
+      <DeleteDialogue
+        open={!!deleteModalOpen}
+        close={handleCloseDeleteModal}
+        title="حذف الدور"
+        subtitle="هل أنت متأكد من أنك تريد حذف هذا الدور؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={deleteRole.mutate}
       />
     </div>
   );
