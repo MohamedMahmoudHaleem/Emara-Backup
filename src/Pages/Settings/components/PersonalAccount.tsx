@@ -256,14 +256,7 @@ export default function PersonalAccount() {
             placeholder="1010682415"
           />
         </Grid>
-        {/* تاريخ إصدار الهوية */}
-        <Grid size={{ md: 12, lg: 6 }}>
-          <CustomInput
-            fullWidth
-            label="      تاريخ إصدار الهوية"
-            placeholder="28/01/2008"
-          />
-        </Grid>
+      
         {/* رقم الجوال */}
         <Grid size={{ md: 12, lg: 6 }}>
           <CustomInput
