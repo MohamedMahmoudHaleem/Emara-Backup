@@ -8,6 +8,7 @@ import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
 import { AbilitiesContextProvider } from "@/Contexts/AbilitiesContext";
+import AuthorizationBoundary from "./AuthorizationBoundary";
 
 const Login = lazy(() => import("../Pages/Login/Login"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
@@ -58,7 +59,14 @@ const MainRouter = () => {
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },
         { path: "settings", element: <Settings /> },
-        { path: "roles", element: <Authorization /> },
+        {
+          path: "roles",
+          element: (
+            <AuthorizationBoundary permissions={"authorization.roles.view_any"}>
+              <Authorization />
+            </AuthorizationBoundary>
+          ),
+        },
       ],
     },
     {

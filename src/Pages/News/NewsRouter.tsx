@@ -1,3 +1,4 @@
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
@@ -8,11 +9,21 @@ const NewsRouter = () => {
   return useRoutes([
     {
       path: "emirate",
-      element: <Emirate />,
+      element: (
+        <AuthorizationBoundary permissions={"news_articles.emirate.view_any"}>
+          <Emirate />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "governorate",
-      element: <Governorates />,
+      element: (
+        <AuthorizationBoundary
+          permissions={"news_articles.governorate.view_any"}
+        >
+          <Governorates />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "*",

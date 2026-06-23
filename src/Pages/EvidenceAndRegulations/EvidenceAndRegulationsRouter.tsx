@@ -1,3 +1,4 @@
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
@@ -11,23 +12,43 @@ const EvidenceAndRegulationsRouter = () => {
   return useRoutes([
     {
       path: "evidence",
-      element: <Guidelines />,
+      element: (
+        <AuthorizationBoundary permissions={"regulations.guidelines.view_any"}>
+          <Guidelines />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "decisions",
-      element: <Decisions />,
+      element: (
+        <AuthorizationBoundary permissions={"regulations.decisions.view_any"}>
+          <Decisions />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "circulars",
-      element: <Circulars />,
+      element: (
+        <AuthorizationBoundary permissions={"regulations.circulars.view_any"}>
+          <Circulars />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "policies",
-      element: <Policies />,
+      element: (
+        <AuthorizationBoundary permissions={"regulations.policies.view_any"}>
+          <Policies />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "rules",
-      element: <Rules />,
+      element: (
+        <AuthorizationBoundary permissions={"regulations.rules.view_any"}>
+          <Rules />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "*",

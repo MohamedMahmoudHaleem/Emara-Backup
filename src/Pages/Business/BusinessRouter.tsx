@@ -1,9 +1,10 @@
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
 const Business = lazy(() => import("./Business"));
 const FacilitatingResources = lazy(
-  () => import("./FacilitatingResources/FacilitatingResources")
+  () => import("./FacilitatingResources/FacilitatingResources"),
 );
 const TextMessages = lazy(() => import("./TextMessages/TextMessages"));
 const Archive = lazy(() => import("./Archive/Archive"));
@@ -17,11 +18,19 @@ const BusinessRouter = () => {
     },
     {
       path: "text-messages",
-      element: <TextMessages />,
+      element: (
+        <AuthorizationBoundary permissions={"text_messages.view_any"}>
+          <TextMessages />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "archive",
-      element: <Archive />,
+      element: (
+        <AuthorizationBoundary permissions={"archives.view_any"}>
+          <Archive />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "*",
