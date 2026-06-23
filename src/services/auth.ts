@@ -1,14 +1,23 @@
-import { postRequest } from "@utils/connection/network";
+import { getRequest, postRequest } from "@utils/connection/network";
 
-const loginAPI = "login";
+const loginAPI = "oauth";
 
-export const loginService = async (body: {
-  email: string;
-  password: string;
-}) => {
+export const loginService = async () => {
+  const { data } = await getRequest({
+    endPoint: loginAPI,
+    params: "redirect",
+  });
+  return data;
+};
+
+export const loginCallbackService = async ({ code }: { code: string }) => {
+  const code_verifier = localStorage.getItem("code_verifier");
+  if (!code_verifier || !code) return null;
+
   const { data } = await postRequest({
     endPoint: loginAPI,
-    body,
+    params: "callback",
+    body: { code_verifier: code_verifier, code },
   });
   return data;
 };

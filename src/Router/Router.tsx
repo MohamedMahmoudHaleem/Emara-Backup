@@ -8,6 +8,7 @@ import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
 
+const LoginCallback = lazy(() => import("../Pages/Login/LoginCallback"));
 const Login = lazy(() => import("../Pages/Login/Login"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
 const EvidenceAndRegulationsRouter = lazy(
@@ -60,6 +61,16 @@ const MainRouter = () => {
         <ProtectedAuth>
           <AuthLayout>
             <Login />
+          </AuthLayout>
+        </ProtectedAuth>
+      ),
+    },
+    {
+      path: "oauth/callback",
+      element: (
+        <ProtectedAuth>
+          <AuthLayout>
+            <LoginCallback />
           </AuthLayout>
         </ProtectedAuth>
       ),
