@@ -11,6 +11,7 @@ import DeleteDialogue from "@/Components/DeleteDialogue";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { IRole } from "./types/role.type";
 import ShowRoleModal from "./components/ShowHallReservation/ShowRoleModal";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 export default function Authorization() {
   const toast = useToaster();
@@ -74,15 +75,20 @@ export default function Authorization() {
         description="تحديد الادوار و الصلاحيات للمستخدمين."
         sx={{ my: 5 }}
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => openRoleModal()}
+          <AuthorizationBoundary
+            isElement
+            permissions={"authorization.roles.create"}
           >
-            إضافة دور
-          </Button>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => openRoleModal()}
+            >
+              إضافة دور
+            </Button>
+          </AuthorizationBoundary>
         }
       />
 

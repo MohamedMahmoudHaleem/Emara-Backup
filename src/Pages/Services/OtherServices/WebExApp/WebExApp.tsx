@@ -1,6 +1,7 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportButton from "@/Components/ExportButton";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteWebExRequestService,
   exportWebExRequestService,
@@ -53,7 +54,7 @@ export default function WebExApp() {
 
   const openWebExRequestModal = (
     data?: TWebExAppMeetingRequest,
-    isEditing?: boolean
+    isEditing?: boolean,
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
@@ -105,15 +106,20 @@ export default function WebExApp() {
           title="تطبيق WebEx"
           description="انضم إلى الاجتماعات المرئية أو أنشئ اجتماعاً جديداً"
           button={
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-              }
-              onClick={() => openWebExRequestModal()}
+            <AuthorizationBoundary
+              isElement
+              permissions={"webex_meetings.create"}
             >
-              طلب رابط الاجتماع
-            </Button>
+              <Button
+                variant="contained"
+                startIcon={
+                  <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                }
+                onClick={() => openWebExRequestModal()}
+              >
+                طلب رابط الاجتماع
+              </Button>
+            </AuthorizationBoundary>
           }
         />
       </Box>
@@ -223,14 +229,19 @@ export default function WebExApp() {
         searchText={search}
         setSearchText={setSearch}
         buttons={
-          <ExportButton
-            service={() =>
-              exportWebExRequestService({
-                ...formatFilters(filters),
-                q,
-              })
-            }
-          />
+          <AuthorizationBoundary
+            isElement
+            permissions={"webex_meetings.export"}
+          >
+            <ExportButton
+              service={() =>
+                exportWebExRequestService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
+          </AuthorizationBoundary>
         }
       />
       <CreateWebAppRequestModal

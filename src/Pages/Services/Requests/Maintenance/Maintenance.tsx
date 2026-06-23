@@ -20,6 +20,7 @@ import { useState } from "react";
 import CreateMaintenanceRequestModal from "./MaintenanceModals/CreateMaintenanceRequestModal";
 import EditMaintenanceRequestModal from "./MaintenanceModals/EditMaintenanceModal/EditMaintenanceRequestModal";
 import { TMaintenanceRequest } from "./maintenance.type";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const maintenanceCounts = {
   total: {
@@ -51,7 +52,7 @@ export default function Maintenance() {
 
   const openMaintenanceRequestModal = (
     data?: TMaintenanceRequest,
-    isEditing?: boolean
+    isEditing?: boolean,
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
@@ -108,15 +109,20 @@ export default function Maintenance() {
         title="طلبات الصيانة"
         description="إصدار أو تجديد أو إستبدال بطاقة العمل الخاصة بك"
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => openMaintenanceRequestModal()}
+          <AuthorizationBoundary
+            isElement
+            permissions={"maintenance_requests.create"}
           >
-            طلب دعم فني جديد
-          </Button>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => openMaintenanceRequestModal()}
+            >
+              طلب دعم فني جديد
+            </Button>
+          </AuthorizationBoundary>
         }
       />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
@@ -228,9 +234,14 @@ export default function Maintenance() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <ExportButton
-            service={() => exportMaintenanceService(formatFilters(filters))}
-          />
+          <AuthorizationBoundary
+            isElement
+            permissions={"maintenance_requests.export"}
+          >
+            <ExportButton
+              service={() => exportMaintenanceService(formatFilters(filters))}
+            />
+          </AuthorizationBoundary>
         }
       />
 

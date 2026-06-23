@@ -12,6 +12,7 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import FullCalendar from "@fullcalendar/react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
+import useHasPermission from "@/utils/hooks/useHasPermission";
 
 function vacationToEvent(item: any) {
   const bgColor = generateColor(item?.reference_id);
@@ -35,6 +36,8 @@ function vacationToEvent(item: any) {
 
 export default function Vacations() {
   const toast = useToaster();
+  const hasPermission = useHasPermission();
+
   const { data, isLoading } = useQuery({
     queryFn: getLeavesService,
     queryKey: ["get-leaves"],
@@ -138,7 +141,7 @@ export default function Vacations() {
                 },
               }}
               headerToolbar={{
-                left: "export today prev,next",
+                left: `${hasPermission("leaves.export") ? "export " : ""}today prev,next`,
                 right: "title",
               }}
             />

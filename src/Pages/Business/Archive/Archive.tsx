@@ -24,6 +24,7 @@ import { formatFilters } from "@/utils/helpers/formatFilters";
 import { IAttachment } from "@/types/attachment.type";
 import { downloadFile } from "@/services/downloadFile";
 import { downloadAttachmentService } from "@/services/attachment";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const archiveCounts = {
   total: {
@@ -115,15 +116,17 @@ export default function Archive() {
         title="الأرشفة"
         description="نظام أرشفة وإدارة الوثائق والمستندات الرسمية"
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => openArchiveRequestModal()}
-          >
-            أرشفة ملف جديد
-          </Button>
+          <AuthorizationBoundary isElement permissions={"contacts.create"}>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => openArchiveRequestModal()}
+            >
+              أرشفة ملف جديد
+            </Button>
+          </AuthorizationBoundary>
         }
       />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
@@ -227,9 +230,9 @@ export default function Archive() {
         filtersValue={filters}
         hasSearch
         buttons={
-          <>
+          <AuthorizationBoundary isElement permissions={"contacts.export"}>
             <ExportButton service={exportArchiveService} />
-          </>
+          </AuthorizationBoundary>
         }
       />
 

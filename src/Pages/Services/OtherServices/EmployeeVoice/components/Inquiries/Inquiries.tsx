@@ -22,6 +22,7 @@ import {
   type InquiriesIndexResponse,
   type InquiryRecord,
 } from "./inquiries.types";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const statusValues: StatusType[] = [
   "urgent",
@@ -52,10 +53,10 @@ export default function Inquiries() {
   const [currentPage, setCurrentPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"create" | "edit" | "view">(
-    "create"
+    "create",
   );
   const [selectedInquiryId, setSelectedInquiryId] = useState<number | null>(
-    null
+    null,
   );
   const [selectedInquiryCanEdit, setSelectedInquiryCanEdit] = useState(false);
   const [deleteInquiryId, setDeleteInquiryId] = useState<number | null>(null);
@@ -135,7 +136,7 @@ export default function Inquiries() {
       setSelectedInquiryCanEdit(Boolean(inquiry?.actions?.is_editable));
       setModalOpen(true);
     },
-    []
+    [],
   );
 
   const columns = useMemo(
@@ -204,7 +205,7 @@ export default function Inquiries() {
         },
       },
     ],
-    [renderStatusChip, handleOpenModal]
+    [renderStatusChip, handleOpenModal],
   );
 
   const isTableLoading = isLoading || isFetching;
@@ -215,15 +216,17 @@ export default function Inquiries() {
         title="تقديم اقتراح"
         description="شاركنا اقتراحاتك ومبادراتك لتطوير بيئة العمل"
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => handleOpenModal("create")}
-          >
-            طلب استفسار جديد
-          </Button>
+          <AuthorizationBoundary isElement permissions={"inquiries.create"}>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => handleOpenModal("create")}
+            >
+              طلب استفسار جديد
+            </Button>
+          </AuthorizationBoundary>
         }
       />
       <CustomTable
@@ -262,7 +265,7 @@ export default function Inquiries() {
           },
         ]}
         buttons={
-          <>
+          <AuthorizationBoundary isElement permissions={"inquiries.export"}>
             <ExportButton
               service={() =>
                 exportInquiriesService({
@@ -270,7 +273,7 @@ export default function Inquiries() {
                 })
               }
             />
-          </>
+          </AuthorizationBoundary>
         }
       />
       <CreateInquiryModal

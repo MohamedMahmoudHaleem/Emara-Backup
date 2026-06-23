@@ -15,6 +15,7 @@ import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import PoliciesList from "./components/PoliciesList";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 export default function Policies() {
   const [search, setSearch] = useState<string>("");
@@ -120,14 +121,19 @@ export default function Policies() {
           searchText={search}
           setSearchText={setSearch}
           buttons={
-            <ExportButton
-              service={() =>
-                exportPoliciesService({
-                  ...formatFilters(filters),
-                  q,
-                })
-              }
-            />
+            <AuthorizationBoundary
+              isElement
+              permissions={"regulations.policies.export"}
+            >
+              <ExportButton
+                service={() =>
+                  exportPoliciesService({
+                    ...formatFilters(filters),
+                    q,
+                  })
+                }
+              />
+            </AuthorizationBoundary>
           }
         />
         <PoliciesList items={items} isLoading={isLoading} />

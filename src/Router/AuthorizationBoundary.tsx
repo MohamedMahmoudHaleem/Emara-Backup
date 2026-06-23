@@ -5,11 +5,13 @@ import { Navigate } from "react-router-dom";
 type Props = {
   children?: React.ReactNode;
   permissions: string | string[];
+  isElement?: boolean;
 };
 
 export default function AuthorizationBoundary({
   children,
   permissions,
+  isElement = false,
 }: Props) {
   const hasPermission = useHasPermission();
 
@@ -19,7 +21,7 @@ export default function AuthorizationBoundary({
     [hasPermission, permissions],
   );
 
-  if (!permission) return <Navigate to="/" />;
+  if (!permission) return isElement ? null : <Navigate to="/" />;
 
   return children;
 }

@@ -12,6 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import DndTasks from "./DndTasks/DndTasks";
 import CreateTaskModal from "./TaskForms/CreateTaskModal";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const taskCards = {
   todo: {
@@ -60,14 +61,16 @@ export default function Tasks() {
         title="المهام"
         description="إنشاء ومتابعة المهام"
         button={
-          <Button
-            variant="contained"
-            startIcon={<img src="/assets/images/icons/plus.svg" alt="" />}
-            style={{ maxHeight: "40px" }}
-            onClick={() => openAddTask()}
-          >
-            إنشاء مهمة
-          </Button>
+          <AuthorizationBoundary isElement permissions={"tasks.create"}>
+            <Button
+              variant="contained"
+              startIcon={<img src="/assets/images/icons/plus.svg" alt="" />}
+              style={{ maxHeight: "40px" }}
+              onClick={() => openAddTask()}
+            >
+              إنشاء مهمة
+            </Button>
+          </AuthorizationBoundary>
         }
         sx={{ my: 5 }}
       />
@@ -94,7 +97,7 @@ export default function Tasks() {
           {
             type: "text",
             name: "title",
-            label: "اسم المهمة",            
+            label: "اسم المهمة",
           },
           {
             type: "date-range",

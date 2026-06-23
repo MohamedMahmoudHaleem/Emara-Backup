@@ -1,11 +1,14 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteClinicService,
   exportClinicService,
   getClinicService,
 } from "@/services/clinic";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -18,8 +21,6 @@ import { useState } from "react";
 import CreateClinicRequestModal from "./ClinicForms/CreateClinicRequestModal";
 import ShowClinicRequestModal from "./ClinicForms/ShowClinic/ShowClinicRequestModal";
 import { IClinic } from "./types/clinic.type";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
-import { formatFilters } from "@/utils/helpers/formatFilters";
 
 const clinicCounts = {
   total: {
@@ -129,15 +130,20 @@ export default function ClinicAppointments() {
           title="عيادة الإمارة"
           description="تقديم ومتابعة طلبات حجز موعد عيادة الإمارة"
           button={
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-              }
-              onClick={() => openClinicModal()}
+            <AuthorizationBoundary
+              isElement
+              permissions={"clinic_requests.create"}
             >
-              طلب حجز موعد
-            </Button>
+              <Button
+                variant="contained"
+                startIcon={
+                  <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                }
+                onClick={() => openClinicModal()}
+              >
+                طلب حجز موعد
+              </Button>
+            </AuthorizationBoundary>
           }
         />
       </Box>
@@ -240,7 +246,14 @@ export default function ClinicAppointments() {
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
-        buttons={<ExportButton service={exportClinicService} />}
+        buttons={
+          <AuthorizationBoundary
+            isElement
+            permissions={"clinic_requests.export"}
+          >
+            <ExportButton service={exportClinicService} />
+          </AuthorizationBoundary>
+        }
       />
     </>
   );

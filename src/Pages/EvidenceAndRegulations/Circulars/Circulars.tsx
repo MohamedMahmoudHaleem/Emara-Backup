@@ -1,6 +1,7 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getDepartmentsService } from "@/services/department";
 import {
   exportCircularsService,
@@ -122,14 +123,19 @@ export default function Circulars() {
           searchText={search}
           setSearchText={setSearch}
           buttons={
-            <ExportButton
-              service={() =>
-                exportCircularsService({
-                  ...formatFilters(filters),
-                  q,
-                })
-              }
-            />
+            <AuthorizationBoundary
+              isElement
+              permissions={"regulations.circulars.export"}
+            >
+              <ExportButton
+                service={() =>
+                  exportCircularsService({
+                    ...formatFilters(filters),
+                    q,
+                  })
+                }
+              />
+            </AuthorizationBoundary>
           }
         />
         <CircularsList items={items} isLoading={isLoading} />

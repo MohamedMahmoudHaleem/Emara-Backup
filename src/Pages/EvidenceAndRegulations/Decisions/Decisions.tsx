@@ -15,6 +15,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import DecisionsList from "./components/DecisionsList";
 import { getDepartmentsService } from "@/services/department";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 export default function Decisions() {
   const [search, setSearch] = useState<string>("");
@@ -123,14 +124,19 @@ export default function Decisions() {
           searchText={search}
           setSearchText={setSearch}
           buttons={
-            <ExportButton
-              service={() =>
-                exportDecisionsService({
-                  ...formatFilters(filters),
-                  q,
-                })
-              }
-            />
+            <AuthorizationBoundary
+              isElement
+              permissions={"regulations.decisions.export"}
+            >
+              <ExportButton
+                service={() =>
+                  exportDecisionsService({
+                    ...formatFilters(filters),
+                    q,
+                  })
+                }
+              />
+            </AuthorizationBoundary>
           }
         />
         <DecisionsList items={items} isLoading={isLoading} />

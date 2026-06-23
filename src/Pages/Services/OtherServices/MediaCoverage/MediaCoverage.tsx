@@ -6,6 +6,8 @@ import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
 import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteMediaCoverageService,
   exportMediaCoverageService,
@@ -19,7 +21,6 @@ import { useState } from "react";
 import CreateMediaCoverageModal from "./MediaCoverageModals/CreateMediaCoverageModal";
 import EditMediaCoverageModal from "./MediaCoverageModals/EditMediaCoverageModal/EditMediaCoverageModal";
 import { TMediaCoverage } from "./mediaCoverage.type";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 
 const mediaCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -123,15 +124,20 @@ export default function MediaCoverage() {
           title="التغطية الإعلامية"
           description="لمتابعة آخر الأخبار والفعاليات والتقارير الإعلامية"
           button={
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-              }
-              onClick={() => openMediaCoverageModal()}
+            <AuthorizationBoundary
+              isElement
+              permissions={"media_coverages.create"}
             >
-              طلب تغطية إعلامية
-            </Button>
+              <Button
+                variant="contained"
+                startIcon={
+                  <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                }
+                onClick={() => openMediaCoverageModal()}
+              >
+                طلب تغطية إعلامية
+              </Button>
+            </AuthorizationBoundary>
           }
         />
 
@@ -219,13 +225,18 @@ export default function MediaCoverage() {
             page={currentPage}
             handlePageChange={setCurrentPage}
             buttons={
-              <ExportButton
-                service={() =>
-                  exportMediaCoverageService({
-                    ...formatFilters(filters),
-                  })
-                }
-              />
+              <AuthorizationBoundary
+                isElement
+                permissions={"media_coverages.export"}
+              >
+                <ExportButton
+                  service={() =>
+                    exportMediaCoverageService({
+                      ...formatFilters(filters),
+                    })
+                  }
+                />
+              </AuthorizationBoundary>
             }
             filters={[
               {

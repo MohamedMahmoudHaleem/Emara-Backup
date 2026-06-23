@@ -21,6 +21,7 @@ import { TDeputyGovernorMeetingRequest } from "./deputyGovernorMeetings.type";
 import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/CreateDeputyGovernmentMeetingRequestModal";
 import EditDeputyGovernorMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/EditDeputyGoverMeetingRequestModel/EditDeputyGovernorMeetingRequestModal";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const DeputyGovernorMeetingsCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -53,7 +54,7 @@ export default function DeputyGovernorMeetings() {
 
   const openDeputyGovernorMeetingsRequestModal = (
     data?: TDeputyGovernorMeetingRequest,
-    isEditing?: boolean
+    isEditing?: boolean,
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
@@ -98,8 +99,7 @@ export default function DeputyGovernorMeetings() {
     ],
   });
 
-    const { enums } = useEnums();
-  
+  const { enums } = useEnums();
 
   return (
     <Box>
@@ -118,15 +118,20 @@ export default function DeputyGovernorMeetings() {
           title="لقاء وكيل الإمارة"
           description="يُمكنك معرفة اليوم المتاح هذا الشهر لإجراء لقاء مع وكيل الإمارة "
           button={
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-              }
-              onClick={() => openDeputyGovernorMeetingsRequestModal()}
+            <AuthorizationBoundary
+              isElement
+              permissions={"deputy_governor_meetings.create"}
             >
-              طلب موعد مقابلة
-            </Button>
+              <Button
+                variant="contained"
+                startIcon={
+                  <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                }
+                onClick={() => openDeputyGovernorMeetingsRequestModal()}
+              >
+                طلب موعد مقابلة
+              </Button>
+            </AuthorizationBoundary>
           }
         />
         <Box mb={3} sx={{ display: "flex", alignItems: "center", gap: 2 }}>
@@ -179,7 +184,7 @@ export default function DeputyGovernorMeetings() {
               { name: "created_at_to", label: "إلى" },
             ],
           },
-            {
+          {
             name: "interview_topic",
             label: "موضوع المقابلة",
             type: "text",
@@ -192,7 +197,7 @@ export default function DeputyGovernorMeetings() {
               { name: "coverage_at_to", label: "إلى" },
             ],
           },
-        
+
           {
             name: "status",
             label: "حالة الطلب",
@@ -270,10 +275,16 @@ export default function DeputyGovernorMeetings() {
         hasSearch
         searchText={search}
         setSearchText={setSearch}
-     
         setFiltersValue={setFilters}
         filtersValue={filters}
-        buttons={<ExportButton service={exportDeputyGovernorMeetingsService} />}
+        buttons={
+          <AuthorizationBoundary
+            isElement
+            permissions={"deputy_governor_meetings.export"}
+          >
+            <ExportButton service={exportDeputyGovernorMeetingsService} />
+          </AuthorizationBoundary>
+        }
       />
       <CreateDeputyGovernmentMeetingRequestModal
         open={openRequestModal?.open && !openRequestModal?.request}

@@ -1,3 +1,4 @@
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { useDroppable } from "@dnd-kit/core";
 import {
   SortableContext,
@@ -108,18 +109,21 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
           ))}
         </div>
       </SortableContext>
-      <Button
-        fullWidth
-        sx={{
-          backgroundColor: "bg.secondary",
-          color: "text.primary",
-          fontWeight: 500,
-          minHeight: "40px",
-        }}
-        onClick={() => openAddTask(title)}
-      >
-        + إضافة مهمة
-      </Button>
+
+      <AuthorizationBoundary isElement permissions={"tasks.create"}>
+        <Button
+          fullWidth
+          sx={{
+            backgroundColor: "bg.secondary",
+            color: "text.primary",
+            fontWeight: 500,
+            minHeight: "40px",
+          }}
+          onClick={() => openAddTask(title)}
+        >
+          + إضافة مهمة
+        </Button>
+      </AuthorizationBoundary>
     </Box>
   );
 };

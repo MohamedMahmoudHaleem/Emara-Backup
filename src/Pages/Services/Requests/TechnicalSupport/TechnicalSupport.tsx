@@ -1,5 +1,6 @@
 import ExportButton from "@/Components/ExportButton";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteTechnicalSupportRequestService,
   exportTechnicalSupportRequestsService,
@@ -56,7 +57,6 @@ export default function TechnicalSupport() {
 
   const { meta, technical_support_requests, count } = data || {};
 
-
   const handleCreateRequest = () => setOpenRequestModal({ open: true });
 
   const handleEditRequest = (data: any, isEditing?: boolean) =>
@@ -101,15 +101,20 @@ export default function TechnicalSupport() {
         title="دعم فني"
         description="طلب المساعدة و الدعم الفني في المشاكل التقنية"
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={handleCreateRequest}
+          <AuthorizationBoundary
+            isElement
+            permissions={"technical_support_requests.create"}
           >
-            طلب دعم فني جديد
-          </Button>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={handleCreateRequest}
+            >
+              طلب دعم فني جديد
+            </Button>
+          </AuthorizationBoundary>
         }
       />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
@@ -212,11 +217,16 @@ export default function TechnicalSupport() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <ExportButton
-            service={() =>
-              exportTechnicalSupportRequestsService(formatFilters(filters))
-            }
-          />
+          <AuthorizationBoundary
+            isElement
+            permissions={"technical_support_requests.export"}
+          >
+            <ExportButton
+              service={() =>
+                exportTechnicalSupportRequestsService(formatFilters(filters))
+              }
+            />
+          </AuthorizationBoundary>
         }
       />
       <CreateTechnicalSupportRequestModal

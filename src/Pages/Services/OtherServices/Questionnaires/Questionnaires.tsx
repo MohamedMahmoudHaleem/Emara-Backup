@@ -9,6 +9,7 @@ import ExportButton from "@/Components/ExportButton";
 import StatusChip, { StatusType } from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteQuestionnaireService,
   exportQuestionnairesService,
@@ -114,16 +115,21 @@ export default function Questionnaires() {
           title="الإستبيانات"
           description="تابع و أضف الإستبيانات الخاصة بك"
           button={
-            <Button
-              component={Link}
-              to="create"
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-              }
+            <AuthorizationBoundary
+              isElement
+              permissions={"questionnaires.create"}
             >
-              طلب استبيان جديد
-            </Button>
+              <Button
+                component={Link}
+                to="create"
+                variant="contained"
+                startIcon={
+                  <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                }
+              >
+                طلب استبيان جديد
+              </Button>
+            </AuthorizationBoundary>
           }
         />
 
@@ -165,7 +171,7 @@ export default function Questionnaires() {
                         type="button"
                         onClick={() =>
                           navigate(
-                            `/services/other-services/questionnaires/${row.id}`
+                            `/services/other-services/questionnaires/${row.id}`,
                           )
                         }
                       >
@@ -181,7 +187,7 @@ export default function Questionnaires() {
                         type="button"
                         onClick={() =>
                           navigate(
-                            `/services/other-services/questionnaires/${row.id}/edit`
+                            `/services/other-services/questionnaires/${row.id}/edit`,
                           )
                         }
                       >
@@ -221,7 +227,7 @@ export default function Questionnaires() {
               ),
               statusValue: questionnaire.status?.value,
               actions: questionnaire.actions,
-            })
+            }),
           )}
           hasPagination
           page={1}
@@ -254,14 +260,19 @@ export default function Questionnaires() {
           setFiltersValue={setFilters}
           filtersValue={filters}
           buttons={
-            <ExportButton
-              service={() =>
-                exportQuestionnairesService({
-                  ...formatFilters(filters),
-                  q,
-                })
-              }
-            />
+            <AuthorizationBoundary
+              isElement
+              permissions={"questionnaires.export"}
+            >
+              <ExportButton
+                service={() =>
+                  exportQuestionnairesService({
+                    ...formatFilters(filters),
+                    q,
+                  })
+                }
+              />
+            </AuthorizationBoundary>
           }
         />
       </Box>

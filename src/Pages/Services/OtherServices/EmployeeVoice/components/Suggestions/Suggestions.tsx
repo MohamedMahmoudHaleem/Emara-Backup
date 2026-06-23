@@ -1,5 +1,6 @@
 import ExportButton from "@/Components/ExportButton";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteSuggestionService,
   exportSuggestionsService,
@@ -50,7 +51,7 @@ export default function Suggestions() {
   const [currentPage, setCurrentPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"create" | "edit" | "view">(
-    "create"
+    "create",
   );
   const [selectedSuggestionId, setSelectedSuggestionId] = useState<
     number | null
@@ -58,7 +59,7 @@ export default function Suggestions() {
   const [selectedSuggestionCanEdit, setSelectedSuggestionCanEdit] =
     useState(false);
   const [deleteSuggestionId, setDeleteSuggestionId] = useState<number | null>(
-    null
+    null,
   );
 
   const { data, isLoading, isFetching, isError } =
@@ -136,7 +137,7 @@ export default function Suggestions() {
       setSelectedSuggestionCanEdit(Boolean(suggestion?.actions?.is_editable));
       setModalOpen(true);
     },
-    []
+    [],
   );
 
   const columns = useMemo(
@@ -152,7 +153,7 @@ export default function Suggestions() {
           const suggestion = row as SuggestionRecord;
           return renderStatusChip(
             suggestion.status?.value,
-            suggestion.status?.label
+            suggestion.status?.label,
           );
         },
       },
@@ -208,7 +209,7 @@ export default function Suggestions() {
         },
       },
     ],
-    [renderStatusChip, handleOpenModal]
+    [renderStatusChip, handleOpenModal],
   );
 
   const isTableLoading = isLoading || isFetching;
@@ -219,15 +220,17 @@ export default function Suggestions() {
         title="تقديم مبادرة"
         description="شاركنا أفكارك ومقترحاتك لتحسين بيئة العمل والخدمات"
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => handleOpenModal("create")}
-          >
-            طلب مبادرة جديدة
-          </Button>
+          <AuthorizationBoundary isElement permissions={"suggestions.create"}>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => handleOpenModal("create")}
+            >
+              طلب مبادرة جديدة
+            </Button>
+          </AuthorizationBoundary>
         }
       />
       <CustomTable
@@ -266,7 +269,7 @@ export default function Suggestions() {
           },
         ]}
         buttons={
-          <>
+          <AuthorizationBoundary isElement permissions={"suggestions.export"}>
             <ExportButton
               service={() =>
                 exportSuggestionsService({
@@ -274,7 +277,7 @@ export default function Suggestions() {
                 })
               }
             />
-          </>
+          </AuthorizationBoundary>
         }
       />
       <CreateSuggestionModal
