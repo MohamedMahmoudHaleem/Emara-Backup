@@ -163,7 +163,11 @@ export default function PersonalDataForm({ userData }: Props) {
             <DateInput
               label="تاريخ الميلاد"
               disabled
-              value={new Date(userData?.birthdate?.string || "")}
+              value={
+                userData?.birthday?.string
+                  ? new Date(userData?.birthday?.string)
+                  : undefined
+              }
               sx={{ width: "fullWidth" }}
             />
           </Grid>
@@ -172,26 +176,8 @@ export default function PersonalDataForm({ userData }: Props) {
             <CustomInput
               fullWidth
               label="العنوان الوطني للموظف"
-              value={userData?.nationality?.label || ""}
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="محل الإقامة"
               value={userData?.address || ""}
               disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <DateInput
-              label="تاريخ إصدار الهوية"
-              disabled
-              value={new Date(userData?.national_id_issued_at?.string || "")}
-              sx={{ width: "fullWidth" }}
             />
           </Grid>
 

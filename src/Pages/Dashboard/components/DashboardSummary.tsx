@@ -2,28 +2,24 @@ import CustomCard from "@Components/CustomCard";
 import { Grid } from "@mui/material";
 
 const cardData = [
-  {
-    id: "leave_balances",
-    icon: "airplane.svg",
-    counts: 14,
-    text: "رصيد الإجازات",
-  },
-  {
-    id: "leave_requests",
-    icon: "files.svg",
-    counts: 14,
-    text: "طلبات الإجازات",
-  },
+  // {
+  //   id: "leave_balances",
+  //   icon: "airplane.svg",
+  //   text: "رصيد الإجازات",
+  // },
+  // {
+  //   id: "leave_requests",
+  //   icon: "files.svg",
+  //   text: "طلبات الإجازات",
+  // },
   {
     id: "upcoming_meetings",
     icon: "calendar.svg",
-    counts: 14,
     text: "اجتماعات قادمة",
   },
   {
     id: "tasks",
     icon: "list.svg",
-    counts: 7,
     text: "المهام",
   },
 ];
