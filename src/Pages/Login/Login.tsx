@@ -52,10 +52,8 @@ export default function Login() {
       if (!response?.access_token) {
         throw new Error("No token received");
       }
-        {/* holder */}
 
       localStorage.setItem("token", response.access_token);
-        {/* holder */}
 
       navigate(location?.state?.redirectUrl || "/");
       // queryClient.invalidateQueries({ queryKey: ["showProfile"] });
@@ -92,7 +90,6 @@ export default function Login() {
             </Typography>
           </Box>
         </Box>
-        {/* holder */}
 
         <CustomInput
           required
@@ -104,7 +101,6 @@ export default function Login() {
           error={!!errors.email}
           helperText={errors.email?.message}
         />
-        {/* holder */}
 
         <CustomInput
           required
@@ -142,7 +138,6 @@ export default function Login() {
           }}
         />
 
-        {/* holder */}
         <Box
           display={"flex"}
           alignItems={"center"}
@@ -168,7 +163,6 @@ export default function Login() {
             هل نسيت كلمة المرور؟
           </Typography>
         </Box>
-        {/* holder */}
 
         <Button
           loading={isPending}
