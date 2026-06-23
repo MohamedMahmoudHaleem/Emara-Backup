@@ -1,10 +1,11 @@
 import { getRequest, postRequest } from "@utils/connection/network";
 
-const loginAPI = "oauth";
+const oauthLoginAPI = "oauth";
+const loginAPI = "login";
 
-export const loginService = async () => {
+export const oauthLoginService = async () => {
   const { data } = await getRequest({
-    endPoint: loginAPI,
+    endPoint: oauthLoginAPI,
     params: "redirect",
   });
   return data;
@@ -15,9 +16,20 @@ export const loginCallbackService = async ({ code }: { code: string }) => {
   if (!code_verifier || !code) return null;
 
   const { data } = await postRequest({
-    endPoint: loginAPI,
+    endPoint: oauthLoginAPI,
     params: "callback",
     body: { code_verifier: code_verifier, code },
+  });
+  return data;
+};
+
+export const loginService = async (body: {
+  email: string;
+  password: string;
+}) => {
+  const { data } = await postRequest({
+    endPoint: loginAPI,
+    body,
   });
   return data;
 };
