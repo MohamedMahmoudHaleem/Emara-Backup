@@ -1,7 +1,14 @@
-import { delRequest, getRequest, postRequest, putRequest, TBody } from "@utils/connection/network";
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  putRequest,
+  TBody,
+} from "@utils/connection/network";
 
 const permissionsAPI = "authorization/permissions";
 const rolesAPI = "authorization/roles";
+const employeesAPI = "authorization/employees";
 const abilitiesAPI = "abilities";
 
 export const getPermissionsService = async () => {
@@ -19,18 +26,13 @@ export const getAbilitiesService = async () => {
 };
 
 export const getRolesService = async ({ page }: { page: number }) => {
-  const { data, meta } = await getRequest({
+  return await getRequest({
     endPoint: rolesAPI,
     query: { page },
   });
-  return { data, meta };
 };
 
-export const createRoleService = async ({
-  sendData,
-}: {
-  sendData: TBody;
-}) => {
+export const createRoleService = async ({ sendData }: { sendData: TBody }) => {
   const data = await postRequest({
     endPoint: rolesAPI,
     body: sendData,
@@ -64,6 +66,29 @@ export const editRoleService = async ({
 export const deleteRoleService = async ({ id }: { id: number }) => {
   const data = await delRequest({
     endPoint: rolesAPI,
+    params: id,
+  });
+  return data;
+};
+
+export const getEmployeesService = async ({ page }: { page: number }) => {
+  const { data, meta } = await getRequest({
+    endPoint: employeesAPI,
+    query: { page },
+  });
+  return { data, meta };
+};
+
+export const editEmployeeService = async ({
+  sendData,
+  id,
+}: {
+  sendData: TBody;
+  id: number;
+}) => {
+  const data = await putRequest({
+    endPoint: employeesAPI,
+    body: sendData,
     params: id,
   });
   return data;

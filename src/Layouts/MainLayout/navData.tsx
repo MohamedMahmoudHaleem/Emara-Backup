@@ -213,7 +213,7 @@ export const navData = (abilities: TAbilities): NavItem[] => [
   },
   {
     label: "الأدوار والصلاحيات",
-    path: "/roles",
+    path: "/authorization",
     Icon: (
       <img
         src={`/assets/images/icons/permissions.svg`}
@@ -221,7 +221,18 @@ export const navData = (abilities: TAbilities): NavItem[] => [
         alt=""
       />
     ),
-    canView: abilities?.authorization?.roles?.view_any,
+    children: [
+      {
+        label: "الأدوار",
+        path: "/roles",
+        canView: abilities?.authorization?.roles?.view_any,
+      },
+      {
+        label: "الموظفين",
+        path: "/employees",
+        canView: abilities?.employees?.view_any,
+      },
+    ],
   },
 ];
 

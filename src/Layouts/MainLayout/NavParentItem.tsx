@@ -16,6 +16,7 @@ export default function NavParentItem({
   icon,
   children,
   path: parentPath,
+  Icon,
 }: NavItem) {
   const pathname = useLocation().pathname;
 
@@ -56,6 +57,10 @@ export default function NavParentItem({
                   <img src={`/assets/images/icons/${icon}`} alt="" />
                 </ListItemIcon>
               )}
+              {Icon && (
+                <ListItemIcon sx={{ minWidth: "24px" }}>{Icon}</ListItemIcon>
+              )}
+
               <ListItemText
                 slotProps={{
                   primary: { variant: "subtitle2", fontWeight: 600 },

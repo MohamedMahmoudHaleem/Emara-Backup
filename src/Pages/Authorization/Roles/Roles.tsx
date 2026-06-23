@@ -13,7 +13,7 @@ import { IRole } from "./types/role.type";
 import ShowRoleModal from "./components/ShowHallReservation/ShowRoleModal";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
-export default function Authorization() {
+export default function Roles() {
   const toast = useToaster();
   const queryClient = useQueryClient();
 
@@ -67,12 +67,13 @@ export default function Authorization() {
         crumbs={[
           { name: "الرئيسية", path: "/" },
           { name: "الأدوار والصلاحيات" },
+          { name: "الأدوار" },
         ]}
       />
 
       <SectionTitle
-        title="الأدوار والصلاحيات"
-        description="تحديد الادوار و الصلاحيات للمستخدمين."
+        title="الأدوار"
+        description="تحديد الادوار و للمستخدمين."
         sx={{ my: 5 }}
         button={
           <AuthorizationBoundary

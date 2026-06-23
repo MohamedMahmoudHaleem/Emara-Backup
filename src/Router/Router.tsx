@@ -8,7 +8,6 @@ import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
 import { AbilitiesContextProvider } from "@/Contexts/AbilitiesContext";
-import AuthorizationBoundary from "./AuthorizationBoundary";
 
 const LoginCallback = lazy(() => import("../Pages/Login/LoginCallback"));
 const Login = lazy(() => import("../Pages/Login/Login"));
@@ -23,8 +22,8 @@ const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
 const Notifications = lazy(
   () => import("../Pages/Notifications/Notifications"),
 );
-const Authorization = lazy(
-  () => import("../Pages/Authorization/Authorization"),
+const AuthorizationRouter = lazy(
+  () => import("../Pages/Authorization/AuthorizationRouter"),
 );
 
 let IconsPage: React.LazyExoticComponent<() => React.ReactElement> | undefined;
@@ -57,17 +56,10 @@ const MainRouter = () => {
           element: <EvidenceAndRegulationsRouter />,
         },
         { path: "business/*", element: <BusinessRouter /> },
+        { path: "authorization/*", element: <AuthorizationRouter /> },
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },
         { path: "settings", element: <Settings /> },
-        {
-          path: "roles",
-          element: (
-            <AuthorizationBoundary permissions={"authorization.roles.view_any"}>
-              <Authorization />
-            </AuthorizationBoundary>
-          ),
-        },
       ],
     },
     {
