@@ -187,27 +187,27 @@ export const navData = (abilities: TAbilities): NavItem[] => [
       {
         label: "الادلة الارشادية",
         path: "/evidence",
-        canView: abilities?.regulations?.guidelines,
+        canView: abilities?.regulations?.guidelines?.view_any,
       },
       {
         label: "القرارات",
         path: "/decisions",
-        canView: abilities?.regulations?.decisions,
+        canView: abilities?.regulations?.decisions?.view_any,
       },
       {
         label: "التعاميم",
         path: "/circulars",
-        canView: abilities?.regulations?.circulars,
+        canView: abilities?.regulations?.circulars?.view_any,
       },
       {
         label: "السياسات",
         path: "/policies",
-        canView: abilities?.regulations?.policies,
+        canView: abilities?.regulations?.policies?.view_any,
       },
       {
         label: "القواعد",
         path: "/rules",
-        canView: abilities?.regulations?.rules,
+        canView: abilities?.regulations?.rules?.view_any,
       },
     ],
   },

@@ -44,7 +44,7 @@ export default function NavParentItem({
 
   return (
     <>
-      {children?.filter((c) => c?.canView !== false)?.length && (
+      {(children?.filter((c) => c?.canView !== false)?.length ?? 0) > 0 && (
         <>
           <ListItem key={label} disablePadding>
             <ListItemButton
