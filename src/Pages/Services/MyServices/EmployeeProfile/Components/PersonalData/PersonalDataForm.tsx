@@ -176,15 +176,6 @@ export default function PersonalDataForm({ userData }: Props) {
             <CustomInput
               fullWidth
               label="العنوان الوطني للموظف"
-              value={userData?.nationality?.label || ""}
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="محل الإقامة"
               value={userData?.address || ""}
               disabled
             />
