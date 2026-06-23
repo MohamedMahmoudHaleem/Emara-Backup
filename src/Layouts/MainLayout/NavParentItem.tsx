@@ -44,7 +44,7 @@ export default function NavParentItem({
 
   return (
     <>
-      {children?.length && (
+      {children?.filter((c) => c?.canView !== false)?.length && (
         <>
           <ListItem key={label} disablePadding>
             <ListItemButton
@@ -74,7 +74,9 @@ export default function NavParentItem({
           </ListItem>
           <Collapse in={open} timeout="auto" unmountOnExit>
             <List component="div" disablePadding>
-              {children?.map(({ label, path, children }) => {
+              {children?.map(({ label, path, children, canView }) => {
+                if (canView === false) return null;
+
                 const selected = isSelected(path);
                 const url: string =
                   (parentPath ? parentPath + path : path) || "";

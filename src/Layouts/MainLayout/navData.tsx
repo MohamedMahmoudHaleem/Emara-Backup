@@ -30,10 +30,12 @@ export const navData = (abilities: TAbilities): NavItem[] => [
       {
         label: "يومية الإمارة",
         path: "/emirate",
+        canView: abilities?.news_articles?.emirate?.view_any,
       },
       {
         label: "يومية المحافظات",
         path: "/governorate",
+        canView: abilities?.news_articles?.governorate?.view_any,
       },
     ],
   },
@@ -47,17 +49,37 @@ export const navData = (abilities: TAbilities): NavItem[] => [
         path: "/my-services",
         children: [
           { label: "الملف التعريفي للموظف", path: "/employee-profile" },
-          { label: "الإجازات", path: "/vacations" },
-          { label: "المهام", path: "/tasks" },
+          {
+            label: "الإجازات",
+            path: "/vacations",
+            canView: abilities?.leaves?.view_any,
+          },
+          {
+            label: "المهام",
+            path: "/tasks",
+            canView: abilities?.tasks?.view_any,
+          },
         ],
       },
       {
         label: "الطلبات",
         path: "/requests",
         children: [
-          { label: "بطاقة عمل", path: "/work-card" },
-          { label: "صيانه", path: "/maintenance" },
-          { label: "دعم فني", path: "/technical-support" },
+          {
+            label: "بطاقة عمل",
+            path: "/work-card",
+            canView: abilities?.business_cards?.view_any,
+          },
+          {
+            label: "صيانه",
+            path: "/maintenance",
+            canView: abilities?.maintenance_requests?.view_any,
+          },
+          {
+            label: "دعم فني",
+            path: "/technical-support",
+            canView: abilities?.technical_support_requests?.view_any,
+          },
         ],
       },
       {
@@ -67,24 +89,81 @@ export const navData = (abilities: TAbilities): NavItem[] => [
           {
             label: "لقاء وكيل الإمارة",
             path: "/representative-meeting",
+            canView: abilities?.deputy_governor_meetings?.view_any,
           },
-          { label: "التغطية الإعلامية", path: "/media-coverage" },
-          { label: "طلب ضيافة", path: "/hospitality-request" },
-          { label: "طلب حجز قاعة", path: "/hall-reservation" },
-          { label: "صوت الموظف", path: "/employee-voice" },
-          { label: "التقويم و الإجتماعات", path: "/calendar-meetings" },
-          { label: "الإستبيانات", path: "/questionnaires" },
-          { label: "نماذج الإمارة", path: "/emirate-models" },
-          { label: "بطاقات التهنئة", path: "/greeting-cards" },
-          { label: "تطبيق  WebEx", path: "/webex" },
-          { label: "مشاركة ملفات الإمارة", path: "/files" },
-          { label: "ملاحظاتي", path: "/notes" },
-          { label: "العروض", path: "/offers" },
+          {
+            label: "التغطية الإعلامية",
+            path: "/media-coverage",
+            canView: abilities?.media_coverages?.view_any,
+          },
+          {
+            label: "طلب ضيافة",
+            path: "/hospitality-request",
+            canView: abilities?.hospitality_requests?.view_any,
+          },
+          {
+            label: "طلب حجز قاعة",
+            path: "/hall-reservation",
+            canView: abilities?.hall_reservation_requests?.view_any,
+          },
+          {
+            label: "صوت الموظف",
+            path: "/employee-voice",
+            canView:
+              abilities?.complaints?.view_any ||
+              abilities?.suggestions?.view_any ||
+              abilities?.inquiries?.view_any,
+          },
+          {
+            label: "التقويم و الإجتماعات",
+            path: "/calendar-meetings",
+            canView: abilities?.meetings?.view_any,
+          },
+          {
+            label: "الإستبيانات",
+            path: "/questionnaires",
+            canView: abilities?.questionnaires?.view_any,
+          },
+          {
+            label: "نماذج الإمارة",
+            path: "/emirate-models",
+            canView: abilities?.emirate_forms?.view_any,
+          },
+          {
+            label: "بطاقات التهنئة",
+            path: "/greeting-cards",
+            canView: abilities?.greeting_cards?.view_any,
+          },
+          {
+            label: "تطبيق  WebEx",
+            path: "/webex",
+            canView: abilities?.webex_meetings?.view_any,
+          },
+          {
+            label: "مشاركة ملفات الإمارة",
+            path: "/files",
+            canView: abilities?.emirate_shared_files?.view_any,
+          },
+          {
+            label: "ملاحظاتي",
+            path: "/notes",
+            canView: abilities?.notes?.view_any,
+          },
+          {
+            label: "العروض",
+            path: "/offers",
+            canView: abilities?.offers?.view_any,
+          },
           {
             label: "عيادة الإمارة",
             path: "/clinic-appointments",
+            canView: abilities?.clinic_requests?.view_any,
           },
-          { label: "دليل الهاتف", path: "/telephone-directory" },
+          {
+            label: "دليل الهاتف",
+            path: "/telephone-directory",
+            canView: abilities?.contacts?.view_any,
+          },
         ],
       },
     ],
@@ -105,11 +184,31 @@ export const navData = (abilities: TAbilities): NavItem[] => [
     icon: "document.svg",
     path: "/evidence-regulations",
     children: [
-      { label: "الادلة الارشادية", path: "/evidence" },
-      { label: "القرارات", path: "/decisions" },
-      { label: "التعاميم", path: "/circulars" },
-      { label: "السياسات", path: "/policies" },
-      { label: "القواعد", path: "/rules" },
+      {
+        label: "الادلة الارشادية",
+        path: "/evidence",
+        canView: abilities?.regulations?.guidelines,
+      },
+      {
+        label: "القرارات",
+        path: "/decisions",
+        canView: abilities?.regulations?.decisions,
+      },
+      {
+        label: "التعاميم",
+        path: "/circulars",
+        canView: abilities?.regulations?.circulars,
+      },
+      {
+        label: "السياسات",
+        path: "/policies",
+        canView: abilities?.regulations?.policies,
+      },
+      {
+        label: "القواعد",
+        path: "/rules",
+        canView: abilities?.regulations?.rules,
+      },
     ],
   },
   {
