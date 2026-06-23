@@ -6,6 +6,8 @@ import { IEmployee } from "./employee.type";
 import ShowEmployeeModal from "./ShowEmployee/ShowEmployeeModal";
 import { IconButton } from "@mui/material";
 import { SvgColor } from "@/Components/SvgColor";
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import SectionTitle from "@/Components/SectionTitle";
 
 export default function Employees() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -31,6 +33,20 @@ export default function Employees() {
 
   return (
     <>
+      <BreadCrumbs
+        crumbs={[
+          { name: "الرئيسية", path: "/" },
+          { name: "الأدوار والصلاحيات" },
+          { name: "الموظفين" },
+        ]}
+      />
+
+      <SectionTitle
+        title="الموظفين"
+        description="تحديد الادوار للموظفين."
+        sx={{ my: 5 }}
+      />
+
       <CustomTable
         isLoading={isLoading}
         columns={[

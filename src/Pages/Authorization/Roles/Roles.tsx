@@ -73,7 +73,7 @@ export default function Roles() {
 
       <SectionTitle
         title="الأدوار"
-        description="تحديد الادوار و للمستخدمين."
+        description="قائمة الأدوار وصلاحياتها"
         sx={{ my: 5 }}
         button={
           <AuthorizationBoundary
