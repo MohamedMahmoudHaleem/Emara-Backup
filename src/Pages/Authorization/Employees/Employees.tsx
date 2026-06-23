@@ -3,7 +3,7 @@ import { getEmployeesService } from "@/services/authorization";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { IEmployee } from "./employee.type";
-import ShowEmployeeModal from "./ShowHallReservation/ShowEmployeeModal";
+import ShowEmployeeModal from "./ShowEmployee/ShowEmployeeModal";
 import { IconButton } from "@mui/material";
 import { SvgColor } from "@/Components/SvgColor";
 
