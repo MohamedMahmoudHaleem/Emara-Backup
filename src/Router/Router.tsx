@@ -7,19 +7,24 @@ import MainLayout from "../Layouts/MainLayout/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
+import { AbilitiesContextProvider } from "@/Contexts/AbilitiesContext";
+import AuthorizationBoundary from "./AuthorizationBoundary";
 
 const LoginCallback = lazy(() => import("../Pages/Login/LoginCallback"));
 const Login = lazy(() => import("../Pages/Login/Login"));
 const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
 const EvidenceAndRegulationsRouter = lazy(
-  () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter")
+  () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter"),
 );
 const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const NewsRouter = lazy(() => import("../Pages/News/NewsRouter"));
 const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
 const Notifications = lazy(
-  () => import("../Pages/Notifications/Notifications")
+  () => import("../Pages/Notifications/Notifications"),
+);
+const Authorization = lazy(
+  () => import("../Pages/Authorization/Authorization"),
 );
 
 let IconsPage: React.LazyExoticComponent<() => React.ReactElement> | undefined;
@@ -33,11 +38,13 @@ const MainRouter = () => {
       path: "/",
       element: (
         <ProtectedRoute>
-          <MainLayout>
-            <EnumsContextProvider>
-              <Outlet />
-            </EnumsContextProvider>
-          </MainLayout>
+          <AbilitiesContextProvider>
+            <MainLayout>
+              <EnumsContextProvider>
+                <Outlet />
+              </EnumsContextProvider>
+            </MainLayout>
+          </AbilitiesContextProvider>
         </ProtectedRoute>
       ),
       children: [
@@ -53,6 +60,14 @@ const MainRouter = () => {
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },
         { path: "settings", element: <Settings /> },
+        {
+          path: "roles",
+          element: (
+            <AuthorizationBoundary permissions={"authorization.roles.view_any"}>
+              <Authorization />
+            </AuthorizationBoundary>
+          ),
+        },
       ],
     },
     {

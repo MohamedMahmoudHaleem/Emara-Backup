@@ -3,6 +3,7 @@ import { Autocomplete, TextField, Typography } from "@mui/material";
 import { useCallback, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { navActions, navData, NavItem } from "./navData";
+import { useAbilities } from "@/Contexts/AbilitiesContext";
 
 const normalizeArabic = (text: string = "") =>
   text
@@ -15,6 +16,7 @@ const normalizeArabic = (text: string = "") =>
 
 export default function NavSearch() {
   const navigate = useNavigate();
+  const { abilities } = useAbilities();
 
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -35,7 +37,7 @@ export default function NavSearch() {
         return nav?.children ? getNavItems(nav.children, nav) : nav;
       });
     },
-    []
+    [],
   );
 
   const filterOptions = (options: any) =>
@@ -52,7 +54,9 @@ export default function NavSearch() {
       limitTags={1}
       sx={{ width: { xs: "100%", sm: "200px", md: "334px" } }}
       options={[
-        ...(getNavItems(navData) ?? []),
+        ...(getNavItems(
+          navData(abilities)?.filter((item) => item?.canView === true),
+        ) ?? []),
         ...(navActions?.filter((option) => option?.path) ?? []),
       ]}
       value={undefined}

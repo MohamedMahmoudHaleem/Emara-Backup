@@ -14,6 +14,7 @@ import { TNote } from "./note.type";
 import NoteCard from "./NoteCard";
 import CreateNotesModal from "./NotesModal/CreateNotesModal";
 import EditNotesModal from "./NotesModal/EditNotesModal/EditNotesModal";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const NotesCounts = {
   total: {
@@ -75,13 +76,15 @@ export default function Notes() {
         title="الملاحظات"
         description="دوّن أفكارك وملاحظاتك المهمة الخاصة بك"
         button={
-          <Button
-            startIcon={<img src="/assets/images/icons/plus.svg" />}
-            variant="contained"
-            onClick={() => openNotesModal()}
-          >
-            إضافة ملاحظة جديدة
-          </Button>
+          <AuthorizationBoundary isElement permissions={"notes.create"}>
+            <Button
+              startIcon={<img src="/assets/images/icons/plus.svg" />}
+              variant="contained"
+              onClick={() => openNotesModal()}
+            >
+              إضافة ملاحظة جديدة
+            </Button>
+          </AuthorizationBoundary>
         }
         sx={{ my: 4 }}
       />

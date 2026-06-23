@@ -1,3 +1,4 @@
+import useHasPermission from "@/utils/hooks/useHasPermission";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, Skeleton, styled, Typography } from "@mui/material";
 import { lazy, Suspense } from "react";
@@ -18,6 +19,7 @@ const IconBox = styled(Box)(({ theme }) => ({
 }));
 
 export default function PerformanceOverview() {
+  const hasPermission = useHasPermission();
   return (
     <>
       <Box
@@ -49,13 +51,15 @@ export default function PerformanceOverview() {
           <Typography variant="subtitle1" fontWeight={700}>
             نظرة على الأداء
           </Typography>
-          <Button
-            variant="outlined"
-            component={Link}
-            to="/services/my-services/tasks"
-          >
-            عرض الكل
-          </Button>
+          {hasPermission("tasks.view_any") && (
+            <Button
+              variant="outlined"
+              component={Link}
+              to="/services/my-services/tasks"
+            >
+              عرض الكل
+            </Button>
+          )}
         </Box>
       </Box>
 

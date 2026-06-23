@@ -10,6 +10,7 @@ import { useCallback, useState } from "react";
 import NewsModal from "../Components/NewsModal";
 import { SvgColor } from "@/Components/SvgColor";
 import CreateNewsModal from "../Components/CreateNewsModal";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 export default function Governorate() {
   const [addNewsOpen, setAddNewsOpen] = useState(false);
@@ -20,7 +21,7 @@ export default function Governorate() {
 
   const openNews = useCallback(
     (row: Record<string, unknown>) => setNewsOpen(row),
-    []
+    [],
   );
   const closeNews = useCallback(() => setNewsOpen(undefined), []);
 
@@ -58,15 +59,20 @@ export default function Governorate() {
         description="الإطلاع على أالأخبار و اليوميات الخاصة بالمحافظات"
         sx={{ my: 5 }}
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => setAddNewsOpen(true)}
+          <AuthorizationBoundary
+            isElement
+            permissions={"news_articles.governorate.create"}
           >
-            إضافة خبر
-          </Button>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => setAddNewsOpen(true)}
+            >
+              إضافة خبر
+            </Button>
+          </AuthorizationBoundary>
         }
       />
 

@@ -17,7 +17,7 @@ export const SelectIndicator = styled("div")(() => ({
   left: 0,
 }));
 
-export default function NavItem({ label, icon, path }: NavItem) {
+export default function NavItem({ label, icon, path, Icon }: NavItem) {
   const pathname = useLocation().pathname;
   const selected = new RegExp(`^${path}(\\/|$)`).test(pathname);
   return (
@@ -32,6 +32,7 @@ export default function NavItem({ label, icon, path }: NavItem) {
             <img src={`/assets/images/icons/${icon}`} alt="" />
           </ListItemIcon>
         )}
+        {Icon && <ListItemIcon sx={{ minWidth: "24px" }}>{Icon}</ListItemIcon>}
         <ListItemText
           slotProps={{
             primary: { variant: "subtitle2", fontWeight: 600 },

@@ -19,6 +19,7 @@ import { useState } from "react";
 import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHospitalityRequestModal";
 import EditHospitalityRequestModal from "./HospitalityRequestModals/EditHospitalityRequestModal/EditHospitalityRequestModal";
 import { THospitalityRequest } from "./hospitalityRequest.type";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const hospitalityCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -48,7 +49,7 @@ export default function HospitalityRequest() {
 
   const openHospitalityRequestModal = (
     data?: THospitalityRequest,
-    isEditing?: boolean
+    isEditing?: boolean,
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
@@ -102,15 +103,20 @@ export default function HospitalityRequest() {
         title="طلب ضيافة"
         description="تقديم ومتابعة طلبات الضيافة"
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => openHospitalityRequestModal()}
+          <AuthorizationBoundary
+            isElement
+            permissions={"hospitality_requests.create"}
           >
-            طلب ضيافة جديد
-          </Button>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => openHospitalityRequestModal()}
+            >
+              طلب ضيافة جديد
+            </Button>
+          </AuthorizationBoundary>
         }
       />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
@@ -219,13 +225,18 @@ export default function HospitalityRequest() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <ExportButton
-            service={() =>
-              exportHospitalityRequestsService({
-                ...formatFilters(filters),
-              })
-            }
-          />
+          <AuthorizationBoundary
+            isElement
+            permissions={"hospitality_requests.export"}
+          >
+            <ExportButton
+              service={() =>
+                exportHospitalityRequestsService({
+                  ...formatFilters(filters),
+                })
+              }
+            />
+          </AuthorizationBoundary>
         }
       />
       <CreateHospitalityRequestModal

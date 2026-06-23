@@ -13,13 +13,13 @@ function App() {
     <Suspense fallback={<RenderFallback />}>
       <QueryProvider>
         <SettingsContextProvider>
-          <MuiThemeProvider>
-            <ErrorBoundary>
-              <CustomSnackbarProvider>
-                <Router />
-              </CustomSnackbarProvider>
-            </ErrorBoundary>
-          </MuiThemeProvider>
+            <MuiThemeProvider>
+              <ErrorBoundary>
+                <CustomSnackbarProvider>
+                  <Router />
+                </CustomSnackbarProvider>
+              </ErrorBoundary>
+            </MuiThemeProvider>
         </SettingsContextProvider>
       </QueryProvider>
     </Suspense>

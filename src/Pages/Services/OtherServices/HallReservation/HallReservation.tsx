@@ -21,6 +21,7 @@ import { useState } from "react";
 import CreateHallReservationModal from "./HallReservationForms/CreateHallReservationModal";
 import ShowHallReservationModal from "./HallReservationForms/ShowHallReservation/ShowHallReservationModal";
 import { IHallReservation } from "./types/hallReservation.type";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const requestCounts = {
   total: {
@@ -57,7 +58,7 @@ export default function HallReservation() {
 
   const openHallReservationModal = (
     data?: IHallReservation,
-    isEditing?: boolean
+    isEditing?: boolean,
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
@@ -134,15 +135,20 @@ export default function HallReservation() {
           title="حجز قاعة"
           description="تقديم ومتابعة طلبات حجز قاعة"
           button={
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-              }
-              onClick={() => openHallReservationModal()}
+            <AuthorizationBoundary
+              isElement
+              permissions={"hall_reservation_requests.create"}
             >
-              طلب حجز قاعة
-            </Button>
+              <Button
+                variant="contained"
+                startIcon={
+                  <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                }
+                onClick={() => openHallReservationModal()}
+              >
+                طلب حجز قاعة
+              </Button>
+            </AuthorizationBoundary>
           }
         />
       </Box>
@@ -261,14 +267,19 @@ export default function HallReservation() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <ExportButton
-            service={() =>
-              exportHallReservationsService({
-                ...formatFilters(filters),
-                q,
-              })
-            }
-          />
+          <AuthorizationBoundary
+            isElement
+            permissions={"hall_reservation_requests.export"}
+          >
+            <ExportButton
+              service={() =>
+                exportHallReservationsService({
+                  ...formatFilters(filters),
+                  q,
+                })
+              }
+            />
+          </AuthorizationBoundary>
         }
       />
     </>

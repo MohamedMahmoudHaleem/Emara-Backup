@@ -53,7 +53,6 @@ export default function Login() {
       if (!response?.access_token) {
         throw new Error("No token received");
       }
-
       localStorage.setItem("token", response.access_token);
 
       navigate(location?.state?.redirectUrl || "/");

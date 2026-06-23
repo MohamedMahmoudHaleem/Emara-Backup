@@ -22,14 +22,14 @@ export default function NavParentItem({
   const isSelected = useCallback(
     (path?: string) =>
       new RegExp(`^${parentPath ? parentPath + path : path}(\\/|$)`).test(
-        pathname
+        pathname,
       ),
-    [pathname, parentPath]
+    [pathname, parentPath],
   );
 
   const isChildSelected = useMemo(
     () => children?.some(({ path }) => isSelected(path)),
-    [children, isSelected]
+    [children, isSelected],
   );
 
   const [open, setOpen] = useState(isChildSelected);
@@ -44,69 +44,79 @@ export default function NavParentItem({
 
   return (
     <>
-      <ListItem key={label} disablePadding>
-        <ListItemButton style={{ borderRadius: "4px" }} onClick={handleClick}>
-          {icon && (
-            <ListItemIcon sx={{ minWidth: "24px" }}>
-              <img src={`/assets/images/icons/${icon}`} alt="" />
-            </ListItemIcon>
-          )}
-          <ListItemText
-            slotProps={{
-              primary: { variant: "subtitle2", fontWeight: 600 },
-            }}
-            primary={label}
-          />
-          <img
-            src="/assets/images/icons/chevron-down.svg"
-            alt=""
-            style={{
-              transform: open ? "rotate(180deg)" : "",
-              transition: "all 0.2s",
-            }}
-          />
-        </ListItemButton>
-      </ListItem>
-      <Collapse in={open} timeout="auto" unmountOnExit>
-        <List component="div" disablePadding>
-          {children?.map(({ label, path, children }) => {
-            const selected = isSelected(path);
-            const url: string = (parentPath ? parentPath + path : path) || "";
-
-            if (children)
-              return (
-                <NavParentItem
-                  key={label}
-                  label={label}
-                  children={children}
-                  path={url}
-                />
-              );
-
-            return (
-              <ListItemButton
-                key={label}
-                sx={{
-                  pr: 4,
-                  borderRadius: "4px",
-                  backgroundColor: selected ? "#F3F4F6" : "",
+      {(children?.filter((c) => c?.canView !== false)?.length ?? 0) > 0 && (
+        <>
+          <ListItem key={label} disablePadding>
+            <ListItemButton
+              style={{ borderRadius: "4px" }}
+              onClick={handleClick}
+            >
+              {icon && (
+                <ListItemIcon sx={{ minWidth: "24px" }}>
+                  <img src={`/assets/images/icons/${icon}`} alt="" />
+                </ListItemIcon>
+              )}
+              <ListItemText
+                slotProps={{
+                  primary: { variant: "subtitle2", fontWeight: 600 },
                 }}
-                component={Link}
-                to={url}
-              >
-                {selected && <SelectIndicator />}
+                primary={label}
+              />
+              <img
+                src="/assets/images/icons/chevron-down.svg"
+                alt=""
+                style={{
+                  transform: open ? "rotate(180deg)" : "",
+                  transition: "all 0.2s",
+                }}
+              />
+            </ListItemButton>
+          </ListItem>
+          <Collapse in={open} timeout="auto" unmountOnExit>
+            <List component="div" disablePadding>
+              {children?.map(({ label, path, children, canView }) => {
+                if (canView === false) return null;
 
-                <ListItemText
-                  slotProps={{
-                    primary: { variant: "subtitle2", fontWeight: 400 },
-                  }}
-                  primary={label}
-                />
-              </ListItemButton>
-            );
-          })}
-        </List>
-      </Collapse>
+                const selected = isSelected(path);
+                const url: string =
+                  (parentPath ? parentPath + path : path) || "";
+
+                if (children)
+                  return (
+                    <NavParentItem
+                      key={label}
+                      label={label}
+                      children={children}
+                      path={url}
+                    />
+                  );
+
+                return (
+                  <ListItemButton
+                    key={label}
+                    sx={{
+                      pr: 4,
+                      borderRadius: "4px",
+                      backgroundColor: selected ? "#F3F4F6" : "",
+                    }}
+                    component={Link}
+                    to={url}
+                  >
+                    {selected && <SelectIndicator />}
+
+                    <ListItemText
+                      slotProps={{
+                        primary: { variant: "subtitle2", fontWeight: 400 },
+                      }}
+                      primary={label}
+                    />
+                  </ListItemButton>
+                );
+              })}
+            </List>
+          </Collapse>
+        </>
+      )}
     </>
   );
 }

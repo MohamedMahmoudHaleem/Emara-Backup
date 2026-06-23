@@ -6,15 +6,20 @@ import EmployeeProfileData from "./Components/EmployeeProfileData";
 import FunctionalData from "./Components/FunctionalData/FunctionalData";
 import PersonalData from "./Components/PersonalData/PersonalData";
 import Salaries from "./Components/Salaries/Salaries";
+import { TAbilities, useAbilities } from "@/Contexts/AbilitiesContext";
 
-const myTabs = [
+const getProfileTabs = (abilities: TAbilities) => [
   { label: "البيانات الشخصية", content: <PersonalData /> },
   { label: "  البيانات الوظيفية", content: <FunctionalData /> },
-  { label: "الرواتب", content: <Salaries /> },
+  ...(abilities?.salaries?.view_any
+    ? [{ label: "الرواتب", content: <Salaries /> }]
+    : []),
   { label: "تعريف الموظف", content: <DefinitionEmployee /> },
 ];
 
 export default function EmployeeProfile() {
+  const { abilities } = useAbilities();
+
   return (
     <>
       <BreadCrumbs
@@ -25,7 +30,7 @@ export default function EmployeeProfile() {
       />
       <EmployeeProfileData />
       <Box sx={{ mt: "2rem" }}>
-        <CustomTabs tabs={myTabs} />
+        <CustomTabs tabs={getProfileTabs(abilities)} />
       </Box>
     </>
   );

@@ -19,6 +19,7 @@ import { useState } from "react";
 import CreateWorkCardRequestModal from "./WorkCardModals/CreateWorkCardRequestModal";
 import EditWorkCardRequestModal from "./WorkCardModals/EditWorkCardModal/EditWorkCardRequestModal";
 import { type TWorkCardRequest } from "./workCard.type";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const workCardCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -47,7 +48,7 @@ export default function WorkCard() {
 
   const openWordCardRequestModal = (
     data?: TWorkCardRequest,
-    isEditing?: boolean
+    isEditing?: boolean,
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
@@ -100,15 +101,20 @@ export default function WorkCard() {
         title="بطاقة عمل"
         description="إصدار أو تجديد أو إستبدال بطاقة العمل الخاصة بك"
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => openWordCardRequestModal()}
+          <AuthorizationBoundary
+            isElement
+            permissions={"business_cards.create"}
           >
-            طلب بطاقة عمل جديد
-          </Button>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => openWordCardRequestModal()}
+            >
+              طلب بطاقة عمل جديد
+            </Button>
+          </AuthorizationBoundary>
         }
       />
       <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
@@ -208,9 +214,14 @@ export default function WorkCard() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <ExportButton
-            service={() => exportWorkCardService(formatFilters(filters))}
-          />
+          <AuthorizationBoundary
+            isElement
+            permissions={"business_cards.export"}
+          >
+            <ExportButton
+              service={() => exportWorkCardService(formatFilters(filters))}
+            />
+          </AuthorizationBoundary>
         }
       />
       <CreateWorkCardRequestModal

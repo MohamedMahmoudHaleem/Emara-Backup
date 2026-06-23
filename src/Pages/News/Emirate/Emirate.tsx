@@ -10,9 +10,10 @@ import { useCallback, useState } from "react";
 import NewsModal from "../Components/NewsModal";
 import CreateNewsModal from "../Components/CreateNewsModal";
 import { SvgColor } from "@/Components/SvgColor";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 export default function News() {
-    const [addNewsOpen, setAddNewsOpen] = useState(false);
+  const [addNewsOpen, setAddNewsOpen] = useState(false);
   const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
   const [filters, setFilters] = useState<Record<string, any>>();
   const [search, setSearch] = useState<string>();
@@ -20,7 +21,7 @@ export default function News() {
 
   const openNews = useCallback(
     (row: Record<string, unknown>) => setNewsOpen(row),
-    []
+    [],
   );
   const closeNews = useCallback(() => setNewsOpen(undefined), []);
 
@@ -59,15 +60,20 @@ export default function News() {
         description="الإطلاع على أالأخبار و اليوميات الخاصة بالإمارة"
         sx={{ my: 5 }}
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => setAddNewsOpen(true)}
+          <AuthorizationBoundary
+            isElement
+            permissions={"news_articles.emirate.create"}
           >
-            إضافة خبر
-          </Button>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => setAddNewsOpen(true)}
+            >
+              إضافة خبر
+            </Button>
+          </AuthorizationBoundary>
         }
       />
 

@@ -16,6 +16,7 @@ import ShowMeetingModal from "./components/MeetingForms/ShowMeeting/ShowMeetingM
 import Meetings from "./components/Meetings";
 import { Meeting } from "./components/types/meeting";
 import { formatFilters } from "@/utils/helpers/formatFilters";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 interface MeetingsResponse {
   counts: Record<string, number>;
@@ -84,15 +85,17 @@ export default function CalendarMeetings() {
         title="التقويم و الإجتماعات"
         description="إدارة المواعيد والاجتماعات الخاصة بك"
         button={
-          <Button
-            onClick={() => openMeetingModal()}
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-          >
-            اضافة اجتماع جديد
-          </Button>
+          <AuthorizationBoundary isElement permissions={"meetings.create"}>
+            <Button
+              onClick={() => openMeetingModal()}
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+            >
+              اضافة اجتماع جديد
+            </Button>
+          </AuthorizationBoundary>
         }
       />
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>

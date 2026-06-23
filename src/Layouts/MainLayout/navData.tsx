@@ -1,0 +1,246 @@
+import { TAbilities } from "@/Contexts/AbilitiesContext";
+
+export type NavItem =
+  | {
+      label: string;
+      icon?: string;
+      path: string;
+      children?: never;
+      type?: string;
+      Icon?: React.ReactNode;
+      canView?: boolean;
+    }
+  | {
+      label: string;
+      icon?: string;
+      children: NavItem[];
+      path?: string;
+      type?: string;
+      Icon?: React.ReactNode;
+      canView?: boolean;
+    };
+
+export const navData = (abilities: TAbilities): NavItem[] => [
+  { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
+  {
+    label: "يومية الإمارة و المحافظات",
+    path: "/news",
+    icon: "nav/building.svg",
+    children: [
+      {
+        label: "يومية الإمارة",
+        path: "/emirate",
+        canView: abilities?.news_articles?.emirate?.view_any,
+      },
+      {
+        label: "يومية المحافظات",
+        path: "/governorate",
+        canView: abilities?.news_articles?.governorate?.view_any,
+      },
+    ],
+  },
+  {
+    label: "الخدمات",
+    icon: "nav/doc.svg",
+    path: "/services",
+    children: [
+      {
+        label: "خدماتي",
+        path: "/my-services",
+        children: [
+          { label: "الملف التعريفي للموظف", path: "/employee-profile" },
+          {
+            label: "الإجازات",
+            path: "/vacations",
+            canView: abilities?.leaves?.view_any,
+          },
+          {
+            label: "المهام",
+            path: "/tasks",
+            canView: abilities?.tasks?.view_any,
+          },
+        ],
+      },
+      {
+        label: "الطلبات",
+        path: "/requests",
+        children: [
+          {
+            label: "بطاقة عمل",
+            path: "/work-card",
+            canView: abilities?.business_cards?.view_any,
+          },
+          {
+            label: "صيانه",
+            path: "/maintenance",
+            canView: abilities?.maintenance_requests?.view_any,
+          },
+          {
+            label: "دعم فني",
+            path: "/technical-support",
+            canView: abilities?.technical_support_requests?.view_any,
+          },
+        ],
+      },
+      {
+        label: "خدمات أخرى",
+        path: "/other-services",
+        children: [
+          {
+            label: "لقاء وكيل الإمارة",
+            path: "/representative-meeting",
+            canView: abilities?.deputy_governor_meetings?.view_any,
+          },
+          {
+            label: "التغطية الإعلامية",
+            path: "/media-coverage",
+            canView: abilities?.media_coverages?.view_any,
+          },
+          {
+            label: "طلب ضيافة",
+            path: "/hospitality-request",
+            canView: abilities?.hospitality_requests?.view_any,
+          },
+          {
+            label: "طلب حجز قاعة",
+            path: "/hall-reservation",
+            canView: abilities?.hall_reservation_requests?.view_any,
+          },
+          {
+            label: "صوت الموظف",
+            path: "/employee-voice",
+            canView:
+              abilities?.complaints?.view_any ||
+              abilities?.suggestions?.view_any ||
+              abilities?.inquiries?.view_any,
+          },
+          {
+            label: "التقويم و الإجتماعات",
+            path: "/calendar-meetings",
+            canView: abilities?.meetings?.view_any,
+          },
+          {
+            label: "الإستبيانات",
+            path: "/questionnaires",
+            canView: abilities?.questionnaires?.view_any,
+          },
+          {
+            label: "نماذج الإمارة",
+            path: "/emirate-models",
+            canView: abilities?.emirate_forms?.view_any,
+          },
+          {
+            label: "بطاقات التهنئة",
+            path: "/greeting-cards",
+            canView: abilities?.greeting_cards?.view_any,
+          },
+          {
+            label: "تطبيق  WebEx",
+            path: "/webex",
+            canView: abilities?.webex_meetings?.view_any,
+          },
+          {
+            label: "مشاركة ملفات الإمارة",
+            path: "/files",
+            canView: abilities?.emirate_shared_files?.view_any,
+          },
+          {
+            label: "ملاحظاتي",
+            path: "/notes",
+            canView: abilities?.notes?.view_any,
+          },
+          {
+            label: "العروض",
+            path: "/offers",
+            canView: abilities?.offers?.view_any,
+          },
+          {
+            label: "عيادة الإمارة",
+            path: "/clinic-appointments",
+            canView: abilities?.clinic_requests?.view_any,
+          },
+          {
+            label: "دليل الهاتف",
+            path: "/telephone-directory",
+            canView: abilities?.contacts?.view_any,
+          },
+        ],
+      },
+    ],
+  },
+
+  {
+    label: "الأعمال",
+    icon: "nav/suit-case.svg",
+    path: "/business",
+    // children: [
+    //   { label: "تسهيل الموارد", path: "/facilitating-resources" },
+    //   { label: "الرسائل النصية", path: "/text-messages" },
+    //   { label: "الأرشفة", path: "/archive" },
+    // ],
+  },
+  {
+    label: "الأدلة و اللوائح",
+    icon: "document.svg",
+    path: "/evidence-regulations",
+    children: [
+      {
+        label: "الادلة الارشادية",
+        path: "/evidence",
+        canView: abilities?.regulations?.guidelines?.view_any,
+      },
+      {
+        label: "القرارات",
+        path: "/decisions",
+        canView: abilities?.regulations?.decisions?.view_any,
+      },
+      {
+        label: "التعاميم",
+        path: "/circulars",
+        canView: abilities?.regulations?.circulars?.view_any,
+      },
+      {
+        label: "السياسات",
+        path: "/policies",
+        canView: abilities?.regulations?.policies?.view_any,
+      },
+      {
+        label: "القواعد",
+        path: "/rules",
+        canView: abilities?.regulations?.rules?.view_any,
+      },
+    ],
+  },
+  {
+    label: "الأدوار والصلاحيات",
+    path: "/roles",
+    Icon: (
+      <img
+        src={`/assets/images/icons/permissions.svg`}
+        style={{ maxWidth: "16px" }}
+        alt=""
+      />
+    ),
+    canView: abilities?.authorization?.roles?.view_any,
+  },
+];
+
+export type NavAction = {
+  label: string;
+  icon?: string;
+  action?: "logout";
+  path?: string;
+  color?: string;
+};
+
+export const navActions: NavAction[] = [
+  { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
+  { label: "الإعدادات", path: "/settings", icon: "nav/settings.svg" },
+  { label: "الأسئلة الشائعة", path: "/faq", icon: "nav/question.svg" },
+  {
+    label: "تسجيل الخروج",
+    icon: "nav/logout.svg",
+    action: "logout",
+    color: "#B54708",
+  },
+];

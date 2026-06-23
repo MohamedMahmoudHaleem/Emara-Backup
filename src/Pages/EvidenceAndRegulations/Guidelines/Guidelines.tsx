@@ -1,6 +1,7 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getDepartmentsService } from "@/services/department";
 import {
   exportGuidelinesService,
@@ -114,14 +115,19 @@ export default function Guidelines() {
           setFiltersValue={setFilters}
           filtersValue={filters}
           buttons={
-            <ExportButton
-              service={() =>
-                exportGuidelinesService({
-                  ...formatFilters(filters),
-                  q,
-                })
-              }
-            />
+            <AuthorizationBoundary
+              isElement
+              permissions={"regulations.guidelines.export"}
+            >
+              <ExportButton
+                service={() =>
+                  exportGuidelinesService({
+                    ...formatFilters(filters),
+                    q,
+                  })
+                }
+              />
+            </AuthorizationBoundary>
           }
         />
 

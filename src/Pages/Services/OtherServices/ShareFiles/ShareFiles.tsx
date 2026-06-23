@@ -13,6 +13,7 @@ import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
 import UploadFileModal from "./components/UploadFileModal";
 import FileCard from "./FileCard";
 import { type ShareFilesResponse } from "./shareFiles.types";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 export default function ShareFiles() {
   const [filters, setFilters] = useState<Record<string, any>>();
@@ -72,13 +73,18 @@ export default function ShareFiles() {
         title="مشاركة ملفات الإمارة"
         description="نظام مشاركة وإدارة الملفات للإمارة"
         button={
-          <Button
-            startIcon={<img src="/assets/images/icons/upload.svg" />}
-            variant="contained"
-            onClick={() => setUploadModalOpen(true)}
+          <AuthorizationBoundary
+            isElement
+            permissions={"emirate_shared_files.create"}
           >
-            رفع ملف جديد
-          </Button>
+            <Button
+              startIcon={<img src="/assets/images/icons/upload.svg" />}
+              variant="contained"
+              onClick={() => setUploadModalOpen(true)}
+            >
+              رفع ملف جديد
+            </Button>
+          </AuthorizationBoundary>
         }
         sx={{ my: 4 }}
       />

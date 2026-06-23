@@ -13,13 +13,17 @@ import { useCallback, useState } from "react";
 import Cards from "./components/Cards";
 import GreetingCardsAdd from "./components/GreetingCardsAdd";
 import UpcomingEvents from "./components/UpcomingEvents";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const greetingsCount = {
   total: {
     title: "إجمالي البطاقات ",
     icon: "/assets/images/icons/gift-card.svg",
   },
-  sent: { title: "البطاقات المُرسلة", icon: "/assets/images/icons/chat/send.svg" },
+  sent: {
+    title: "البطاقات المُرسلة",
+    icon: "/assets/images/icons/chat/send.svg",
+  },
   received: {
     title: "البطاقات المُستلمة",
     icon: "/assets/images/icons/mailOpen.svg",
@@ -61,15 +65,23 @@ export default function GreetingCards() {
           title="بطاقات التهنئة"
           description="إدارة المواعيد والاجتماعات الخاصة بك"
           button={
-            <Button
-              onClick={openAddNewVacation}
-              variant="contained"
-              startIcon={
-                <SvgColor width={20} src="/assets/images/icons/chat/send.svg" />
-              }
+            <AuthorizationBoundary
+              isElement
+              permissions={"greeting_cards.create"}
             >
-              إرسال بطاقة تهنئة
-            </Button>
+              <Button
+                onClick={openAddNewVacation}
+                variant="contained"
+                startIcon={
+                  <SvgColor
+                    width={20}
+                    src="/assets/images/icons/chat/send.svg"
+                  />
+                }
+              >
+                إرسال بطاقة تهنئة
+              </Button>
+            </AuthorizationBoundary>
           }
         />
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>

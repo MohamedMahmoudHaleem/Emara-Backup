@@ -1,3 +1,4 @@
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
@@ -13,11 +14,19 @@ const MyServicesRouter = () => {
     },
     {
       path: "vacations",
-      element: <Vacations />,
+      element: (
+        <AuthorizationBoundary permissions={"leaves.view_any"}>
+          <Vacations />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "tasks",
-      element: <Tasks />,
+      element: (
+        <AuthorizationBoundary permissions={"tasks.view_any"}>
+          <Tasks />
+        </AuthorizationBoundary>
+      ),
     },
     {
       path: "*",

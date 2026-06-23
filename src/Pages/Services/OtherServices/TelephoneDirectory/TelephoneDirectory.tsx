@@ -16,6 +16,7 @@ import SectionTitle from "@/Components/SectionTitle";
 import { getDepartmentsService } from "@/services/department";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 // Types
 interface Contact {
@@ -72,7 +73,7 @@ export default function TelephoneDirectory() {
 
   const openMessage = useCallback(
     (v: number) => setMessageOpen({ employeeId: v }),
-    []
+    [],
   );
   const closeMessage = useCallback(() => setMessageOpen(undefined), []);
 
@@ -171,7 +172,11 @@ export default function TelephoneDirectory() {
         hasPagination
         totalPagesCount={meta?.last_page ?? 1}
         page={meta?.current_page ?? 1}
-        buttons={<ExportButton service={exportTelephoneDirectoryService} />}
+        buttons={
+          <AuthorizationBoundary isElement permissions={"contacts.export"}>
+            <ExportButton service={exportTelephoneDirectoryService} />
+          </AuthorizationBoundary>
+        }
       />
     </Box>
   );

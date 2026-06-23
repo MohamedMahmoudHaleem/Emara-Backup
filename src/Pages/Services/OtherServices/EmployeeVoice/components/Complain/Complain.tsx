@@ -22,6 +22,7 @@ import {
   type ComplaintRecord,
   type ComplaintsIndexResponse,
 } from "./complain.types";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const statusValues: StatusType[] = [
   "urgent",
@@ -52,15 +53,15 @@ export default function Complain() {
   const [currentPage, setCurrentPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"create" | "edit" | "view">(
-    "create"
+    "create",
   );
   const [selectedComplaintId, setSelectedComplaintId] = useState<number | null>(
-    null
+    null,
   );
   const [selectedComplaintCanEdit, setSelectedComplaintCanEdit] =
     useState(false);
   const [deleteComplaintId, setDeleteComplaintId] = useState<number | null>(
-    null
+    null,
   );
 
   const { data, isLoading, isFetching, isError } =
@@ -138,7 +139,7 @@ export default function Complain() {
       setSelectedComplaintCanEdit(Boolean(complaint?.actions?.is_editable));
       setModalOpen(true);
     },
-    []
+    [],
   );
 
   const columns = useMemo(
@@ -154,7 +155,7 @@ export default function Complain() {
           const complaint = row as ComplaintRecord;
           return renderStatusChip(
             complaint.priority?.value,
-            complaint.priority?.label
+            complaint.priority?.label,
           );
         },
       },
@@ -165,7 +166,7 @@ export default function Complain() {
           const complaint = row as ComplaintRecord;
           return renderStatusChip(
             complaint.status?.value,
-            complaint.status?.label
+            complaint.status?.label,
           );
         },
       },
@@ -221,7 +222,7 @@ export default function Complain() {
         },
       },
     ],
-    [renderStatusChip, handleOpenModal]
+    [renderStatusChip, handleOpenModal],
   );
 
   const isTableLoading = isLoading || isFetching;
@@ -232,15 +233,17 @@ export default function Complain() {
         title="تقديم شكوى"
         description="يُمكنك إبلغنا عن أى مشكلة أو صعوبة تواجهك"
         button={
-          <Button
-            variant="contained"
-            startIcon={
-              <SvgColor width={20} src="/assets/images/icons/plus.svg" />
-            }
-            onClick={() => handleOpenModal("create")}
-          >
-            طلب شكوى جديد
-          </Button>
+          <AuthorizationBoundary isElement permissions={"complaints.create"}>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+              }
+              onClick={() => handleOpenModal("create")}
+            >
+              طلب شكوى جديد
+            </Button>
+          </AuthorizationBoundary>
         }
       />
       <CustomTable
@@ -285,7 +288,7 @@ export default function Complain() {
           },
         ]}
         buttons={
-          <>
+          <AuthorizationBoundary isElement permissions={"complaints.export"}>
             <ExportButton
               service={() =>
                 exportComplaintsService({
@@ -293,7 +296,7 @@ export default function Complain() {
                 })
               }
             />
-          </>
+          </AuthorizationBoundary>
         }
       />
       <ComplaintModal

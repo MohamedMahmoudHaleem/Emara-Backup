@@ -12,11 +12,24 @@ import SectionTitle from "@Components/SectionTitle";
 import Complains from "./components/Complain/Complain";
 import Inquiries from "./components/Inquiries/Inquiries";
 import Suggestions from "./components/Suggestions/Suggestions";
+import useHasPermission from "@/utils/hooks/useHasPermission";
 
 const tabs = [
-  { label: "الشكاوي", content: <Complains /> },
-  { label: "الإقتراحات و المبادرات", content: <Suggestions /> },
-  { label: "الإستفسارات", content: <Inquiries /> },
+  {
+    label: "الشكاوي",
+    content: <Complains />,
+    permissionKey: "complaints.view_any",
+  },
+  {
+    label: "الإقتراحات و المبادرات",
+    content: <Suggestions />,
+    permissionKey: "suggestions.view_any",
+  },
+  {
+    label: "الإستفسارات",
+    content: <Inquiries />,
+    permissionKey: "inquiries.view_any",
+  },
 ];
 
 const cardsConfig = [
@@ -53,6 +66,7 @@ type EmployeeVoiceCountsResponse = {
 
 export default function EmployeeVoice() {
   const toast = useToaster();
+  const hasPermission = useHasPermission();
 
   const { data, isLoading, isError } = useQuery<EmployeeVoiceCountsResponse>({
     queryKey: ["employee-voice-counts"],
@@ -103,7 +117,9 @@ export default function EmployeeVoice() {
           </Grid>
         ))}
       </Grid>
-      <CustomTabs tabs={tabs} />
+      <CustomTabs
+        tabs={tabs?.filter((tab) => hasPermission(tab.permissionKey) !== false)}
+      />
     </div>
   );
 }

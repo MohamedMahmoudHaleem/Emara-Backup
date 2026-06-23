@@ -3,17 +3,18 @@ import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   exportTextMessagesDetailsService,
   getTextMessagesService,
 } from "@/services/textMessages";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import { Box, Grid, IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TextMessageModal from "./TextMessageModal";
 import { ITextMessage } from "./message.type";
-import { formatFilters } from "@/utils/helpers/formatFilters";
 
 const messagesCount = {
   total: {
@@ -159,7 +160,11 @@ export default function TextMessages() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-        buttons={<ExportButton service={exportTextMessagesDetailsService} />}
+        buttons={
+          <AuthorizationBoundary isElement permissions={"text_messages.export"}>
+            <ExportButton service={exportTextMessagesDetailsService} />
+          </AuthorizationBoundary>
+        }
       />
     </Box>
   );
