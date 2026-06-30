@@ -109,7 +109,7 @@ const getTheme = (fontSize?: number) =>
             boxShadow: "none",
             "&:hover": { boxShadow: "none" },
           },
-          outlined: {
+          outlinedPrimary: {
             borderColor: "#E0E0E0",
             color: "#333333",
             "&:hover": {
@@ -117,7 +117,7 @@ const getTheme = (fontSize?: number) =>
               backgroundColor: "#F5F5F5",
             },
           },
-          contained: {
+          containedPrimary: {
             "&:hover": { backgroundColor: "#166A45" },
           },
           endIcon: { margin: 0 },
