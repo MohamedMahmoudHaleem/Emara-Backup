@@ -1,4 +1,9 @@
-import { createTheme, type PaletteOptions } from "@mui/material/styles";
+import { CssVarsTheme, OutlinedInputProps, Theme } from "@mui/material";
+import {
+  createTheme,
+  Interpolation,
+  type PaletteOptions,
+} from "@mui/material/styles";
 import type {} from "@mui/x-date-pickers/themeAugmentation";
 declare module "@mui/material/styles" {
   interface Palette {
@@ -21,6 +26,38 @@ declare module "@mui/material/styles" {
     };
   }
 }
+
+const inputStyles: Interpolation<
+  OutlinedInputProps &
+    Record<string, unknown> & {
+      ownerState: OutlinedInputProps & Record<string, unknown>;
+    } & {
+      theme: Omit<Theme, "components" | "palette"> & CssVarsTheme;
+    }
+> = {
+  minHeight: "40px",
+
+  "&:not(.Mui-error).Mui-focused .MuiOutlinedInput-notchedOutline": {
+    border: "1px solid #9DA4AE",
+    borderBottom: "2px solid #0D121C",
+  },
+
+  "&.Mui-error .MuiOutlinedInput-notchedOutline": {
+    border: "1px solid #B42318 !important",
+  },
+
+  "&:not(.Mui-error):hover .MuiOutlinedInput-notchedOutline": {
+    border: "1px solid #384250",
+  },
+  "&:not(.Mui-error):hover.Mui-focused .MuiOutlinedInput-notchedOutline": {
+    border: "1px solid #384250",
+    borderBottom: "2px solid #0D121C",
+  },
+  "& legend": { display: "none" },
+  "& fieldset": {
+    top: 0,
+  },
+};
 
 const getTheme = (fontSize?: number) =>
   createTheme({
@@ -94,7 +131,7 @@ const getTheme = (fontSize?: number) =>
             "& .MuiInputBase-input::placeholder": {
               color: "#384250",
             },
-            "&:active": {
+            "&:not(.Mui-error):active": {
               backgroundColor: "#F3F4F6",
               "& .MuiOutlinedInput-notchedOutline": {
                 borderColor: "#9DA4AE !important",
@@ -110,25 +147,19 @@ const getTheme = (fontSize?: number) =>
                 right: "50%",
                 transform: "translate(50%, 0)",
               },
+              "&.Mui-error .MuiOutlinedInput-notchedOutline": {
+                borderBottom: "2px solid #B42318",
+              },
+            },
+            "&.Mui-error:active": {
+              borderBottom: "1px solid #B42318",
             },
           },
         },
       },
       MuiOutlinedInput: {
         styleOverrides: {
-          root: {
-            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-              border: "1px solid #9DA4AE",
-              borderBottom: "2px solid #0D121C !important",
-            },
-            "&:hover .MuiOutlinedInput-notchedOutline": {
-              border: "1px solid #384250",
-            },
-            "& legend": { display: "none" },
-            "& fieldset": {
-              top: 0,
-            },
-          },
+          root: { ...inputStyles },
         },
       },
       MuiTextField: {
@@ -139,18 +170,7 @@ const getTheme = (fontSize?: number) =>
         },
         styleOverrides: {
           root: {
-            minHeight: "40px",
-            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-              border: "1px solid #9DA4AE",
-              borderBottom: "2px solid #0D121C !important",
-            },
-            "&:hover .MuiOutlinedInput-notchedOutline": {
-              border: "1px solid #384250",
-            },
-            "& legend": { display: "none" },
-            "& fieldset": {
-              top: 0,
-            },
+            ...inputStyles,
           },
         },
       },
@@ -158,7 +178,7 @@ const getTheme = (fontSize?: number) =>
         styleOverrides: {
           root: {
             fontSize: "14px",
-            marginLeft:0,
+            marginLeft: 0,
             "&.Mui-error": {
               display: "flex",
               alignItems: "center",
