@@ -12,7 +12,7 @@ import { useMutation } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useCallback, useState } from "react";
 import { useForm, type FieldValues } from "react-hook-form";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { yupResolver } from "../../../node_modules/@hookform/resolvers/yup/src/yup";
 import OAuthLoginBtn from "./OAuthLoginBtn";
@@ -22,13 +22,13 @@ const schema = yup
     email: yup
       .string()
       .trim()
-      .email("errors:please_enter_a_valid_email_address")
-      .required("errors:email_is_required"),
+      .email("ادخل بريد الكتروني صحيح")
+      .required("البريد الالكتروني مطلوب"),
     password: yup
       .string()
       .trim()
-      .min(8, "errors:password_must_be_at_least_8_characters")
-      .required("errors:password_is_required"),
+      .min(8, "كلمة المرور لا تقل عن 8 احرف")
+      .required("كلمة المرور مطلوبة"),
   })
   .required();
 
@@ -78,14 +78,30 @@ export default function Login() {
         style={{ width: "100%", height: "100%" }}
       >
         <Box display={"flex"} alignItems={"center"} gap={3} sx={{ mb: 5 }}>
-          <img src="/assets/images/icons/login.svg" alt="" />
+          <Box
+            sx={{
+              backgroundColor: "#F9FAFB",
+              width: "56px",
+              height: "56px",
+              borderRadius: "50%",
+              display: "grid",
+              placeItems: "center",
+            }}
+          >
+            <img src="/assets/images/icons/login.svg" alt="" />
+          </Box>
 
           <Box>
             <Typography variant="h5" fontWeight={700}>
               تسجيل الدخول
             </Typography>
 
-            <Typography variant="h6" fontWeight={400} sx={{ mt: 1 }}>
+            <Typography
+              variant="h6"
+              color="#384250"
+              fontWeight={400}
+              sx={{ mt: 1 }}
+            >
               اهلًا بعودتك👋، من فضلك قم بإدخال البيانات التالية
             </Typography>
           </Box>
@@ -149,19 +165,6 @@ export default function Login() {
             label="تذكرني"
             style={{ margin: 0 }}
           />
-
-          <Typography
-            variant="subtitle2"
-            component={Link}
-            to={"/forgotPassword"}
-            sx={{
-              fontWeight: "medium",
-              textDecoration: "none",
-              color: "primary.main",
-            }}
-          >
-            هل نسيت كلمة المرور؟
-          </Typography>
         </Box>
 
         <Button

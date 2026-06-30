@@ -50,6 +50,9 @@ const getTheme = (fontSize?: number) =>
       text: {
         primary: "#161616",
       },
+      error: {
+        main: "#b42318",
+      },
     } as PaletteOptions,
     components: {
       MuiCssBaseline: {
@@ -88,7 +91,26 @@ const getTheme = (fontSize?: number) =>
         defaultProps: { size: "small" },
         styleOverrides: {
           root: {
-            minHeight: "40px",
+            "& .MuiInputBase-input::placeholder": {
+              color: "#384250",
+            },
+            "&:active": {
+              backgroundColor: "#F3F4F6",
+              "& .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#9DA4AE !important",
+              },
+              "&:before": {
+                content: '""',
+                position: "absolute",
+                height: "2px",
+                maxWidth: "112px",
+                width: "100%",
+                bottom: 0,
+                backgroundColor: "#0D121C",
+                right: "50%",
+                transform: "translate(50%, 0)",
+              },
+            },
           },
         },
       },
@@ -97,13 +119,44 @@ const getTheme = (fontSize?: number) =>
           root: {
             "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
               border: "1px solid #9DA4AE",
-              borderBottom: "2px solid #0D121C",
+              borderBottom: "2px solid #0D121C !important",
             },
             "&:hover .MuiOutlinedInput-notchedOutline": {
-              border: "1px solid #9DA4AE",
-              borderBottom: "2px solid #0D121C",
+              border: "1px solid #384250",
+            },
+            "& legend": { display: "none" },
+            "& fieldset": {
+              top: 0,
             },
           },
+        },
+      },
+      MuiTextField: {
+        defaultProps: {
+          size: "small",
+          fullWidth: true,
+          variant: "outlined",
+        },
+        styleOverrides: {
+          root: {
+            minHeight: "40px",
+            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              border: "1px solid #9DA4AE",
+              borderBottom: "2px solid #0D121C !important",
+            },
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              border: "1px solid #384250",
+            },
+            "& legend": { display: "none" },
+            "& fieldset": {
+              top: 0,
+            },
+          },
+        },
+      },
+      MuiFormHelperText: {
+        styleOverrides: {
+          root: { fontSize: "14px" },
         },
       },
       MuiPagination: {
@@ -146,26 +199,6 @@ const getTheme = (fontSize?: number) =>
             borderRadius: "8px",
             boxShadow: "0px 24px 48px -12px #1018282E",
             minWidth: "170px",
-          },
-        },
-      },
-      MuiTextField: {
-        defaultProps: {
-          size: "small",
-          fullWidth: true,
-          variant: "outlined",
-        },
-        styleOverrides: {
-          root: {
-            minHeight: "40px",
-            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-              border: "1px solid #9DA4AE",
-              borderBottom: "2px solid #0D121C",
-            },
-            "&:hover .MuiOutlinedInput-notchedOutline": {
-              border: "1px solid #9DA4AE",
-              borderBottom: "2px solid #0D121C",
-            },
           },
         },
       },
