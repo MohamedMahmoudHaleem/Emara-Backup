@@ -156,7 +156,26 @@ const getTheme = (fontSize?: number) =>
       },
       MuiFormHelperText: {
         styleOverrides: {
-          root: { fontSize: "14px" },
+          root: {
+            fontSize: "14px",
+            marginLeft:0,
+            "&.Mui-error": {
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+
+              "&::before": {
+                content: '""',
+                display: "inline-block",
+                width: 16,
+                height: 16,
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "contain",
+                backgroundImage: `url("/assets/images/icons/error-alert.svg")`,
+                flexShrink: 0,
+              },
+            },
+          },
         },
       },
       MuiPagination: {
