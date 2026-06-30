@@ -16,6 +16,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { yupResolver } from "../../../node_modules/@hookform/resolvers/yup/src/yup";
 import OAuthLoginBtn from "./OAuthLoginBtn";
+import { SvgColor } from "@/Components/SvgColor";
 
 const schema = yup
   .object({
@@ -116,6 +117,20 @@ export default function Login() {
           sx={{ mb: 3 }}
           error={!!errors.email}
           helperText={errors.email?.message}
+          slotProps={{
+            input: {
+              style: { paddingRight: 8 },
+              startAdornment: (
+                <InputAdornment position="end" sx={{ mr: 1 }}>
+                  <SvgColor
+                    width={20}
+                    src="/assets/images/icons/mail-2.svg"
+                    color="#161616"
+                  />
+                </InputAdornment>
+              ),
+            },
+          }}
         />
 
         <CustomInput
@@ -129,7 +144,12 @@ export default function Login() {
           helperText={errors.password?.message}
           slotProps={{
             input: {
-              style: { paddingLeft: 0 },
+              style: { paddingLeft: 0, paddingRight: 8 },
+              startAdornment: (
+                <InputAdornment position="end" sx={{ mr: 1 }}>
+                  <img src="/assets/images/icons/lock.svg" alt="" />
+                </InputAdornment>
+              ),
               endAdornment: (
                 <InputAdornment position="end">
                   <Button
@@ -161,7 +181,7 @@ export default function Login() {
           sx={{ mb: 3, mt: 2 }}
         >
           <FormControlLabel
-            control={<Checkbox defaultChecked sx={{ p: 0, mr: 1 }} />}
+            control={<Checkbox defaultChecked sx={{ p: 0, mr: 2 }} />}
             label="تذكرني"
             style={{ margin: 0 }}
           />
