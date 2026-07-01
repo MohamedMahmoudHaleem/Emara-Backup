@@ -1,4 +1,5 @@
 import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
+import CustomCheckbox from "@/Components/CustomCheckbox";
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
@@ -8,14 +9,7 @@ import { TObject } from "@/utils/connection/network";
 import useToaster from "@/utils/hooks/useSnackbar";
 import CustomModal from "@Components/CustomModal";
 import { yupResolver } from "@hookform/resolvers/yup";
-import {
-  Box,
-  Button,
-  Checkbox,
-  FormControl,
-  Grid,
-  Typography,
-} from "@mui/material";
+import { Box, Button, FormControl, Grid, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
@@ -198,7 +192,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                   name="is_public"
                   control={control}
                   render={({ field }) => (
-                    <Checkbox {...field} checked={field.value} />
+                    <CustomCheckbox {...field} checked={field.value} />
                   )}
                 />
                 <Typography sx={{ fontSize: "14px", color: "#161616" }}>
@@ -210,7 +204,7 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                   name="is_mailable"
                   control={control}
                   render={({ field }) => (
-                    <Checkbox {...field} checked={field.value} />
+                    <CustomCheckbox {...field} checked={field.value} />
                   )}
                 />
                 <Typography sx={{ fontSize: "14px", color: "#161616" }}>

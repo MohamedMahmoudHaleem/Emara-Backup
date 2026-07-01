@@ -1,12 +1,5 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import {
-    Box,
-    Button,
-    Checkbox,
-    FormControlLabel,
-    Grid,
-    Stack,
-} from "@mui/material";
+import { Box, Button, FormControlLabel, Grid, Stack } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
@@ -22,6 +15,7 @@ import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { type ShareFileFormValues } from "../shareFiles.types";
+import CustomCheckbox from "@/Components/CustomCheckbox";
 
 const schema: yup.ObjectSchema<ShareFileFormValues> = yup.object({
   title: yup
@@ -197,7 +191,10 @@ export default function UploadFileModal({ open, onClose }: Props) {
                       field.onChange(checked);
                     }}
                     control={
-                      <Checkbox checked={field?.value} sx={{ p: 0, mr: 1 }} />
+                      <CustomCheckbox
+                        checked={field?.value}
+                        sx={{ p: 0, mr: 1 }}
+                      />
                     }
                     label={"إضافة كمفضلة"}
                     style={{ margin: 0 }}

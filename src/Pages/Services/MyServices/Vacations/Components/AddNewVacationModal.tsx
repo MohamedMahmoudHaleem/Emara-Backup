@@ -1,9 +1,9 @@
+import CustomCheckbox from "@/Components/CustomCheckbox";
 import CustomModal from "@Components/CustomModal";
 import StatusChip from "@Components/StatusChip";
 import {
   Box,
   Button,
-  Checkbox,
   FormControl,
   Grid,
   MenuItem,
@@ -168,7 +168,10 @@ export default function AddNewVacationModal({ open, onClose }: Props) {
         {/* استلام راتب الإجازة مقدمًا */}
         <Grid size={{ md: 12 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-            <Checkbox checked={receiveSalary} onChange={handleCheckboxChange} />
+            <CustomCheckbox
+              checked={receiveSalary}
+              onChange={handleCheckboxChange}
+            />
             <Typography sx={{ fontSize: "14px", color: "#161616" }}>
               إستلام راتب الإجازة مقدمًا
             </Typography>

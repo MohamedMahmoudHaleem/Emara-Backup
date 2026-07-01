@@ -4,7 +4,6 @@ import {
   IconButton,
   Input,
   Radio,
-  Checkbox,
   Stack,
 } from "@mui/material";
 import { Controller, type FieldArrayWithId } from "react-hook-form";
@@ -12,6 +11,7 @@ import { Controller, type FieldArrayWithId } from "react-hook-form";
 import { SvgColor } from "@/Components/SvgColor";
 
 import { type QuestionOptionsListProps } from "./question-item.types";
+import CustomCheckbox from "@/Components/CustomCheckbox";
 
 const MIN_OPTIONS = 2;
 
@@ -39,7 +39,7 @@ export function QuestionOptionsList({
       {options.map(
         (
           option: FieldArrayWithId<any, "questions", "id">,
-          optionIndex: number
+          optionIndex: number,
         ) => (
           <Stack
             key={option.id}
@@ -47,10 +47,8 @@ export function QuestionOptionsList({
             alignItems="center"
             spacing={1}
           >
-            {questionType === "multiple_choice" ? (
-              <Radio disabled />
-            ) : null}
-            {questionType === "checkboxes" ? <Checkbox disabled /> : null}
+            {questionType === "multiple_choice" ? <Radio disabled /> : null}
+            {questionType === "checkboxes" ? <CustomCheckbox isDisabled /> : null}
 
             <Controller
               control={control}
@@ -100,12 +98,14 @@ export function QuestionOptionsList({
               </IconButton>
             )}
           </Stack>
-        )
+        ),
       )}
 
       {readOnly ? null : (
         <Button
-          startIcon={<SvgColor width={20} src="/assets/images/icons/plus.svg" />}
+          startIcon={
+            <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+          }
           sx={{ mt: 2 }}
           type="button"
           onClick={() => onAddOption()}

@@ -1,8 +1,8 @@
+import { SvgColor } from "@/Components/SvgColor";
 import CustomInput from "@Components/CustomInput";
 import {
   Box,
   Button,
-  Checkbox,
   FormControlLabel,
   InputAdornment,
   Typography,
@@ -16,7 +16,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { yupResolver } from "../../../node_modules/@hookform/resolvers/yup/src/yup";
 import OAuthLoginBtn from "./OAuthLoginBtn";
-import { SvgColor } from "@/Components/SvgColor";
+import CustomCheckbox from "@/Components/CustomCheckbox";
 
 const schema = yup
   .object({
@@ -181,7 +181,7 @@ export default function Login() {
           sx={{ mb: 3, mt: 2 }}
         >
           <FormControlLabel
-            control={<Checkbox defaultChecked sx={{ p: 0, mr: 2 }} />}
+            control={<CustomCheckbox defaultChecked sx={{ p: 0, mr: 1 }} />}
             label="تذكرني"
             style={{ margin: 0 }}
           />

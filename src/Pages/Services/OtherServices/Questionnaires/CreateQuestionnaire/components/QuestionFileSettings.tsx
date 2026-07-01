@@ -1,18 +1,18 @@
 import {
   Box,
-  Checkbox,
   FormControlLabel,
   FormGroup,
   FormHelperText,
+  MenuItem,
   Stack,
   Switch,
   TextField,
   Typography,
-  MenuItem,
 } from "@mui/material";
 import { Controller } from "react-hook-form";
 
 import { type QuestionFileSettingsProps } from "./question-item.types";
+import CustomCheckbox from "@/Components/CustomCheckbox";
 
 export function QuestionFileSettings({
   control,
@@ -72,7 +72,7 @@ export function QuestionFileSettings({
                         key={option.value}
                         disabled={readOnly}
                         control={
-                          <Checkbox
+                          <CustomCheckbox
                             checked={checked}
                             sx={{ p: 0 }}
                             onChange={(event) => {
@@ -86,8 +86,8 @@ export function QuestionFileSettings({
 
                               field.onChange(
                                 (field.value ?? []).filter(
-                                  (value: string) => value !== option.value
-                                )
+                                  (value: string) => value !== option.value,
+                                ),
                               );
                             }}
                           />

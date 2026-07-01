@@ -4,7 +4,6 @@ import {
   Interpolation,
   type PaletteOptions,
 } from "@mui/material/styles";
-import type {} from "@mui/x-date-pickers/themeAugmentation";
 declare module "@mui/material/styles" {
   interface Palette {
     border: {
@@ -135,6 +134,7 @@ const getTheme = (fontSize?: number) =>
               backgroundColor: "#F3F4F6",
               "& .MuiOutlinedInput-notchedOutline": {
                 borderColor: "#9DA4AE !important",
+                borderBottom: "1px solid #9DA4AE !important",
               },
               "&:before": {
                 content: '""',
@@ -146,9 +146,7 @@ const getTheme = (fontSize?: number) =>
                 backgroundColor: "#0D121C",
                 right: "50%",
                 transform: "translate(50%, 0)",
-              },
-              "&.Mui-error .MuiOutlinedInput-notchedOutline": {
-                borderBottom: "2px solid #B42318",
+                zIndex: 2,
               },
             },
             "&.Mui-error:active": {
@@ -171,6 +169,37 @@ const getTheme = (fontSize?: number) =>
         styleOverrides: {
           root: {
             ...inputStyles,
+          },
+        },
+      },
+      MuiCheckbox: {
+        styleOverrides: {
+          root: {
+            padding: "8px !important",
+            marginRight: "8px",
+            "&:hover": {
+              backgroundColor: "#F3F4F6",
+            },
+            "&:active": {
+              backgroundColor: "#F3F4F6",
+            },
+            "&:active .MuiSvgIcon-root": {
+              fill: "#6C737F",
+              position: "relative",
+            },
+            "&:active::before": {
+              content: '""',
+              position: "absolute",
+              backgroundColor: "#D2D6DB",
+              borderRadius: "4px",
+              top: 12,
+              bottom: 12,
+              right: 12,
+              left: 12,
+            },
+            "& svg": {
+              width: 24,
+            },
           },
         },
       },

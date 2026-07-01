@@ -9,7 +9,6 @@ import Ratings from "@/Pages/Services/OtherServices/Offers/components/Ratings";
 import {
   Box,
   Button,
-  Checkbox,
   FormControl,
   FormControlLabel,
   FormLabel,
@@ -21,6 +20,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { IFilter } from "./types/filter.type";
+import CustomCheckbox from "@/Components/CustomCheckbox";
 
 type Props = {
   filters: IFilter[];
@@ -137,7 +137,7 @@ export default function FiltersDynamicForm({
                             field.onChange(checked);
                           }}
                           control={
-                            <Checkbox
+                            <CustomCheckbox
                               checked={field?.value}
                               sx={{ p: 0, mr: 1 }}
                             />
@@ -306,7 +306,7 @@ export default function FiltersDynamicForm({
                 }[type ?? "text"]
               }
             </Box>
-          )
+          ),
         )}
 
         <Button
@@ -318,9 +318,9 @@ export default function FiltersDynamicForm({
               value
                 ? Object.keys(value)?.reduce(
                     (acc, key) => ({ ...acc, [key]: "" }),
-                    {}
+                    {},
                   )
-                : undefined
+                : undefined,
             );
             // handlePageChange?.(1);
           }}

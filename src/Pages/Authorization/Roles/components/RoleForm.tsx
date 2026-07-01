@@ -1,19 +1,19 @@
+import CustomCheckbox from "@/Components/CustomCheckbox";
 import CustomInput from "@/Components/CustomInput";
+import Loader from "@/Components/Loader";
+import { getPermissionsService } from "@/services/authorization";
 import {
   Box,
   Button,
-  Checkbox,
   FormControl,
   FormControlLabel,
   FormHelperText,
   Grid,
   Typography,
 } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 import { Controller, useFormContext } from "react-hook-form";
 import { IRoleForm } from "../types/role.type";
-import { useQuery } from "@tanstack/react-query";
-import { getPermissionsService } from "@/services/authorization";
-import Loader from "@/Components/Loader";
 
 interface Props {
   btnText?: string;
@@ -84,37 +84,25 @@ export default function RoleForm({
                           (permission: { id: number; name: string }) => (
                             <Grid key={permission?.id} size={4}>
                               <FormControlLabel
+                                {...field}
                                 control={
-                                  <Checkbox
-                                    sx={{
-                                      cursor: field?.disabled
-                                        ? "default"
-                                        : "pointer",
-                                    }}
-                                    disableRipple={field?.disabled}
-                                    readOnly={field?.disabled}
+                                  <CustomCheckbox
                                     checked={field?.value?.includes(
                                       permission?.id,
                                     )}
-                                    onClick={(e) =>
-                                      field?.disabled && e.preventDefault()
-                                    }
-                                    onChange={(e, v) => {
-                                      e.preventDefault();
-                                      if (!field?.disabled) {
-                                        if (v)
-                                          setValue("permissions", [
-                                            ...(field?.value ?? []),
-                                            permission?.id,
-                                          ]);
-                                        else
-                                          setValue(
-                                            "permissions",
-                                            field?.value?.filter(
-                                              (p) => p !== permission?.id,
-                                            ),
-                                          );
-                                      }
+                                    onChange={(_, v) => {
+                                      if (v)
+                                        setValue("permissions", [
+                                          ...(field?.value ?? []),
+                                          permission?.id,
+                                        ]);
+                                      else
+                                        setValue(
+                                          "permissions",
+                                          field?.value?.filter(
+                                            (p) => p !== permission?.id,
+                                          ),
+                                        );
                                     }}
                                   />
                                 }

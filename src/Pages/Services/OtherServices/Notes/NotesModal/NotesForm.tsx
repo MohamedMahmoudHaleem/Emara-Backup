@@ -4,7 +4,6 @@ import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import {
   Box,
   Button,
-  Checkbox,
   FormControl,
   FormControlLabel,
   FormHelperText,
@@ -13,6 +12,7 @@ import {
 } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { INotesForm } from "../note.type";
+import CustomCheckbox from "@/Components/CustomCheckbox";
 interface Props {
   btnText?: string;
   onClose?: () => void;
@@ -97,7 +97,7 @@ export default function NotesForm({
                   <FormControlLabel
                     sx={{ cursor: disabled ? "default" : "pointer" }}
                     control={
-                      <Checkbox
+                      <CustomCheckbox
                         {...fieldProps}
                         checked={!!field.value}
                         sx={{
@@ -139,7 +139,7 @@ export default function NotesForm({
                   <FormControlLabel
                     sx={{ cursor: disabled ? "default" : "pointer" }}
                     control={
-                      <Checkbox
+                      <CustomCheckbox
                         {...fieldProps}
                         checked={!!field.value}
                         sx={{
