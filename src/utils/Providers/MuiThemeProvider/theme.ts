@@ -99,6 +99,7 @@ const getTheme = (fontSize?: number) =>
       `,
       },
       MuiButton: {
+        defaultProps: { disableRipple: true },
         styleOverrides: {
           root: {
             gap: "8px",
@@ -118,6 +119,11 @@ const getTheme = (fontSize?: number) =>
           },
           containedPrimary: {
             "&:hover": { backgroundColor: "#166A45" },
+            "&:active": { backgroundColor: "#104631" },
+          },
+          containedError: {
+            "&:hover": { backgroundColor: "#D92D20" },
+            "&:active": { backgroundColor: "#7A271A" },
           },
           endIcon: { margin: 0 },
           startIcon: { margin: 0 },
