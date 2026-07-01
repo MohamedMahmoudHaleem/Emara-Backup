@@ -123,7 +123,11 @@ const getTheme = (fontSize?: number) =>
           },
           containedError: {
             "&:hover": { backgroundColor: "#D92D20" },
-            "&:active": { backgroundColor: "#7A271A" },
+            "&:active": { backgroundColor: "#E5E7EB" },
+          },
+          textInherit: {
+            "&:hover": { backgroundColor: "#F3F4F6" },
+            "&:active": { backgroundColor: "#E5E7EB" },
           },
           endIcon: { margin: 0 },
           startIcon: { margin: 0 },

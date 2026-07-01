@@ -54,10 +54,15 @@ const DeleteDialogue = ({
           alignItems: "flex-start",
         }}
       >
-        <Typography fontWeight={600} variant="h6" sx={{ my: 1.5 }}>
+        <Typography
+          color="#1f2a37"
+          fontWeight={600}
+          variant="h6"
+          sx={{ my: 1.5 }}
+        >
           {title}
         </Typography>
-        <Typography color="#667085" variant="body2">
+        <Typography color="#384250" variant="body2">
           {subtitle}
         </Typography>
       </Box>
@@ -66,6 +71,7 @@ const DeleteDialogue = ({
           display: "flex",
           alignItems: "center",
           mt: 2,
+          gap: 1,
         }}
       >
         <Button
