@@ -103,11 +103,27 @@ export default function NavParentItem({
                       pr: 4,
                       borderRadius: "4px",
                       backgroundColor: selected ? "#F3F4F6" : "",
+                      "& > #indicator": {
+                        backgroundColor: selected ? "#9DA4AE" : "transparent",
+                      },
+                      "&:hover": {
+                        backgroundColor: "#F3F4F6",
+
+                        "& > #indicator": {
+                          backgroundColor: "#9DA4AE",
+                        },
+                      },
+                      "&:active": {
+                        backgroundColor: "#E5E7EB",
+                        "& > #indicator": {
+                          backgroundColor: "#1F2A37",
+                        },
+                      },
                     }}
                     component={Link}
                     to={url}
                   >
-                    {selected && <SelectIndicator />}
+                    <SelectIndicator id="indicator" />
 
                     <ListItemText
                       slotProps={{

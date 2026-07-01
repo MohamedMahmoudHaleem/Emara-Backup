@@ -17,7 +17,7 @@ const DrawerContent = () => {
 
   return (
     <div style={{ height: "100dvh" }}>
-      <Toolbar>
+      <Toolbar sx={{ pb: 2 }}>
         <img src="/assets/images/logo/logo.svg" alt="" />
       </Toolbar>
       <DrawerContainer>

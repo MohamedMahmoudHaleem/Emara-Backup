@@ -1,4 +1,5 @@
 import {
+  Box,
   ListItem,
   ListItemButton,
   ListItemIcon,
@@ -8,10 +9,9 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import type { NavItem } from "./navData";
 
-export const SelectIndicator = styled("div")(() => ({
+export const SelectIndicator = styled(Box)(() => ({
   width: "6px",
   height: "24px",
-  backgroundColor: "#9DA4AE",
   borderRadius: "9999px",
   position: "absolute",
   left: 0,
@@ -24,15 +24,37 @@ export default function NavItem({ label, icon, path, Icon }: NavItem) {
     <ListItem key={label} disablePadding>
       <ListItemButton
         {...(path ? { component: Link, to: path } : {})}
-        sx={{ borderRadius: "4px", backgroundColor: selected ? "#F3F4F6" : "" }}
+        sx={{
+          borderRadius: "4px",
+          backgroundColor: selected ? "#F3F4F6" : "",
+          "& > #indicator": {
+            backgroundColor: selected ? "#9DA4AE" : "transparent",
+          },
+          "&:hover": {
+            backgroundColor: "#F3F4F6",
+
+            "& > #indicator": {
+              backgroundColor: "#9DA4AE",   
+            },
+          },
+          "&:active": {
+            backgroundColor: "#E5E7EB",
+            "& > #indicator": {
+              backgroundColor: "#1F2A37",
+            },
+          },
+        }}
       >
-        {selected && <SelectIndicator />}
+        <SelectIndicator id="indicator" />
+
         {icon && (
           <ListItemIcon sx={{ minWidth: "24px" }}>
             <img src={`/assets/images/icons/${icon}`} alt="" />
           </ListItemIcon>
         )}
+
         {Icon && <ListItemIcon sx={{ minWidth: "24px" }}>{Icon}</ListItemIcon>}
+
         <ListItemText
           slotProps={{
             primary: { variant: "subtitle2", fontWeight: 600 },
