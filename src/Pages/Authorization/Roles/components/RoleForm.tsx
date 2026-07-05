@@ -216,29 +216,18 @@ export default function RoleForm({
               <Button
                 type="button"
                 variant="contained"
-                fullWidth
                 onClick={btnClick}
                 key="btn"
               >
                 {btnText}
               </Button>
             ) : (
-              <Button
-                loading={isLoading}
-                type="submit"
-                variant="contained"
-                fullWidth
-              >
+              <Button loading={isLoading} type="submit" variant="contained">
                 {btnText}
               </Button>
             )}
             {onClose && (
-              <Button
-                disabled={isLoading}
-                onClick={onClose}
-                variant="outlined"
-                fullWidth
-              >
+              <Button disabled={isLoading} onClick={onClose} variant="outlined">
                 إغلاق
               </Button>
             )}
