@@ -91,7 +91,6 @@ export default function AccountMenu() {
               width: 48,
               height: 48,
               marginLeft: 5,
-              border: "2px solid #E5E7EB",
             }}
           >
             {profile?.name?.charAt(0)?.toUpperCase()}
