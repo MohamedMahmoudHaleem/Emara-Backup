@@ -120,6 +120,13 @@ const getTheme = (fontSize?: number) =>
           containedPrimary: {
             "&:hover": { backgroundColor: "#166A45" },
             "&:active": { backgroundColor: "#104631" },
+            "&:focus-visible": {
+              border: "2px solid #fff",
+              boxShadow: "0 0 0 2px #161616",
+            },
+            "&:focus:not(:focus-visible)": {
+              backgroundColor: "#104631",
+            },
           },
           containedError: {
             "&:hover": { backgroundColor: "#D92D20" },
