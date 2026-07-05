@@ -1,4 +1,5 @@
 import { Box, Container, IconButton, styled } from "@mui/material";
+import { Link } from "react-router-dom";
 import AccountMenu from "./AccountMenu";
 import NavSearch from "./NavSearch";
 
@@ -38,7 +39,11 @@ export default function Navbar({ handleDrawerToggle }: Props) {
           </Box>
 
           <AccountContainer>
-            <IconButton style={{ margin: "0px 10px" }}>
+            <IconButton
+              style={{ margin: "0px 10px" }}
+              component={Link}
+              to="/notifications"
+            >
               <img width={24} src="/assets/images/icons/bell.svg" alt="" />
             </IconButton>
             <AccountMenu />
