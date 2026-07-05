@@ -23,6 +23,7 @@ export default function NavItem({ label, icon, path, Icon }: NavItem) {
   return (
     <ListItem key={label} disablePadding>
       <ListItemButton
+        disableRipple
         {...(path ? { component: Link, to: path } : {})}
         sx={{
           borderRadius: "4px",
@@ -34,7 +35,7 @@ export default function NavItem({ label, icon, path, Icon }: NavItem) {
             backgroundColor: "#F3F4F6",
 
             "& > #indicator": {
-              backgroundColor: "#9DA4AE",   
+              backgroundColor: "#9DA4AE",
             },
           },
           "&:active": {
@@ -42,6 +43,18 @@ export default function NavItem({ label, icon, path, Icon }: NavItem) {
             "& > #indicator": {
               backgroundColor: "#1F2A37",
             },
+          },
+          "&:focus-visible": {
+            border: "2px solid #161616",
+          },
+          "&:focus": {
+            "& > #indicator": {
+              backgroundColor: "#1B8354",
+            },
+            "& .MuiListItemText-root": {
+              color: "#1B8354",
+            },
+            backgroundColor: "#E5E7EB",
           },
         }}
       >

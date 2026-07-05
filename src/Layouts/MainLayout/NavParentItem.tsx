@@ -49,8 +49,16 @@ export default function NavParentItem({
         <>
           <ListItem key={label} disablePadding>
             <ListItemButton
-              style={{ borderRadius: "4px" }}
               onClick={handleClick}
+              sx={{
+                borderRadius: "4px",
+                "&:focus-visible": {
+                  border: "2px solid #161616",
+                },
+                "&:focus": {
+                  backgroundColor: "transparent",
+                },
+              }}
             >
               {icon && (
                 <ListItemIcon sx={{ minWidth: "24px" }}>
@@ -108,7 +116,6 @@ export default function NavParentItem({
                       },
                       "&:hover": {
                         backgroundColor: "#F3F4F6",
-
                         "& > #indicator": {
                           backgroundColor: "#9DA4AE",
                         },
@@ -118,6 +125,18 @@ export default function NavParentItem({
                         "& > #indicator": {
                           backgroundColor: "#1F2A37",
                         },
+                      },
+                      "&:focus-visible": {
+                        border: "2px solid #161616",
+                      },
+                      "&:focus": {
+                        "& > #indicator": {
+                          backgroundColor: "#1B8354",
+                        },
+                        "& .MuiListItemText-root": {
+                          color: "#1B8354",
+                        },
+                        backgroundColor: "#E5E7EB",
                       },
                     }}
                     component={Link}
