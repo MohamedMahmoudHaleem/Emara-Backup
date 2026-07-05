@@ -122,7 +122,8 @@ const getTheme = (fontSize?: number) =>
             "&:active": { backgroundColor: "#104631" },
             "&:focus-visible": {
               border: "2px solid #fff",
-              boxShadow: "0 0 0 2px #161616",
+              outline: "2px solid #161616",
+              boxShadow: "none",
             },
             "&:focus:not(:focus-visible)": {
               backgroundColor: "#104631",
@@ -216,6 +217,11 @@ const getTheme = (fontSize?: number) =>
             },
             "& svg": {
               width: 24,
+            },
+            "&.Mui-focusVisible .MuiSvgIcon-root": {
+              borderRadius: "2px",
+              outline: "2px solid #161616",
+              outlineOffset: "-1px",
             },
           },
         },

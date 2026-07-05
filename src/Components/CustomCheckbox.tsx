@@ -3,7 +3,13 @@ import { Box, Checkbox, CheckboxProps } from "@mui/material";
 type Props = { isDisabled?: boolean } & CheckboxProps;
 
 const CheckboxIcon = ({ icon }: { icon: string }) => (
-  <Box width={24} height={24} display="grid" sx={{ placeItems: "center" }}>
+  <Box
+    width={24}
+    height={24}
+    display="grid"
+    sx={{ placeItems: "center" }}
+    className="MuiSvgIcon-root"
+  >
     <img width={18} src={`/assets/images/icons/checkbox/${icon}.svg`} alt="" />
   </Box>
 );
