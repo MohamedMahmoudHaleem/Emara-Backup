@@ -210,18 +210,13 @@ export default function PersonalDataForm({ userData }: Props) {
               {"حفظ التعديل"}
             </Button>
             <Button
-              variant="contained"
+              variant="outlined"
               onClick={() => {
                 reset({ phone: userData?.phone || "" });
                 setIsEditing(false);
               }}
               disabled={isPending}
-              sx={{
-                px: "2rem",
-                bgcolor: "transparent",
-                border: "solid 1px #D2D6DB",
-                color: "#000",
-              }}
+              sx={{ px: "2rem" }}
             >
               إلغاء
             </Button>
