@@ -46,8 +46,9 @@ export default function NavItem({ label, icon, path, Icon }: NavItem) {
           },
           "&:focus-visible": {
             border: "2px solid #161616",
+            backgroundColor:selected ? "#F3F4F6" : "transparent",
           },
-          "&:focus": {
+          "&:focus:not(:focus-visible)": {
             "& > #indicator": {
               backgroundColor: "#1B8354",
             },
