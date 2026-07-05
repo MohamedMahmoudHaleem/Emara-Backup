@@ -15,7 +15,8 @@ const IconBox = styled(Box)(({ theme }) => ({
   borderRadius: 50,
   padding: "16px",
   gap: "6px",
-  width: "fit-content",
+  width:"32px",
+  height:"32px",
 }));
 
 export default function PerformanceOverview() {
@@ -35,7 +36,7 @@ export default function PerformanceOverview() {
         <IconBox>
           <SvgColor
             src="/assets/images/icons/performance.svg"
-            width="18px"
+            width="14px"
             color="#067647"
           />
         </IconBox>
@@ -48,7 +49,7 @@ export default function PerformanceOverview() {
             alignItems: "center",
           }}
         >
-          <Typography variant="subtitle1" fontWeight={700}>
+          <Typography variant="h6" fontWeight={700}>
             نظرة على الأداء
           </Typography>
           {hasPermission("tasks.view_any") && (
