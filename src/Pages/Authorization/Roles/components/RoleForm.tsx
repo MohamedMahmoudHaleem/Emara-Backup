@@ -84,54 +84,90 @@ export default function RoleForm({
             <Controller
               name="permissions"
               control={control}
-              render={({ field }) => (
-                <>
-                  <Grid size={12}>
-                    <Typography
-                      variant="h6"
-                      fontWeight={700}
-                      sx={{ mb: 1.5, mt: 0.5 }}
-                    >
-                      تحديد الصلاحيات
-                    </Typography>
-                  </Grid>
+              render={({ field }) => {
+                const parentChecked = permissions?.permissions?.some(
+                  (permission) => field?.value?.includes(permission?.id),
+                );
 
-                  <Grid size={12} container spacing={4}>
-                    <Grid size={4}>
-                      <CustomInput
-                        fullWidth
-                        value={searchText}
-                        onChange={(e) => setSearchText(e.target.value)}
-                        placeholder="بحث"
-                        variant="outlined"
-                        sx={{ mb: 2.5 }}
-                        slotProps={{
-                          input: {
-                            startAdornment: (
-                              <img
-                                style={{ marginLeft: "8px" }}
-                                src="/assets/images/icons/search.svg"
-                                alt=""
-                              />
-                            ),
-                          },
-                        }}
-                      />
-                      <List sx={{ maxHeight: "40dvh", overflow: "auto" }}>
-                        {displayedPermissions?.map((permission: any) => (
-                          <PermissionTab
-                            permission={permission}
-                            selected={permissions?.label === permission?.label}
-                            onClick={() => setPermissions(permission)}
-                          />
-                        ))}
-                      </List>
+                const ids: number[] =
+                  permissions?.permissions?.map(
+                    (permission) => permission?.id,
+                  ) ?? [];
+                return (
+                  <>
+                    <Grid size={12}>
+                      <Typography
+                        variant="h6"
+                        fontWeight={700}
+                        sx={{ mb: 1.5, mt: 0.5 }}
+                      >
+                        تحديد الصلاحيات
+                      </Typography>
                     </Grid>
-                    <Grid size={8}>
-                      <FormControl error={!!errors?.permissions} fullWidth>
-                        {permissions?.permissions?.map(
-                          (permission: { id: number; name: string }) => (
-                            <Grid key={permission?.id} size={4}>
+
+                    <Grid size={12} container spacing={4}>
+                      <Grid size={4}>
+                        <CustomInput
+                          fullWidth
+                          value={searchText}
+                          onChange={(e) => setSearchText(e.target.value)}
+                          placeholder="بحث"
+                          variant="outlined"
+                          sx={{ mb: 2.5 }}
+                          slotProps={{
+                            input: {
+                              startAdornment: (
+                                <img
+                                  style={{ marginLeft: "8px" }}
+                                  src="/assets/images/icons/search.svg"
+                                  alt=""
+                                />
+                              ),
+                            },
+                          }}
+                        />
+                        <List sx={{ maxHeight: "40dvh", overflow: "auto" }}>
+                          {displayedPermissions?.map((permission: any) => (
+                            <PermissionTab
+                              permission={permission}
+                              selected={
+                                permissions?.label === permission?.label
+                              }
+                              onClick={() => setPermissions(permission)}
+                            />
+                          ))}
+                        </List>
+                      </Grid>
+                      <Grid size={8}>
+                        <FormControl error={!!errors?.permissions}>
+                          {permissions && (
+                            <FormControlLabel
+                              {...field}
+                              sx={{ mb: 0.5 }}
+                              control={
+                                <CustomCheckbox
+                                  checked={parentChecked}
+                                  onChange={(_, v) => {
+                                    if (v)
+                                      setValue("permissions", [
+                                        ...(field?.value ?? []),
+                                        ...ids,
+                                      ]);
+                                    else
+                                      setValue(
+                                        "permissions",
+                                        field?.value?.filter(
+                                          (p) => !ids?.includes(p),
+                                        ),
+                                      );
+                                  }}
+                                />
+                              }
+                              label={permissions?.label}
+                            />
+                          )}
+                          {permissions?.permissions?.map(
+                            (permission: { id: number; name: string }) => (
                               <FormControlLabel
                                 {...field}
                                 control={
@@ -157,20 +193,21 @@ export default function RoleForm({
                                 }
                                 label={permission?.name}
                               />
-                            </Grid>
-                          ),
-                        )}
+                            ),
+                          )}
 
-                        {!!errors?.permissions && (
-                          <FormHelperText>
-                            {errors?.permissions?.message || "هذا الحقل مطلوب"}
-                          </FormHelperText>
-                        )}
-                      </FormControl>
+                          {!!errors?.permissions && (
+                            <FormHelperText>
+                              {errors?.permissions?.message ||
+                                "هذا الحقل مطلوب"}
+                            </FormHelperText>
+                          )}
+                        </FormControl>
+                      </Grid>
                     </Grid>
-                  </Grid>
-                </>
-              )}
+                  </>
+                );
+              }}
             />
           </Grid>
 
