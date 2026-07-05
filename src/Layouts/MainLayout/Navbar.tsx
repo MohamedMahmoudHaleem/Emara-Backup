@@ -40,7 +40,7 @@ export default function Navbar({ handleDrawerToggle }: Props) {
 
           <AccountContainer>
             <IconButton
-              style={{ margin: "0px 10px" }}
+              style={{ margin: "0px 10px", width: "40px", height: "40px" }}
               component={Link}
               to="/notifications"
             >

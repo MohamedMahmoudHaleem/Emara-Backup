@@ -141,6 +141,17 @@ const getTheme = (fontSize?: number) =>
           startIcon: { margin: 0 },
         },
       },
+      MuiIconButton: {
+        defaultProps: { disableRipple: true },
+        styleOverrides: {
+          root: {
+            "&:hover": { backgroundColor: "#F3F4F6" },
+            "&:active": { backgroundColor: "#E5E7EB" },
+            "&:focus:not(:focus-visible)": { backgroundColor: "#E5E7EB" },
+            "&:focus-visible": { outline: "2px solid #161616" },
+          },
+        },
+      },
       MuiInputBase: {
         defaultProps: { size: "small" },
         styleOverrides: {
