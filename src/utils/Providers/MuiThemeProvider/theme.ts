@@ -127,6 +127,7 @@ const getTheme = (fontSize?: number) =>
             },
             "&:focus:not(:focus-visible)": {
               backgroundColor: "#104631",
+              boxShadow: "none",
             },
           },
           containedError: {

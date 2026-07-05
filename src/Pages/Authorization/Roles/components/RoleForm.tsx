@@ -9,11 +9,14 @@ import {
   FormControlLabel,
   FormHelperText,
   Grid,
+  List,
   Typography,
 } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { IRoleForm } from "../types/role.type";
+import PermissionTab from "./PermissionTab";
 
 interface Props {
   btnText?: string;
@@ -28,6 +31,12 @@ export default function RoleForm({
   btnClick,
   isLoading,
 }: Props) {
+  const [searchText, setSearchText] = useState<string>("");
+  const [permissions, setPermissions] = useState<{
+    label: string;
+    permissions: { id: number; name: string }[];
+  }>();
+
   const {
     control,
     formState: { errors },
@@ -38,6 +47,14 @@ export default function RoleForm({
     queryFn: async () => getPermissionsService(),
     queryKey: ["get-permissions"],
   });
+
+  const displayedPermissions = useMemo(() => {
+    if (!searchText || !data) return data;
+    const term = searchText?.toLowerCase();
+    return data?.filter((item: { label: string }) =>
+      item?.label?.toLowerCase()?.includes(term),
+    );
+  }, [data, searchText]);
 
   return (
     <>
@@ -70,17 +87,49 @@ export default function RoleForm({
               render={({ field }) => (
                 <>
                   <Grid size={12}>
-                    <Typography variant="body2" sx={{ mb: 1 }}>
-                      صلاحيات الدور
+                    <Typography
+                      variant="h6"
+                      fontWeight={700}
+                      sx={{ mb: 1.5, mt: 0.5 }}
+                    >
+                      تحديد الصلاحيات
                     </Typography>
                   </Grid>
-                  <Grid size={12}>
-                    <FormControl
-                      // disabled={field?.disabled}
-                      error={!!errors?.permissions}
-                    >
-                      <Grid container spacing={2}>
-                        {data?.map(
+
+                  <Grid size={12} container spacing={4}>
+                    <Grid size={4}>
+                      <CustomInput
+                        fullWidth
+                        value={searchText}
+                        onChange={(e) => setSearchText(e.target.value)}
+                        placeholder="بحث"
+                        variant="outlined"
+                        sx={{ mb: 2.5 }}
+                        slotProps={{
+                          input: {
+                            startAdornment: (
+                              <img
+                                style={{ marginLeft: "8px" }}
+                                src="/assets/images/icons/search.svg"
+                                alt=""
+                              />
+                            ),
+                          },
+                        }}
+                      />
+                      <List sx={{ maxHeight: "40dvh", overflow: "auto" }}>
+                        {displayedPermissions?.map((permission: any) => (
+                          <PermissionTab
+                            permission={permission}
+                            selected={permissions?.label === permission?.label}
+                            onClick={() => setPermissions(permission)}
+                          />
+                        ))}
+                      </List>
+                    </Grid>
+                    <Grid size={8}>
+                      <FormControl error={!!errors?.permissions} fullWidth>
+                        {permissions?.permissions?.map(
                           (permission: { id: number; name: string }) => (
                             <Grid key={permission?.id} size={4}>
                               <FormControlLabel
@@ -111,14 +160,14 @@ export default function RoleForm({
                             </Grid>
                           ),
                         )}
-                      </Grid>
 
-                      {!!errors?.permissions && (
-                        <FormHelperText>
-                          {errors?.permissions?.message || "هذا الحقل مطلوب"}
-                        </FormHelperText>
-                      )}
-                    </FormControl>
+                        {!!errors?.permissions && (
+                          <FormHelperText>
+                            {errors?.permissions?.message || "هذا الحقل مطلوب"}
+                          </FormHelperText>
+                        )}
+                      </FormControl>
+                    </Grid>
                   </Grid>
                 </>
               )}

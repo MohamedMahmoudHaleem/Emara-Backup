@@ -1,19 +1,19 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
+import DeleteDialogue from "@/Components/DeleteDialogue";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { deleteRoleService, getRolesService } from "@/services/authorization";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { Button, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import CreateRoleModal from "./components/CreateRoleModal";
-import DeleteDialogue from "@/Components/DeleteDialogue";
-import useToaster from "@/utils/hooks/useSnackbar";
-import { IRole } from "./types/role.type";
-import ShowRoleModal from "./components/ShowHallReservation/ShowRoleModal";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
+import { Link } from "react-router-dom";
+import ShowRoleModal from "../components/ShowHallReservation/ShowRoleModal";
+import { IRole } from "../types/role.type";
 
-export default function Roles() {
+export default function RolesList() {
   const toast = useToaster();
   const queryClient = useQueryClient();
 
@@ -81,13 +81,14 @@ export default function Roles() {
             permissions={"authorization.roles.create"}
           >
             <Button
+              component={Link}
+              to="/authorization/roles/create"
               variant="contained"
               startIcon={
                 <SvgColor width={20} src="/assets/images/icons/plus.svg" />
               }
-              onClick={() => openRoleModal()}
             >
-              إضافة دور
+              إضافة دور جديد
             </Button>
           </AuthorizationBoundary>
         }
@@ -98,6 +99,7 @@ export default function Roles() {
         columns={[
           { key: "id", label: "الرقم" },
           { key: "name", label: "الاسم" },
+          { key: "created_at.human", label: "تاريخ الإنشاء" },
           {
             key: "actions",
             label: "الإجراءات",
@@ -151,10 +153,6 @@ export default function Roles() {
         page={currentPage}
       />
 
-      <CreateRoleModal
-        open={roleModalOpen?.open && !roleModalOpen?.role}
-        onClose={handleCloseModal}
-      />
       <ShowRoleModal
         open={
           roleModalOpen?.role?.id && roleModalOpen

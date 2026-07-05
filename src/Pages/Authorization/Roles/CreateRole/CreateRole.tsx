@@ -1,15 +1,16 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import { createRoleService } from "@/services/authorization";
 import { TObject } from "@/utils/connection/network";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
-import CustomModal from "@Components/CustomModal";
-import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
-import { IRoleForm } from "../types/role.type";
 import RoleForm from "../components/RoleForm";
-import { createRoleService } from "@/services/authorization";
+import { IRoleForm } from "../types/role.type";
 
 const schema = yup.object({
   name: yup.string().trim().required("اسم الدور مطلوب"),
@@ -18,14 +19,10 @@ const schema = yup.object({
     .required("صلاحيات الدور مطلوبة"),
 });
 
-type Props = {
-  open: boolean;
-  onClose: () => void;
-};
-
-export default function CreateRoleModal({ open, onClose }: Props) {
+export default function CreateRole() {
   const toast = useToaster();
   const queryClient = useQueryClient();
+  const nav = useNavigate();
 
   const methods = useForm<IRoleForm>({
     resolver: yupResolver(schema),
@@ -35,7 +32,7 @@ export default function CreateRoleModal({ open, onClose }: Props) {
     },
   });
 
-  const { handleSubmit, reset, setError } = methods;
+  const { handleSubmit, setError } = methods;
 
   const onSubmit = handleSubmit((data) => mutate(data));
 
@@ -46,12 +43,11 @@ export default function CreateRoleModal({ open, onClose }: Props) {
         queryClient.invalidateQueries({
           queryKey: ["get-roles"],
         });
-        reset();
         toast.success({
           title: "تم إنشاء الدور بنجاح",
           msg: "تم إنشاء دور.",
         });
-        onClose();
+        nav("/authorization/roles");
       } else {
         toast.error(data?.message);
       }
@@ -63,17 +59,27 @@ export default function CreateRoleModal({ open, onClose }: Props) {
   });
 
   return (
-    <CustomModal
-      open={open}
-      onClose={onClose}
-      title={"إنشاء دور"}
-      icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
-    >
+    <>
+      <BreadCrumbs
+        crumbs={[
+          { name: "الرئيسية", path: "/" },
+          { name: "الأدوار والصلاحيات", path: "/authorization/roles" },
+          { name: "إضافة دور جديد" },
+        ]}
+      />
+
+      <Typography variant="h6" fontWeight={700} sx={{ mt: "40px", mb: 1 }}>
+        إضافة دور جديد
+      </Typography>
+      <Typography variant="subtitle1" sx={{ mb: "40px" }}>
+        أنشىء دور وصلاحية للمستخدمين
+      </Typography>
+
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <RoleForm onClose={onClose} isLoading={isPending} />
+          <RoleForm onClose={() => nav(-1)} isLoading={isPending} />
         </form>
       </FormProvider>
-    </CustomModal>
+    </>
   );
 }

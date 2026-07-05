@@ -1,14 +1,13 @@
 "use client";
 
 import {
-  CircularProgress,
-  FormControl,
-  FormHelperText,
-  MenuItem,
-  Select,
-  SelectProps,
-  SxProps,
-  Typography,
+    CircularProgress,
+    FormControl,
+    FormHelperText,
+    MenuItem,
+    Select,
+    SelectProps,
+    Typography,
 } from "@mui/material";
 import { forwardRef } from "react";
 
@@ -24,7 +23,6 @@ type SelectInputProps = {
   renderLabel?: (option: Option) => string;
   renderValue?: (option: Option) => string | number;
   error?: boolean;
-  sx?: SxProps;
   value?: string | number | boolean | string[];
   defaultValue?: string | number;
   onChange?: (value: string | number | boolean) => void;
