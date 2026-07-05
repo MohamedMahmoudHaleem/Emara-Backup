@@ -40,7 +40,7 @@ export const createRoleService = async ({ sendData }: { sendData: TBody }) => {
   return data;
 };
 
-export const showRoleService = async ({ id }: { id: number }) => {
+export const showRoleService = async ({ id }: { id: number | string }) => {
   const { data } = await getRequest({
     endPoint: rolesAPI,
     params: id,

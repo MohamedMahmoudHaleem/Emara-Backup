@@ -9,27 +9,15 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import { Button, IconButton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import ShowRoleModal from "../components/ShowHallReservation/ShowRoleModal";
-import { IRole } from "../types/role.type";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function RolesList() {
   const toast = useToaster();
   const queryClient = useQueryClient();
+  const nav = useNavigate();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [deleteModalOpen, setOpenDeleteModal] = useState<number | null>(null);
-
-  const [roleModalOpen, setRoleModalOpen] = useState<{
-    open: boolean;
-    role?: IRole | null;
-    isEditing?: boolean;
-  }>({ open: false });
-
-  const openRoleModal = (data?: IRole, isEditing?: boolean) =>
-    setRoleModalOpen({ open: true, role: data, isEditing });
-
-  const handleCloseModal = () => setRoleModalOpen({ open: false });
 
   const handleDeleteRole = (id: number) => setOpenDeleteModal(id);
 
@@ -108,9 +96,7 @@ export default function RolesList() {
                 <>
                   {row?.abilities?.view && (
                     <IconButton
-                      onClick={() => {
-                        openRoleModal(row);
-                      }}
+                      onClick={() => nav(`/authorization/roles/${row?.id}`)}
                     >
                       <SvgColor
                         width={18}
@@ -121,9 +107,9 @@ export default function RolesList() {
                   )}
                   {row?.abilities?.update && (
                     <IconButton
-                      onClick={() => {
-                        openRoleModal(row, true);
-                      }}
+                      onClick={() =>
+                        nav(`/authorization/roles/${row?.id}?edit=true`)
+                      }
                     >
                       <SvgColor
                         width={18}
@@ -151,15 +137,6 @@ export default function RolesList() {
         totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
-      />
-
-      <ShowRoleModal
-        open={
-          roleModalOpen?.role?.id && roleModalOpen
-            ? roleModalOpen
-            : { open: false }
-        }
-        onClose={handleCloseModal}
       />
 
       <DeleteDialogue

@@ -1,14 +1,16 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
+import { editRoleService } from "@/services/authorization";
 import { TObject } from "@/utils/connection/network";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { IRole } from "../../types/role.type";
-import { editRoleService } from "@/services/authorization";
-import RoleForm from "../RoleForm";
+import RoleForm from "../components/RoleForm";
+import { IRole } from "../types/role.type";
 
 const schema = yup.object({
   name: yup.string().trim().required("اسم الدور مطلوب"),
@@ -72,16 +74,32 @@ export default function EditRoleForm({ onClose, editing, role }: Props) {
   });
 
   return (
-    <FormProvider {...methods}>
-      <form onSubmit={onSubmit}>
-        <RoleForm
-          isLoading={isPending}
-          onClose={onClose}
-          {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
-            : { btnText: "حفظ التغييرات" })}
-        />
-      </form>
-    </FormProvider>
+    <>
+      <BreadCrumbs
+        crumbs={[
+          { name: "الرئيسية", path: "/" },
+          { name: "الأدوار والصلاحيات", path: "/authorization/roles" },
+          { name: isEditing ? "تعديل الدور" : "عرض الدور" },
+        ]}
+      />
+
+      <Typography variant="h6" fontWeight={700} sx={{ mt: "40px", mb: 1 }}>
+        {isEditing ? "تعديل الدور" : "عرض الدور"}
+      </Typography>
+      <Typography variant="subtitle1" sx={{ mb: "40px" }}>
+        أنشىء دور وصلاحية للمستخدمين
+      </Typography>
+      <FormProvider {...methods}>
+        <form onSubmit={onSubmit}>
+          <RoleForm
+            isLoading={isPending}
+            onClose={onClose}
+            {...(!isEditing
+              ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+              : { btnText: "حفظ التغييرات" })}
+          />
+        </form>
+      </FormProvider>
+    </>
   );
 }

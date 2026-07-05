@@ -1,6 +1,7 @@
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
+import ShowRole from "./ShowRole/ShowRole";
 
 const RolesList = lazy(() => import("./RolesList/RolesList"));
 const CreateRole = lazy(() => import("./CreateRole/CreateRole"));
@@ -20,6 +21,14 @@ const RolesRouter = () => {
       element: (
         <AuthorizationBoundary permissions={"authorization.roles.create"}>
           <CreateRole />
+        </AuthorizationBoundary>
+      ),
+    },
+    {
+      path: ":id",
+      element: (
+        <AuthorizationBoundary permissions={"authorization.roles.view_any"}>
+          <ShowRole />
         </AuthorizationBoundary>
       ),
     },
