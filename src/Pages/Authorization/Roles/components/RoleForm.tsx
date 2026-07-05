@@ -143,7 +143,7 @@ export default function RoleForm({
                           {permissions && (
                             <FormControlLabel
                               {...field}
-                              sx={{ mb: 0.5 }}
+                              sx={{ mb: 0.5, fontWeight: 600 }}
                               control={
                                 <CustomCheckbox
                                   checked={parentChecked}
@@ -170,6 +170,7 @@ export default function RoleForm({
                             (permission: { id: number; name: string }) => (
                               <FormControlLabel
                                 {...field}
+                                sx={{ fontWeight: 500 }}
                                 control={
                                   <CustomCheckbox
                                     checked={field?.value?.includes(
