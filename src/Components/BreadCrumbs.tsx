@@ -37,14 +37,17 @@ export default function BreadCrumbs({ crumbs, sx }: Props) {
             //@ts-expect-error valid prop
             component={Link}
             underline="hover"
-            color="inherit"
+            color="#9da4ae"
             to={crumb.path}
+            variant="subtitle2"
           >
             {crumb.name}
           </Crumb>
         ) : (
-          <Typography key={crumb.name}>{crumb.name}</Typography>
-        )
+          <Typography key={crumb.name} variant="subtitle2">
+            {crumb.name}
+          </Typography>
+        ),
       )}
     </Breadcrumbs>
   );

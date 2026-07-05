@@ -14,7 +14,7 @@ const AttendingBox = styled(Box)(({ theme }) => ({
   alignItems: "center",
   justifyContent: "center",
   backgroundColor: theme.palette.bg.secondary,
-  borderRadius: 8,
+  borderRadius: 4,
   padding: "4px 12px",
   gap: "8px",
   width: "fit-content",
@@ -67,9 +67,9 @@ export default function WelcomeHeader() {
         الرئيسية
       </Typography>
 
-      <Typography variant="subtitle1" sx={{ color: "#384250", mb: 3 }}>
+      <Typography sx={{ color: "#384250", mb: 3 }}>
         اهلا بعودتك 👋,{" "}
-        <Typography component="span" fontWeight={700}>
+        <Typography component="span" color="#161616" fontWeight={700}>
           خالد الشمري
         </Typography>
       </Typography>
@@ -77,13 +77,13 @@ export default function WelcomeHeader() {
       <ContainerBox>
         {attendingDate.map((item, index) => (
           <AttendingBox key={index}>
-            <SvgColor src={`/assets/images/icons/${item.icon}`} width={22} />
+            <SvgColor
+              src={`/assets/images/icons/${item.icon}`}
+              width={18}
+              color="#161616"
+            />
             {item?.text && (
-              <Typography
-                fontWeight={700}
-                variant="subtitle1"
-                sx={{ color: "#384250" }}
-              >
+              <Typography fontWeight={700} sx={{ color: "#1f2a37" }}>
                 {item.text}
                 <Divider
                   orientation="vertical"
@@ -93,10 +93,7 @@ export default function WelcomeHeader() {
               </Typography>
             )}
             {item?.day && (
-              <Typography
-                variant="subtitle1"
-                sx={{ color: "#384250", fontWeight: 500 }}
-              >
+              <Typography sx={{ color: "#1f2a37", fontWeight: 500 }}>
                 {item.day}
               </Typography>
             )}
@@ -108,19 +105,13 @@ export default function WelcomeHeader() {
             />
 
             {item?.date && (
-              <Typography variant="subtitle2" sx={{ color: "#384250" }}>
-                {item.date}
-              </Typography>
+              <Typography sx={{ color: "#1f2a37" }}>{item.date}</Typography>
             )}
             {item?.time && (
-              <Typography variant="subtitle2" sx={{ color: "#384250" }}>
-                {item.time}
-              </Typography>
+              <Typography sx={{ color: "#1f2a37" }}>{item.time}</Typography>
             )}
             {item?.timing && (
-              <Typography variant="subtitle2" sx={{ color: "#384250" }}>
-                {item.timing}
-              </Typography>
+              <Typography sx={{ color: "#1f2a37" }}>{item.timing}</Typography>
             )}
           </AttendingBox>
         ))}

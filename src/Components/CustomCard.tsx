@@ -28,8 +28,8 @@ export default function CustomCard({
     flexDirection: "column",
     alignItems: "start",
     backgroundColor: theme.palette.bg.secondary,
-    padding: "24px",
-    borderRadius: 8,
+    padding: "16px",
+    borderRadius: 16,
     transition: "all 0.3s ease-in-out",
     boxSizing: "border-box",
     ...style,
@@ -48,8 +48,8 @@ export default function CustomCard({
           <Box
             sx={{
               width: 1,
-              marginRight: 1,
-              marginBottom: 3,
+              mr: 1,
+              mb: 3,
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -58,9 +58,9 @@ export default function CustomCard({
             {icon && (
               <Box
                 sx={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: 4,
+                  width: 48,
+                  height: 48,
+                  borderRadius: "50%",
                   backgroundColor: "white",
                   display: "flex",
                   alignItems: "center",
@@ -68,7 +68,7 @@ export default function CustomCard({
                   boxSizing: "content-box",
                 }}
               >
-                <SvgColor color={iconColor} width={22} src={icon} />
+                <SvgColor color={iconColor} width={21.5} src={icon} />
               </Box>
             )}
             {settings && <SettingsButton menuItems={[{ label: "Edit" }]} />}
@@ -84,13 +84,13 @@ export default function CustomCard({
             <Box sx={{ display: "flex", flexDirection: "column" }}>
               {count !== undefined && (
                 <Typography
-                  variant="body2"
+                  variant="h5"
                   sx={{
-                    color: "#384250",
-                    fontSize: "2rem",
+                    color: "#1f2a37",
+                    fontSize: "18px",
                     fontWeight: 500,
                     lineHeight: 1.2,
-                    marginBottom: 2,
+                    marginBottom: 1,
                   }}
                 >
                   {count}
@@ -98,9 +98,9 @@ export default function CustomCard({
               )}
               {title && (
                 <Typography
-                  variant="h6"
+                  component="h6"
                   sx={{
-                    color: "#384250",
+                    color: "#1f2a37",
                     fontSize: "1rem",
                     fontWeight: 400,
                     mb: 0.5,

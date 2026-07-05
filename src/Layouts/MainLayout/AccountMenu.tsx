@@ -96,8 +96,8 @@ export default function AccountMenu() {
             {profile?.name?.charAt(0)?.toUpperCase()}
           </Avatar>
           <Box textAlign="start">
-            <Typography fontWeight={700}>{profile?.name}</Typography>
-            <Typography variant="caption" color="textSecondary" >
+            <Typography fontWeight={700} color="#161616">{profile?.name}</Typography>
+            <Typography variant="caption" color="#6c737f" >
               {profile?.position}
             </Typography>
           </Box>
