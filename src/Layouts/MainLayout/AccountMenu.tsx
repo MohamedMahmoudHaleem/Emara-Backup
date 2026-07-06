@@ -14,17 +14,13 @@ import {
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { navActions } from "./navData";
+import { useQuery } from "@tanstack/react-query";
+import { getMenuProfileService } from "@/services/profile";
 
 const MenuButton = styled("div")(() => ({
   display: "flex",
   alignItems: "center",
 }));
-
-const profile = {
-  name: "خالد الشمري",
-  image: "/assets/images/Image.svg",
-  position: "مدير",
-};
 
 export default function AccountMenu() {
   const navigate = useNavigate();
@@ -32,6 +28,16 @@ export default function AccountMenu() {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const [logoutOpen, setOpenLogout] = useState(false);
+
+  const { data: profile, isPending } = useQuery<{
+    id: number;
+    name: string;
+    job_title: string;
+    avatar: { url: string };
+  }>({
+    queryKey: ["get-menu-profile"],
+    queryFn: getMenuProfileService,
+  });
 
   const openLogout = () => setOpenLogout(true);
   const closeLogout = () => setOpenLogout(false);
@@ -77,15 +83,17 @@ export default function AccountMenu() {
         aria-expanded={open ? "true" : undefined}
         onClick={handleClick}
         color="inherit"
+        loading={isPending}
         style={{
           display: "flex",
           alignItems: "flex-start",
           height: "fit-content",
+          textTransform: "none",
         }}
       >
         <MenuButton>
           <Avatar
-            src={profile?.image || ""}
+            src={profile?.avatar?.url || ""}
             alt={profile?.name}
             style={{
               width: 48,
@@ -96,9 +104,35 @@ export default function AccountMenu() {
             {profile?.name?.charAt(0)?.toUpperCase()}
           </Avatar>
           <Box textAlign="start">
-            <Typography fontWeight={700} color="#161616">{profile?.name}</Typography>
-            <Typography variant="caption" color="#6c737f" >
-              {profile?.position}
+            <Typography
+              fontWeight={700}
+              color="#161616"
+              sx={{
+                WebkitLineClamp: 1,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                display: "-webkit-box",
+                WebkitBoxOrient: "vertical",
+                wordBreak: "break-word",
+                whiteSpace: "pre-line",
+              }}
+            >
+              {profile?.name}
+            </Typography>
+            <Typography
+              variant="caption"
+              color="#6c737f"
+              sx={{
+                WebkitLineClamp: 1,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                display: "-webkit-box",
+                WebkitBoxOrient: "vertical",
+                wordBreak: "break-word",
+                whiteSpace: "pre-line",
+              }}
+            >
+              {profile?.job_title}
             </Typography>
           </Box>
         </MenuButton>
@@ -152,7 +186,7 @@ export default function AccountMenu() {
                 primary={label}
               />
             </MenuItem>
-          )
+          ),
         )}
       </Menu>
     </div>
