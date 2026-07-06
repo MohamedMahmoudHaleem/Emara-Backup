@@ -118,7 +118,7 @@ export default function MainLayout({ children }: Props) {
               backgroundColor: "#fff",
             }}
             fontWeight={700}
-            variant="caption"
+            variant="body2"
           >
             جميع الحقوق محفوظة © إمارة المنطقة الشرقية 2025
           </Typography>

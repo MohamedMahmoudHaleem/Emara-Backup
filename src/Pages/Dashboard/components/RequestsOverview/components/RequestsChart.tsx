@@ -39,7 +39,7 @@ function RequestsPie({ period }: { period?: string }) {
           legend: {
             direction: "horizontal",
             position: { vertical: "bottom", horizontal: "center" },
-            sx: { mt: 5 },
+            sx: { mt: 5, color: "#384250", fontSize:"14px" },
           },
         }}
       />

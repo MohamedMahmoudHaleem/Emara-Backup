@@ -199,7 +199,9 @@ export default function TasksChart({ title }: { title: string }) {
               backgroundColor: "#1B8354",
             }}
           />
-          <Typography variant="body2">المهام المكتملة</Typography>
+          <Typography variant="body2" color="#384250">
+            المهام المكتملة
+          </Typography>
         </Box>
 
         <Box
@@ -217,7 +219,9 @@ export default function TasksChart({ title }: { title: string }) {
               backgroundColor: "#B8EACB",
             }}
           />
-          <Typography variant="body2">المهام قيد التنفيذ</Typography>
+          <Typography variant="body2" color="#384250">
+            المهام قيد التنفيذ
+          </Typography>
         </Box>
       </Box>
     </Box>
