@@ -3,7 +3,14 @@ import { SvgColor } from "@/Components/SvgColor";
 import { downloadAttachmentService } from "@/services/attachment";
 import { downloadFile } from "@/services/downloadFile";
 import useToaster from "@/utils/hooks/useSnackbar";
-import { Box, CardActionArea, Grid, styled, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  CardActionArea,
+  Grid,
+  styled,
+  Typography,
+} from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 
 interface IRegulationItem {
@@ -19,7 +26,8 @@ const StyleIcon = styled(Box)(({ theme }) => ({
   borderRadius: 50,
   padding: "16px",
   gap: "6px",
-  width: "fit-content",
+  width: 32,
+  height: 32,
 }));
 
 export default function LatestRegulations({
@@ -44,7 +52,8 @@ export default function LatestRegulations({
         <StyleIcon>
           <SvgColor
             src="/assets/images/icons/document.svg"
-            width="18px"
+            width={11.667}
+            height={14.334}
             color="#067647"
           />
         </StyleIcon>
@@ -56,7 +65,7 @@ export default function LatestRegulations({
             alignItems: "center",
           }}
         >
-          <Typography variant="subtitle1" fontWeight={700}>
+          <Typography variant="h6" fontWeight={700}>
             السياسات و القرارات المُضافة حديثًا
           </Typography>
         </Box>
@@ -101,7 +110,7 @@ const Regulation = ({
 
   return (
     <CardActionArea
-      sx={{ p: 0, borderRadius: "8px", height: 1 }}
+      sx={{ p: 0, borderRadius: "16px", height: 1 }}
       onClick={() => mutate()}
     >
       <CustomCard
@@ -121,11 +130,13 @@ const Regulation = ({
           <Typography variant="h6">{item?.label}</Typography>
 
           <Box sx={{ alignSelf: "end" }}>
-            <SvgColor
-              src="/assets/images/icons/open.svg"
-              width={12}
-              color="#1B8354"
-            />
+            <Button sx={{ width: "40px", height: "40px", minWidth: "40px" }}>
+              <SvgColor
+                src="/assets/images/icons/open.svg"
+                width={12}
+                color="#161616"
+              />
+            </Button>
           </Box>
         </Box>
       </CustomCard>
