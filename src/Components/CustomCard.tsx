@@ -47,9 +47,8 @@ export default function CustomCard({
         <CardContainer>
           <Box
             sx={{
-              width: 1,
-              mr: 1,
-              mb: 3,
+              width: "100%",
+              mb: "24px",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -58,17 +57,17 @@ export default function CustomCard({
             {icon && (
               <Box
                 sx={{
-                  width: 48,
-                  height: 48,
-                  borderRadius: "50%",
+                  width: "32px",
+                  height: "32px",
+                  borderRadius: "32px",
                   backgroundColor: "white",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  boxSizing: "content-box",
-                }}
+                  boxSizing: "border-box",
+                }} 
               >
-                <SvgColor color={iconColor} width={21.5} src={icon} />
+                <SvgColor color={iconColor} width={22} src={icon} />
               </Box>
             )}
             {settings && <SettingsButton menuItems={[{ label: "Edit" }]} />}
@@ -77,11 +76,10 @@ export default function CustomCard({
             sx={{
               display: "flex",
               flexDirection: "column",
-              alignItems: "center",
-              gap: 2,
+              alignItems: "flex-start",
             }}
           >
-            <Box sx={{ display: "flex", flexDirection: "column" }}>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               {count !== undefined && (
                 <Typography
                   variant="h5"
@@ -90,7 +88,6 @@ export default function CustomCard({
                     fontSize: "18px",
                     fontWeight: 500,
                     lineHeight: 1.2,
-                    marginBottom: 1,
                   }}
                 >
                   {count}
