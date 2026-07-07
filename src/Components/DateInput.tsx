@@ -70,14 +70,26 @@ export default forwardRef(function DateInput(
               variant: "outlined",
               sx: {
                 minHeight: "40px",
-                "&.Mui-focused .MuiPickersOutlinedInput-notchedOutline": {
-                  border: "1px solid #9DA4AE",
-                  borderBottom: "2px solid #0D121C !important",
+                "& .MuiPickersOutlinedInput-notchedOutline": {
+                  border: disabled ? "1px solid #D2D6DB !important" : undefined,
                 },
-                "&:hover .MuiPickersOutlinedInput-notchedOutline": {
-                  border: "1px solid #9DA4AE",
-                  borderBottom: "2px solid #0D121C !important",
-                },
+                "&.Mui-focused .MuiPickersOutlinedInput-notchedOutline":
+                  disabled
+                    ? {
+                        border: "1px solid #D2D6DB !important",
+                      }
+                    : {
+                        border: "1px solid #9DA4AE",
+                        borderBottom: "2px solid #0D121C !important",
+                      },
+                "&:hover .MuiPickersOutlinedInput-notchedOutline": disabled
+                  ? {
+                      border: "1px solid #D2D6DB !important",
+                    }
+                  : {
+                      border: "1px solid #9DA4AE",
+                      borderBottom: "2px solid #0D121C !important",
+                    },
                 ...(!error
                   ? {
                       "& fieldset": {

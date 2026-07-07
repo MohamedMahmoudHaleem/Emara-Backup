@@ -36,7 +36,15 @@ const inputStyles: Interpolation<
 > = {
   minHeight: "40px",
 
-  "&:not(.Mui-error).Mui-focused .MuiOutlinedInput-notchedOutline": {
+  "&:has(input[readonly]) .MuiOutlinedInput-notchedOutline": {
+    cursor: "default",
+    border: "1px solid #D2D6DB",
+    "&:hover": {
+      border: "1px solid #D2D6DB !important",
+    },
+  },
+
+  "&:not(:has(input[readonly])):not(.Mui-error).Mui-focused .MuiOutlinedInput-notchedOutline": {
     border: "1px solid #9DA4AE",
     borderBottom: "2px solid #0D121C",
   },
@@ -45,10 +53,10 @@ const inputStyles: Interpolation<
     border: "1px solid #B42318 !important",
   },
 
-  "&:not(.Mui-error):hover .MuiOutlinedInput-notchedOutline": {
+  "&:not(:has(input[readonly])):not(.Mui-error):hover .MuiOutlinedInput-notchedOutline": {
     border: "1px solid #384250",
   },
-  "&:not(.Mui-error):hover.Mui-focused .MuiOutlinedInput-notchedOutline": {
+  "&:not(:has(input[readonly])):not(.Mui-error):hover.Mui-focused .MuiOutlinedInput-notchedOutline": {
     border: "1px solid #384250",
     borderBottom: "2px solid #0D121C",
   },
@@ -160,7 +168,7 @@ const getTheme = (fontSize?: number) =>
             "& .MuiInputBase-input::placeholder": {
               color: "#384250",
             },
-            "&:not(.Mui-error):active": {
+            "&:not(:has(input[readonly])):not(.Mui-error):active": {
               backgroundColor: "#F3F4F6",
               "& .MuiOutlinedInput-notchedOutline": {
                 borderColor: "#9DA4AE !important",
