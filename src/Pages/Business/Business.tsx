@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 const businessRoutes = [
   {
     label: "تسهيل",
-    path: "facilitating-resources",
+    path: "",
     icon: "/assets/images/icons/arrow-c.svg",
   },
   { label: "موارد", path: "", icon: "/assets/images/icons/arrow-c.svg" },
