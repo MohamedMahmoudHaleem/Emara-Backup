@@ -107,7 +107,14 @@ export default function News() {
             key: "actions",
             label: "الإجراءات",
             renderValue: (row) => (
-              <IconButton onClick={() => openNews(row)}>
+              <IconButton
+                onClick={() => openNews(row)}
+                sx={{
+                  borderRadius: "16px",
+                  width: "32px",
+                  height: "32px",
+                }}
+              >
                 <img src="/assets/images/icons/eye.svg" alt="" />
               </IconButton>
             ),

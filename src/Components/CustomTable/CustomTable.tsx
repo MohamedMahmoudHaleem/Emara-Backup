@@ -49,7 +49,7 @@ type Props = {
     React.SetStateAction<Record<string, any> | undefined>
   >;
   handleClickRow?: (
-    row: any
+    row: any,
   ) =>
     | ((e: React.MouseEvent<HTMLTableRowElement, MouseEvent>) => void)
     | undefined;
@@ -125,6 +125,7 @@ export default function CustomTable({
                     borderRight:
                       columns?.length - 1 !== index ? "1px solid" : "",
                     borderColor: "border.main",
+                    color: "#384250",
                   }}
                 >
                   {column?.sortable ? (
@@ -184,7 +185,7 @@ export default function CustomTable({
                               .split(".")
                               .reduce(
                                 (acc, key) => acc?.[key],
-                                row
+                                row,
                               ) as React.ReactNode) ||
                             "-"}
                         </TableCell>

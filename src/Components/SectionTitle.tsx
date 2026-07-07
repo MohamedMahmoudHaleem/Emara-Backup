@@ -24,7 +24,9 @@ export default function SectionTitle({
         <Typography fontWeight={700} fontSize={18} mb={1}>
           {title}
         </Typography>
-        <Typography fontSize={14}>{description}</Typography>
+        <Typography fontSize={14} color="#384250">
+          {description}
+        </Typography> 
       </Box>
       <div style={{ alignSelf: "start" }}>{button}</div>
     </Box>
