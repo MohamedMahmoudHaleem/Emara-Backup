@@ -101,7 +101,9 @@ export default function FunctionalData() {
               fullWidth
               label="تاريخ اول تعيين بالجهة الحكومية"
               value={
-                data?.employment_details?.government_hired_at?.string?.split(" ")[0] || "-"
+                data?.employment_details?.government_hired_at?.string?.split(
+                  " ",
+                )[0] || "-"
               }
               disabled
             />
@@ -207,7 +209,7 @@ export default function FunctionalData() {
             "&::before": {
               content: '""',
               position: "absolute",
-              right: "-24px",
+              left: "8px",
               top: "10px",
               bottom: 0,
               width: "2px",
@@ -231,7 +233,7 @@ export default function FunctionalData() {
               <Box
                 sx={{
                   position: "absolute",
-                  right: "-31px",
+                  left: "-31px",
                   top: "2px",
                   width: "16px",
                   height: "16px",
@@ -271,9 +273,9 @@ export default function FunctionalData() {
                   <Box>
                     <Typography
                       sx={{
-                        fontSize: "16px",
+                        fontSize: "18px",
                         fontWeight: 600,
-                        color: "#161616",
+                        color: "#1f2a37",
                         mb: 0.5,
                       }}
                     >
@@ -289,8 +291,7 @@ export default function FunctionalData() {
                 <Box>
                   <Typography
                     sx={{
-                      fontSize: "13px",
-                      color: "#111",
+                      color: "#1f2a37",
                       display: "flex",
                       alignItems: "center",
                       gap: ".3rem",
@@ -327,7 +328,7 @@ export default function FunctionalData() {
                         bgcolor: job.color,
                       }}
                     />
-                    {job.status}
+                    <Typography>{job.status}</Typography>
                   </Box>
                 </Box>
               </Box>
