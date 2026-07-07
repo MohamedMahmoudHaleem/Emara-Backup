@@ -68,13 +68,16 @@ type Props = {
     open: boolean;
     request?: TTSRequest | null;
     isEditing?: boolean;
+    IsView?: boolean;
   };
   onClose: () => void;
+  handleViewEditModal: () => void;
 };
 
 export default function EditTechnicalSupportRequestModal({
   open,
   onClose,
+  handleViewEditModal,
 }: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
@@ -166,7 +169,7 @@ export default function EditTechnicalSupportRequestModal({
       isLoading={isLoading}
       open={open?.open}
       onClose={onClose}
-      title={"تعديل طلب دعم فني"}
+      title={open?.IsView ? "عرض طلب دعم فني" : "تعديل طلب دعم فني"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
       underTitleContent={
         <Box>
@@ -198,7 +201,13 @@ export default function EditTechnicalSupportRequestModal({
             isLoading={isPending}
             onClose={onClose}
             {...(!isEditing
-              ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+              ? {
+                  btnClick: () => {
+                    setIsEditing(true);
+                    handleViewEditModal();
+                  },
+                  btnText: "تعديل",
+                }
               : { btnText: "حفظ التغييرات" })}
           />
         </form>
