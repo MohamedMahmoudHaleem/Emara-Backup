@@ -116,25 +116,12 @@ export default function PersonalDataForm({ userData }: Props) {
 
           {!isEditing && (
             <Button
-              style={{
-                background: "#1B8354",
-                color: "#fff",
-                textDecoration: "none",
-                fontWeight: "500",
-                display: "flex",
-                alignItems: "center",
-                gap: ".5rem",
-                borderRadius: "4px",
-                padding: "10px 16px",
-              }}
+              variant="contained"
               onClick={() => setIsEditing(true)}
+              startIcon={
+                <img src={`/assets/images/icons/pen.svg`} alt="" width={16} />
+              }
             >
-              <img
-                style={{ marginTop: ".3rem" }}
-                src={`/assets/images/icons/pen.svg`}
-                alt=""
-                width={16}
-              />{" "}
               تحديث البيانات
             </Button>
           )}

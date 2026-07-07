@@ -180,6 +180,12 @@ const getTheme = (fontSize?: number) =>
       MuiInputBase: {
         defaultProps: { size: "small" },
         styleOverrides: {
+          input: {
+            "&[readonly]": {
+              cursor: "default",
+            },
+            border: "1px solid #D2D6DB !important",
+          },
           root: {
             "& .MuiInputBase-input::placeholder": {
               color: "#384250",
