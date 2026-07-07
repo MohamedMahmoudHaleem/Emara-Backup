@@ -1,14 +1,14 @@
 import { editTaskService } from "@/services/tasks";
-import { Box, MenuItem, Select } from "@mui/material";
+import { appendFormData } from "@/utils/helpers/appendFormData";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { Box, MenuItem, Select, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useFormContext, useWatch } from "react-hook-form";
 import { ISubTask } from "../../../types/tasks.type";
-import useToaster from "@/utils/hooks/useSnackbar";
-import { appendFormData } from "@/utils/helpers/appendFormData";
 
-type Props = { index: number; subTask: ISubTask };
+type Props = { index: number; subTask: ISubTask; disabled?: boolean };
 
-export default function StatusSelect({ index, subTask }: Props) {
+export default function StatusSelect({ index, subTask, disabled }: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const { register, control } = useFormContext();
@@ -59,6 +59,8 @@ export default function StatusSelect({ index, subTask }: Props) {
       }}
       value={subTaskForm?.status}
       disabled={isPending}
+      inputProps={{ readOnly: disabled }}
+      readOnly
       defaultValue="todo"
       sx={{
         borderRadius: "9999px",
@@ -70,6 +72,9 @@ export default function StatusSelect({ index, subTask }: Props) {
         },
         "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
           border: "none",
+        },
+        "& .MuiSelect-select": {
+          cursor: disabled ? "default" : "pointer",
         },
         backgroundColor: {
           todo: "#E5E7EB",
@@ -94,14 +99,16 @@ export default function StatusSelect({ index, subTask }: Props) {
               borderRadius: "50%",
             }}
           ></Box>
-          {
+          <Typography variant="body2">
             {
-              todo: "لم تنفذ بعد",
-              in_progress: "قيد التنفيذ",
-              under_review: "تحت المراجعة",
-              done: "مكتملة",
-            }[v as string]
-          }
+              {
+                todo: "لم تنفذ بعد",
+                in_progress: "قيد التنفيذ",
+                under_review: "تحت المراجعة",
+                done: "مكتملة",
+              }[v as string]
+            }
+          </Typography>
         </Box>
       )}
     >
