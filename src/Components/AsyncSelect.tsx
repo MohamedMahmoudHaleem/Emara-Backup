@@ -128,6 +128,16 @@ export function AsyncSelect({
               style: { maxHeight: 300, overflow: "auto" },
             },
           }}
+          IconComponent={(props) => (
+            <Box
+              {...props}
+              sx={{
+                top: "calc(50% - 11.5px) !important",
+              }}
+            >
+              <img src="/assets/images/icons/arrow-down.svg" alt="" />
+            </Box>
+          )}
           readOnly={disabled}
           {...props}
         >

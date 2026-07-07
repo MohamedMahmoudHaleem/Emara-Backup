@@ -1,13 +1,14 @@
 "use client";
 
 import {
-    CircularProgress,
-    FormControl,
-    FormHelperText,
-    MenuItem,
-    Select,
-    SelectProps,
-    Typography,
+  Box,
+  CircularProgress,
+  FormControl,
+  FormHelperText,
+  MenuItem,
+  Select,
+  SelectProps,
+  Typography,
 } from "@mui/material";
 import { forwardRef } from "react";
 
@@ -34,6 +35,8 @@ type SelectInputProps = {
   placeholder?: string;
   required?: boolean;
 } & Omit<SelectProps, "value" | "onChange" | "defaultValue">;
+
+const SelectIcon = () => <>t</>;
 
 const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
   (
@@ -83,6 +86,16 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
                 ? (e) => onChange(e.target.value as string | number)
                 : undefined
             }
+            IconComponent={(props) => (
+              <Box
+                {...props}
+                sx={{
+                  top: "calc(50% - 11.5px) !important",
+                }}
+              >
+                <img src="/assets/images/icons/arrow-down.svg" alt="" />
+              </Box>
+            )}
             defaultValue={defaultValue}
             value={value}
             ref={ref}

@@ -108,6 +108,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
                 minWidth: "32px",
                 height: "32px",
                 color: "#000",
+                p: 0,
                 ...closeBtnSx,
               }}
               onClick={onClose}
