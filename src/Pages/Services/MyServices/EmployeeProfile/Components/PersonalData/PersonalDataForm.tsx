@@ -189,6 +189,7 @@ export default function PersonalDataForm({ userData }: Props) {
                 <CustomInput
                   fullWidth
                   label="رقم الجوال"
+                  required={!field?.disabled}
                   {...field}
                   helperText={errors?.phone?.message as string}
                   error={!!errors?.phone}
