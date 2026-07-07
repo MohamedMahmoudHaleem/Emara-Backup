@@ -28,7 +28,7 @@ export default function EditWorkCardRequestModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title="تعديل بطاقة العمل"
+      title={open?.isEditing ? "تعديل بطاقة العمل" : "عرض بطاقة العمل"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647" />}
       underTitleContent={
         <Box>
