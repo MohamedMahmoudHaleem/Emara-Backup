@@ -36,8 +36,6 @@ type SelectInputProps = {
   required?: boolean;
 } & Omit<SelectProps, "value" | "onChange" | "defaultValue">;
 
-const SelectIcon = () => <>t</>;
-
 const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
   (
     {
@@ -59,7 +57,7 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
       required,
       ...props
     },
-    ref
+    ref,
   ) => {
     return (
       <>
@@ -138,7 +136,7 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
         </FormControl>
       </>
     );
-  }
+  },
 );
 
 export default CustomSelect;
