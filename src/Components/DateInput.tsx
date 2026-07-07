@@ -148,25 +148,36 @@ export default forwardRef(function DateInput(
               sx: {
                 minHeight: "40px",
                 "& .MuiPickersOutlinedInput-notchedOutline": {
-                  border: disabled ? "1px solid #D2D6DB !important" : undefined,
+                  border: error
+                    ? "1px solid #B42318 !important"
+                    : disabled
+                      ? "1px solid #D2D6DB !important"
+                      : undefined,
                 },
-                "&.Mui-focused .MuiPickersOutlinedInput-notchedOutline":
-                  disabled
+                "&:not(:active) .Mui-focused .MuiPickersOutlinedInput-notchedOutline":
+                  error
                     ? {
-                        border: "1px solid #D2D6DB !important",
+                        borderBottom: "1px solid #B42318",
+                      }
+                    : disabled
+                      ? {
+                          border: "1px solid #D2D6DB !important",
+                        }
+                      : {
+                          border: "1px solid #9DA4AE",
+                          borderBottom: "2px solid #0D121C !important",
+                        },
+                "&:hover .MuiPickersOutlinedInput-notchedOutline": error
+                  ? {
+                      border: "1px solid #B42318 !important",
+                    }
+                  : disabled
+                    ? {
+                        border: "1px solid #384250 !important",
                       }
                     : {
                         border: "1px solid #9DA4AE",
-                        borderBottom: "2px solid #0D121C !important",
                       },
-                "&:hover .MuiPickersOutlinedInput-notchedOutline": disabled
-                  ? {
-                      border: "1px solid #D2D6DB !important",
-                    }
-                  : {
-                      border: "1px solid #9DA4AE",
-                      borderBottom: "2px solid #0D121C !important",
-                    },
                 ...(!error
                   ? {
                       "& fieldset": {
@@ -174,6 +185,27 @@ export default forwardRef(function DateInput(
                       },
                     }
                   : {}),
+                "&:not(:has(input[readonly])):active": error
+                  ? {}
+                  : {
+                      backgroundColor: "#F3F4F6",
+                      "& .MuiOutlinedInput-notchedOutline": {
+                        borderColor: "#9DA4AE !important",
+                        borderBottom: "1px solid #9DA4AE !important",
+                      },
+                      "&:before": {
+                        content: '""',
+                        position: "absolute",
+                        height: "2px",
+                        maxWidth: "112px",
+                        width: "100%",
+                        bottom: 0,
+                        backgroundColor: "#0D121C",
+                        right: "50%",
+                        transform: "translate(50%, 0)",
+                        zIndex: 2,
+                      },
+                    },
               },
             },
           }}
