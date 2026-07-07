@@ -38,6 +38,20 @@ export default function ExportButton({ service }: Props) {
         "&.Mui-disabled": {
           color: "#cdcdcd",
         },
+        "&:hover": {
+          bgcolor: "#1F2A37",
+        },
+        "&:active": {
+          bgcolor: "#4D5761",
+        },
+        "&:focus:not(:focus-visible)": {
+          backgroundColor: "#384250",
+        },
+        "&:focus-visible": {
+          border: "1px solid #fff",
+          outline: "2px solid #161616",
+          boxShadow: "none",
+        },
       }}
       startIcon={
         isPending ? (

@@ -129,7 +129,7 @@ const getTheme = (fontSize?: number) =>
             "&:hover": { backgroundColor: "#166A45" },
             "&:active": { backgroundColor: "#104631" },
             "&:focus-visible": {
-              border: "2px solid #fff",
+              border: "1px solid #fff",
               outline: "2px solid #161616",
               boxShadow: "none",
             },
