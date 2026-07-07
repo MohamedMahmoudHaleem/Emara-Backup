@@ -1,13 +1,17 @@
-import { InputLabel, Typography } from "@mui/material";
+import { Box, Button, InputLabel, Typography } from "@mui/material";
 import {
   DatePicker,
   DatePickerProps,
   LocalizationProvider,
+  PickersActionBarProps,
+  usePickerActionsContext,
 } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { Day, format } from "date-fns";
 import { ar } from "date-fns/locale";
 import { forwardRef, type Ref } from "react";
 import { ObjectSchema } from "yup";
+import { SvgColor } from "./SvgColor";
 
 type Props = DatePickerProps & {
   isDisabled?: boolean;
@@ -16,6 +20,33 @@ type Props = DatePickerProps & {
   helperText?: string;
   error?: boolean;
 };
+
+const arWithSundayStart = {
+  ...ar,
+  options: {
+    ...ar.options,
+    weekStartsOn: 0 as Day,
+  },
+};
+
+function CustomActionBar(props: PickersActionBarProps) {
+  const { acceptValueChanges, cancelValueChanges } = usePickerActionsContext();
+
+  return (
+    <Box {...props} sx={{ ...props?.sx, p: 2, borderTop: "1px solid #CBD5E1" }}>
+      {props.actions?.includes("accept") && (
+        <Button variant="contained" sx={{ mr: 1 }} onClick={acceptValueChanges}>
+          تأكيد
+        </Button>
+      )}
+      {props.actions?.includes("cancel") && (
+        <Button variant="outlined" onClick={cancelValueChanges}>
+          إلغاء
+        </Button>
+      )}
+    </Box>
+  );
+}
 
 export default forwardRef(function DateInput(
   {
@@ -29,7 +60,7 @@ export default forwardRef(function DateInput(
     disablePast = true,
     ...props
   }: Props,
-  ref: Ref<HTMLInputElement> | undefined
+  ref: Ref<HTMLInputElement> | undefined,
 ) {
   return (
     <>
@@ -45,20 +76,66 @@ export default forwardRef(function DateInput(
           </Typography>
         </InputLabel>
       )}
-      <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ar}>
+      <LocalizationProvider
+        dateAdapter={AdapterDateFns}
+        adapterLocale={arWithSundayStart}
+      >
         <DatePicker
           ref={ref}
           readOnly={disabled}
           disabled={isDisabled}
           value={value || null}
           disablePast={disablePast}
+          dayOfWeekFormatter={(date) => format(date, "EEE", { locale: ar })}
+          closeOnSelect={false}
           {...props}
           slots={{
             openPickerIcon: () => (
               <img width={"100%"} src="/assets/images/icons/calendar.svg" />
             ),
+            actionBar: CustomActionBar,
+            leftArrowIcon: (props) => (
+              <Box
+                {...props}
+                sx={{ ...props?.sx, maxWidth: "17.5px", rotate: "180deg" }}
+                component={SvgColor}
+                src="/assets/images/icons/arrow-right.svg"
+                alt=""
+              />
+            ),
+            rightArrowIcon: (props) => (
+              <Box
+                {...props}
+                sx={{ ...props?.sx, maxWidth: "17.5px" }}
+                component={SvgColor}
+                src="/assets/images/icons/arrow-right.svg"
+                alt=""
+              />
+            ),
+            switchViewIcon: (props) => (
+              <Box
+                {...props}
+                sx={{ ...props?.sx, maxWidth: "9px" }}
+                component={SvgColor}
+                src="/assets/images/icons/arrow-down.svg"
+                alt=""
+              />
+            ),
           }}
           slotProps={{
+            nextIconButton: {
+              sx: { color: "#161616", width: "40px", height: "40px" },
+            },
+            previousIconButton: {
+              sx: { color: "#161616", width: "40px", height: "40px" },
+            },
+            switchViewButton: {
+              sx: { color: "#161616", width: "16px", height: "16px" },
+            },
+            layout: { sx: { minHeight: "unset" } },
+            actionBar: {
+              actions: ["cancel", "accept"],
+            },
             inputAdornment: { sx: { ml: 0, mr: 1 } },
             openPickerButton: { sx: { p: 0, width: "20px", height: "20px" } },
             textField: {
