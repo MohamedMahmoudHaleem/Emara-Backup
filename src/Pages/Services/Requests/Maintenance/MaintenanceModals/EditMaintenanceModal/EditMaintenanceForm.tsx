@@ -66,11 +66,13 @@ interface Props {
   request: TMaintenanceRequest;
   editing?: boolean;
   onClose: () => void;
+  handleViewEditModal: () => void;
 }
 export default function EditMaintenanceForm({
   request,
   editing,
   onClose,
+  handleViewEditModal,
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
@@ -137,7 +139,13 @@ export default function EditMaintenanceForm({
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  handleViewEditModal();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>
