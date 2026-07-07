@@ -29,7 +29,7 @@ export default function EditWorkCardRequestModal({ open, onClose }: Props) {
       open={open?.open}
       onClose={onClose}
       title="تعديل بطاقة العمل"
-      icon={<SvgColor src="/assets/images/icons/file.svg" />}
+      icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647" />}
       underTitleContent={
         <Box>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
