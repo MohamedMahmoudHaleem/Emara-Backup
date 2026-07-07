@@ -21,7 +21,7 @@ type Props = {
 export default function TaskForm({
   onClose,
   btnClick,
-  btnText = "إرسال",
+  btnText = "إنشاء",
   isLoading,
   inputs,
   setIsEditingSub

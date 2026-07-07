@@ -122,6 +122,7 @@ const getTheme = (fontSize?: number) =>
           },
           outlinedPrimary: {
             borderColor: "#D2D6DB",
+            color: "#161616",
             "&:hover": {
               borderColor: "#E5E7EB",
               backgroundColor: "#F3F4F6",
