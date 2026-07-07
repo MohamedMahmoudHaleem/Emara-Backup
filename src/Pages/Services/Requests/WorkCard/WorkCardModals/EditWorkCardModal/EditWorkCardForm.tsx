@@ -51,16 +51,12 @@ const schema = yup.object({
           (value: any) => {
             if (!value || value?.id) return true;
             return value && value.size <= 2 * 1024 * 1024;
-          }
+          },
         )
-        .test(
-          "file_format",
-          "صيغة الملف غير مدعومة",
-          (value: any) => {
-            if (!value || value?.id) return true;
-            return value && SUPPORTED_FORMATS.includes(value.type);
-          }
-        )
+        .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+          if (!value || value?.id) return true;
+          return value && SUPPORTED_FORMATS.includes(value.type);
+        }),
     )
     .optional(),
 });
@@ -68,9 +64,15 @@ interface Props {
   request: TWorkCardRequest;
   editing?: boolean;
   onClose: () => void;
+  handleViewEditModal: () => void;
 }
 
-export default function EditWorkCardForm({ request, editing, onClose }: Props) {
+export default function EditWorkCardForm({
+  request,
+  editing,
+  onClose,
+  handleViewEditModal,
+}: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
 
@@ -133,7 +135,13 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  handleViewEditModal();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>
