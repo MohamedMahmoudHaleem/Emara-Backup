@@ -37,7 +37,6 @@ export default function FilterButton({
       >
         <Button
           sx={{
-            borderColor: "border.main",
             width: "40px",
             height: "40px",
             minWidth: "unset",

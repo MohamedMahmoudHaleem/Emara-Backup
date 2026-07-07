@@ -1,5 +1,6 @@
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import Loader from "@/Components/Loader";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getTasksService } from "@/services/tasks";
 import { getUsersService } from "@/services/users";
 import { formatFilters } from "@/utils/helpers/formatFilters";
@@ -12,7 +13,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import DndTasks from "./DndTasks/DndTasks";
 import CreateTaskModal from "./TaskForms/CreateTaskModal";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const taskCards = {
   todo: {
@@ -65,7 +65,6 @@ export default function Tasks() {
             <Button
               variant="contained"
               startIcon={<img src="/assets/images/icons/plus.svg" alt="" />}
-              style={{ maxHeight: "40px" }}
               onClick={() => openAddTask()}
             >
               إنشاء مهمة

@@ -44,22 +44,25 @@ const inputStyles: Interpolation<
     },
   },
 
-  "&:not(:has(input[readonly])):not(.Mui-error).Mui-focused .MuiOutlinedInput-notchedOutline": {
-    border: "1px solid #9DA4AE",
-    borderBottom: "2px solid #0D121C",
-  },
+  "&:not(:has(input[readonly])):not(.Mui-error).Mui-focused .MuiOutlinedInput-notchedOutline":
+    {
+      border: "1px solid #9DA4AE",
+      borderBottom: "2px solid #0D121C",
+    },
 
   "&.Mui-error .MuiOutlinedInput-notchedOutline": {
     border: "1px solid #B42318 !important",
   },
 
-  "&:not(:has(input[readonly])):not(.Mui-error):hover .MuiOutlinedInput-notchedOutline": {
-    border: "1px solid #384250",
-  },
-  "&:not(:has(input[readonly])):not(.Mui-error):hover.Mui-focused .MuiOutlinedInput-notchedOutline": {
-    border: "1px solid #384250",
-    borderBottom: "2px solid #0D121C",
-  },
+  "&:not(:has(input[readonly])):not(.Mui-error):hover .MuiOutlinedInput-notchedOutline":
+    {
+      border: "1px solid #384250",
+    },
+  "&:not(:has(input[readonly])):not(.Mui-error):hover.Mui-focused .MuiOutlinedInput-notchedOutline":
+    {
+      border: "1px solid #384250",
+      borderBottom: "2px solid #0D121C",
+    },
   "& legend": { display: "none" },
   "& fieldset": {
     top: 0,
@@ -118,11 +121,23 @@ const getTheme = (fontSize?: number) =>
             "&:hover": { boxShadow: "none" },
           },
           outlinedPrimary: {
-            borderColor: "#E0E0E0",
-            color: "#333333",
+            borderColor: "#D2D6DB",
             "&:hover": {
-              borderColor: "#BDBDBD",
-              backgroundColor: "#F5F5F5",
+              borderColor: "#E5E7EB",
+              backgroundColor: "#F3F4F6",
+            },
+            "&:active": {
+              backgroundColor: "#E5E7EB",
+              borderColor: "#D2D6DB",
+            },
+            "&:focus:not(:focus-visible)": {
+              backgroundColor: "#E5E7EB",
+              borderColor: "#D2D6DB",
+              boxShadow: "none",
+            },
+            "&:focus-visible": {
+              outline: "2px solid #161616",
+              boxShadow: "none",
             },
           },
           containedPrimary: {
