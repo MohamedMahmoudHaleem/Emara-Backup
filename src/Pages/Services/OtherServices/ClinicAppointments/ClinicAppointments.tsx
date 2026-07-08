@@ -57,6 +57,9 @@ export default function ClinicAppointments() {
 
   const handleCloseModal = () => setRequestModalOpen({ open: false });
 
+  const openEditMode = () =>
+    setRequestModalOpen((prev) => ({ ...prev, isEditing: true }));
+
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
@@ -104,6 +107,7 @@ export default function ClinicAppointments() {
             : { open: false }
         }
         onClose={handleCloseModal}
+        openEditMode={openEditMode}
       />
 
       <DeleteDialogue
@@ -148,7 +152,7 @@ export default function ClinicAppointments() {
         />
       </Box>
 
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(clinicCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard

@@ -15,8 +15,13 @@ type Props = {
     isEditing?: boolean;
   };
   onClose: () => void;
+  openEditMode: () => void;
 };
-export default function ShowClinicRequestModal({ open, onClose }: Props) {
+export default function ShowClinicRequestModal({
+  open,
+  onClose,
+  openEditMode,
+}: Props) {
   const { data, isLoading } = useQuery<IClinic>({
     queryFn: async () =>
       open?.request?.id && showClinicService({ id: open?.request?.id }),
@@ -28,7 +33,7 @@ export default function ShowClinicRequestModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title={"عرض طلب حجز موعد"}
+      title={open?.isEditing ? "تعديل طلب حجز موعد" : "عرض طلب حجز موعد"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
       underTitleContent={
         data && (
@@ -53,6 +58,7 @@ export default function ShowClinicRequestModal({ open, onClose }: Props) {
           request={data}
           editing={open?.isEditing}
           onClose={onClose}
+          openEditMode={openEditMode}
         />
       )}
     </CustomModal>

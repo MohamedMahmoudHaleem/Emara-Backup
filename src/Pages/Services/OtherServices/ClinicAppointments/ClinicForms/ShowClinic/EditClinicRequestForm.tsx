@@ -33,12 +33,14 @@ type Props = {
   onClose: () => void;
   request?: IClinic | null;
   editing?: boolean;
+  openEditMode: () => void;
 };
 
 export default function EditClinicRequestForm({
   onClose,
   editing,
   request,
+  openEditMode,
 }: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
@@ -105,7 +107,13 @@ export default function EditClinicRequestForm({
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  openEditMode();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>
