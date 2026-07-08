@@ -53,8 +53,17 @@ export default function Maintenance() {
   const openMaintenanceRequestModal = (
     data?: TMaintenanceRequest,
     isEditing?: boolean,
-  ) => setOpenRequestModal({ open: true, request: data, isEditing });
+  ) => {
+    return setOpenRequestModal({
+      open: true,
+      request: data,
+      isEditing,
+    });
+  };
   const handleCloseModal = () => setOpenRequestModal({ open: false });
+
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
@@ -160,7 +169,9 @@ export default function Maintenance() {
             renderValue: (row) => (
               <>
                 {row?.actions?.is_viewable && (
-                  <IconButton onClick={() => openMaintenanceRequestModal(row)}>
+                  <IconButton
+                    onClick={() => openMaintenanceRequestModal(row, false)}
+                  >
                     <SvgColor
                       width={18}
                       src="/assets/images/icons/eye.svg"
@@ -257,6 +268,7 @@ export default function Maintenance() {
             : { open: false }
         }
         onClose={handleCloseModal}
+        openEditMode={openEditMode}
       />
 
       <DeleteDialogue

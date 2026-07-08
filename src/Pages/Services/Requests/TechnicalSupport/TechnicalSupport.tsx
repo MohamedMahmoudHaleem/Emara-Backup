@@ -64,6 +64,9 @@ export default function TechnicalSupport() {
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
+
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
   const deleteTSRequest = useMutation({
@@ -145,7 +148,7 @@ export default function TechnicalSupport() {
             renderValue: (row) => (
               <>
                 {row?.actions?.is_viewable && (
-                  <IconButton onClick={() => handleEditRequest(row)}>
+                  <IconButton onClick={() => handleEditRequest(row, false)}>
                     <SvgColor
                       width={18}
                       src="/assets/images/icons/eye.svg"
@@ -236,6 +239,7 @@ export default function TechnicalSupport() {
       <EditTechnicalSupportRequestModal
         open={openRequestModal?.request ? openRequestModal : { open: false }}
         onClose={handleCloseModal}
+        openEditMode={openEditMode}
       />
       <DeleteDialogue
         open={!!openDeleteModal}

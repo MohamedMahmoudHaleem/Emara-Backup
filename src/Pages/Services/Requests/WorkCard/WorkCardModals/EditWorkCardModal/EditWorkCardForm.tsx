@@ -51,16 +51,12 @@ const schema = yup.object({
           (value: any) => {
             if (!value || value?.id) return true;
             return value && value.size <= 2 * 1024 * 1024;
-          }
+          },
         )
-        .test(
-          "file_format",
-          "صيغة الملف غير مدعومة",
-          (value: any) => {
-            if (!value || value?.id) return true;
-            return value && SUPPORTED_FORMATS.includes(value.type);
-          }
-        )
+        .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+          if (!value || value?.id) return true;
+          return value && SUPPORTED_FORMATS.includes(value.type);
+        }),
     )
     .optional(),
 });
@@ -68,9 +64,15 @@ interface Props {
   request: TWorkCardRequest;
   editing?: boolean;
   onClose: () => void;
+  openEditMode: () => void;
 }
 
-export default function EditWorkCardForm({ request, editing, onClose }: Props) {
+export default function EditWorkCardForm({
+  request,
+  editing,
+  onClose,
+  openEditMode,
+}: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
 
@@ -111,6 +113,9 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
+        queryClient.invalidateQueries({
+          queryKey: ["show-work-card-request", request?.id],
+        });
         toast.success({
           title: "تم التعديل بنجاح",
           msg: "تم تعديل الطلب بنجاح",
@@ -133,7 +138,13 @@ export default function EditWorkCardForm({ request, editing, onClose }: Props) {
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  openEditMode();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>

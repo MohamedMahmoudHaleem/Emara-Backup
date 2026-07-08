@@ -85,12 +85,14 @@ interface Props {
   request: TDeputyGovernorMeetingRequest;
   editing?: boolean;
   onClose: () => void;
+  openEditMode: () => void;
 }
 
 export default function EditDeputyMeetingsForm({
   request,
   editing,
   onClose,
+  openEditMode,
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
@@ -143,6 +145,9 @@ export default function EditDeputyMeetingsForm({
         queryClient.invalidateQueries({
           queryKey: ["get-deputyGovernorMeetings-request"],
         });
+        queryClient.invalidateQueries({
+          queryKey: ["show-deputyGovernorMeetings-request", request?.id],
+        });
         toast.success({
           title: "تم التعديل بنجاح",
           msg: "تم تعديل الطلب بنجاح",
@@ -165,7 +170,13 @@ export default function EditDeputyMeetingsForm({
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  openEditMode();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>

@@ -57,6 +57,8 @@ export default function DeputyGovernorMeetings() {
     isEditing?: boolean,
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
   const handleCloseModal = () => setOpenRequestModal({ open: false });
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
@@ -90,13 +92,7 @@ export default function DeputyGovernorMeetings() {
         filters: formatFilters(filters),
         q,
       }),
-    queryKey: [
-      "get-deputyGovernorMeetings-request",
-      currentPage,
-      currentPage,
-      q,
-      filters,
-    ],
+    queryKey: ["get-deputyGovernorMeetings-request", currentPage, q, filters],
   });
 
   const { enums } = useEnums();
@@ -297,6 +293,7 @@ export default function DeputyGovernorMeetings() {
             : { open: false }
         }
         onClose={handleCloseModal}
+        openEditMode={openEditMode}
       />
       <DeleteDialogue
         open={!!openDeleteModal}

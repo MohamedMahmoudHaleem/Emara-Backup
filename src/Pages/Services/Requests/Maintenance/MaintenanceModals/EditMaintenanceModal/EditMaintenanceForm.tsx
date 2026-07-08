@@ -7,7 +7,6 @@ import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TMaintenanceRequest } from "../../maintenance.type";
@@ -66,16 +65,16 @@ interface Props {
   request: TMaintenanceRequest;
   editing?: boolean;
   onClose: () => void;
+  openEditMode: () => void;
 }
 export default function EditMaintenanceForm({
   request,
-  editing,
+  editing: isEditing,
   onClose,
+  openEditMode,
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
-
-  const [isEditing, setIsEditing] = useState(editing);
 
   const methods = useForm({
     resolver: yupResolver(schema),
@@ -137,7 +136,10 @@ export default function EditMaintenanceForm({
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => openEditMode(),
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>
