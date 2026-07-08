@@ -28,8 +28,14 @@ interface Props {
   request: TWebExAppMeetingRequest;
   editing?: boolean;
   onClose: () => void;
+  openEditMode: () => void;
 }
-export default function EditWebExForm({ request, editing, onClose }: Props) {
+export default function EditWebExForm({
+  request,
+  editing,
+  onClose,
+  openEditMode,
+}: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
 
@@ -92,7 +98,13 @@ export default function EditWebExForm({ request, editing, onClose }: Props) {
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  openEditMode();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>

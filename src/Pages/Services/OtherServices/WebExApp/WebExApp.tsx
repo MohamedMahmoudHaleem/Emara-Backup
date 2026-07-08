@@ -21,6 +21,7 @@ import { useState } from "react";
 import CreateWebAppRequestModal from "./WebExAppRequestModal/CreateWebAppRequestModal";
 import EditWebExModal from "./WebExAppRequestModal/EditWebExAppModal/EditWebExModal";
 import { TWebExAppMeetingRequest } from "./WebExAppTypes";
+import StatusChip from "@/Components/StatusChip";
 
 const WebExAppDataCounts = {
   total: {
@@ -58,6 +59,9 @@ export default function WebExApp() {
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
+
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
@@ -123,11 +127,11 @@ export default function WebExApp() {
           }
         />
       </Box>
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(WebExAppDataCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={counts && counts[key]}
+              count={counts?.[key]}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
@@ -143,7 +147,13 @@ export default function WebExApp() {
           { key: "title", label: "عنوان الاجتماع" },
           { key: "meeting_at.date", label: "تاريخ الاجتماع" },
           { key: "meeting_at.time", label: "وقت الاجتماع" },
-          { key: "status.label", label: "حالة الطلب" },
+          {
+            key: "status.value",
+            label: "حالة الطلب",
+            renderValue: (row) => {
+              return <StatusChip status={row?.status?.value} />;
+            },
+          },
           {
             key: "actions",
             label: "الإجراءات",
@@ -164,6 +174,19 @@ export default function WebExApp() {
                 )}
                 {row?.actions?.is_editable && (
                   <IconButton
+                    onClick={() => {
+                      openWebExRequestModal(row, true);
+                    }}
+                  >
+                    <SvgColor
+                      width={18}
+                      src="/assets/images/icons/edit.svg"
+                      color="black"
+                    />
+                  </IconButton>
+                )}
+                {row?.actions?.is_deletable && (
+                  <IconButton
                     onClick={() =>
                       typeof row?.id === "number" &&
                       handleDeleteRequest(row?.id)
@@ -172,19 +195,6 @@ export default function WebExApp() {
                     <SvgColor
                       width={18}
                       src="/assets/images/icons/delete.svg"
-                      color="black"
-                    />
-                  </IconButton>
-                )}
-                {row?.actions?.is_deletable && (
-                  <IconButton
-                    onClick={() => {
-                      openWebExRequestModal(row, true);
-                    }}
-                  >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/edit.svg"
                       color="black"
                     />
                   </IconButton>
@@ -255,6 +265,7 @@ export default function WebExApp() {
             : { open: false }
         }
         onClose={handleCloseModal}
+        openEditMode={openEditMode}
       />
       <DeleteDialogue
         open={!!openDeleteModal}
