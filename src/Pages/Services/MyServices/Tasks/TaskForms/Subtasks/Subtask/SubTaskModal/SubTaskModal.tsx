@@ -10,6 +10,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import TaskForm from "./SubTaskForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   title: yup.string().required("هذا الحقل مطلوب"),
@@ -20,7 +21,7 @@ const schema = yup.object({
     .date()
     .nullable()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
     .optional(),
   status: yup.string().nullable().required("هذا الحقل مطلوب"),
   attachments: yup

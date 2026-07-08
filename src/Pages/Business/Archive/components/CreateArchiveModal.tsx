@@ -11,6 +11,7 @@ import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import ArchiveRequestForm from "./ArchiveRequestForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   file_name: yup
@@ -24,7 +25,7 @@ const schema = yup.object({
   archived_at: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
     .required("تاريخ الأرشفة مطلوب"),
 
   description: yup.string().trim().max(1000, "الوصف طويل جداً").optional(),
@@ -38,16 +39,12 @@ const schema = yup.object({
       (value: any) => {
         if (!value) return true;
         return value && value.size <= 2 * 1024 * 1024;
-      }
+      },
     )
-    .test(
-      "file_format",
-      "صيغة الملف غير مدعومة",
-      (value: any) => {
-        if (!value) return true;
-        return value && SUPPORTED_FORMATS.includes(value.type);
-      }
-    ),
+    .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+      if (!value) return true;
+      return value && SUPPORTED_FORMATS.includes(value.type);
+    }),
 });
 
 type Props = {

@@ -11,6 +11,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { IHallReservationForm } from "../types/hallReservation.type";
 import HallReservationForm from "./HallReservationForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   hall_id: yup.string().trim().required("اسم القاعة مطلوب"),
@@ -18,7 +19,7 @@ const schema = yup.object({
     date: yup
       .date()
       .typeError("التاريخ غير صالح")
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ الحجز مطلوب"),
     time: yup.date().typeError("التاريخ غير صالح").required("وقت الحجز مطلوب"),
   }),

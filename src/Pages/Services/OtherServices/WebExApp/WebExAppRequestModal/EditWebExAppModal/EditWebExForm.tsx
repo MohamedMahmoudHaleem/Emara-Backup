@@ -11,13 +11,15 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TWebExAppMeetingRequest } from "../../WebExAppTypes";
 import WebExAppRequestForm from "../WebExAppRequestForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
+
 const schema = yup.object({
   title: yup.string().trim().optional(),
   meeting_at: yup.object({
     date: yup
       .date()
       .typeError("التاريخ غير صالح")
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
       .optional(),
     time: yup.date().typeError("التاريخ غير صالح").optional(),
   }),

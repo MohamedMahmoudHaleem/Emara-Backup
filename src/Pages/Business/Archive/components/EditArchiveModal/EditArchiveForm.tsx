@@ -11,6 +11,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TArchiveRequest } from "../../archive.types";
 import ArchiveRequestForm from "../ArchiveRequestForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   file_name: yup.string().trim().max(255, "اسم الملف طويل جداً").optional(),
@@ -19,7 +20,7 @@ const schema = yup.object({
   archived_at: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
     .required("التاريخ مطلوب"),
   description: yup.string().trim().max(1000, "الوصف طويل جداً").optional(),
   attachment: yup
@@ -31,16 +32,12 @@ const schema = yup.object({
       (value: any) => {
         if (!value || value?.id) return true;
         return value && value.size <= 2 * 1024 * 1024;
-      }
+      },
     )
-    .test(
-      "file_format",
-      "صيغة الملف غير مدعومة",
-      (value: any) => {
-        if (!value || value?.id) return true;
-        return value && SUPPORTED_FORMATS.includes(value.type);
-      }
-    ),
+    .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+      if (!value || value?.id) return true;
+      return value && SUPPORTED_FORMATS.includes(value.type);
+    }),
 });
 
 interface Props {
