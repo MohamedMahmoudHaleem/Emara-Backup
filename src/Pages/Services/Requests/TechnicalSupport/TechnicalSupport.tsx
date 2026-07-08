@@ -121,11 +121,11 @@ export default function TechnicalSupport() {
           </AuthorizationBoundary>
         }
       />
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(techCount).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={count && count[key]}
+              count={count?.[key] || "-"}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
@@ -149,7 +149,6 @@ export default function TechnicalSupport() {
               return <StatusChip status={row?.status?.value} />;
             },
           },
-          ,
           {
             key: "actions",
             label: "الإجراءات",
