@@ -113,6 +113,9 @@ export default function EditWorkCardForm({
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
+        queryClient.invalidateQueries({
+          queryKey: ["show-work-card-request", request?.id],
+        });
         toast.success({
           title: "تم التعديل بنجاح",
           msg: "تم تعديل الطلب بنجاح",
