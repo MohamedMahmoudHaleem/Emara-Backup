@@ -134,7 +134,7 @@ export default function WorkCard() {
         {Object.entries(workCardCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={data?.data?.counts?.[key] || "-"}
+              count={data?.data?.counts?.[key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}

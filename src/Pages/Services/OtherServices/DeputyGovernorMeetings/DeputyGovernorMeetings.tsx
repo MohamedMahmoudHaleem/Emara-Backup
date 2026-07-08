@@ -22,6 +22,7 @@ import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsR
 import EditDeputyGovernorMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/EditDeputyGoverMeetingRequestModel/EditDeputyGovernorMeetingRequestModal";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
+import StatusChip from "@/Components/StatusChip";
 
 const DeputyGovernorMeetingsCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -158,11 +159,11 @@ export default function DeputyGovernorMeetings() {
           </Box>
         </Box>
       </Box>
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(DeputyGovernorMeetingsCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={data?.data?.counts?.[key] || "-"}
+              count={data?.data?.counts?.[key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
@@ -209,7 +210,13 @@ export default function DeputyGovernorMeetings() {
           { key: "job_title", label: "المسمي الوظيفي" },
           { key: "interview_topic", label: "موضوع المقابلة" },
           { key: "interview_started_at.human", label: "موعد المقابلة" },
-          { key: "status.label", label: "حالة الطلب" },
+          {
+            key: "status.value",
+            label: "حالة الطلب",
+            renderValue: (row) => {
+              return <StatusChip status={row?.status?.value} />;
+            },
+          },
           {
             key: "actions",
             label: "الإجراءات",

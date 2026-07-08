@@ -125,7 +125,7 @@ export default function TechnicalSupport() {
         {Object.entries(techCount).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={count?.[key] || "-"}
+              count={count?.[key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
