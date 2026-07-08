@@ -184,7 +184,7 @@ const getTheme = (fontSize?: number) =>
             "&[readonly]": {
               cursor: "default",
             },
-            border: "1px solid #D2D6DB !important",
+            borderColor: "#D2D6DB !important",
           },
           root: {
             "& .MuiInputBase-input::placeholder": {
