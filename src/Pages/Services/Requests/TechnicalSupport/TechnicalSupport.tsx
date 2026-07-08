@@ -19,6 +19,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import CreateTechnicalSupportRequestModal from "./TechnicalSupportModals/CreateTechnicalSupportRequestModal";
 import EditTechnicalSupportRequestModal from "./TechnicalSupportModals/EditTechnicalSupportRequestModal";
+import StatusChip from "@/Components/StatusChip";
 
 const techCount = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -141,7 +142,14 @@ export default function TechnicalSupport() {
           { key: "job_title", label: "المسمي الوظيفي" },
           { key: "type.label", label: "نوع المشكلة" },
           { key: "level.label", label: "مستوي الأهميه" },
-          { key: "status.label", label: "حالة الطلب" },
+          {
+            key: "status.value",
+            label: "حالة الطلب",
+            renderValue: (row) => {
+              return <StatusChip status={row?.status?.value} />;
+            },
+          },
+          ,
           {
             key: "actions",
             label: "الإجراءات",
