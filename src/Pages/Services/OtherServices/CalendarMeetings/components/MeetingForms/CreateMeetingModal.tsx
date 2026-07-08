@@ -9,6 +9,7 @@ import * as yup from "yup";
 import { createMeetingsService } from "@/services/meetings";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import MeetingForm from "./MeetingForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 type Props = {
   open: boolean;
@@ -22,7 +23,7 @@ const schema = yup.object().shape({
     date: yup
       .date()
       .typeError("التاريخ غير صالح")
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ الاجتماع مطلوب"),
     time: yup
       .date()

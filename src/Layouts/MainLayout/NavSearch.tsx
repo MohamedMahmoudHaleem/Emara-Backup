@@ -54,8 +54,8 @@ export default function NavSearch() {
       limitTags={1}
       sx={{ width: { xs: "100%", sm: "200px", md: "334px" } }}
       options={[
-        ...(getNavItems(
-          navData(abilities)?.filter((item) => item?.canView === true),
+        ...(getNavItems(navData(abilities))?.filter(
+          (item) => item?.canView !== false,
         ) ?? []),
         ...(navActions?.filter((option) => option?.path) ?? []),
       ]}

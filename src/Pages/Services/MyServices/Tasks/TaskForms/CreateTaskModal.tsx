@@ -12,6 +12,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import TaskForm from "./TaskForm";
 import SubTaskModal from "./Subtasks/Subtask/SubTaskModal/SubTaskModal";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 const subTaskSchema = yup.object({
   title: yup.string().trim().required("هذا الحقل مطلوب"),
   description: yup.string().trim().optional(),
@@ -20,7 +21,7 @@ const subTaskSchema = yup.object({
   deadline: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
     .optional(),
   status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup
@@ -51,7 +52,7 @@ const schema = yup.object({
   deadline: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
     .required("هذا الحقل مطلوب"),
   status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup

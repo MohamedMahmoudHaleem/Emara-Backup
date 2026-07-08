@@ -12,13 +12,14 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TMediaCoverage } from "../../mediaCoverage.type";
 import HospitalityRequestForm from "../MediaCoverageForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   coverage_at: yup.object({
     date: yup
       .date()
       .typeError("التاريخ غير صالح")
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ التغطية مطلوب"),
     time: yup
       .date()

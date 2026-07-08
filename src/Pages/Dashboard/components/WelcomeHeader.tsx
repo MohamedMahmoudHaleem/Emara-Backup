@@ -1,5 +1,7 @@
+import { getMenuProfileService } from "@/services/profile";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Divider, styled, Typography } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 
 const ContainerBox = styled(Box)(() => ({
   display: "flex",
@@ -61,6 +63,16 @@ const attendingDate = [
 ];
 
 export default function WelcomeHeader() {
+  const { data: profile } = useQuery<{
+    id: number;
+    name: string;
+    job_title: string;
+    avatar: { url: string };
+  }>({
+    queryKey: ["get-menu-profile"],
+    queryFn: getMenuProfileService,
+  });
+
   return (
     <>
       <Typography variant="subtitle2" sx={{ mb: 3, color: "#384250" }}>
@@ -70,7 +82,7 @@ export default function WelcomeHeader() {
       <Typography sx={{ color: "#384250", mb: 3 }}>
         اهلا بعودتك 👋,{" "}
         <Typography component="span" color="#161616" fontWeight={700}>
-          خالد الشمري
+          {profile?.name ?? ""}
         </Typography>
       </Typography>
 

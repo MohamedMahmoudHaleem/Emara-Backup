@@ -10,6 +10,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import WebExAppRequestForm from "./WebExAppRequestForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   title: yup.string().trim().required("عنوان الاستفسار مطلوب"),
@@ -17,7 +18,7 @@ const schema = yup.object({
     date: yup
       .date()
       .typeError("التاريخ غير صالح")
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ الاستفسار مطلوب"),
     time: yup
       .date()

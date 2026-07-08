@@ -12,6 +12,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TDeputyGovernorMeetingRequest } from "../../deputyGovernorMeetings.type";
 import DeputyGovernorMeetingRequestForm from "../DeputyGovernorMeetingRequestForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   employee_name: yup
@@ -35,21 +36,16 @@ const schema = yup.object({
   hired_at: yup
     .date()
     .typeError("التاريخ غير صالح")
+    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
     .optional(),
 
   location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
 
   phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
 
-  interview_started_at: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .optional(),
+  interview_started_at: yup.date().typeError("التاريخ غير صالح").optional(),
 
-  interview_ended_at: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .optional(),
+  interview_ended_at: yup.date().typeError("التاريخ غير صالح").optional(),
 
   interview_topic: yup
     .string()
@@ -73,16 +69,12 @@ const schema = yup.object({
           (value: any) => {
             if (!value || value?.id) return true;
             return value && value.size <= 2 * 1024 * 1024;
-          }
+          },
         )
-        .test(
-          "file_format",
-          "صيغة الملف غير مدعومة",
-          (value: any) => {
-            if (!value || value?.id) return true;
-            return value && SUPPORTED_FORMATS.includes(value.type);
-          }
-        )
+        .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+          if (!value || value?.id) return true;
+          return value && SUPPORTED_FORMATS.includes(value.type);
+        }),
     )
     .optional(),
 

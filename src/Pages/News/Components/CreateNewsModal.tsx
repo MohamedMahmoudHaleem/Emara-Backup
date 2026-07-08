@@ -11,6 +11,7 @@ import * as yup from "yup";
 import { TEmirateNewsForm, TGovernmentNewsForm, TNewsType } from "./news.type";
 import { createNewsService } from "@/services/news";
 import NewsForm from "./NewsForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 type BaseProps = {
   open: boolean;
@@ -56,7 +57,7 @@ const getSchema = (type: TNewsType) =>
     published_at: yup
       .date()
       .typeError("التاريخ غير صالح")
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
       .required("تاريخ اليومية مطلوب"),
 
     featured_image: yup

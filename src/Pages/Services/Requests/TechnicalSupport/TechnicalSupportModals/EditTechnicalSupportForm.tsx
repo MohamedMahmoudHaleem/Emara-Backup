@@ -11,6 +11,7 @@ import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import TechnicalSupportRequestForm from "./TechnicalSupportRequestForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   employee_name: yup
@@ -28,7 +29,11 @@ const schema = yup.object({
     .trim()
     .max(255, "المسمى الوظيفي طويل جداً")
     .optional(),
-  hired_at: yup.date().typeError("التاريخ غير صالح").optional(),
+  hired_at: yup
+    .date()
+    .typeError("التاريخ غير صالح")
+    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+    .optional(),
   location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
   phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
   type: yup.string().trim().optional(),

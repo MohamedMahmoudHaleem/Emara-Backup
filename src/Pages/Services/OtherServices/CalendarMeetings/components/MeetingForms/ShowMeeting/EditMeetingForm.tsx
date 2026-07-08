@@ -11,6 +11,7 @@ import { editMeetingsRequestService } from "@/services/meetings";
 import { IUser } from "@/types/user.type";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import MeetingForm from "../MeetingForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 type Props = {
   onClose: () => void;
@@ -25,7 +26,7 @@ const schema = yup.object().shape({
     date: yup
       .date()
       .typeError("التاريخ غير صالح")
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
       .optional(),
     time: yup.date().typeError("التاريخ غير صالح").optional(),
   }),

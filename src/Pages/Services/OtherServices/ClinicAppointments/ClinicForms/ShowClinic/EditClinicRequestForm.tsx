@@ -11,13 +11,14 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { IClinic } from "../../types/clinic.type";
 import ClinicForm from "../ClinicForm";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   reserved_at: yup.object({
     date: yup
       .date()
       .typeError("التاريخ غير صالح")
-      .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
       .optional(),
     time: yup.date().typeError("التاريخ غير صالح").optional(),
   }),
