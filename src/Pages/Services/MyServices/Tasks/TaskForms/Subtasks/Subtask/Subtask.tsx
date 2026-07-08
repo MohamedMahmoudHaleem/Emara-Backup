@@ -1,12 +1,12 @@
 import SettingsButton from "@/Components/SettingsButton";
-import { Avatar, Box, Typography } from "@mui/material";
-import { UseFieldArrayRemove, useFormContext } from "react-hook-form";
-import SubTaskTitleInput from "./SubTaskTitleInput";
-import StatusSelect from "./StatusSelect";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteTaskService } from "@/services/tasks";
 import useToaster from "@/utils/hooks/useSnackbar";
+import { Avatar, Box, Typography } from "@mui/material";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
+import { UseFieldArrayRemove, useFormContext } from "react-hook-form";
+import StatusSelect from "./StatusSelect";
+import SubTaskTitleInput from "./SubTaskTitleInput";
 
 type Props = {
   subTask?: { title: string; status: string; id?: number } | any;
@@ -119,7 +119,7 @@ export default function Subtask({
               ))}
             </Box>
 
-            <StatusSelect index={index} subTask={subTask}/>
+            <StatusSelect index={index} subTask={subTask} disabled={disabled} />
 
             {menuItems?.length > 0 && !disabled && (
               <SettingsButton

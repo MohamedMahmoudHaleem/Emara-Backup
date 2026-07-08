@@ -40,19 +40,20 @@ export default function SubTasks({
           <Typography color="#6C737F">0/{fields?.length ?? 0}</Typography>
         </Box>
 
-        <Button
-          startIcon={
-            <SvgColor src="/assets/images/icons/plus.svg" color="#000" />
-          }
-          sx={{
-            backgroundColor: "#F3F4F6",
-            color: "#000",
-          }}
-          onClick={() => append({ status: "todo" })}
-          disabled={disabled}
-        >
-          إنشاء مهمة فرعية
-        </Button>
+        {!disabled && (
+          <Button
+            startIcon={
+              <SvgColor src="/assets/images/icons/plus.svg" color="#000" />
+            }
+            sx={{
+              backgroundColor: "#F3F4F6",
+              color: "#000",
+            }}
+            onClick={() => append({ status: "todo" })}
+          >
+            إنشاء مهمة فرعية
+          </Button>
+        )}
       </Box>
 
       <Box sx={{ pt: 2.5 }}>

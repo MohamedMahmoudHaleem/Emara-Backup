@@ -44,7 +44,7 @@ const inputStyles: Interpolation<
     },
   },
 
-  "&:not(:has(input[readonly])):not(.Mui-error).Mui-focused .MuiOutlinedInput-notchedOutline":
+  "&:not(:has(input[readonly])):not(.Mui-error):not(.MuiInputBase-readOnly).Mui-focused .MuiOutlinedInput-notchedOutline":
     {
       border: "1px solid #9DA4AE",
       borderBottom: "2px solid #0D121C",
@@ -54,11 +54,11 @@ const inputStyles: Interpolation<
     border: "1px solid #B42318 !important",
   },
 
-  "&:not(:has(input[readonly])):not(.Mui-error):hover .MuiOutlinedInput-notchedOutline":
+  "&:not(:has(input[readonly])):not(.Mui-error):not(.MuiInputBase-readOnly):hover .MuiOutlinedInput-notchedOutline":
     {
       border: "1px solid #384250",
     },
-  "&:not(:has(input[readonly])):not(.Mui-error):hover.Mui-focused .MuiOutlinedInput-notchedOutline":
+  "&:not(:has(input[readonly])):not(.Mui-error):not(.MuiInputBase-readOnly):hover.Mui-focused .MuiOutlinedInput-notchedOutline":
     {
       border: "1px solid #384250",
       borderBottom: "2px solid #0D121C",
@@ -180,29 +180,36 @@ const getTheme = (fontSize?: number) =>
       MuiInputBase: {
         defaultProps: { size: "small" },
         styleOverrides: {
+          input: {
+            "&[readonly]": {
+              cursor: "default",
+            },
+            border: "1px solid #D2D6DB !important",
+          },
           root: {
             "& .MuiInputBase-input::placeholder": {
               color: "#384250",
             },
-            "&:not(:has(input[readonly])):not(.Mui-error):active": {
-              backgroundColor: "#F3F4F6",
-              "& .MuiOutlinedInput-notchedOutline": {
-                borderColor: "#9DA4AE !important",
-                borderBottom: "1px solid #9DA4AE !important",
+            "&:not(:has(input[readonly])):not(.Mui-error):not(.Mui-disabled):not(.MuiInputBase-readOnly):active":
+              {
+                backgroundColor: "#F3F4F6",
+                "& .MuiOutlinedInput-notchedOutline": {
+                  borderColor: "#9DA4AE !important",
+                  borderBottom: "1px solid #9DA4AE !important",
+                },
+                "&:before": {
+                  content: '""',
+                  position: "absolute",
+                  height: "2px",
+                  maxWidth: "112px",
+                  width: "100%",
+                  bottom: 0,
+                  backgroundColor: "#0D121C",
+                  right: "50%",
+                  transform: "translate(50%, 0)",
+                  zIndex: 2,
+                },
               },
-              "&:before": {
-                content: '""',
-                position: "absolute",
-                height: "2px",
-                maxWidth: "112px",
-                width: "100%",
-                bottom: 0,
-                backgroundColor: "#0D121C",
-                right: "50%",
-                transform: "translate(50%, 0)",
-                zIndex: 2,
-              },
-            },
             "&.Mui-error:active": {
               borderBottom: "1px solid #B42318",
             },

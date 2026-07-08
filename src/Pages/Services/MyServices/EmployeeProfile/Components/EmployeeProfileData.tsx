@@ -2,6 +2,22 @@ import { SvgColor } from "@/Components/SvgColor";
 import { getProfileCardService } from "@/services/profileCard";
 import { Box, Grid, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
+import React from "react";
+
+const FeaturedIcon = ({ children }: { children: React.ReactNode }) => (
+  <Box
+    sx={{
+      backgroundColor: "#fff",
+      width: "32px",
+      height: "32px",
+      display: "grid",
+      placeItems: "center",
+      borderRadius: "50%",
+    }}
+  >
+    {children}
+  </Box>
+);
 
 export default function EmployeeProfileData() {
   const { data, isLoading } = useQuery({
@@ -32,11 +48,18 @@ export default function EmployeeProfileData() {
               gap: ".8rem",
             }}
           >
-            <img
-              style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/phone.svg`}
-              alt=""
-            />
+            <Box
+              sx={{
+                backgroundColor: "#fff",
+                width: "40px",
+                height: "40px",
+                display: "grid",
+                placeItems: "center",
+                borderRadius: "50%",
+              }}
+            >
+              <img src={`/assets/images/icons/phone.svg`} alt="" />
+            </Box>
             <Box>
               <Typography
                 component="h1"
@@ -77,7 +100,7 @@ export default function EmployeeProfileData() {
               src={user?.avatar?.url || "/assets/images/Image.svg"}
               alt="avatar"
             />
-            <Box>
+            <Box sx={{ ml: 1.5 }}>
               <Typography
                 component="h3"
                 sx={{ fontWeight: "700", fontSize: "18px", color: "#161616" }}
@@ -99,11 +122,9 @@ export default function EmployeeProfileData() {
                   pt: ".5rem",
                 }}
               >
-                <img
-                  style={{ marginTop: ".3rem" }}
-                  src={`/assets/images/icons/id.svg`}
-                  alt=""
-                />
+                <FeaturedIcon>
+                  <img src={`/assets/images/icons/id.svg`} alt="" />
+                </FeaturedIcon>
                 <Box>
                   <Typography
                     component="h3"
@@ -131,13 +152,15 @@ export default function EmployeeProfileData() {
                   pt: ".5rem",
                 }}
               >
-                <SvgColor
-                  src="/assets/images/icons/calendar.svg"
-                  color="#1B8354"
-                  width={16}
-                  height={16}
-                  style={{ marginTop: ".3rem" }}
-                />
+                <FeaturedIcon>
+                  <SvgColor
+                    src="/assets/images/icons/calendar.svg"
+                    color="#1B8354"
+                    width={16}
+                    height={16}
+                  />
+                </FeaturedIcon>
+
                 <Box>
                   <Typography
                     component="h3"
@@ -165,11 +188,10 @@ export default function EmployeeProfileData() {
                   pt: ".5rem",
                 }}
               >
-                <img
-                  style={{ marginTop: ".3rem" }}
-                  src={`/assets/images/icons/mail-2.svg`}
-                  alt=""
-                />
+                <FeaturedIcon>
+                  <img src={`/assets/images/icons/mail-2.svg`} alt="" />
+                </FeaturedIcon>
+
                 <Box>
                   <Typography
                     component="h3"
@@ -197,13 +219,10 @@ export default function EmployeeProfileData() {
                   pt: ".5rem",
                 }}
               >
-                <Box sx={{}}>
-                  <img
-                    style={{ marginTop: ".3rem" }}
-                    src={`/assets/images/icons/phone.svg`}
-                    alt=""
-                  />
-                </Box>
+                <FeaturedIcon>
+                  <img src={`/assets/images/icons/phone.svg`} alt="" />
+                </FeaturedIcon>
+
                 <Box>
                   <Typography
                     component="h3"
