@@ -98,7 +98,7 @@ export default function CalendarMeetings() {
           </AuthorizationBoundary>
         }
       />
-      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(meetingsCount).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 3 }} key={key}>
             <CustomCard
