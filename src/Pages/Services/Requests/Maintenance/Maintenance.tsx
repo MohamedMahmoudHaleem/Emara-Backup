@@ -134,11 +134,11 @@ export default function Maintenance() {
           </AuthorizationBoundary>
         }
       />
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(maintenanceCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={data?.data?.counts[key]}
+              count={data?.data?.counts?.[key] || "-"}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
