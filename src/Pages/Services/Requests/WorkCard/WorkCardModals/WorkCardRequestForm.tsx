@@ -4,7 +4,7 @@ import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
 import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { TWorkCardRequestForm } from "../workCard.type";
 
@@ -92,23 +92,20 @@ export default function WorkCardRequestForm({
           />
         </Grid>
         <Grid size={12}>
-          <Box>
-            <Typography variant="body2">
-              نوع الطلب <span style={{ color: "red" }}>*</span>
-            </Typography>
-            <Controller
-              name="type"
-              control={control}
-              render={({ field }) => (
-                <CustomSelect
-                  {...field}
-                  options={enums?.business_cards?.type}
-                  helperText={errors?.type?.message}
-                  error={!!errors?.type?.message}
-                />
-              )}
-            />
-          </Box>
+          <Controller
+            name="type"
+            control={control}
+            render={({ field }) => (
+              <CustomSelect
+                {...field}
+                label={"نوع الطلب"}
+                required
+                options={enums?.business_cards?.type}
+                helperText={errors?.type?.message}
+                error={!!errors?.type?.message}
+              />
+            )}
+          />
         </Grid>
 
         <Grid size={{ xs: 12 }}>
@@ -118,6 +115,7 @@ export default function WorkCardRequestForm({
             render={({ field }) => (
               <CustomInput
                 fullWidth
+                required
                 label="وصف الطلب"
                 placeholder="اكتب وصفًا مختصرًا للطلب"
                 rows={4}
