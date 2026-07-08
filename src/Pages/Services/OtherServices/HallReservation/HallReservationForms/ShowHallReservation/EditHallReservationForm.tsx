@@ -40,11 +40,13 @@ type Props = {
   onClose: () => void;
   request?: IHallReservation | null;
   editing?: boolean;
+  openEditMode: () => void;
 };
 export default function EditHallReservationForm({
   onClose,
   editing,
   request,
+  openEditMode,
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
@@ -113,7 +115,13 @@ export default function EditHallReservationForm({
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  openEditMode();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>
