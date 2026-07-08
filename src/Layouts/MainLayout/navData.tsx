@@ -23,21 +23,10 @@ export type NavItem =
 export const navData = (abilities: TAbilities): NavItem[] => [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
   {
-    label: "يومية الإمارة و المحافظات",
-    path: "/news",
+    label: "يومية الإمارة",
+    path: "/news/emirate",
     icon: "nav/building.svg",
-    children: [
-      {
-        label: "يومية الإمارة",
-        path: "/emirate",
-        canView: abilities?.news_articles?.emirate?.view_any,
-      },
-      {
-        label: "يومية المحافظات",
-        path: "/governorate",
-        canView: abilities?.news_articles?.governorate?.view_any,
-      },
-    ],
+    canView: abilities?.news_articles?.emirate?.view_any,
   },
   {
     label: "الخدمات",
