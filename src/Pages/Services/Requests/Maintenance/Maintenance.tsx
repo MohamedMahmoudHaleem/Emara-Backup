@@ -155,7 +155,6 @@ export default function Maintenance() {
           { key: "job_title", label: "المسمي الوظيفي" },
           { key: "type.label", label: "نوع الصيانة" },
           { key: "level.label", label: "مستوي الأهميه" },
-          { key: "status.label", label: "حالة الطلب" },
           {
             key: "status.value",
             label: "حالة الطلب",

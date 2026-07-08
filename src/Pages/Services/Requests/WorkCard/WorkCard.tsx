@@ -20,6 +20,7 @@ import CreateWorkCardRequestModal from "./WorkCardModals/CreateWorkCardRequestMo
 import EditWorkCardRequestModal from "./WorkCardModals/EditWorkCardModal/EditWorkCardRequestModal";
 import { type TWorkCardRequest } from "./workCard.type";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
+import StatusChip from "@/Components/StatusChip";
 
 const workCardCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -96,6 +97,7 @@ export default function WorkCard() {
       }),
     queryKey: ["get-work-card", currentPage, filters],
   });
+
   return (
     <Box>
       <Box sx={{ mb: 4 }}>
@@ -148,7 +150,13 @@ export default function WorkCard() {
           { key: "employee_number", label: "رقم الموظف" },
           { key: "job_title", label: "المسمى الوظيفي" },
           { key: "type.label", label: "نوع الطلب" },
-          { key: "status.label", label: "حالة الطلب" },
+          {
+            key: "status.value",
+            label: "حالة الطلب",
+            renderValue: (row) => {
+              return <StatusChip status={row?.status?.value} />;
+            },
+          },
           {
             key: "actions",
             label: "الإجراءات",
