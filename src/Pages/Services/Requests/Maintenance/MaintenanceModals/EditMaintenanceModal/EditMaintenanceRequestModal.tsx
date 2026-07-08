@@ -12,16 +12,15 @@ type Props = {
     open: boolean;
     request?: TMaintenanceRequest | null;
     isEditing?: boolean;
-    IsView?: boolean;
   };
   onClose: () => void;
-  handleViewEditModal: () => void;
+  openEditMode: () => void;
 };
 
 export default function EditMaintenanceRequestModal({
   open,
   onClose,
-  handleViewEditModal,
+  openEditMode,
 }: Props) {
   const { data, isLoading } = useQuery({
     queryFn: () =>
@@ -36,7 +35,7 @@ export default function EditMaintenanceRequestModal({
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title={open?.IsView ? "عرض طلب صيانة" : "تعديل طلب صيانة"}
+      title={!open?.isEditing ? "عرض طلب صيانة" : "تعديل طلب صيانة"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
       underTitleContent={
         <Box>
@@ -69,7 +68,7 @@ export default function EditMaintenanceRequestModal({
           request={request}
           editing={open?.isEditing}
           onClose={onClose}
-          handleViewEditModal={handleViewEditModal}
+          openEditMode={openEditMode}
         />
       )}
     </CustomModal>

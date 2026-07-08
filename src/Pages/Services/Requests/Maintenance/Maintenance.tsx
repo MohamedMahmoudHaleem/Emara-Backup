@@ -47,26 +47,23 @@ export default function Maintenance() {
     open: boolean;
     request?: TMaintenanceRequest | null;
     isEditing?: boolean;
-    IsView?: boolean;
   }>({ open: false });
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
   const openMaintenanceRequestModal = (
     data?: TMaintenanceRequest,
     isEditing?: boolean,
-    IsView?: boolean,
   ) => {
     return setOpenRequestModal({
       open: true,
       request: data,
       isEditing,
-      IsView,
     });
   };
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
-  const handleViewEditModal = () =>
-    setOpenRequestModal((prev) => ({ ...prev, IsView: false }));
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
@@ -172,7 +169,9 @@ export default function Maintenance() {
             renderValue: (row) => (
               <>
                 {row?.actions?.is_viewable && (
-                  <IconButton onClick={() => openMaintenanceRequestModal(row, false, true)}>
+                  <IconButton
+                    onClick={() => openMaintenanceRequestModal(row, false)}
+                  >
                     <SvgColor
                       width={18}
                       src="/assets/images/icons/eye.svg"
@@ -182,7 +181,7 @@ export default function Maintenance() {
                 )}
                 {row?.actions?.is_editable && (
                   <IconButton
-                    onClick={() => openMaintenanceRequestModal(row, true, false)}
+                    onClick={() => openMaintenanceRequestModal(row, true)}
                   >
                     <SvgColor
                       width={18}
@@ -269,7 +268,7 @@ export default function Maintenance() {
             : { open: false }
         }
         onClose={handleCloseModal}
-        handleViewEditModal={handleViewEditModal}
+        openEditMode={openEditMode}
       />
 
       <DeleteDialogue
