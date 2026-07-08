@@ -86,6 +86,10 @@ const getTheme = (fontSize?: number) =>
         main: "#1B8354",
         contrastText: "#fff",
       },
+      secondary: {
+        main: "#F3F4F6",
+        contrastText: "#161616",
+      },
       border: {
         main: "#D2D6DB",
         input: "#9DA4AE",
@@ -151,6 +155,18 @@ const getTheme = (fontSize?: number) =>
             },
             "&:focus:not(:focus-visible)": {
               backgroundColor: "#104631",
+              boxShadow: "none",
+            },
+          },
+          containedSecondary: {
+            "&:hover": { backgroundColor: "#E5E7EB" },
+            "&:active": { backgroundColor: "#E5E7EB" },
+            "&:focus-visible": {
+              outline: "2px solid #161616",
+              boxShadow: "none",
+            },
+            "&:focus:not(:focus-visible)": {
+              backgroundColor: "#E5E7EB",
               boxShadow: "none",
             },
           },

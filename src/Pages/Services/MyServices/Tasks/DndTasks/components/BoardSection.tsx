@@ -113,13 +113,10 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
       <AuthorizationBoundary isElement permissions={"tasks.create"}>
         <Button
           fullWidth
-          sx={{
-            backgroundColor: "bg.secondary",
-            color: "text.primary",
-            fontWeight: 500,
-            minHeight: "40px",
-          }}
+          sx={{ fontWeight: 500 }}
           onClick={() => openAddTask(title)}
+          variant="contained"
+          color="secondary"
         >
           + إضافة مهمة
         </Button>
