@@ -23,6 +23,9 @@ export default function Employees() {
 
   const handleCloseModal = () => setEmployeeModalOpen({ open: false });
 
+  const openEditMode = () =>
+    setEmployeeModalOpen((prev) => ({ ...prev, isEditing: true }));
+
   const { data, isLoading } = useQuery({
     queryFn: async () =>
       getEmployeesService({
@@ -49,6 +52,7 @@ export default function Employees() {
 
       <CustomTable
         isLoading={isLoading}
+        rows={data?.data || []}
         columns={[
           { key: "id", label: "الرقم" },
           { key: "name", label: "الاسم" },
@@ -91,7 +95,6 @@ export default function Employees() {
             },
           },
         ]}
-        rows={data?.data || []}
         hasPagination
         totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
@@ -105,6 +108,7 @@ export default function Employees() {
             : { open: false }
         }
         onClose={handleCloseModal}
+        openEditMode={openEditMode}
       />
     </>
   );

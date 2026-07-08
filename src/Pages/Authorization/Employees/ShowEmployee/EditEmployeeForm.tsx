@@ -18,11 +18,13 @@ type Props = {
   onClose: () => void;
   employee?: IEmployee | null;
   editing?: boolean;
+  openEditMode: () => void;
 };
 export default function EditEmployeeForm({
   onClose,
   editing,
   employee,
+  openEditMode,
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
@@ -76,7 +78,13 @@ export default function EditEmployeeForm({
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  openEditMode();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>
