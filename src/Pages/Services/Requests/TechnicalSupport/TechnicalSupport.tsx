@@ -41,7 +41,6 @@ export default function TechnicalSupport() {
     open: boolean;
     request?: any | null;
     isEditing?: boolean;
-    IsView?: boolean;
   }>({ open: false });
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
@@ -60,13 +59,13 @@ export default function TechnicalSupport() {
 
   const handleCreateRequest = () => setOpenRequestModal({ open: true });
 
-  const handleEditRequest = (data: any, isEditing?: boolean, IsView?: boolean) =>
-    setOpenRequestModal({ open: true, request: data, isEditing, IsView });
+  const handleEditRequest = (data: any, isEditing?: boolean) =>
+    setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
-  const handleViewEditModal = () =>
-    setOpenRequestModal((prev) => ({ ...prev, IsView: false }));
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
@@ -149,7 +148,7 @@ export default function TechnicalSupport() {
             renderValue: (row) => (
               <>
                 {row?.actions?.is_viewable && (
-                  <IconButton onClick={() => handleEditRequest(row, false, true)}>
+                  <IconButton onClick={() => handleEditRequest(row, false)}>
                     <SvgColor
                       width={18}
                       src="/assets/images/icons/eye.svg"
@@ -158,7 +157,7 @@ export default function TechnicalSupport() {
                   </IconButton>
                 )}
                 {row?.actions?.is_editable && (
-                  <IconButton onClick={() => handleEditRequest(row, true, false)}>
+                  <IconButton onClick={() => handleEditRequest(row, true)}>
                     <SvgColor
                       width={18}
                       src="/assets/images/icons/edit.svg"
@@ -240,7 +239,7 @@ export default function TechnicalSupport() {
       <EditTechnicalSupportRequestModal
         open={openRequestModal?.request ? openRequestModal : { open: false }}
         onClose={handleCloseModal}
-        handleViewEditModal={handleViewEditModal}
+        openEditMode={openEditMode}
       />
       <DeleteDialogue
         open={!!openDeleteModal}

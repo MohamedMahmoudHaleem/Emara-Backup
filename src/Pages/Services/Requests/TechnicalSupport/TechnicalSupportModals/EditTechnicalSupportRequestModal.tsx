@@ -27,16 +27,15 @@ type Props = {
     open: boolean;
     request?: TTSRequest | null;
     isEditing?: boolean;
-    IsView?: boolean;
   };
   onClose: () => void;
-  handleViewEditModal: () => void;
+  openEditMode: () => void;
 };
 
 export default function EditTechnicalSupportRequestModal({
   open,
   onClose,
-  handleViewEditModal,
+  openEditMode,
 }: Props) {
   const { data, isLoading } = useQuery({
     queryFn: () =>
@@ -52,7 +51,7 @@ export default function EditTechnicalSupportRequestModal({
       isLoading={isLoading}
       open={open?.open}
       onClose={onClose}
-      title={open?.IsView ? "عرض طلب دعم فني" : "تعديل طلب دعم فني"}
+      title={open?.isEditing ? "تعديل طلب دعم فني" : "عرض طلب دعم فني"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
       underTitleContent={
         <Box>
@@ -85,7 +84,7 @@ export default function EditTechnicalSupportRequestModal({
           request={request}
           editing={open?.isEditing}
           onClose={onClose}
-          handleViewEditModal={handleViewEditModal}
+          openEditMode={openEditMode}
         />
       )}
     </CustomModal>

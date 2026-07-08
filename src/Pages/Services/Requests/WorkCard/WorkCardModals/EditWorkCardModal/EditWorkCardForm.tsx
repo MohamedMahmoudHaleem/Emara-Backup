@@ -64,14 +64,14 @@ interface Props {
   request: TWorkCardRequest;
   editing?: boolean;
   onClose: () => void;
-  handleViewEditModal: () => void;
+  openEditMode: () => void;
 }
 
 export default function EditWorkCardForm({
   request,
   editing,
   onClose,
-  handleViewEditModal,
+  openEditMode,
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
@@ -138,7 +138,7 @@ export default function EditWorkCardForm({
             ? {
                 btnClick: () => {
                   setIsEditing(true);
-                  handleViewEditModal();
+                  openEditMode();
                 },
                 btnText: "تعديل",
               }

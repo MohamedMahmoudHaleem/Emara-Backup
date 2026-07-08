@@ -11,15 +11,14 @@ type Props = {
     open: boolean;
     request?: TWorkCardRequest | null;
     isEditing?: boolean;
-    IsView?: boolean;
   };
   onClose: () => void;
-  handleViewEditModal: () => void;
+  openEditMode: () => void;
 };
 export default function EditWorkCardRequestModal({
   open,
   onClose,
-  handleViewEditModal,
+  openEditMode,
 }: Props) {
   const { data, isLoading } = useQuery({
     queryFn: () =>
@@ -34,7 +33,7 @@ export default function EditWorkCardRequestModal({
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title={open?.IsView ? "عرض بطاقة العمل" : "تعديل بطاقة العمل"}
+      title={open?.isEditing ? "تعديل بطاقة العمل" : "عرض بطاقة العمل"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647" />}
       underTitleContent={
         <Box>
@@ -67,7 +66,7 @@ export default function EditWorkCardRequestModal({
           request={request}
           editing={open?.isEditing}
           onClose={onClose}
-          handleViewEditModal={handleViewEditModal}
+          openEditMode={openEditMode}
         />
       )}
     </CustomModal>

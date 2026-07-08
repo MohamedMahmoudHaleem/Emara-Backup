@@ -28,10 +28,7 @@ const schema = yup.object({
     .trim()
     .max(255, "المسمى الوظيفي طويل جداً")
     .optional(),
-  hired_at: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .optional(),
+  hired_at: yup.date().typeError("التاريخ غير صالح").optional(),
   location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
   phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
   type: yup.string().trim().optional(),
@@ -62,14 +59,14 @@ interface Props {
   request: any;
   editing?: boolean;
   onClose: () => void;
-  handleViewEditModal: () => void;
+  openEditMode: () => void;
 }
 
 export default function EditTechnicalSupportForm({
   request,
   editing,
   onClose,
-  handleViewEditModal,
+  openEditMode,
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
@@ -139,7 +136,7 @@ export default function EditTechnicalSupportForm({
             ? {
                 btnClick: () => {
                   setIsEditing(true);
-                  handleViewEditModal();
+                  openEditMode();
                 },
                 btnText: "تعديل",
               }

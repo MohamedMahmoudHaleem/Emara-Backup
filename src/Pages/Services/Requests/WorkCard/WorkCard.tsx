@@ -51,20 +51,18 @@ export default function WorkCard() {
   const openWordCardRequestModal = (
     data?: TWorkCardRequest,
     isEditing?: boolean,
-    IsView?: boolean,
   ) => {
     return setOpenRequestModal({
       open: true,
       request: data,
       isEditing,
-      IsView,
     });
   };
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
-  const handleViewEditModal = () =>
-    setOpenRequestModal((prev) => ({ ...prev, IsView: false }));
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
@@ -158,7 +156,7 @@ export default function WorkCard() {
               <Box sx={{ display: "flex", gap: 1 }}>
                 {row?.actions?.is_viewable && (
                   <IconButton
-                    onClick={() => openWordCardRequestModal(row, false, true)}
+                    onClick={() => openWordCardRequestModal(row, false)}
                     size="small"
                   >
                     <SvgColor
@@ -170,7 +168,7 @@ export default function WorkCard() {
                 )}
                 {row?.actions?.is_editable && (
                   <IconButton
-                    onClick={() => openWordCardRequestModal(row, true, false)}
+                    onClick={() => openWordCardRequestModal(row, true)}
                     size="small"
                   >
                     <SvgColor
@@ -248,7 +246,7 @@ export default function WorkCard() {
             : { open: false }
         }
         onClose={handleCloseModal}
-        handleViewEditModal={handleViewEditModal}
+        openEditMode={openEditMode}
       />
       <DeleteDialogue
         open={!!openDeleteModal}
