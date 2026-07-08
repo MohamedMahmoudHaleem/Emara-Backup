@@ -25,7 +25,7 @@ export default function EditDeputyGovernorMeetingRequestModal({
     queryFn: () =>
       open?.request?.id &&
       showDeputyGovernorMeetingRequestService({ id: open?.request?.id }),
-    queryKey: ["get-deputy-governor-meeting", open?.request?.id],
+    queryKey: ["show-deputyGovernorMeetings-request", open?.request?.id],
     enabled: !!open?.request?.id,
   });
   const request = data?.data;

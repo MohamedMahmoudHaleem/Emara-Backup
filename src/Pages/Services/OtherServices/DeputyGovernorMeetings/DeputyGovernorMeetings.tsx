@@ -92,13 +92,7 @@ export default function DeputyGovernorMeetings() {
         filters: formatFilters(filters),
         q,
       }),
-    queryKey: [
-      "get-deputyGovernorMeetings-request",
-      currentPage,
-      currentPage,
-      q,
-      filters,
-    ],
+    queryKey: ["get-deputyGovernorMeetings-request", currentPage, q, filters],
   });
 
   const { enums } = useEnums();

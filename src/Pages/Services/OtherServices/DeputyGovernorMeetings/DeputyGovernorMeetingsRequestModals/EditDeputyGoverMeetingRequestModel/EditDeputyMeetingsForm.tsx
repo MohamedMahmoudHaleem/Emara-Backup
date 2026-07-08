@@ -35,7 +35,6 @@ const schema = yup.object({
   hired_at: yup
     .date()
     .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .optional(),
 
   location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
@@ -153,6 +152,9 @@ export default function EditDeputyMeetingsForm({
       if (data?.code === 200) {
         queryClient.invalidateQueries({
           queryKey: ["get-deputyGovernorMeetings-request"],
+        });
+        queryClient.invalidateQueries({
+          queryKey: ["show-deputyGovernorMeetings-request", request?.id],
         });
         toast.success({
           title: "تم التعديل بنجاح",
