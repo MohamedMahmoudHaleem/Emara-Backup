@@ -94,12 +94,14 @@ interface Props {
   request: TDeputyGovernorMeetingRequest;
   editing?: boolean;
   onClose: () => void;
+  openEditMode: () => void;
 }
 
 export default function EditDeputyMeetingsForm({
   request,
   editing,
   onClose,
+  openEditMode,
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
@@ -174,7 +176,13 @@ export default function EditDeputyMeetingsForm({
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  openEditMode();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>

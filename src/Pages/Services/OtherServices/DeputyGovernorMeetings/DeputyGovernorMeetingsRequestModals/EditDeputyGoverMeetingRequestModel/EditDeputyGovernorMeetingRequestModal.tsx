@@ -14,10 +14,12 @@ type Props = {
     isEditing?: boolean;
   };
   onClose: () => void;
+  openEditMode: () => void;
 };
 export default function EditDeputyGovernorMeetingRequestModal({
   open,
   onClose,
+  openEditMode,
 }: Props) {
   const { data, isLoading } = useQuery({
     queryFn: () =>
@@ -32,7 +34,7 @@ export default function EditDeputyGovernorMeetingRequestModal({
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title="تعديل طلب لقاء وكيل الإمارة"
+      title={open?.isEditing ? "تعديل طلب لقاء وكيل الإمارة" : "عرض طلب لقاء وكيل الإمارة"}
       icon={<SvgColor src="/assets/images/icons/file.svg" />}
       underTitleContent={
         <Box>
@@ -65,6 +67,7 @@ export default function EditDeputyGovernorMeetingRequestModal({
           request={request}
           editing={open?.isEditing}
           onClose={onClose}
+          openEditMode={openEditMode}
         />
       )}
     </CustomModal>
