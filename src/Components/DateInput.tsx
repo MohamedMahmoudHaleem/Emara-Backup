@@ -173,10 +173,10 @@ export default forwardRef(function DateInput(
                     }
                   : disabled
                     ? {
-                        border: "1px solid #384250 !important",
+                        border: "1px solid #9DA4AE",
                       }
                     : {
-                        border: "1px solid #9DA4AE",
+                        border: "1px solid #384250 !important",
                       },
                 ...(!error
                   ? {

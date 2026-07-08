@@ -102,6 +102,7 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
             MenuProps={{ sx: { maxHeight: "350px" } }}
             inputProps={{ ...props?.inputProps, readOnly: disabled }}
             displayEmpty={!!placeholder}
+            readOnly={disabled}
             {...props}
           >
             {allowNone && (
