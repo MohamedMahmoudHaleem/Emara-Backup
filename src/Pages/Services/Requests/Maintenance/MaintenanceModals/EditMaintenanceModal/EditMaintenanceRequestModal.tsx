@@ -31,10 +31,6 @@ export default function EditMaintenanceRequestModal({
   });
   const request = data?.data;
 
-  console.log('====================================');
-  console.log(open);
-  console.log('====================================');
-
   return (
     <CustomModal
       open={open?.open}
