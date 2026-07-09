@@ -1,4 +1,4 @@
-import { Box, Pagination, Typography } from "@mui/material";
+import { Box, Pagination, PaginationItem, Typography } from "@mui/material";
 import React from "react";
 
 interface CustomPaginationProps {
@@ -23,7 +23,7 @@ export default function CustomPagination({
 
   const handlePageChange = (
     _event: React.ChangeEvent<unknown>,
-    value: number
+    value: number,
   ) => {
     onPageChange(value);
   };
@@ -44,6 +44,33 @@ export default function CustomPagination({
         disabled={isLoading}
         color="primary"
         size="medium"
+        renderItem={(item) => (
+          <PaginationItem
+            {...item}
+            slots={{
+              next: (props) => (
+                <Box
+                  {...props}
+                  sx={{ ...props?.sx, display: "grid", placeItems: "center" }}
+                >
+                  <img width={5} src="/assets/images/icons/arrow.svg" />
+                </Box>
+              ),
+              previous: (props) => (
+                <Box
+                  {...props}
+                  sx={{ ...props?.sx, display: "grid", placeItems: "center" }}
+                >
+                  <img
+                    width={5}
+                    style={{ rotate: "180deg" }}
+                    src="/assets/images/icons/arrow.svg"
+                  />
+                </Box>
+              ),
+            }}
+          />
+        )}
       />
       <Typography
         sx={{

@@ -23,7 +23,7 @@ export const CustomSnackbar = React.forwardRef<
       bg: "#079455",
       icon: <img src="/assets/images/icons/check.svg" alt="" />,
       iconBg: "#ECFDF3",
-      titleColor: "#067647",
+      titleColor: "#1F2A37",
     },
     error: {
       bg: "#D92D20",
@@ -31,7 +31,7 @@ export const CustomSnackbar = React.forwardRef<
         <SvgColor src="/assets/images/icons/complain.svg" color="#D92D20" />
       ),
       iconBg: "#FEF3F2",
-      titleColor: "#067647",
+      titleColor: "#1F2A37",
     },
     warning: { bg: "#ff9800", icon: "<Warning />" },
     info: { bg: "#2196f3", icon: "<Info />" },
@@ -91,7 +91,7 @@ export const CustomSnackbar = React.forwardRef<
               {title}
             </Typography>
 
-            <Typography color="text.primary" variant="body2">
+            <Typography color="#384250" variant="body2">
               {message}
             </Typography>
           </Box>
