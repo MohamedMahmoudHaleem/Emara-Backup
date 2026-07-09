@@ -60,6 +60,10 @@ export default forwardRef(function TimeInput(
           value={value}
           onChange={onChange}
           disablePast={disablePast}
+          localeText={{
+            cancelButtonLabel: "إلغاء",
+            okButtonLabel: "تأكيد",
+          }}
           ampm
           slots={{
             openPickerIcon: () => (
