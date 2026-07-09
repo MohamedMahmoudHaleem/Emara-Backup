@@ -1,16 +1,16 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import SectionTitle from "@/Components/SectionTitle";
+import { SvgColor } from "@/Components/SvgColor";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getNewsService } from "@/services/news";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import { Button, IconButton, Typography } from "@mui/material";
+import { Button, IconButton, Stack, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import NewsModal from "../Components/NewsModal";
-import { SvgColor } from "@/Components/SvgColor";
 import CreateNewsModal from "../Components/CreateNewsModal";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
+import NewsModal from "../Components/NewsModal";
 
 export default function Governorate() {
   const [addNewsOpen, setAddNewsOpen] = useState(false);
@@ -106,9 +106,14 @@ export default function Governorate() {
             key: "actions",
             label: "الإجراءات",
             renderValue: (row) => (
-              <IconButton onClick={() => openNews(row)}>
-                <img src="/assets/images/icons/eye.svg" alt="" />
-              </IconButton>
+              <Stack direction="row" gap={1}>
+                <IconButton
+                  onClick={() => openNews(row)}
+                  sx={{ width: "32px", height: "32px" }}
+                >
+                  <img src="/assets/images/icons/eye.svg" alt="" />
+                </IconButton>
+              </Stack>
             ),
           },
         ]}

@@ -15,7 +15,7 @@ import {
 } from "@/services/mediaCoverage";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useToaster from "@/utils/hooks/useSnackbar";
-import { Box, Button, Grid, IconButton } from "@mui/material";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import CreateMediaCoverageModal from "./MediaCoverageModals/CreateMediaCoverageModal";
@@ -187,37 +187,36 @@ export default function MediaCoverage() {
                 key: "actions",
                 label: "الإجراءات",
                 renderValue: (row: any) => (
-                  <>
+                  <Stack direction="row" gap={1}>
                     {row?.actions?.is_viewable && (
-                      <IconButton onClick={() => openMediaCoverageModal(row)}>
-                        <SvgColor
-                          width={18}
-                          src="/assets/images/icons/eye.svg"
-                          color="black"
-                        />
+                      <IconButton
+                        onClick={() => openMediaCoverageModal(row)}
+                        sx={{ width: "32px", height: "32px" }}
+                      >
+                        <img src="/assets/images/icons/eye.svg" />
                       </IconButton>
                     )}
                     {row?.actions?.is_editable && (
                       <IconButton
                         onClick={() => openMediaCoverageModal(row, true)}
+                        sx={{ width: "32px", height: "32px" }}
                       >
-                        <SvgColor
-                          width={18}
-                          src="/assets/images/icons/edit.svg"
-                          color="black"
-                        />
+                        <img src="/assets/images/icons/edit.svg" />
                       </IconButton>
                     )}
                     {row?.actions?.is_deletable && (
-                      <IconButton onClick={() => handleDeleteRequest(row?.id)}>
+                      <IconButton
+                        onClick={() => handleDeleteRequest(row?.id)}
+                        sx={{ width: "32px", height: "32px" }}
+                      >
                         <SvgColor
-                          width={18}
                           src="/assets/images/icons/delete.svg"
                           color="black"
+                          width={20}
                         />
                       </IconButton>
                     )}
-                  </>
+                  </Stack>
                 ),
               },
             ]}

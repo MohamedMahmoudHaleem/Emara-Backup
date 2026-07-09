@@ -4,7 +4,10 @@ import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
+import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteDeputyGovernorMeetingRequestService,
   exportDeputyGovernorMeetingsService,
@@ -14,15 +17,19 @@ import { formatFilters } from "@/utils/helpers/formatFilters";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
-import { Box, Button, Grid, IconButton, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Grid,
+  IconButton,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { TDeputyGovernorMeetingRequest } from "./deputyGovernorMeetings.type";
 import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/CreateDeputyGovernmentMeetingRequestModal";
 import EditDeputyGovernorMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/EditDeputyGoverMeetingRequestModel/EditDeputyGovernorMeetingRequestModal";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
-import StatusChip from "@/Components/StatusChip";
 
 const DeputyGovernorMeetingsCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -221,19 +228,15 @@ export default function DeputyGovernorMeetings() {
             key: "actions",
             label: "الإجراءات",
             renderValue: (row) => (
-              <>
+              <Stack direction="row" gap={1}>
                 {row?.actions?.is_viewable && (
                   <IconButton
                     onClick={() => {
                       openDeputyGovernorMeetingsRequestModal(row);
                     }}
-                    size="small"
+                    sx={{ width: "32px", height: "32px" }}
                   >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/eye.svg"
-                      color="black"
-                    />
+                    <img src="/assets/images/icons/eye.svg" />
                   </IconButton>
                 )}
                 {row?.actions?.is_editable && (
@@ -241,13 +244,9 @@ export default function DeputyGovernorMeetings() {
                     onClick={() => {
                       openDeputyGovernorMeetingsRequestModal(row, true);
                     }}
-                    size="small"
+                    sx={{ width: "32px", height: "32px" }}
                   >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/edit.svg"
-                      color="black"
-                    />
+                    <img src="/assets/images/icons/edit.svg" />
                   </IconButton>
                 )}
                 {row?.actions?.is_deletable && (
@@ -256,16 +255,16 @@ export default function DeputyGovernorMeetings() {
                       typeof row?.id === "number" &&
                       handleDeleteRequest(row?.id)
                     }
-                    size="small"
+                    sx={{ width: "32px", height: "32px" }}
                   >
                     <SvgColor
-                      width={18}
                       src="/assets/images/icons/delete.svg"
                       color="black"
+                      width={20}
                     />
                   </IconButton>
                 )}
-              </>
+              </Stack>
             ),
           },
         ]}

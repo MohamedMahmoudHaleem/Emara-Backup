@@ -1,10 +1,16 @@
 import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteArchiveService,
   exportArchiveService,
   getArchivesService,
 } from "@/services/archives";
+import { downloadAttachmentService } from "@/services/attachment";
+import { downloadFile } from "@/services/downloadFile";
+import { IAttachment } from "@/types/attachment.type";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
@@ -12,19 +18,13 @@ import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, Button, Grid, IconButton } from "@mui/material";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { TArchiveRequest } from "./archive.types";
 import CreateArchiveModal from "./components/CreateArchiveModal";
 import EditArchiveRequestModal from "./components/EditArchiveModal/EditArchiveRequestModal";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
-import { formatFilters } from "@/utils/helpers/formatFilters";
-import { IAttachment } from "@/types/attachment.type";
-import { downloadFile } from "@/services/downloadFile";
-import { downloadAttachmentService } from "@/services/attachment";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const archiveCounts = {
   total: {
@@ -169,9 +169,12 @@ export default function Archive() {
             key: "actions",
             label: "الإجراءات",
             renderValue: (row) => (
-              <Box sx={{ display: "flex", gap: 1 }}>
+              <Stack direction="row" gap={1}>
                 {row.actions?.is_viewable && (
-                  <IconButton onClick={() => openArchiveRequestModal(row)}>
+                  <IconButton
+                    onClick={() => openArchiveRequestModal(row)}
+                    sx={{ width: "32px", height: "32px" }}
+                  >
                     <img src="/assets/images/icons/eye.svg" alt="عرض" />
                   </IconButton>
                 )}
@@ -181,14 +184,19 @@ export default function Archive() {
                       typeof row?.id === "number" &&
                       handleDeleteRequest(row?.id)
                     }
+                    sx={{ width: "32px", height: "32px" }}
                   >
-                    <img src="/assets/images/icons/delete.svg" alt="حذف" />
+                    <SvgColor
+                      src="/assets/images/icons/delete.svg"
+                      color="black"
+                      width={20}
+                    />
                   </IconButton>
                 )}
                 {row.attachment?.url && (
                   <DownloadButton attachment={row?.attachment} />
                 )}
-              </Box>
+              </Stack>
             ),
           },
         ]}

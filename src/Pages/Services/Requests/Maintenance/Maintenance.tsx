@@ -1,6 +1,7 @@
 import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteMaintenanceRequestService,
   exportMaintenanceService,
@@ -13,14 +14,13 @@ import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, Button, Grid, IconButton } from "@mui/material";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import CreateMaintenanceRequestModal from "./MaintenanceModals/CreateMaintenanceRequestModal";
 import EditMaintenanceRequestModal from "./MaintenanceModals/EditMaintenanceModal/EditMaintenanceRequestModal";
 import { TMaintenanceRequest } from "./maintenance.type";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const maintenanceCounts = {
   total: {
@@ -166,27 +166,21 @@ export default function Maintenance() {
             key: "actions",
             label: "الإجراءات",
             renderValue: (row) => (
-              <>
+              <Stack direction="row" gap={1}>
                 {row?.actions?.is_viewable && (
                   <IconButton
                     onClick={() => openMaintenanceRequestModal(row, false)}
+                    sx={{ width: "32px", height: "32px" }}
                   >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/eye.svg"
-                      color="black"
-                    />
+                    <img src="/assets/images/icons/eye.svg" />
                   </IconButton>
                 )}
                 {row?.actions?.is_editable && (
                   <IconButton
                     onClick={() => openMaintenanceRequestModal(row, true)}
+                    sx={{ width: "32px", height: "32px" }}
                   >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/edit.svg"
-                      color="black"
-                    />
+                    <img src="/assets/images/icons/edit.svg" />
                   </IconButton>
                 )}
                 {row?.actions?.is_deletable && (
@@ -195,15 +189,16 @@ export default function Maintenance() {
                       typeof row?.id === "number" &&
                       handleDeleteRequest(row?.id)
                     }
+                    sx={{ width: "32px", height: "32px" }}
                   >
                     <SvgColor
-                      width={18}
                       src="/assets/images/icons/delete.svg"
-                      color="#F04438"
+                      color="black"
+                      width={20}
                     />
                   </IconButton>
                 )}
-              </>
+              </Stack>
             ),
           },
         ]}

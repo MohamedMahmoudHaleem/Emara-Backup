@@ -1,7 +1,7 @@
 import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
-import { Box, Button, Grid, IconButton } from "@mui/material";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
@@ -160,57 +160,45 @@ export default function Questionnaires() {
               key: "actions",
               label: "الإجراءات",
               renderValue: (row: any) => {
-                const canView = row.actions?.is_viewable;
-                const canEdit = row.actions?.is_editable;
-                const canDelete = row.actions?.is_deletable;
-
                 return (
-                  <>
-                    {canView ? (
+                  <Stack direction="row" gap={1}>
+                    {row.actions?.is_viewable && (
                       <IconButton
-                        type="button"
                         onClick={() =>
                           navigate(
                             `/services/other-services/questionnaires/${row.id}`,
                           )
                         }
+                        sx={{ width: "32px", height: "32px" }}
                       >
-                        <SvgColor
-                          width={18}
-                          src="/assets/images/icons/eye.svg"
-                          color="black"
-                        />
+                        <img src="/assets/images/icons/eye.svg" />
                       </IconButton>
-                    ) : null}
-                    {canEdit ? (
+                    )}
+                    {row.actions?.is_editable && (
                       <IconButton
-                        type="button"
                         onClick={() =>
                           navigate(
                             `/services/other-services/questionnaires/${row.id}/edit`,
                           )
                         }
+                        sx={{ width: "32px", height: "32px" }}
                       >
-                        <SvgColor
-                          width={18}
-                          src="/assets/images/icons/edit.svg"
-                          color="black"
-                        />
+                        <img src="/assets/images/icons/edit.svg" />
                       </IconButton>
-                    ) : null}
-                    {canDelete ? (
+                    )}
+                    {row.actions?.is_deletable && (
                       <IconButton
-                        type="button"
                         onClick={() => handleDeleteRequest(row?.id)}
+                        sx={{ width: "32px", height: "32px" }}
                       >
                         <SvgColor
-                          width={18}
                           src="/assets/images/icons/delete.svg"
                           color="black"
+                          width={20}
                         />
                       </IconButton>
-                    ) : null}
-                  </>
+                    )}
+                  </Stack>
                 );
               },
             },

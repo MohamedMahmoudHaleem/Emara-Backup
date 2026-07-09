@@ -10,7 +10,7 @@ import {
 } from "@/services/textMessages";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import { Box, Grid, IconButton, Typography } from "@mui/material";
+import { Box, Grid, IconButton, Stack, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TextMessageModal from "./TextMessageModal";
@@ -144,13 +144,16 @@ export default function TextMessages() {
             key: "actions",
             label: "الإجراءات",
             renderValue: (row) => (
-              <>
+              <Stack direction="row" gap={1}>
                 {row?.actions?.is_viewable && (
-                  <IconButton onClick={() => openMessage(row)}>
+                  <IconButton
+                    onClick={() => openMessage(row)}
+                    sx={{ width: "32px", height: "32px" }}
+                  >
                     <img src={`/assets/images/icons/eye.svg`} alt="" />
                   </IconButton>
                 )}
-              </>
+              </Stack>
             ),
           },
         ]}

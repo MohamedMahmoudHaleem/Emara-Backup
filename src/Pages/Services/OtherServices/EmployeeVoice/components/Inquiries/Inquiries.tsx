@@ -1,4 +1,4 @@
-import { Box, Button, IconButton } from "@mui/material";
+import { Box, Button, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -11,6 +11,7 @@ import useToaster from "@utils/hooks/useSnackbar";
 
 import ExportButton from "@/Components/ExportButton";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteInquiryService,
   exportInquiriesService,
@@ -22,7 +23,6 @@ import {
   type InquiriesIndexResponse,
   type InquiryRecord,
 } from "./inquiries.types";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const statusValues: StatusType[] = [
   "urgent",
@@ -159,48 +159,40 @@ export default function Inquiries() {
         renderValue: (row: Record<string, any>) => {
           const inquiry = row as InquiryRecord;
           return (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              {inquiry.actions?.is_viewable ? (
+            <Stack direction="row" gap={1}>
+              {inquiry.actions?.is_viewable && (
                 <IconButton
                   onClick={() => handleOpenModal("view", inquiry)}
-                  size="small"
+                  sx={{ width: "32px", height: "32px" }}
                 >
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/eye.svg"
-                    color="black"
-                  />
+                  <img src="/assets/images/icons/eye.svg" />
                 </IconButton>
-              ) : null}
-              {inquiry.actions?.is_editable ? (
+              )}
+              {inquiry.actions?.is_editable && (
                 <IconButton
                   onClick={() => handleOpenModal("edit", inquiry)}
-                  size="small"
+                  sx={{ width: "32px", height: "32px" }}
                 >
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/edit.svg"
-                    color="black"
-                  />
+                  <img src="/assets/images/icons/edit.svg" />
                 </IconButton>
-              ) : null}
+              )}
 
-              {inquiry.actions?.is_deletable ? (
+              {inquiry.actions?.is_deletable && (
                 <IconButton
                   onClick={() =>
                     typeof inquiry.id === "number" &&
                     setDeleteInquiryId(inquiry.id)
                   }
-                  size="small"
+                  sx={{ width: "32px", height: "32px" }}
                 >
                   <SvgColor
-                    width={18}
                     src="/assets/images/icons/delete.svg"
-                    color="#F04438"
+                    color="black"
+                    width={20}
                   />
                 </IconButton>
-              ) : null}
-            </Box>
+              )}
+            </Stack>
           );
         },
       },

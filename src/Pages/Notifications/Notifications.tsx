@@ -8,7 +8,7 @@ import useDebounce from "@/utils/hooks/useDebounce";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, IconButton, Typography } from "@mui/material";
+import { IconButton, Stack, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -79,7 +79,7 @@ export default function Notifications() {
             renderValue: (row) => {
               const loading = isPending && variables?.id === row?.id;
               return (
-                <Box sx={{ display: "flex", gap: 1 }}>
+                <Stack direction="row" gap={1}>
                   <CustomToolTip
                     title={`${
                       row?.is_read ? "تحديد كمقروء" : "تحديد كغير مقروء"
@@ -87,7 +87,7 @@ export default function Notifications() {
                   >
                     <IconButton
                       onClick={() => handleToggle(row?.id, row?.is_read)}
-                      size="small"
+                      sx={{ width: "32px", height: "32px" }}
                       loading={loading}
                     >
                       <SvgColor
@@ -99,7 +99,7 @@ export default function Notifications() {
                       />
                     </IconButton>
                   </CustomToolTip>
-                </Box>
+                </Stack>
               );
             },
           },

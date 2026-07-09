@@ -1,6 +1,8 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import ExportButton from "@/Components/ExportButton";
+import StatusChip from "@/Components/StatusChip";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteHospitalityRequestService,
   exportHospitalityRequestsService,
@@ -12,15 +14,13 @@ import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, Button, Grid, IconButton } from "@mui/material";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHospitalityRequestModal";
 import EditHospitalityRequestModal from "./HospitalityRequestModals/EditHospitalityRequestModal/EditHospitalityRequestModal";
 import { THospitalityRequest } from "./hospitalityRequest.type";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
-import StatusChip from "@/Components/StatusChip";
 
 const hospitalityCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -154,29 +154,21 @@ export default function HospitalityRequest() {
             label: "الإجراءات",
             renderValue: (row) => {
               return (
-                <Box sx={{ display: "flex", gap: 1 }}>
+                <Stack direction="row" gap={1}>
                   {row?.actions?.is_viewable && (
                     <IconButton
                       onClick={() => openHospitalityRequestModal(row)}
-                      size="small"
+                      sx={{ width: "32px", height: "32px" }}
                     >
-                      <SvgColor
-                        width={18}
-                        src="/assets/images/icons/eye.svg"
-                        color="black"
-                      />
+                      <img src="/assets/images/icons/eye.svg" />
                     </IconButton>
                   )}
                   {row?.actions?.is_editable && (
                     <IconButton
                       onClick={() => openHospitalityRequestModal(row, true)}
-                      size="small"
+                      sx={{ width: "32px", height: "32px" }}
                     >
-                      <SvgColor
-                        color="black"
-                        src="/assets/images/icons/pen.svg"
-                        width={18}
-                      />
+                      <img src="/assets/images/icons/edit.svg" />
                     </IconButton>
                   )}
                   {row?.actions?.is_deletable && (
@@ -185,13 +177,16 @@ export default function HospitalityRequest() {
                         typeof row?.id === "number" &&
                         handleDeleteRequest(row?.id)
                       }
-                      size="small"
-                      sx={{ color: "#F04438" }}
+                      sx={{ width: "32px", height: "32px" }}
                     >
-                      <img src="/assets/images/icons/delete.svg" alt="حذف" />
+                      <SvgColor
+                        src="/assets/images/icons/delete.svg"
+                        color="black"
+                        width={20}
+                      />
                     </IconButton>
                   )}
-                </Box>
+                </Stack>
               );
             },
           },

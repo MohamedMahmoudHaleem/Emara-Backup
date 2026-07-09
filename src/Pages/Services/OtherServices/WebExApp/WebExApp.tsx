@@ -1,5 +1,6 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import ExportButton from "@/Components/ExportButton";
+import StatusChip from "@/Components/StatusChip";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
@@ -15,13 +16,12 @@ import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, Button, Grid, IconButton } from "@mui/material";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import CreateWebAppRequestModal from "./WebExAppRequestModal/CreateWebAppRequestModal";
 import EditWebExModal from "./WebExAppRequestModal/EditWebExAppModal/EditWebExModal";
 import { TWebExAppMeetingRequest } from "./WebExAppTypes";
-import StatusChip from "@/Components/StatusChip";
 
 const WebExAppDataCounts = {
   total: {
@@ -158,18 +158,15 @@ export default function WebExApp() {
             key: "actions",
             label: "الإجراءات",
             renderValue: (row: any) => (
-              <>
+              <Stack direction="row" gap={1}>
                 {row?.actions?.is_viewable && (
                   <IconButton
                     onClick={() => {
                       openWebExRequestModal(row);
                     }}
+                    sx={{ width: "32px", height: "32px" }}
                   >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/eye.svg"
-                      color="black"
-                    />
+                    <img src="/assets/images/icons/eye.svg" />
                   </IconButton>
                 )}
                 {row?.actions?.is_editable && (
@@ -177,12 +174,9 @@ export default function WebExApp() {
                     onClick={() => {
                       openWebExRequestModal(row, true);
                     }}
+                    sx={{ width: "32px", height: "32px" }}
                   >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/edit.svg"
-                      color="black"
-                    />
+                    <img src="/assets/images/icons/edit.svg" />
                   </IconButton>
                 )}
                 {row?.actions?.is_deletable && (
@@ -191,15 +185,16 @@ export default function WebExApp() {
                       typeof row?.id === "number" &&
                       handleDeleteRequest(row?.id)
                     }
+                    sx={{ width: "32px", height: "32px" }}
                   >
                     <SvgColor
-                      width={18}
                       src="/assets/images/icons/delete.svg"
                       color="black"
+                      width={20}
                     />
                   </IconButton>
                 )}
-              </>
+              </Stack>
             ),
           },
         ]}

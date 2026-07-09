@@ -1,6 +1,7 @@
 import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteHallReservationService,
   exportHallReservationsService,
@@ -14,14 +15,13 @@ import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { Box, Button, Grid, IconButton } from "@mui/material";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import CreateHallReservationModal from "./HallReservationForms/CreateHallReservationModal";
 import ShowHallReservationModal from "./HallReservationForms/ShowHallReservation/ShowHallReservationModal";
 import { IHallReservation } from "./types/hallReservation.type";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const requestCounts = {
   total: {
@@ -190,18 +190,15 @@ export default function HallReservation() {
             label: "الإجراءات",
             renderValue: (row: any) => {
               return (
-                <>
+                <Stack direction="row" gap={1}>
                   {row?.actions?.is_viewable && (
                     <IconButton
                       onClick={() => {
                         openHallReservationModal(row);
                       }}
+                      sx={{ width: "32px", height: "32px" }}
                     >
-                      <SvgColor
-                        width={18}
-                        src="/assets/images/icons/eye.svg"
-                        color="black"
-                      />
+                      <img src="/assets/images/icons/eye.svg" />
                     </IconButton>
                   )}
                   {row?.actions?.is_editable && (
@@ -209,24 +206,24 @@ export default function HallReservation() {
                       onClick={() => {
                         openHallReservationModal(row, true);
                       }}
+                      sx={{ width: "32px", height: "32px" }}
                     >
-                      <SvgColor
-                        width={18}
-                        src="/assets/images/icons/edit.svg"
-                        color="black"
-                      />
+                      <img src="/assets/images/icons/edit.svg" />
                     </IconButton>
                   )}
                   {row?.actions?.is_deletable && (
-                    <IconButton onClick={() => handleDeleteRequest(row?.id)}>
+                    <IconButton
+                      onClick={() => handleDeleteRequest(row?.id)}
+                      sx={{ width: "32px", height: "32px" }}
+                    >
                       <SvgColor
-                        width={18}
                         src="/assets/images/icons/delete.svg"
                         color="black"
+                        width={20}
                       />
                     </IconButton>
                   )}
-                </>
+                </Stack>
               );
             },
           },

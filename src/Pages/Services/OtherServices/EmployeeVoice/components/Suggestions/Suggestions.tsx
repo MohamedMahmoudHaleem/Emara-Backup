@@ -12,7 +12,7 @@ import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
-import { Box, Button, IconButton } from "@mui/material";
+import { Box, Button, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -163,48 +163,40 @@ export default function Suggestions() {
         renderValue: (row: Record<string, any>) => {
           const suggestion = row as SuggestionRecord;
           return (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              {suggestion.actions?.is_viewable ? (
+            <Stack direction="row" gap={1}>
+              {suggestion.actions?.is_viewable && (
                 <IconButton
                   onClick={() => handleOpenModal("view", suggestion)}
-                  size="small"
+                  sx={{ width: "32px", height: "32px" }}
                 >
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/eye.svg"
-                    color="black"
-                  />
+                  <img src="/assets/images/icons/eye.svg" />
                 </IconButton>
-              ) : null}
-              {suggestion.actions?.is_editable ? (
+              )}
+              {suggestion.actions?.is_editable && (
                 <IconButton
                   onClick={() => handleOpenModal("edit", suggestion)}
-                  size="small"
+                  sx={{ width: "32px", height: "32px" }}
                 >
-                  <SvgColor
-                    width={18}
-                    src="/assets/images/icons/edit.svg"
-                    color="black"
-                  />
+                  <img src="/assets/images/icons/edit.svg" />
                 </IconButton>
-              ) : null}
+              )}
 
-              {suggestion.actions?.is_deletable ? (
+              {suggestion.actions?.is_deletable && (
                 <IconButton
                   onClick={() =>
                     typeof suggestion.id === "number" &&
                     setDeleteSuggestionId(suggestion.id)
                   }
-                  size="small"
+                  sx={{ width: "32px", height: "32px" }}
                 >
                   <SvgColor
-                    width={18}
                     src="/assets/images/icons/delete.svg"
-                    color="#F04438"
+                    color="black"
+                    width={20}
                   />
                 </IconButton>
-              ) : null}
-            </Box>
+              )}
+            </Stack>
           );
         },
       },

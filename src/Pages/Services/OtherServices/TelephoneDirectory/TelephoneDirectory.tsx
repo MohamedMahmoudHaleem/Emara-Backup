@@ -1,4 +1,4 @@
-import { Box, Grid, IconButton } from "@mui/material";
+import { Box, Grid, IconButton, Stack } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 
@@ -13,10 +13,10 @@ import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getDepartmentsService } from "@/services/department";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 // Types
 interface Contact {
@@ -137,12 +137,18 @@ export default function TelephoneDirectory() {
           {
             key: "actions",
             label: "الإجراءات",
-            renderValue: (row) =>
-              row?.actions?.is_viewable && (
-                <IconButton onClick={() => openMessage(row.id)}>
-                  <img src="/assets/images/icons/eye.svg" alt="view" />
-                </IconButton>
-              ),
+            renderValue: (row) => (
+              <Stack direction="row" gap={1}>
+                {row?.actions?.is_viewable && (
+                  <IconButton
+                    onClick={() => openMessage(row.id)}
+                    sx={{ width: "32px", height: "32px" }}
+                  >
+                    <img src="/assets/images/icons/eye.svg" alt="view" />
+                  </IconButton>
+                )}
+              </Stack>
+            ),
           },
         ]}
         rows={contacts ?? []}
