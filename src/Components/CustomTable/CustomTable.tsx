@@ -8,6 +8,7 @@ import {
   TableHead,
   TableRow,
   TableSortLabel,
+  Typography,
 } from "@mui/material";
 import { type Dispatch, type SetStateAction } from "react";
 import CustomPagination from "./CustomPagination";
@@ -179,15 +180,17 @@ export default function CustomTable({
                             whiteSpace: column.nowrap ? "nowrap" : "wrap",
                           }}
                         >
-                          {column?.renderValue?.(row) ||
-                            (column?.key
-                              .replace(/\[(\d+)\]/g, ".$1")
-                              .split(".")
-                              .reduce(
-                                (acc, key) => acc?.[key],
-                                row,
-                              ) as React.ReactNode) ||
-                            "-"}
+                          {column?.renderValue?.(row) || (
+                            <Typography>
+                              {(column?.key
+                                .replace(/\[(\d+)\]/g, ".$1")
+                                .split(".")
+                                .reduce(
+                                  (acc, key) => acc?.[key],
+                                  row,
+                                ) as React.ReactNode) || "-"}
+                            </Typography>
+                          )}
                         </TableCell>
                       ))}
                     </TableRow>
