@@ -10,8 +10,7 @@ export type StatusType =
   | "presence"
   | "upcoming"
   | "pending"
-  | "approved"
-  | "under_review"; // Add all your statuses
+  | "approved";
 
 interface StatusData {
   backgroundColor: string;
