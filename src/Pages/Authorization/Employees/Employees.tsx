@@ -1,13 +1,12 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
+import SectionTitle from "@/Components/SectionTitle";
 import { getEmployeesService } from "@/services/authorization";
+import { IconButton, Stack } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { IEmployee } from "./employee.type";
 import ShowEmployeeModal from "./ShowEmployee/ShowEmployeeModal";
-import { IconButton } from "@mui/material";
-import { SvgColor } from "@/Components/SvgColor";
-import BreadCrumbs from "@/Components/BreadCrumbs";
-import SectionTitle from "@/Components/SectionTitle";
 
 export default function Employees() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -63,18 +62,15 @@ export default function Employees() {
             label: "الإجراءات",
             renderValue: (row: any) => {
               return (
-                <>
+                <Stack direction="row" gap={1}>
                   {row?.abilities?.update && (
                     <IconButton
                       onClick={() => {
                         openEmployeeModal(row);
                       }}
+                      sx={{ width: "32px", height: "32px" }}
                     >
-                      <SvgColor
-                        width={18}
-                        src="/assets/images/icons/eye.svg"
-                        color="black"
-                      />
+                      <img src="/assets/images/icons/eye.svg" />
                     </IconButton>
                   )}
                   {row?.abilities?.update && (
@@ -82,15 +78,12 @@ export default function Employees() {
                       onClick={() => {
                         openEmployeeModal(row, true);
                       }}
+                      sx={{ width: "32px", height: "32px" }}
                     >
-                      <SvgColor
-                        width={18}
-                        src="/assets/images/icons/edit.svg"
-                        color="black"
-                      />
+                      <img src="/assets/images/icons/edit.svg" />
                     </IconButton>
                   )}
-                </>
+                </Stack>
               );
             },
           },

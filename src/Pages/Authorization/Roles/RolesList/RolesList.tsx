@@ -6,7 +6,7 @@ import { SvgColor } from "@/Components/SvgColor";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { deleteRoleService, getRolesService } from "@/services/authorization";
 import useToaster from "@/utils/hooks/useSnackbar";
-import { Button, IconButton } from "@mui/material";
+import { Button, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -93,16 +93,13 @@ export default function RolesList() {
             label: "الإجراءات",
             renderValue: (row: any) => {
               return (
-                <>
+                <Stack direction="row" gap={1}>
                   {row?.abilities?.view && (
                     <IconButton
                       onClick={() => nav(`/authorization/roles/${row?.id}`)}
+                      sx={{ width: "32px", height: "32px" }}
                     >
-                      <SvgColor
-                        width={18}
-                        src="/assets/images/icons/eye.svg"
-                        color="black"
-                      />
+                      <img src="/assets/images/icons/eye.svg" />
                     </IconButton>
                   )}
                   {row?.abilities?.update && (
@@ -110,24 +107,24 @@ export default function RolesList() {
                       onClick={() =>
                         nav(`/authorization/roles/${row?.id}?edit=true`)
                       }
+                      sx={{ width: "32px", height: "32px" }}
                     >
-                      <SvgColor
-                        width={18}
-                        src="/assets/images/icons/edit.svg"
-                        color="black"
-                      />
+                      <img src="/assets/images/icons/edit.svg" />
                     </IconButton>
                   )}
                   {row?.abilities?.delete && (
-                    <IconButton onClick={() => handleDeleteRole(row?.id)}>
+                    <IconButton
+                      onClick={() => handleDeleteRole(row?.id)}
+                      sx={{ width: "32px", height: "32px" }}
+                    >
                       <SvgColor
-                        width={18}
                         src="/assets/images/icons/delete.svg"
                         color="black"
+                        width={20}
                       />
                     </IconButton>
                   )}
-                </>
+                </Stack>
               );
             },
           },
