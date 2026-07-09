@@ -104,6 +104,9 @@ const getTheme = (fontSize?: number) =>
       error: {
         main: "#b42318",
       },
+      action: {
+        disabled: "#9DA4AE",
+      },
     } as PaletteOptions,
     components: {
       MuiCssBaseline: {
@@ -112,6 +115,11 @@ const getTheme = (fontSize?: number) =>
           font-family: 'IBM Plex Sans Arabic';
         }
       `,
+      },
+      MuiButtonBase: {
+        defaultProps: {
+          disableRipple: true,
+        },
       },
       MuiButton: {
         defaultProps: { disableRipple: true },
@@ -313,6 +321,9 @@ const getTheme = (fontSize?: number) =>
         styleOverrides: {
           root: {
             "& .MuiPaginationItem-root": {
+              minWidth: "24px",
+              height: "24px",
+              borderRadius: "4px",
               fontSize: "14px",
               "&.Mui-selected": {
                 backgroundColor: "transparent",
@@ -323,17 +334,29 @@ const getTheme = (fontSize?: number) =>
                   bottom: "2px",
                   left: "50%",
                   transform: "translateX(-50%)",
-                  width: "20px",
+                  width: "16px",
                   height: "3px",
                   backgroundColor: "#1B8354",
-                  borderRadius: "2px",
+                  borderRadius: "9999px",
                 },
                 "&:hover": {
-                  backgroundColor: "#f5f5f5",
+                  backgroundColor: "#F3F4F6",
                 },
+                "&:focus-visible": {
+                  backgroundColor: "transparent",
+                  outline: "2px solid #161616",
+                },
+                "&:active": { backgroundColor: "#E5E7EB !important" },
+                "&:focus": { backgroundColor: "#E5E7EB" },
+              },
+              "&:active": { backgroundColor: "#E5E7EB !important" },
+              "&:focus": { backgroundColor: "#E5E7EB" },
+              "&:focus-visible": {
+                backgroundColor: "transparent",
+                outline: "2px solid #161616",
               },
               "&:hover": {
-                backgroundColor: "#f5f5f5",
+                backgroundColor: "#F3F4F6",
               },
               "&.Mui-disabled": {
                 opacity: 0.3,
