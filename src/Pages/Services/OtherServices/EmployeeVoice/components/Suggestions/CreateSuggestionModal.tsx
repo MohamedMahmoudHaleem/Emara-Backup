@@ -251,26 +251,39 @@ export default function CreateSuggestionModal({
 
   const underTitleContent =
     (isEditMode || isViewMode) && suggestion ? (
-      <Stack spacing={0.5}>
-        <Stack direction="row" gap={1} alignItems="center">
-          <Typography color="#6C737F">رقم الطلب: {suggestion.id}</Typography>
-          {suggestion.status?.label ? (
-            <Chip
-              label={suggestion.status?.label}
-              size="small"
-              sx={{
-                bgcolor: "#FFF4E5",
-                color: "#F79009",
-                fontSize: "12px",
-                height: "24px",
-                fontWeight: 600,
-              }}
-            />
-          ) : null}
+      <Stack spacing={1.5}>
+        {suggestion.status?.label ? (
+          <Chip
+            label={suggestion.status?.label}
+            size="small"
+            sx={{
+              bgcolor: "#FFF4E5",
+              color: "#F79009",
+              fontSize: "12px",
+              height: "24px",
+              fontWeight: 600,
+              width: "fit-content",
+            }}
+          />
+        ) : null}
+        <Stack spacing={0.5}>
+          <Stack direction="row" gap={1} alignItems="center">
+            <Typography color="#6C737F" variant="body2">
+              رقم الطلب :
+            </Typography>
+            <Typography color="#6C737F" variant="body2">
+              {suggestion.id}
+            </Typography>
+          </Stack>
+          <Stack direction="row" gap={1} alignItems="center">
+            <Typography color="#6C737F" variant="body2">
+              تاريخ الطلب :
+            </Typography>
+            <Typography color="#6C737F" variant="body2">
+              {suggestion.created_at?.human ?? "--"}
+            </Typography>
+          </Stack>
         </Stack>
-        <Typography color="#6C737F">
-          تاريخ الطلب: {suggestion.created_at?.human ?? "--"}
-        </Typography>
       </Stack>
     ) : null;
 
