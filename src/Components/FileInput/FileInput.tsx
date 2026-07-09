@@ -1,14 +1,14 @@
 import {
-    Box,
-    Button,
-    FormControl,
-    FormHelperText,
-    Grid,
-    type SxProps,
-    Typography,
+  Box,
+  FormControl,
+  FormHelperText,
+  Grid,
+  type SxProps,
+  Typography,
 } from "@mui/material";
 import { type Accept, useDropzone } from "react-dropzone";
 import { type Control, Controller } from "react-hook-form";
+import { SvgColor } from "../SvgColor/SvgColor";
 import FileCard from "./FileCard";
 
 type FileInputProps = {
@@ -82,8 +82,6 @@ const ControllerRenderer = ({
   onChange,
   multiple,
   accept,
-  label,
-  type,
   value,
   errorMessage,
   readOnly,
@@ -149,8 +147,8 @@ const ControllerRenderer = ({
                       }
                       onChange(
                         value?.filter?.((f: any, i: number) =>
-                          f?.id ? f?.id !== file?.id : i !== index
-                        )
+                          f?.id ? f?.id !== file?.id : i !== index,
+                        ),
                       );
                       if (file?.id && setDeletedFiles) {
                         setDeletedFiles(file?.id);
@@ -166,47 +164,79 @@ const ControllerRenderer = ({
           size={{ xs: 12, md: (multiple ? value?.length > 0 : value) ? 6 : 12 }}
           sx={{
             border: "1px dashed",
-            borderColor: "border.main",
+            borderColor: disabled ? "#9DA4AE" : "border.main",
             borderRadius: "4px",
+            backgroundColor: disabled ? "transparent" : "#F3F4F6",
+            position: "relative",
+            "&:hover": disabled
+              ? {}
+              : {
+                  backgroundColor: "#F6FEF9",
+                  border: "2px dashed #067647",
+                  "& p": {
+                    color: "#067647",
+                  },
+                  "& span": {
+                    color: "#067647",
+                  },
+                  "& #browse": {
+                    color: "#1B8354",
+                  },
+                },
           }}
         >
           <Box
             {...getRootProps()}
             sx={{
-              p: "16px",
-              px: 1,
-              py: 2,
-              backgroundColor: disabled ? "background.secondary" : "inherit",
+              p: 3,
               pointerEvents: disabled ? "none" : "auto",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              height: "100%",
+              cursor: disabled ? "default" : "pointer",
             }}
           >
-            <Typography sx={{ mb: 1 }}>
+            <Box color={disabled ? "#9DA4AE" : "#161616"}>
+              <SvgColor src="/assets/images/icons/file-upload.svg" />
+            </Box>
+
+            <Typography
+              sx={{ mb: 1, mt: 3 }}
+              color={disabled ? "#9DA4AE" : "#1F2A37"}
+              fontWeight={500}
+            >
               {required && !disabled && !readOnly && (
                 <Typography component="span" color="error" mr={0.5}>
                   *
                 </Typography>
               )}
-              رفع المرفقات {label || type}
+              اسحب و أفلت الملفات هنا للرفع
             </Typography>
 
             <input {...getInputProps()} />
 
-            {disabled ? (
-              <Typography variant="body2">لا يمكنك رفع الملفات</Typography>
-            ) : isDragActive ? (
+            {isDragActive ? (
               <Typography variant="body2">اسحب الملفات هنا</Typography>
             ) : (
-              <Box textAlign="start">
-                <Typography variant="body2">
-                  الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ
-                  المدعومة .jpg, .png, .pdf, .doc, .ppt, .svg, .excel, .webp.
-                </Typography>
-              </Box>
+              <Typography
+                variant="caption"
+                color={disabled ? "#9DA4AE" : "#384250"}
+              >
+                الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ
+                المدعومة .jpg و .png و .pdf.
+              </Typography>
             )}
-
-            <Button sx={{ color: "#fff", backgroundColor: "#0D121C", mt: 2 }}>
+            <Typography
+              variant="body2"
+              fontWeight={500}
+              color={disabled ? "#9DA4AE" : "text.primary"}
+              sx={{ px: 1.5, py: 0.75, mt: 3 }}
+              id="browse"
+            >
               تصفح الملفات
-            </Button>
+            </Typography>
           </Box>
         </Grid>
       )}
