@@ -14,8 +14,13 @@ type Props = {
     isEditing?: boolean;
   };
   onClose: () => void;
+  openEditMode: () => void;
 };
-export default function EditMediaCoverageModal({ open, onClose }: Props) {
+export default function EditMediaCoverageModal({
+  open,
+  onClose,
+  openEditMode,
+}: Props) {
   const { data, isLoading } = useQuery({
     queryFn: () =>
       open?.request?.id && showMediaCoverageService({ id: open?.request?.id }),
@@ -27,7 +32,11 @@ export default function EditMediaCoverageModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title="تعديل طلب التغطية الإعلامية"
+      title={
+        open?.isEditing
+          ? "تعديل طلب التغطية الإعلامية"
+          : "عرض طلب التغطية الإعلامية"
+      }
       icon={<SvgColor src="/assets/images/icons/file.svg" />}
       underTitleContent={
         <Box>
@@ -60,6 +69,7 @@ export default function EditMediaCoverageModal({ open, onClose }: Props) {
           request={data}
           editing={open?.isEditing}
           onClose={onClose}
+          openEditMode={openEditMode}
         />
       )}
     </CustomModal>

@@ -18,7 +18,7 @@ export default function ShowMeetingModal({ open, onClose }: Props) {
   const meetingId = open?.meeting?.id;
 
   const { data, isLoading } = useQuery({
-    queryFn: () => showMeetingService({ id: String(meetingId)  }),
+    queryFn: () => showMeetingService({ id: String(meetingId) }),
     queryKey: ["show-meeting", meetingId],
     enabled: Boolean(meetingId),
   });
@@ -29,16 +29,16 @@ export default function ShowMeetingModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title="عرض الاجتماع"
+      title={open?.isEditing ? "تعديل الأجتماع" : "عرض الاجتماع"}
       icon={<img src="/assets/images/icons/file.svg" alt="file" />}
     >
       {isLoading ? (
         <Loader />
       ) : (
-        <EditMeetingForm 
-          meetingData={meeting} 
-          editing={open?.isEditing} 
-          onClose={onClose} 
+        <EditMeetingForm
+          meetingData={meeting}
+          editing={open?.isEditing}
+          onClose={onClose}
         />
       )}
     </CustomModal>

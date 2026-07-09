@@ -53,12 +53,14 @@ interface Props {
   request: THospitalityRequest;
   editing?: boolean;
   onClose: () => void;
+  openEditMode: () => void;
 }
 
 export default function EditHospitalityForm({
   request,
   editing,
   onClose,
+  openEditMode,
 }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
@@ -128,7 +130,13 @@ export default function EditHospitalityForm({
           isLoading={isPending}
           onClose={onClose}
           {...(!isEditing
-            ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+            ? {
+                btnClick: () => {
+                  setIsEditing(true);
+                  openEditMode();
+                },
+                btnText: "تعديل",
+              }
             : { btnText: "حفظ التغييرات" })}
         />
       </form>

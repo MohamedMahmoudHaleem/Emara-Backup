@@ -14,8 +14,9 @@ type Props = {
     isEditing?: boolean;
   };
   onClose: () => void;
+  openEditMode: () => void;
 };
-export default function EditWebExModal({ open, onClose }: Props) {
+export default function EditWebExModal({ open, onClose, openEditMode }: Props) {
   const { data, isLoading } = useQuery({
     queryFn: () =>
       open?.request?.id && showWebExRequestService({ id: open?.request?.id }),
@@ -28,7 +29,7 @@ export default function EditWebExModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title="تعديل طلب WebEx"
+      title={open?.isEditing ? "تعديل طلب WebEx" : "عرض طلب WebEx"}
       icon={<SvgColor src="/assets/images/icons/file.svg" />}
       underTitleContent={
         <Box>
@@ -61,6 +62,7 @@ export default function EditWebExModal({ open, onClose }: Props) {
           request={request}
           editing={open?.isEditing}
           onClose={onClose}
+          openEditMode={openEditMode}
         />
       )}
     </CustomModal>

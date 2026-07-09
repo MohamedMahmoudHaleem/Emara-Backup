@@ -134,11 +134,11 @@ export default function Maintenance() {
           </AuthorizationBoundary>
         }
       />
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(maintenanceCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={data?.data?.counts[key]}
+              count={data?.data?.counts?.[key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
@@ -155,7 +155,6 @@ export default function Maintenance() {
           { key: "job_title", label: "المسمي الوظيفي" },
           { key: "type.label", label: "نوع الصيانة" },
           { key: "level.label", label: "مستوي الأهميه" },
-          { key: "status.label", label: "حالة الطلب" },
           {
             key: "status.value",
             label: "حالة الطلب",

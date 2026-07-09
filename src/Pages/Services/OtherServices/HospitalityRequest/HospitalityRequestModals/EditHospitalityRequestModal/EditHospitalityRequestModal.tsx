@@ -14,8 +14,13 @@ type Props = {
     isEditing?: boolean;
   };
   onClose: () => void;
+  openEditMode: () => void;
 };
-export default function EditHospitalityRequestModal({ open, onClose }: Props) {
+export default function EditHospitalityRequestModal({
+  open,
+  onClose,
+  openEditMode,
+}: Props) {
   const { data, isLoading } = useQuery({
     queryFn: () =>
       open?.request?.id &&
@@ -29,7 +34,7 @@ export default function EditHospitalityRequestModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title="تعديل طلب الضيافة"
+      title={open?.isEditing ? "تعديل طلب الضيافة" : "عرض طلب الضيافة"}
       icon={<SvgColor src="/assets/images/icons/file.svg" />}
       underTitleContent={
         <Box>
@@ -62,6 +67,7 @@ export default function EditHospitalityRequestModal({ open, onClose }: Props) {
           request={request}
           editing={open?.isEditing}
           onClose={onClose}
+          openEditMode={openEditMode}
         />
       )}
     </CustomModal>

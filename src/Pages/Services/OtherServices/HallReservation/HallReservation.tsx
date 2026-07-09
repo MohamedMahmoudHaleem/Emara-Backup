@@ -63,6 +63,9 @@ export default function HallReservation() {
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
 
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
+
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
@@ -110,6 +113,7 @@ export default function HallReservation() {
             : { open: false }
         }
         onClose={handleCloseModal}
+        openEditMode={openEditMode}
       />
 
       <DeleteDialogue
@@ -152,11 +156,11 @@ export default function HallReservation() {
           }
         />
       </Box>
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(requestCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={counts?.[key]}
+              count={counts?.[key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}

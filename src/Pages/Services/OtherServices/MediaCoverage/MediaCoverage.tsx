@@ -51,6 +51,8 @@ export default function MediaCoverage() {
   const openMediaCoverageModal = (data?: TMediaCoverage, isEditing?: boolean) =>
     setOpenRequestModal({ open: true, request: data, isEditing });
   const handleCloseModal = () => setOpenRequestModal({ open: false });
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
@@ -86,7 +88,6 @@ export default function MediaCoverage() {
 
   const { enums } = useEnums();
 
-
   return (
     <>
       <CreateMediaCoverageModal
@@ -100,6 +101,7 @@ export default function MediaCoverage() {
             : { open: false }
         }
         onClose={handleCloseModal}
+        openEditMode={openEditMode}
       />
       <DeleteDialogue
         open={!!openDeleteModal}
@@ -141,11 +143,11 @@ export default function MediaCoverage() {
           }
         />
 
-        <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
+        <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
           {Object.entries(mediaCounts)?.map(([key, item]) => (
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
               <CustomCard
-                count={counts && counts[key]}
+                count={counts?.[key] || 0}
                 title={item.title}
                 icon={item.icon}
                 isLoading={isLoading}

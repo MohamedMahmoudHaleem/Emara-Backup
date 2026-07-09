@@ -20,6 +20,7 @@ import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHosp
 import EditHospitalityRequestModal from "./HospitalityRequestModals/EditHospitalityRequestModal/EditHospitalityRequestModal";
 import { THospitalityRequest } from "./hospitalityRequest.type";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
+import StatusChip from "@/Components/StatusChip";
 
 const hospitalityCounts = {
   total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
@@ -53,6 +54,8 @@ export default function HospitalityRequest() {
   ) => setOpenRequestModal({ open: true, request: data, isEditing });
 
   const handleCloseModal = () => setOpenRequestModal({ open: false });
+  const openEditMode = () =>
+    setOpenRequestModal((prev) => ({ ...prev, isEditing: true }));
 
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
 
@@ -119,11 +122,11 @@ export default function HospitalityRequest() {
           </AuthorizationBoundary>
         }
       />
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(hospitalityCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={data?.data?.counts?.[key] || "-"}
+              count={data?.data?.counts?.[key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
@@ -139,7 +142,13 @@ export default function HospitalityRequest() {
           { key: "reserved_at.human", label: "تاريخ الضيافة" },
           { key: "reserved_at.time", label: "وقت الضيافة" },
           { key: "number_of_people", label: "عدد الاشخاص" },
-          { key: "status.label", label: "حالة الطلب" },
+          {
+            key: "status.value",
+            label: "حالة الطلب",
+            renderValue: (row) => {
+              return <StatusChip status={row?.status?.value} />;
+            },
+          },
           {
             key: "actions",
             label: "الإجراءات",
@@ -250,6 +259,7 @@ export default function HospitalityRequest() {
             : { open: false }
         }
         onClose={handleCloseModal}
+        openEditMode={openEditMode}
       />
       <DeleteDialogue
         open={!!openDeleteModal}

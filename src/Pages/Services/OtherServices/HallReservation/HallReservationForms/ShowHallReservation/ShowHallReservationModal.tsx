@@ -15,8 +15,13 @@ type Props = {
     isEditing?: boolean;
   };
   onClose: () => void;
+  openEditMode: () => void;
 };
-export default function ShowHallReservationModal({ open, onClose }: Props) {
+export default function ShowHallReservationModal({
+  open,
+  onClose,
+  openEditMode,
+}: Props) {
   const { data, isLoading } = useQuery<IHallReservation>({
     queryFn: async () =>
       open?.request?.id &&
@@ -29,7 +34,7 @@ export default function ShowHallReservationModal({ open, onClose }: Props) {
     <CustomModal
       open={open?.open}
       onClose={onClose}
-      title={"عرض طلب حجز القاعة"}
+      title={open?.isEditing ? "تعديل طلب حجز القاعة" : "عرض طلب حجز القاعة"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
       underTitleContent={
         data && (
@@ -54,6 +59,7 @@ export default function ShowHallReservationModal({ open, onClose }: Props) {
           request={data}
           editing={open?.isEditing}
           onClose={onClose}
+          openEditMode={openEditMode}
         />
       )}
     </CustomModal>
