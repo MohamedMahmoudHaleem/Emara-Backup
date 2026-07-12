@@ -36,7 +36,7 @@ export default function TableTopBar({
         gap: 8,
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "0.5rem",
+        padding: "0.5rem 0",
         width: "100%",
       }}
     >

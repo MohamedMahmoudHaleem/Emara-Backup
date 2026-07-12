@@ -107,7 +107,7 @@ export default function TelephoneDirectory() {
         description="اعثر على أرقام التواصل مع الإدارات والزملاء داخل الإمارة"
       />
 
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {workCardData.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.key}>
             <CustomCard

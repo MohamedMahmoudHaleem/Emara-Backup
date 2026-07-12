@@ -105,7 +105,7 @@ export default function EmployeeVoice() {
         title="صوت الموظف"
         description="شاركنا آرائك ومقترحاتك واستفساراتك لتحسين بيئة العمل "
       />
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {cards.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.key}>
             <CustomCard

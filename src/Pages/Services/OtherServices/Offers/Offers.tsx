@@ -92,7 +92,7 @@ export default function Offers() {
           description="استفد من العروض والخصومات الحصرية"
         />
       </Box>
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {statisticsConfig.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.key}>
             <CustomCard

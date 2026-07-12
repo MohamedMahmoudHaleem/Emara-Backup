@@ -129,7 +129,7 @@ export default function Archive() {
           </AuthorizationBoundary>
         }
       />
-      <Grid container spacing={3} sx={{ m: 4, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {Object.entries(archiveCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
