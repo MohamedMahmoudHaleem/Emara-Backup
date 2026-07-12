@@ -1,12 +1,12 @@
 import CustomModal from "@/Components/CustomModal";
 import Loader from "@/Components/Loader";
+import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
 import { showDeputyGovernorMeetingRequestService } from "@/services/deputyGovernorMeetings";
-import { Box, Chip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { TDeputyGovernorMeetingRequest } from "../../deputyGovernorMeetings.type";
 import EditDeputyMeetingsForm from "./EditDeputyMeetingsForm";
-import StatusChip from "@/Components/StatusChip";
 
 type Props = {
   open: {

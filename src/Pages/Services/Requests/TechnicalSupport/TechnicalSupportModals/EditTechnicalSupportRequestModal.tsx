@@ -1,11 +1,11 @@
+import StatusChip from "@/Components/StatusChip";
 import { showTechnicalSupportRequestService } from "@/services/technicalSupport";
 import { IDateTime } from "@/types/dateTime.type";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
-import { Box, Chip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import EditTechnicalSupportForm from "./EditTechnicalSupportForm";
-import StatusChip from "@/Components/StatusChip";
 
 type TTSRequest = {
   id?: number | string;
@@ -62,7 +62,9 @@ export default function EditTechnicalSupportRequestModal({
             gap: 1.5,
           }}
         >
-          {request?.status?.label && <StatusChip status={request?.status?.value} />}
+          {request?.status?.label && (
+            <StatusChip status={request?.status?.value} />
+          )}
           <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Typography color="#6C737F" variant="body2">

@@ -1,12 +1,12 @@
 import CustomModal from "@/Components/CustomModal";
 import Loader from "@/Components/Loader";
+import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
 import { showMediaCoverageService } from "@/services/mediaCoverage";
-import { Box, Chip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { TMediaCoverage } from "../../mediaCoverage.type";
 import EditMediaCoverageForm from "./EditMediaCoverageForm";
-import StatusChip from "@/Components/StatusChip";
 
 type Props = {
   open: {

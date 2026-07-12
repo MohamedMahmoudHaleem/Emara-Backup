@@ -1,12 +1,12 @@
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
-import { Box, Chip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 
+import StatusChip from "@/Components/StatusChip";
 import { showMaintenanceRequestService } from "@/services/maintenance";
 import { useQuery } from "@tanstack/react-query";
 import { TMaintenanceRequest } from "../../maintenance.type";
 import EditMaintenanceForm from "./EditMaintenanceForm";
-import StatusChip from "@/Components/StatusChip";
 
 type Props = {
   open: {

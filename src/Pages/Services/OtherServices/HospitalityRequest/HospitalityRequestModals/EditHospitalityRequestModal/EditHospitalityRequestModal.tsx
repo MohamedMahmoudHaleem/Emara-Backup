@@ -1,12 +1,12 @@
 import CustomModal from "@/Components/CustomModal";
 import Loader from "@/Components/Loader";
+import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
 import { showHospitalityRequestService } from "@/services/hospitalityRequest";
-import { Box, Chip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { THospitalityRequest } from "../../hospitalityRequest.type";
 import EditHospitalityForm from "./EditHospitalityForm";
-import StatusChip from "@/Components/StatusChip";
 
 type Props = {
   open: {
