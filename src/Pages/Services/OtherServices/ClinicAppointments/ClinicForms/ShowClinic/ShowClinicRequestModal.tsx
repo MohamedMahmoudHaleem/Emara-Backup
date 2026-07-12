@@ -37,16 +37,34 @@ export default function ShowClinicRequestModal({
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
       underTitleContent={
         data && (
-          <Box>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-              <Typography color="#6C737F">رقم الطلب: {data?.id}</Typography>
-              {data?.status && (
-                <StatusChip status={data?.status?.value as StatusType} />
-              )}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 1.5,
+            }}
+          >
+            {data?.status && (
+              <StatusChip status={data?.status?.value as StatusType} />
+            )}
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                <Typography color="#6C737F" variant="body2">
+                  رقم الطلب :
+                </Typography>
+                <Typography color="#6C737F" variant="body2">
+                  {data?.id}
+                </Typography>
+              </Box>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                <Typography color="#6C737F" variant="body2">
+                  تاريخ الطلب :
+                </Typography>
+                <Typography color="#6C737F" variant="body2">
+                  {data?.reserved_at?.date}
+                </Typography>
+              </Box>
             </Box>
-            <Typography color="#6C737F">
-              تاريخ الطلب: {data?.reserved_at?.date}
-            </Typography>
           </Box>
         )
       }

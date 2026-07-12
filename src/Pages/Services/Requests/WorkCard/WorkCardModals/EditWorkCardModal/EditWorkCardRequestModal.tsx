@@ -1,10 +1,11 @@
 import CustomModal from "@/Components/CustomModal";
 import { SvgColor } from "@/Components/SvgColor";
 import { showWorkCardRequestService } from "@/services/workCard";
-import { Box, Chip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { TWorkCardRequest } from "../../workCard.type";
 import EditWorkCardForm from "./EditWorkCardForm";
+import StatusChip from "@/Components/StatusChip";
 
 type Props = {
   open: {
@@ -36,26 +37,32 @@ export default function EditWorkCardRequestModal({
       title={open?.isEditing ? "تعديل بطاقة العمل" : "عرض بطاقة العمل"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647" />}
       underTitleContent={
-        <Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-            <Typography color="#6C737F">رقم الطلب: {request?.id}</Typography>
-            {request?.status && (
-              <Chip
-                label={request?.status?.label}
-                size="small"
-                sx={{
-                  bgcolor: "#FFF4E5",
-                  color: "#F79009",
-                  fontSize: "12px",
-                  height: "24px",
-                  fontWeight: "800",
-                }}
-              />
-            )}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 1.5,
+          }}
+        >
+          {request?.status && <StatusChip status={request?.status?.value} />}
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Typography color="#6C737F" variant="body2">
+                رقم الطلب :
+              </Typography>
+              <Typography color="#6C737F" variant="body2">
+                {request?.id}
+              </Typography>
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Typography color="#6C737F" variant="body2">
+                تاريخ الطلب :
+              </Typography>
+              <Typography color="#6C737F" variant="body2">
+                {request?.created_at?.human}
+              </Typography>
+            </Box>
           </Box>
-          <Typography color="#6C737F">
-            تاريخ الطلب: {request?.created_at?.human}
-          </Typography>
         </Box>
       }
     >

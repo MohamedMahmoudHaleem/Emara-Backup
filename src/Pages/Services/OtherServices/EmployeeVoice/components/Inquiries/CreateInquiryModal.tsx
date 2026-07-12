@@ -204,26 +204,39 @@ export default function CreateInquiryModal({
 
   const underTitleContent =
     (isEditMode || isViewMode) && inquiry ? (
-      <Stack spacing={0.5}>
-        <Stack direction="row" gap={1} alignItems="center">
-          <Typography color="#6C737F">رقم الطلب: {inquiry.id}</Typography>
-          {inquiry.status?.label ? (
-            <Chip
-              label={inquiry.status?.label}
-              size="small"
-              sx={{
-                bgcolor: "#FFF4E5",
-                color: "#F79009",
-                fontSize: "12px",
-                height: "24px",
-                fontWeight: 600,
-              }}
-            />
-          ) : null}
+      <Stack spacing={1.5}>
+        {inquiry.status?.label ? (
+          <Chip
+            label={inquiry.status?.label}
+            size="small"
+            sx={{
+              bgcolor: "#FFF4E5",
+              color: "#F79009",
+              fontSize: "12px",
+              height: "24px",
+              fontWeight: 600,
+              width: "fit-content",
+            }}
+          />
+        ) : null}
+        <Stack spacing={0.5}>
+          <Stack direction="row" gap={1} alignItems="center">
+            <Typography color="#6C737F" variant="body2">
+              رقم الطلب :
+            </Typography>
+            <Typography color="#6C737F" variant="body2">
+              {inquiry.id}
+            </Typography>
+          </Stack>
+          <Stack direction="row" gap={1} alignItems="center">
+            <Typography color="#6C737F" variant="body2">
+              تاريخ الطلب :
+            </Typography>
+            <Typography color="#6C737F" variant="body2">
+              {inquiry.created_at?.human ?? "--"}
+            </Typography>
+          </Stack>
         </Stack>
-        <Typography color="#6C737F">
-          تاريخ الطلب: {inquiry.created_at?.human ?? "--"}
-        </Typography>
       </Stack>
     ) : null;
 

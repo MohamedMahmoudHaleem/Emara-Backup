@@ -6,6 +6,7 @@ import { Box, Chip, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { TMediaCoverage } from "../../mediaCoverage.type";
 import EditMediaCoverageForm from "./EditMediaCoverageForm";
+import StatusChip from "@/Components/StatusChip";
 
 type Props = {
   open: {
@@ -39,26 +40,34 @@ export default function EditMediaCoverageModal({
       }
       icon={<SvgColor src="/assets/images/icons/file.svg" />}
       underTitleContent={
-        <Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-            <Typography color="#6C737F">رقم الطلب: {data?.id}</Typography>
-            {data?.status && (
-              <Chip
-                label={data?.status?.label}
-                size="small"
-                sx={{
-                  bgcolor: "#FFF4E5",
-                  color: "#F79009",
-                  fontSize: "12px",
-                  height: "24px",
-                  fontWeight: "800",
-                }}
-              />
-            )}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 1.5,
+          }}
+        >
+          {data?.status && data?.status && (
+            <StatusChip status={data?.status?.value} />
+          )}
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Typography color="#6C737F" variant="body2">
+                رقم الطلب :
+              </Typography>
+              <Typography color="#6C737F" variant="body2">
+                {data?.id}
+              </Typography>
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Typography color="#6C737F" variant="body2">
+                تاريخ الطلب :
+              </Typography>
+              <Typography color="#6C737F" variant="body2">
+                {data?.created_at?.human}
+              </Typography>
+            </Box>
           </Box>
-          <Typography color="#6C737F">
-            تاريخ الطلب: {data?.created_at?.human}
-          </Typography>
         </Box>
       }
     >

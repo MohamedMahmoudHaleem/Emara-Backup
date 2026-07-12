@@ -5,10 +5,11 @@ import { SvgColor } from "@Components/SvgColor";
 import { Box, Chip, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import EditTechnicalSupportForm from "./EditTechnicalSupportForm";
+import StatusChip from "@/Components/StatusChip";
 
 type TTSRequest = {
   id?: number | string;
-  status?: { label?: string } | null;
+  status?: { label?: string; value?: any } | null;
   created_at?: { human?: string } | null;
   employee_name?: string;
   employee_number?: string;
@@ -54,26 +55,32 @@ export default function EditTechnicalSupportRequestModal({
       title={open?.isEditing ? "تعديل طلب دعم فني" : "عرض طلب دعم فني"}
       icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
       underTitleContent={
-        <Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-            <Typography color="#6C737F">رقم الطلب: {request?.id}</Typography>
-            {request?.status?.label && (
-              <Chip
-                label={request?.status?.label}
-                size="small"
-                sx={{
-                  bgcolor: "#FFF4E5",
-                  color: "#F79009",
-                  fontSize: "12px",
-                  height: "24px",
-                  fontWeight: "800",
-                }}
-              />
-            )}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 1.5,
+          }}
+        >
+          {request?.status?.label && <StatusChip status={request?.status?.value} />}
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Typography color="#6C737F" variant="body2">
+                رقم الطلب :
+              </Typography>
+              <Typography color="#6C737F" variant="body2">
+                {request?.id}
+              </Typography>
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Typography color="#6C737F" variant="body2">
+                تاريخ الطلب :
+              </Typography>
+              <Typography color="#6C737F" variant="body2">
+                {request?.created_at?.human}
+              </Typography>
+            </Box>
           </Box>
-          <Typography color="#6C737F">
-            تاريخ الطلب: {request?.created_at?.human}
-          </Typography>
         </Box>
       }
     >
