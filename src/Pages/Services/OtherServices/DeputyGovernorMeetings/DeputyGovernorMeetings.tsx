@@ -160,7 +160,7 @@ export default function DeputyGovernorMeetings() {
             <Typography fontWeight={700} fontSize={18} mb={1}>
               {getArabicDate()}
             </Typography>
-            <Typography fontSize={14}>
+            <Typography color="#384250" fontSize={14}>
               يُمكنك حجز موعد للمقابلة في هذا اليوم
             </Typography>
           </Box>
