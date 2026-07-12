@@ -112,28 +112,24 @@ export default function DeputyGovernorMeetingRequestForm({
           />
         </Grid>
         <Grid size={12}>
-          <Box>
-            <Typography variant="body2" sx={{ mb: 1 }}>
-              موضوع المقابلة <span style={{ color: "red" }}>*</span>
-            </Typography>
-            <Controller
-              name="interview_topic"
-              control={control}
-              render={({ field }) => (
-                <CustomInput
-                  fullWidth
-                  placeholder="موضوع المقابلة"
-                  {...field}
-                  sx={{ height: "56px" }}
-                />
-              )}
-            />
-          </Box>
+          <Controller
+            name="interview_topic"
+            control={control}
+            render={({ field }) => (
+              <CustomInput
+                fullWidth
+                label="موضوع المقابلة"
+                required
+                placeholder="موضوع المقابلة"
+                {...field}
+                sx={{ height: "56px" }}
+              />
+            )}
+          />
         </Grid>
         <Box sx={{ display: "flex", flexDirection: "column", width: 1 }}>
           <Typography variant="body2" sx={{ mb: 1 }}>
             حدد موعد المقابلة
-            <span style={{ color: "red" }}> *</span>
           </Typography>
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, md: 6 }}>
@@ -169,25 +165,21 @@ export default function DeputyGovernorMeetingRequestForm({
           </Grid>
         </Box>
         <Grid size={{ xs: 12 }}>
-          <Box>
-            <Typography variant="body2" sx={{ mb: 1 }}>
-              وصف الطلب
-              <span style={{ color: "red" }}> *</span>
-            </Typography>
-            <Controller
-              name="interview_reason"
-              control={control}
-              render={({ field }) => (
-                <CustomInput
-                  fullWidth
-                  placeholder="اكتب وصفًا مختصرًا "
-                  rows={4}
-                  multiline
-                  {...field}
-                />
-              )}
-            />
-          </Box>
+          <Controller
+            name="interview_reason"
+            control={control}
+            render={({ field }) => (
+              <CustomInput
+                label="وصف الطلب"
+                required
+                fullWidth
+                placeholder="اكتب وصفًا مختصرًا "
+                rows={4}
+                multiline
+                {...field}
+              />
+            )}
+          />
         </Grid>
 
         <Grid size={{ xs: 12 }}>
