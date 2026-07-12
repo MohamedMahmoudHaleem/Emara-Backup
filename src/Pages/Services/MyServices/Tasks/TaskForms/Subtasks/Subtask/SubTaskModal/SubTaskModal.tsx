@@ -2,6 +2,7 @@ import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
 import { editTaskService } from "@/services/tasks";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import CustomModal from "@Components/CustomModal";
@@ -9,8 +10,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import TaskForm from "./SubTaskForm";
-import { getTodayDate } from "@/utils/helpers/getTodayDate";
+import SubTaskForm from "./SubTaskForm";
 
 const schema = yup.object({
   title: yup.string().required("هذا الحقل مطلوب"),
@@ -18,10 +18,14 @@ const schema = yup.object({
   assigned_to_id: yup.number().optional(),
   reviewer_id: yup.number().optional(),
   deadline: yup
-    .date()
-    .nullable()
-    .typeError("التاريخ غير صالح")
-    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+    .object({
+      date: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+        .optional(),
+      time: yup.date().typeError("الوقت غير صالح").optional(),
+    })
     .optional(),
   status: yup.string().nullable().required("هذا الحقل مطلوب"),
   attachments: yup
@@ -45,7 +49,9 @@ const schema = yup.object({
 });
 
 type Props = {
-  open?: { subTask: { title: string; status: string; id?: number } };
+  open?: {
+    subTask: { title: string; status: string; id?: number; task_id?: number };
+  };
   onClose: () => void;
   formSubmit?: (submitData: TObject) => void;
 };
@@ -67,6 +73,10 @@ export default function SubTaskModal({ open, onClose, formSubmit }: Props) {
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-tasks"] });
+       if (open?.subTask?.task_id)
+         queryClient.invalidateQueries({
+           queryKey: ["show-task", open?.subTask?.task_id],
+         });
         toast.success({
           title: "تم إرسال الطلب بنجاح",
           msg: "تم إنشاء مهمة جديدة.",
@@ -111,7 +121,7 @@ export default function SubTaskModal({ open, onClose, formSubmit }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <TaskForm isLoading={isPending} onClose={onClose} />
+          <SubTaskForm isLoading={isPending} onClose={onClose} />
         </form>
       </FormProvider>
     </CustomModal>

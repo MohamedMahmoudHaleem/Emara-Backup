@@ -2,6 +2,7 @@ import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
 import { createTaskService } from "@/services/tasks";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import CustomModal from "@Components/CustomModal";
@@ -10,9 +11,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import TaskForm from "./TaskForm";
 import SubTaskModal from "./Subtasks/Subtask/SubTaskModal/SubTaskModal";
-import { getTodayDate } from "@/utils/helpers/getTodayDate";
+import TaskForm from "./TaskForm";
 const subTaskSchema = yup.object({
   title: yup.string().trim().required("هذا الحقل مطلوب"),
   description: yup.string().trim().optional(),
@@ -50,9 +50,17 @@ const schema = yup.object({
   assigned_to_id: yup.number().required("هذا الحقل مطلوب"),
   reviewer_id: yup.number().required("هذا الحقل مطلوب"),
   deadline: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+    .object({
+      date: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+        .required("هذا الحقل مطلوب"),
+      time: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .required("وقت الاجتماع مطلوب"),
+    })
     .required("هذا الحقل مطلوب"),
   status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup

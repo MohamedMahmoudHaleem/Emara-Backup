@@ -1,5 +1,6 @@
 import { IActions } from "@/types/actions.type";
 import { IAttachment } from "@/types/attachment.type";
+import { IDateTime } from "@/types/dateTime.type";
 import { IUser } from "@/types/user.type";
 
 export interface ISubTask {
@@ -8,11 +9,7 @@ export interface ISubTask {
   description: string;
   status: { value: Status; label: string };
   completion_percentage: number;
-  deadline: {
-    timestamp: number;
-    string: string;
-    human: string;
-  };
+  deadline: IDateTime;
   reviewer: IUser;
   assigned_to: IUser;
   attachments: IAttachment[];
@@ -26,11 +23,7 @@ export interface ITask {
   description: string;
   status: { value: Status; label: string };
   completion_percentage: number;
-  deadline: {
-    timestamp: number;
-    string: string;
-    human: string;
-  };
+  deadline: IDateTime;
   reviewer: IUser;
   assigned_to: IUser;
   attachments: IAttachment[];
@@ -50,7 +43,7 @@ export interface ITaskForm {
   description?: string;
   status: string;
   completion_percentage: number;
-  deadline: Date;
+  deadline: { date: Date; time: Date };
   reviewer_id: number;
   assigned_to_id: number;
   attachments?: File[] | null;
@@ -63,7 +56,7 @@ export interface ISubTaskForm {
   description?: string;
   status: string;
   completion_percentage: number;
-  deadline: Date;
+  deadline: { date: Date; time: Date };
   reviewer_id: number;
   assigned_to_id: number;
   attachments?: File[] | null;

@@ -2,6 +2,7 @@ import { AsyncSelect } from "@/Components/AsyncSelect";
 import CustomInput from "@/Components/CustomInput";
 import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
+import TimeInput from "@/Components/TimeInput";
 import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { getUsersService } from "@/services/users";
 import { Box, Button, Grid } from "@mui/material";
@@ -42,7 +43,7 @@ export default function SubTaskForm({
       />
 
       <Grid container sx={{ my: 2 }} spacing={2}>
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid size={{ xs: 12 }}>
           <Controller
             name="assigned_to_id"
             control={control}
@@ -61,12 +62,28 @@ export default function SubTaskForm({
         </Grid>
         <Grid size={{ xs: 12, md: 6 }}>
           <Controller
-            name="deadline"
+            name="deadline.date"
             control={control}
             render={({ field }) => (
               <DateInput
                 {...field}
                 label="تاريخ الإستحقاق"
+                disablePast
+                required
+                error={!!errors?.deadline}
+                helperText={errors?.deadline?.message}
+              />
+            )}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Controller
+            name="deadline.time"
+            control={control}
+            render={({ field }) => (
+              <TimeInput
+                {...field}
+                label="وقت الإستحقاق"
                 disablePast
                 required
                 error={!!errors?.deadline}

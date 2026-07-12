@@ -12,7 +12,7 @@ type Props = {
 };
 
 export default function TaskModal({ open, onClose }: Props) {
-  const { data, isLoading } = useQuery({
+  const { data, isFetching } = useQuery({
     queryFn: async () => open?.id && showTaskService({ id: open?.id }),
     queryKey: ["show-task", open?.id],
     enabled: !!open?.id,
@@ -38,7 +38,7 @@ export default function TaskModal({ open, onClose }: Props) {
         />
       }
     >
-      {isLoading ? (
+      {isFetching ? (
         <Loader />
       ) : (
         <ShowTask onClose={onClose} task={data} editing={open?.isEditing} />

@@ -121,7 +121,7 @@ export default function Subtask({
 
             <StatusSelect index={index} subTask={subTask} disabled={disabled} />
 
-            {menuItems?.length > 0 && !disabled && (
+            {subTask?.id && menuItems?.length > 0 && !disabled && (
               <SettingsButton
                 menuItems={menuItems}
                 btnSx={{ rotate: "90deg" }}

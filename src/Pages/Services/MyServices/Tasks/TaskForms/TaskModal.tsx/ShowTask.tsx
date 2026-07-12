@@ -2,6 +2,7 @@ import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
 import { editTaskService } from "@/services/tasks";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -12,19 +13,22 @@ import { Controller, FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import StatusLinearProgress from "../../DndTasks/components/TaskItem/StatusLinearProgress";
 import { ITask } from "../../types/tasks.type";
-import TaskForm from "../TaskForm";
 import SubTaskModal from "../Subtasks/Subtask/SubTaskModal/SubTaskModal";
-import { getTodayDate } from "@/utils/helpers/getTodayDate";
+import TaskForm from "../TaskForm";
+
 const subTaskSchema = yup.object({
   title: yup.string().trim().required("هذا الحقل مطلوب"),
   description: yup.string().trim().optional(),
   assigned_to_id: yup.number().optional(),
   reviewer_id: yup.number().optional(),
-  deadline: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-    .optional(),
+  deadline: yup.object({
+    date: yup
+      .date()
+      .typeError("التاريخ غير صالح")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+      .optional(),
+    time: yup.date().typeError("التاريخ غير صالح").optional(),
+  }),
   status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup
     .array(
@@ -52,10 +56,15 @@ const schema = yup.object({
   assigned_to_id: yup.number().required("هذا الحقل مطلوب"),
   reviewer_id: yup.number().required("هذا الحقل مطلوب"),
   deadline: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-    .required("هذا الحقل مطلوب"),
+    .object({
+      date: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+        .optional(),
+      time: yup.date().typeError("الوقت غير صالح").optional(),
+    })
+    .optional(),
   status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup
     .array(
@@ -135,7 +144,10 @@ export default function ShowTask({ onClose, task, editing }: Props) {
       description: task?.description ?? "",
       assigned_to_id: task?.assigned_to?.id,
       reviewer_id: task?.reviewer?.id,
-      deadline: new Date(task?.deadline?.string),
+      deadline: {
+        date: new Date(task?.deadline?.string),
+        time: new Date(task?.deadline?.string),
+      },
       status: task?.status?.value,
       attachments: task?.attachments,
       completion_percentage: task?.completion_percentage,
@@ -146,9 +158,14 @@ export default function ShowTask({ onClose, task, editing }: Props) {
         description: sub?.description ?? "",
         assigned_to_id: sub?.assigned_to?.id,
         reviewer_id: sub?.reviewer?.id,
-        deadline: sub?.deadline?.string
-          ? new Date(sub?.deadline?.string)
-          : undefined,
+        deadline: {
+          date: sub?.deadline?.string
+            ? new Date(sub?.deadline?.string)
+            : undefined,
+          time: sub?.deadline?.string
+            ? new Date(sub?.deadline?.string)
+            : undefined,
+        },
       })),
     },
     disabled: isPending || !isEditing,
