@@ -8,6 +8,7 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { ar } from "date-fns/locale";
 import { forwardRef, type Ref } from "react";
 import { ObjectSchema } from "yup";
+import { SvgColor } from "./SvgColor";
 
 type Props = Omit<TimePickerProps<any>, "value" | "onChange"> & {
   isDisabled?: boolean;
@@ -67,10 +68,10 @@ export default forwardRef(function TimeInput(
           ampm
           slots={{
             openPickerIcon: () => (
-              <img
+              <SvgColor
                 width={"100%"}
                 src="/assets/images/icons/timing.svg"
-                alt="time icon"
+                color="#161616"
               />
             ),
           }}
