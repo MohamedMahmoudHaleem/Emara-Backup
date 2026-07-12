@@ -1,12 +1,6 @@
-import { IDateTime } from "@/types/dateTime.type";
-
 export type TWorkCardRequest = {
   id?: string;
-  employee_name?: string;
-  employee_number?: string;
   requestNumber?: string;
-  job_title?: string;
-  hired_at?: IDateTime;
   type?: { label: string; value: string };
   status?: { label: string; value: string };
   description?: string;
@@ -16,11 +10,7 @@ export type TWorkCardRequest = {
 
 export type TWorkCardRequestForm = {
   id?: string;
-  employee_name?: string;
-  employee_number?: string;
   requestNumber?: string;
-  job_title?: string;
-  hired_at?: Date;
   type?: string;
   status?: string;
   description?: string;

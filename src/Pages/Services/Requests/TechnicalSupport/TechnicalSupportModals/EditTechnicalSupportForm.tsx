@@ -2,7 +2,6 @@ import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
 import { editTechnicalSupportRequestService } from "@/services/technicalSupport";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import { formatDateServer } from "@/utils/helpers/formatDateServer";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -11,31 +10,8 @@ import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import TechnicalSupportRequestForm from "./TechnicalSupportRequestForm";
-import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
-  employee_name: yup
-    .string()
-    .trim()
-    .max(255, "اسم الموظف طويل جداً")
-    .optional(),
-  employee_number: yup
-    .string()
-    .trim()
-    .max(255, "رقم الموظف طويل جداً")
-    .optional(),
-  job_title: yup
-    .string()
-    .trim()
-    .max(255, "المسمى الوظيفي طويل جداً")
-    .optional(),
-  hired_at: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-    .optional(),
-  location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
-  phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
   type: yup.string().trim().optional(),
   level: yup.string().trim().optional(),
   description: yup.string().trim().max(255, "الوصف طويل جداً").optional(),
@@ -81,12 +57,6 @@ export default function EditTechnicalSupportForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      employee_name: request?.employee_name || "",
-      employee_number: request?.employee_number || "",
-      job_title: request?.job_title || "",
-      hired_at: formatDateServer(request?.hired_at),
-      location: request?.location || "",
-      phone: request?.phone || "",
       type: request?.type?.value || "",
       level: request?.level?.value || "",
       description: request?.description || "",

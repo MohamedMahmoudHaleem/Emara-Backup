@@ -1,6 +1,5 @@
 import StatusChip from "@/Components/StatusChip";
 import { showTechnicalSupportRequestService } from "@/services/technicalSupport";
-import { IDateTime } from "@/types/dateTime.type";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Typography } from "@mui/material";
@@ -11,12 +10,6 @@ type TTSRequest = {
   id?: number | string;
   status?: { label?: string; value?: any } | null;
   created_at?: { human?: string } | null;
-  employee_name?: string;
-  employee_number?: string;
-  job_title?: string;
-  hired_at?: IDateTime;
-  location?: string;
-  phone?: string;
   type?: { value?: string; label?: string } | null;
   level?: { value?: string; label?: string } | null;
   description?: string;

@@ -12,37 +12,8 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TDeputyGovernorMeetingRequest } from "../../deputyGovernorMeetings.type";
 import DeputyGovernorMeetingRequestForm from "../DeputyGovernorMeetingRequestForm";
-import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
-  employee_name: yup
-    .string()
-    .trim()
-    .max(255, "اسم الموظف طويل جداً")
-    .optional(),
-
-  employee_number: yup
-    .string()
-    .trim()
-    .max(255, "رقم الموظف طويل جداً")
-    .optional(),
-
-  job_title: yup
-    .string()
-    .trim()
-    .max(255, "المسمى الوظيفي طويل جداً")
-    .optional(),
-
-  hired_at: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-    .optional(),
-
-  location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
-
-  phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
-
   interview_started_at: yup.date().typeError("التاريخ غير صالح").optional(),
 
   interview_ended_at: yup.date().typeError("التاريخ غير صالح").optional(),
@@ -102,16 +73,8 @@ export default function EditDeputyMeetingsForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      employee_name: request?.employee_name || "",
-      employee_number: request?.employee_number || "",
-      job_title: request?.job_title || "",
-      location: request?.location || "",
-      phone: request?.phone || "",
       interview_topic: request?.interview_topic || "",
       interview_reason: request?.interview_reason || "",
-      hired_at: request?.hired_at?.string
-        ? new Date(request.hired_at.string)
-        : undefined,
       interview_started_at: request?.interview_started_at?.time
         ? parseTimeStringToDate(request.interview_started_at.time)
         : undefined,

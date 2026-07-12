@@ -13,35 +13,6 @@ import * as yup from "yup";
 import TechnicalSupportRequestForm from "./TechnicalSupportRequestForm";
 
 const schema = yup.object({
-  employee_name: yup
-    .string()
-    .trim()
-    .max(255, "اسم الموظف طويل جداً")
-    .required("اسم الموظف مطلوب"),
-  employee_number: yup
-    .string()
-    .trim()
-    .max(255, "رقم الموظف طويل جداً")
-    .required("رقم الموظف مطلوب"),
-  job_title: yup
-    .string()
-    .trim()
-    .max(255, "المسمى الوظيفي طويل جداً")
-    .required("المسمى الوظيفي مطلوب"),
-  hired_at: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .required("تاريخ التعيين مطلوب"),
-  location: yup
-    .string()
-    .trim()
-    .max(255, "العنوان طويل جداً")
-    .required("العنوان مطلوب"),
-  phone: yup
-    .string()
-    .trim()
-    .max(255, "رقم الهاتف طويل جداً")
-    .required("رقم الهاتف مطلوب"),
   type: yup.string().trim().required("نوع المشكلة مطلوب"),
   level: yup.string().trim().required("مستوى الأهمية مطلوب"),
   description: yup.string().trim().required("الوصف مطلوب"),
@@ -56,16 +27,12 @@ const schema = yup.object({
           (value: any) => {
             if (!value) return true;
             return value && value.size <= 2 * 1024 * 1024;
-          }
+          },
         )
-        .test(
-          "file_format",
-          "صيغة الملف غير مدعومة",
-          (value: any) => {
-            if (!value) return true;
-            return value && SUPPORTED_FORMATS.includes(value.type);
-          }
-        )
+        .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+          if (!value) return true;
+          return value && SUPPORTED_FORMATS.includes(value.type);
+        }),
     )
     .required("يجب إرفاق ملف واحد على الأقل"),
 });

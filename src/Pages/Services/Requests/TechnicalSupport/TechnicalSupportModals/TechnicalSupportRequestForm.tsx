@@ -1,4 +1,3 @@
-import DateInput from "@/Components/DateInput";
 import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import CustomInput from "@Components/CustomInput";
 import CustomSelect from "@Components/CustomSelect";
@@ -21,7 +20,6 @@ export default function TechnicalSupportRequestForm({
 }: Props) {
   const {
     control,
-    register,
     formState: { errors },
     setValue,
     watch,
@@ -30,85 +28,6 @@ export default function TechnicalSupportRequestForm({
   return (
     <>
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <CustomInput
-            fullWidth
-            label="اسم الموظف"
-            placeholder="اسم الموظف"
-            {...register("employee_name")}
-            helperText={errors?.employee_name?.message as string}
-            error={!!errors?.employee_name?.message}
-          />
-        </Grid>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Controller
-            name="employee_number"
-            control={control}
-            render={({ field }) => (
-              <CustomInput
-                fullWidth
-                label="رقم الموظف"
-                placeholder="EPD-0000"
-                {...field}
-                helperText={errors?.employee_number?.message as string}
-                error={!!errors?.employee_number?.message}
-              />
-            )}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Controller
-            name="job_title"
-            control={control}
-            render={({ field }) => (
-              <CustomInput
-                fullWidth
-                label="المسمى الوظيفي"
-                placeholder="المسمى الوظيفي"
-                {...field}
-                helperText={errors?.job_title?.message as string}
-                error={!!errors?.job_title?.message}
-              />
-            )}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Controller
-            name="hired_at"
-            control={control}
-            render={({ field }) => (
-              <DateInput
-                label="تاريخ التعيين"
-                disablePast={false}
-                {...field}
-                helperText={errors?.hired_at?.message as string}
-                error={!!errors?.hired_at?.message}
-              />
-            )}
-          />
-        </Grid>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <CustomInput
-            fullWidth
-            label="الموقع"
-            placeholder="الموقع"
-            {...register("location")}
-            helperText={errors?.location?.message as string}
-            error={!!errors?.location?.message}
-          />
-        </Grid>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <CustomInput
-            fullWidth
-            label="رقم الجوال "
-            placeholder="رقم الجوال "
-            {...register("phone")}
-            helperText={errors?.phone?.message as string}
-            error={!!errors?.phone?.message}
-          />
-        </Grid>
         <Grid size={12}>
           <Controller
             name="type"

@@ -21,29 +21,6 @@ type Props = {
 };
 
 const schema = yup.object({
-  employee_name: yup
-    .string()
-    .trim()
-    .max(255, "اسم الموظف طويل جداً")
-    .required("اسم الموظف مطلوب"),
-
-  employee_number: yup
-    .string()
-    .trim()
-    .max(255, "رقم الموظف طويل جداً")
-    .required("رقم الموظف مطلوب"),
-
-  job_title: yup
-    .string()
-    .trim()
-    .max(255, "المسمى الوظيفي طويل جداً")
-    .required("المسمى الوظيفي مطلوب"),
-
-  hired_at: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .required("تاريخ التعيين مطلوب"),
-
   type: yup.string().trim().required("نوع الطلب مطلوب"),
   description: yup
     .string()
@@ -62,16 +39,12 @@ const schema = yup.object({
           (value: any) => {
             if (!value) return true;
             return value && value.size <= 2 * 1024 * 1024;
-          }
+          },
         )
-        .test(
-          "file_format",
-          "صيغة الملف غير مدعومة",
-          (value: any) => {
-            if (!value) return true;
-            return value && SUPPORTED_FORMATS.includes(value.type);
-          }
-        )
+        .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+          if (!value) return true;
+          return value && SUPPORTED_FORMATS.includes(value.type);
+        }),
     )
     .required("يجب إرفاق ملف واحد على الأقل"),
 });

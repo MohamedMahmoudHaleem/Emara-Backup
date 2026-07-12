@@ -2,7 +2,6 @@ import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
 import { editMaintenanceRequestService } from "@/services/maintenance";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
-import { formatDateServer } from "@/utils/helpers/formatDateServer";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -13,27 +12,6 @@ import { TMaintenanceRequest } from "../../maintenance.type";
 import MaintenanceRequestForm from "../MaintenanceRequestForm";
 
 const schema = yup.object({
-  employee_name: yup
-    .string()
-    .trim()
-    .max(255, "اسم الموظف طويل جداً")
-    .optional(),
-  employee_number: yup
-    .string()
-    .trim()
-    .max(255, "رقم الموظف طويل جداً")
-    .optional(),
-  job_title: yup
-    .string()
-    .trim()
-    .max(255, "المسمى الوظيفي طويل جداً")
-    .optional(),
-  hired_at: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .required("تاريخ التعيين مطلوب"),
-  location: yup.string().trim().max(255, "العنوان طويل جداً").optional(),
-  phone: yup.string().trim().max(255, "رقم الهاتف طويل جداً").optional(),
   type: yup.string().trim().optional(),
   level: yup.string().trim().optional(),
   description: yup.string().trim().max(255, "الوصف طويل جداً").optional(),
@@ -48,16 +26,12 @@ const schema = yup.object({
           (value: any) => {
             if (!value || value?.id) return true;
             return value && value.size <= 2 * 1024 * 1024;
-          }
+          },
         )
-        .test(
-          "file_format",
-          "صيغة الملف غير مدعومة",
-          (value: any) => {
-            if (!value || value?.id) return true;
-            return value && SUPPORTED_FORMATS.includes(value.type);
-          }
-        )
+        .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+          if (!value || value?.id) return true;
+          return value && SUPPORTED_FORMATS.includes(value.type);
+        }),
     )
     .optional(),
 });
@@ -79,12 +53,6 @@ export default function EditMaintenanceForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      employee_name: request?.employee_name || "",
-      employee_number: request?.employee_number || "",
-      job_title: request?.job_title || "",
-      hired_at: formatDateServer(request?.hired_at),
-      location: request?.location || "",
-      phone: request?.phone || "",
       type: request?.type?.value || "",
       level: request?.level?.value || "",
       description: request?.description || "",

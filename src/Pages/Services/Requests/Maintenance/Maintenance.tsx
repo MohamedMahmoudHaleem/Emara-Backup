@@ -151,8 +151,6 @@ export default function Maintenance() {
         columns={[
           { key: "id", label: "رقم الطلب" },
           { key: "created_at.human", label: "تاريخ الطلب" },
-          { key: "employee_number", label: "رقم الموظف" },
-          { key: "job_title", label: "المسمي الوظيفي" },
           { key: "type.label", label: "نوع الصيانة" },
           { key: "level.label", label: "مستوي الأهميه" },
           {

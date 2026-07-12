@@ -1,6 +1,5 @@
 import CustomInput from "@/Components/CustomInput";
 import CustomSelect from "@/Components/CustomSelect";
-import DateInput from "@/Components/DateInput";
 import FileInput from "@/Components/FileInput/FileInput";
 import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
@@ -24,7 +23,6 @@ export default function WorkCardRequestForm({
 
   const {
     control,
-    register,
     formState: { errors },
     setValue,
     watch,
@@ -32,65 +30,6 @@ export default function WorkCardRequestForm({
   return (
     <>
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <CustomInput
-            fullWidth
-            label="اسم الموظف"
-            placeholder="اسم الموظف"
-            {...register("employee_name")}
-            helperText={errors?.employee_name?.message}
-            error={!!errors?.employee_name?.message}
-          />
-        </Grid>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Controller
-            name="employee_number"
-            control={control}
-            render={({ field }) => (
-              <CustomInput
-                fullWidth
-                label="رقم الموظف"
-                placeholder="EPD-0000"
-                {...field}
-                helperText={errors?.employee_number?.message}
-                error={!!errors?.employee_number?.message}
-              />
-            )}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Controller
-            name="job_title"
-            control={control}
-            render={({ field }) => (
-              <CustomInput
-                fullWidth
-                label="المسمى الوظيفي"
-                placeholder="المسمى الوظيفي"
-                {...field}
-                helperText={errors?.job_title?.message}
-                error={!!errors?.job_title?.message}
-              />
-            )}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Controller
-            name="hired_at"
-            control={control}
-            render={({ field }) => (
-              <DateInput
-                label="تاريخ التعيين"
-                disablePast={false}
-                {...field}
-                helperText={errors?.hired_at?.message}
-                error={!!errors?.hired_at?.message}
-              />
-            )}
-          />
-        </Grid>
         <Grid size={12}>
           <Controller
             name="type"
