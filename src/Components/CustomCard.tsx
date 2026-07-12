@@ -47,8 +47,8 @@ export default function CustomCard({
         <CardContainer>
           <Box
             sx={{
-              width: "100%",
-              mb: "24px",
+              width: 1,
+              mb: 3,
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -57,17 +57,16 @@ export default function CustomCard({
             {icon && (
               <Box
                 sx={{
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: "32px",
+                  width: "48px",
+                  height: "48px",
+                  borderRadius: "9999px",
                   backgroundColor: "white",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  boxSizing: "border-box",
-                }} 
+                }}
               >
-                <SvgColor color={iconColor} width={22} src={icon} />
+                <SvgColor color={iconColor} width={21.5} src={icon} />
               </Box>
             )}
             {settings && <SettingsButton menuItems={[{ label: "Edit" }]} />}
