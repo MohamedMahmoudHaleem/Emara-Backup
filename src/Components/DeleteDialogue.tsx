@@ -29,7 +29,6 @@ const DeleteDialogue = ({
       paperSx={{ minWidth: { xs: "90%", sm: "600px" } }}
       sx={{ maxWidth: "600px" }}
       boxSx={{ pt: 1 }}
-      closeBtnSx={{ backgroundColor: "transparent" }}
       icon={
         <Box
           style={{
@@ -82,6 +81,12 @@ const DeleteDialogue = ({
             close();
           }}
           loading={loading}
+          sx={{
+            "&:focus-visible": {
+              mb: "2px",
+              ml: "2px",
+            },
+          }}
         >
           {btnText}
         </Button>

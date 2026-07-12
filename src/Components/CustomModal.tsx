@@ -104,10 +104,8 @@ const CustomModal: React.FC<CustomModalProps> = ({
             <Button
               sx={{
                 borderRadius: "4px",
-                backgroundColor: "#F3F4F6",
                 minWidth: "32px",
                 height: "32px",
-                color: "#000",
                 p: 0,
                 ...closeBtnSx,
               }}

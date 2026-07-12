@@ -179,8 +179,13 @@ const getTheme = (fontSize?: number) =>
             },
           },
           containedError: {
-            "&:hover": { backgroundColor: "#D92D20" },
-            "&:active": { backgroundColor: "#E5E7EB" },
+            backgroundColor: "#D92D20",
+            "&:active": { backgroundColor: "#7A271A" },
+            "&:focus-visible": {
+              border: "1px solid #fff",
+              outline: "2px solid #161616",
+              boxShadow: "none",
+            },
           },
           textInherit: {
             "&:hover": { backgroundColor: "#F3F4F6" },
