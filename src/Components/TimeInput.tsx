@@ -86,14 +86,37 @@ export default forwardRef(function TimeInput(
               variant: "outlined",
               sx: {
                 minHeight: "40px",
-                "&.Mui-focused .MuiPickersOutlinedInput-notchedOutline": {
-                  border: "1px solid #9DA4AE",
-                  borderBottom: "2px solid #0D121C !important",
+                "& .MuiPickersOutlinedInput-notchedOutline": {
+                  border: error
+                    ? "1px solid #B42318 !important"
+                    : disabled
+                      ? "1px solid #D2D6DB !important"
+                      : undefined,
                 },
-                "&:hover .MuiPickersOutlinedInput-notchedOutline": {
-                  border: "1px solid #9DA4AE",
-                  borderBottom: "2px solid #0D121C !important",
-                },
+                "&:not(:active) .Mui-focused .MuiPickersOutlinedInput-notchedOutline":
+                  error
+                    ? {
+                        borderBottom: "1px solid #B42318",
+                      }
+                    : disabled
+                      ? {
+                          border: "1px solid #D2D6DB !important",
+                        }
+                      : {
+                          border: "1px solid #9DA4AE",
+                          borderBottom: "2px solid #0D121C !important",
+                        },
+                "&:hover .MuiPickersOutlinedInput-notchedOutline": error
+                  ? {
+                      border: "1px solid #B42318 !important",
+                    }
+                  : disabled
+                    ? {
+                        border: "1px solid #9DA4AE",
+                      }
+                    : {
+                        border: "1px solid #384250 !important",
+                      },
                 ...(!error
                   ? {
                       "& fieldset": {
@@ -101,6 +124,27 @@ export default forwardRef(function TimeInput(
                       },
                     }
                   : {}),
+                "&:not(:has(input[readonly])):active": error
+                  ? {}
+                  : {
+                      backgroundColor: "#F3F4F6",
+                      "& .MuiOutlinedInput-notchedOutline": {
+                        borderColor: "#9DA4AE !important",
+                        borderBottom: "1px solid #9DA4AE !important",
+                      },
+                      "&:before": {
+                        content: '""',
+                        position: "absolute",
+                        height: "2px",
+                        maxWidth: "112px",
+                        width: "100%",
+                        bottom: 0,
+                        backgroundColor: "#0D121C",
+                        right: "50%",
+                        transform: "translate(50%, 0)",
+                        zIndex: 2,
+                      },
+                    },
               },
             },
           }}
