@@ -39,6 +39,7 @@ export function RuleCard({ item }: Props) {
           display: "flex",
           flexDirection: "column",
           gap: "1.2rem",
+          borderRadius: "16px",
         }}
       >
         <Box
@@ -50,9 +51,9 @@ export function RuleCard({ item }: Props) {
         >
           <Box
             sx={{
-              width: 32,
-              height: 32,
-              borderRadius: 4,
+              width: 48,
+              height: 48,
+              borderRadius: "9999px",
               backgroundColor: "white",
               display: "flex",
               alignItems: "center",
@@ -89,7 +90,7 @@ export function RuleCard({ item }: Props) {
             sx={{
               fontSize: "12px",
               color: "#1F2A37",
-              fontWeight: "400",
+              fontWeight: "500",
               display: "flex",
               alignItems: "center",
               gap: ".2rem",
@@ -112,7 +113,7 @@ export function RuleCard({ item }: Props) {
               sx={{
                 fontSize: "12px",
                 color: "#1F2A37",
-                fontWeight: "400",
+                fontWeight: "500",
                 display: "flex",
                 alignItems: "center",
                 gap: ".2rem",
@@ -140,7 +141,7 @@ export function RuleCard({ item }: Props) {
               sx={{
                 fontSize: "12px",
                 color: "#1F2A37",
-                fontWeight: "400",
+                fontWeight: "500",
                 display: "flex",
                 alignItems: "center",
                 gap: ".2rem",

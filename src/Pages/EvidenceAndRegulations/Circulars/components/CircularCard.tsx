@@ -39,6 +39,7 @@ export function CircularCard({ item }: Props) {
           display: "flex",
           flexDirection: "column",
           gap: "1.2rem",
+          borderRadius: "16px",
         }}
       >
         <Box
@@ -50,9 +51,9 @@ export function CircularCard({ item }: Props) {
         >
           <Box
             sx={{
-              width: 32,
-              height: 32,
-              borderRadius: 4,
+              width: 48,
+              height: 48,
+              borderRadius: "9999px",
               backgroundColor: "white",
               display: "flex",
               alignItems: "center",
@@ -89,7 +90,6 @@ export function CircularCard({ item }: Props) {
             sx={{
               fontSize: "12px",
               color: "#1F2A37",
-              fontWeight: "400",
               display: "flex",
               alignItems: "center",
               gap: ".2rem",
@@ -98,6 +98,7 @@ export function CircularCard({ item }: Props) {
               borderRadius: "4px",
               p: "2px 4px",
             }}
+            fontWeight={500}
           >
             <SvgColor
               color="#000"
@@ -112,7 +113,6 @@ export function CircularCard({ item }: Props) {
               sx={{
                 fontSize: "12px",
                 color: "#1F2A37",
-                fontWeight: "400",
                 display: "flex",
                 alignItems: "center",
                 gap: ".2rem",
@@ -123,6 +123,7 @@ export function CircularCard({ item }: Props) {
                 backgroundColor: `#FFFAEB`,
                 borderColor: "#FEDF89",
               }}
+              fontWeight={500}
             >
               <SvgColor
                 color="#93370D"
@@ -140,7 +141,6 @@ export function CircularCard({ item }: Props) {
               sx={{
                 fontSize: "12px",
                 color: "#1F2A37",
-                fontWeight: "400",
                 display: "flex",
                 alignItems: "center",
                 gap: ".2rem",
@@ -150,6 +150,7 @@ export function CircularCard({ item }: Props) {
                 p: "2px 4px",
                 textTransform: "uppercase",
               }}
+              fontWeight={500}
             >
               <SvgColor
                 color="#000"
