@@ -18,11 +18,14 @@ const subTaskSchema = yup.object({
   description: yup.string().trim().optional(),
   assigned_to_id: yup.number().optional(),
   reviewer_id: yup.number().optional(),
-  deadline: yup
-    .date()
-    .typeError("التاريخ غير صالح")
-    .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-    .optional(),
+  deadline: yup.object({
+    date: yup
+      .date()
+      .typeError("التاريخ غير صالح")
+      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+      .optional(),
+    time: yup.date().typeError("التاريخ غير صالح").optional(),
+  }),
   status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup
     .array(

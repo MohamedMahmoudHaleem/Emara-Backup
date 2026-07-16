@@ -89,10 +89,14 @@ export default function TaskForm({
               <TimeInput
                 {...field}
                 label="وقت الإستحقاق"
-                disablePast
                 required
                 error={!!errors?.deadline}
                 helperText={errors?.deadline?.message}
+                disablePast={
+                  watch("deadline.date") &&
+                  watch("deadline.date")?.toDateString() ===
+                    new Date().toDateString()
+                }
               />
             )}
           />
