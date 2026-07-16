@@ -4,7 +4,7 @@ import CustomSelect from "@Components/CustomSelect";
 import FileInput from "@Components/FileInput/FileInput";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
-import { TTechnicalSupportForm } from "../TechnicalSupport";
+import { TTechnicalSupportForm } from "../TechnicalSupport.type";
 
 type Props = {
   btnText?: string;
