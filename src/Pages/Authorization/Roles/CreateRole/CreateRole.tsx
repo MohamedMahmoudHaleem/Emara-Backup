@@ -16,6 +16,7 @@ const schema = yup.object({
   name: yup.string().trim().required("اسم الدور مطلوب"),
   permissions: yup
     .array(yup.number().integer().positive().required("صلاحيات الدور مطلوبة"))
+    .min(1, "صلاحيات الدور مطلوبة")
     .required("صلاحيات الدور مطلوبة"),
 });
 
