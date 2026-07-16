@@ -8,6 +8,7 @@ import Typography from "@mui/material/Typography";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TaskModal from "../../../TaskForms/TaskModal.tsx/TaskModal";
+import TaskStatusModal from "../../../TaskForms/TaskStatusModal";
 import { type ITask } from "../../../types/tasks.type";
 import StatusLinearProgress from "./StatusLinearProgress";
 
@@ -24,14 +25,25 @@ const TaskItem = ({ task }: TaskItemProps) => {
     id: number;
     isEditing?: boolean;
   }>();
+  const [taskStatusOpen, setTaskStatusOpen] = useState<{
+    id: number;
+    status: string;
+    task_id?: number;
+  }>();
 
   const openTask = useCallback(
     (editing?: boolean) => {
       setTaskModalOpen({ id: task.id, isEditing: editing });
     },
-    [task.id]
+    [task.id],
   );
+
   const closeTask = useCallback(() => setTaskModalOpen(undefined), []);
+
+  const openTaskStatus = useCallback(() => {
+    setTaskStatusOpen({ id: task.id, status: task?.status?.value });
+  }, [task.id, task.status]);
+  const closeTaskStatus = useCallback(() => setTaskStatusOpen(undefined), []);
 
   const openDelete = useCallback(() => setDeleteOpen(true), []);
   const closeDelete = useCallback(() => setDeleteOpen(false), []);
@@ -60,6 +72,11 @@ const TaskItem = ({ task }: TaskItemProps) => {
   const menuItems = [
     ...(task?.actions?.is_editable
       ? [
+          {
+            label: "تغيير الحالة",
+            icon: "/assets/images/icons/task/change.svg",
+            onClick: () => openTaskStatus(),
+          },
           {
             label: "تعديل المهمة",
             icon: "/assets/images/icons/edit.svg",
@@ -91,6 +108,9 @@ const TaskItem = ({ task }: TaskItemProps) => {
       />
 
       <TaskModal open={taskModalOpen} onClose={closeTask} />
+      {taskStatusOpen && (
+        <TaskStatusModal open={taskStatusOpen} onClose={closeTaskStatus} />
+      )}
 
       <Card
         sx={{
