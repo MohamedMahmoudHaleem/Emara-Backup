@@ -385,7 +385,7 @@ export default function CreateSuggestionModal({
                     control={control}
                     multiple
                     accept={ACCEPTED_FILE_TYPES}
-                    errorMessage={errors?.attachments?.message}
+                    errorMessage={errors?.attachments?.[0]?.message}
                     disabled={isReadOnly}
                     setDeletedFiles={
                       isEditMode

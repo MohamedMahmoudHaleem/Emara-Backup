@@ -126,7 +126,7 @@ export default function SubTaskForm({
         id="attachments"
         multiple
         control={control}
-        errorMessage={errors?.attachments?.message}
+        errorMessage={errors?.attachments?.[0]?.message}
         accept={ACCEPTED_FILE_TYPES}
         setDeletedFiles={(id: number) =>
           setValue("deleted_attachment_ids", [

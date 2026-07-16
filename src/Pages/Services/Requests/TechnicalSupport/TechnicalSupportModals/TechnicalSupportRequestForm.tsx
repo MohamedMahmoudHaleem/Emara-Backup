@@ -4,6 +4,7 @@ import CustomSelect from "@Components/CustomSelect";
 import FileInput from "@Components/FileInput/FileInput";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
+import { TTechnicalSupportForm } from "../TechnicalSupport";
 
 type Props = {
   btnText?: string;
@@ -23,7 +24,7 @@ export default function TechnicalSupportRequestForm({
     formState: { errors },
     setValue,
     watch,
-  } = useFormContext();
+  } = useFormContext<TTechnicalSupportForm>();
 
   return (
     <>
@@ -46,7 +47,7 @@ export default function TechnicalSupportRequestForm({
                   { label: "صلاحيات الوصول", value: "access_permissions" },
                   { label: "أخرى", value: "other" },
                 ]}
-                helperText={errors?.type?.message as string}
+                helperText={errors?.type?.message}
                 error={!!errors?.type?.message}
               />
             )}
@@ -65,7 +66,7 @@ export default function TechnicalSupportRequestForm({
                   { label: "عادية", value: "normal" },
                   { label: "عاجلة", value: "urgent" },
                 ]}
-                helperText={errors?.level?.message as string}
+                helperText={errors?.level?.message}
                 error={!!errors?.level?.message}
               />
             )}
@@ -84,7 +85,7 @@ export default function TechnicalSupportRequestForm({
                 required
                 multiline
                 {...field}
-                helperText={errors?.description?.message as string}
+                helperText={errors?.description?.message}
                 error={!!errors?.description?.message}
               />
             )}
@@ -95,7 +96,7 @@ export default function TechnicalSupportRequestForm({
           <FileInput
             id="attachments"
             control={control}
-            errorMessage={errors?.attachments?.message as string}
+            errorMessage={errors?.attachments?.[0]?.message}
             multiple
             accept={ACCEPTED_FILE_TYPES}
             setDeletedFiles={(id: number) =>

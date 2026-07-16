@@ -85,7 +85,7 @@ export default function MaintenanceRequestForm({
           <FileInput
             id="attachments"
             control={control}
-            errorMessage={errors?.attachments?.message}
+            errorMessage={errors?.attachments?.[0]?.message}
             multiple
             accept={ACCEPTED_FILE_TYPES}
             setDeletedFiles={(id: number) =>
