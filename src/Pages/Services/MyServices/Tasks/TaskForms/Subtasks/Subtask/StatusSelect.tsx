@@ -1,5 +1,4 @@
-import { editTaskService } from "@/services/tasks";
-import { appendFormData } from "@/utils/helpers/appendFormData";
+import { changeTaskStatusService } from "@/services/tasks";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, MenuItem, Select, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -20,14 +19,10 @@ export default function StatusSelect({ index, subTask, disabled }: Props) {
 
   const { mutate, isPending } = useMutation({
     mutationFn: async (submitData: { status: string }) => {
-      const formData = new FormData();
-
-      Object.entries({ ...subTaskForm, ...submitData }).forEach(
-        ([key, value]) => {
-          appendFormData(formData, key, value);
-        },
-      );
-      return editTaskService({ sendData: formData, id: subTask?.id });
+      return changeTaskStatusService({
+        id: subTask?.id,
+        status: submitData?.status,
+      });
     },
     onSuccess: (data) => {
       if (data?.code === 200) {
