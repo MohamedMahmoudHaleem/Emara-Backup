@@ -52,7 +52,7 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
       queryClient.invalidateQueries({ queryKey: ["get-notes"] });
       toast.success({
         title: "تم الحذف بنجاح",
-        msg: "تم حذف طلب التغطية.",
+        msg: "تم حذف الملاحظة.",
       });
       handleCloseDeleteModal();
     },

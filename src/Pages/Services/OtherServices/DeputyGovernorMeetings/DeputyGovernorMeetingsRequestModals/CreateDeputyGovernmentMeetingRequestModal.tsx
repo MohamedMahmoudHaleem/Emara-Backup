@@ -91,7 +91,7 @@ export default function CreateDeputyGovernmentMeetingRequestModal({
         });
         toast.success({
           title: "تم إرسال الطلب بنجاح",
-          msg: "تم إنشاء طلب موعد جديد.",
+          msg: "تم إنشاء طلب مقابلة جديد.",
         });
         reset();
         onClose();

@@ -63,7 +63,7 @@ export default function EditNotesForm({ request, editing, onClose }: Props) {
         });
         toast.success({
           title: "تم التعديل بنجاح",
-          msg: "تم تعديل الطلب بنجاح",
+          msg: "تم تعديل الملاحظة بنجاح",
         });
         onClose();
       } else {

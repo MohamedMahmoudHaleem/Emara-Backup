@@ -73,7 +73,7 @@ export default function ClinicAppointments() {
       queryClient.invalidateQueries({ queryKey: ["get-clinic"] });
       toast.success({
         title: "تم الحذف بنجاح",
-        msg: "تم حذف طلب حجز القاعة.",
+        msg: "تم حذف طلب حجز موعد.",
       });
       handleCloseDeleteModal();
     },

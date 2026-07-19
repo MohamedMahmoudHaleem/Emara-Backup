@@ -50,8 +50,8 @@ export default function Subtask({
         });
       }
       toast.success({
-        title: "تم تحديث الطلب بنجاح",
-        msg: "تم تحديث طلب صيانة.",
+        title: "تم تحديث المهمة بنجاح",
+        msg: "تم تحديث المهمة.",
       });
     },
     onError: () => {

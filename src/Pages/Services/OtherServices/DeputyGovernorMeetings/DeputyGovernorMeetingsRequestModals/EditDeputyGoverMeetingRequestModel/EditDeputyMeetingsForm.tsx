@@ -113,7 +113,7 @@ export default function EditDeputyMeetingsForm({
         });
         toast.success({
           title: "تم التعديل بنجاح",
-          msg: "تم تعديل الطلب بنجاح",
+          msg: "تم تعديل طلب المقابلة بنجاح",
         });
         onClose();
       } else {

@@ -1,6 +1,7 @@
 import { editHospitalityRequestService } from "@/services/hospitalityRequest";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -11,7 +12,6 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { THospitalityRequest } from "../../hospitalityRequest.type";
 import HospitalityRequestForm from "../HospitalityRequestForm";
-import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   reserved_at: yup.object({
@@ -110,7 +110,7 @@ export default function EditHospitalityForm({
         });
         toast.success({
           title: "تم التعديل بنجاح",
-          msg: "تم تعديل الطلب بنجاح",
+          msg: "تم تعديل طلب الضيافة بنجاح",
         });
         onClose();
       } else {

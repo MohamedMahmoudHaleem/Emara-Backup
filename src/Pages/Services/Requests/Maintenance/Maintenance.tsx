@@ -80,8 +80,8 @@ export default function Maintenance() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
       toast.success({
-        title: "تم تحديث الطلب بنجاح",
-        msg: "تم تحديث طلب صيانة.",
+        title: "تم حذف الطلب بنجاح",
+        msg: "تم حذف طلب صيانة.",
       });
 
       handleCloseDeleteModal();

@@ -2,6 +2,7 @@ import { editMediaCoverageService } from "@/services/mediaCoverage";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { formatDateServer } from "@/utils/helpers/formatDateServer";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -12,7 +13,6 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TMediaCoverage } from "../../mediaCoverage.type";
 import HospitalityRequestForm from "../MediaCoverageForm";
-import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   coverage_at: yup.object({
@@ -109,7 +109,7 @@ export default function EditMediaCoverageForm({
         });
         toast.success({
           title: "تم التعديل بنجاح",
-          msg: "تم تعديل الطلب بنجاح",
+          msg: "تم تعديل طلب التغطية بنجاح",
         });
         onClose();
       } else {

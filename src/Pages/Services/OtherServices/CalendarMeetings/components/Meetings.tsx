@@ -44,8 +44,8 @@ export default function Meetings({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-meetings"] });
       toast.success({
-        title: "تم تحديث الطلب بنجاح",
-        msg: "تم تحديث طلب صيانة.",
+        title: "تم حذف الاجتماع بنجاح",
+        msg: "تم حذف الاجتماع.",
       });
 
       closeDelete();
