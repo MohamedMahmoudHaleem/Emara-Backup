@@ -44,7 +44,7 @@ const inputStyles: Interpolation<
     },
   },
 
-  "&:not(:has(input[readonly])):not(:has(textarea[readonly])):not(.Mui-error):not(.MuiInputBase-readOnly).Mui-focused .MuiOutlinedInput-notchedOutline":
+  "&:not(:has(input[readonly])):not(:has(.Mui-readOnly)):not(.Mui-error):not(.MuiInputBase-readOnly).Mui-focused .MuiOutlinedInput-notchedOutline":
     {
       border: "1px solid #9DA4AE",
       borderBottom: "2px solid #0D121C",
@@ -54,11 +54,11 @@ const inputStyles: Interpolation<
     border: "1px solid #B42318 !important",
   },
 
-  "&:not(:has(input[readonly])):not(:has(textarea[readonly])):not(.Mui-error):not(.MuiInputBase-readOnly):hover .MuiOutlinedInput-notchedOutline":
+  "&:not(:has(input[readonly])):not(:has(.Mui-readOnly)):not(.Mui-error):not(.MuiInputBase-readOnly):hover .MuiOutlinedInput-notchedOutline":
     {
       border: "1px solid #384250",
     },
-  "&:not(:has(input[readonly])):not(:has(textarea[readonly])):not(.Mui-error):not(.MuiInputBase-readOnly):hover.Mui-focused .MuiOutlinedInput-notchedOutline":
+  "&:not(:has(input[readonly])):not(:has(.Mui-readOnly)):not(.Mui-error):not(.MuiInputBase-readOnly):hover.Mui-focused .MuiOutlinedInput-notchedOutline":
     {
       border: "1px solid #384250",
       borderBottom: "2px solid #0D121C",
@@ -219,7 +219,7 @@ const getTheme = (fontSize?: number) =>
             "& .MuiInputBase-input::placeholder": {
               color: "#384250",
             },
-            "&:not(:has(input[readonly])):not(:has(textarea[readonly])):not(.Mui-error):not(.Mui-disabled):not(.MuiInputBase-readOnly):active":
+            "&:not(:has(input[readonly])):not(:has(.Mui-readOnly)):not(.Mui-error):not(.Mui-disabled):not(.MuiInputBase-readOnly):active":
               {
                 backgroundColor: "#F3F4F6",
                 "& .MuiOutlinedInput-notchedOutline": {
