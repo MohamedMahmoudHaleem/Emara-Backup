@@ -13,7 +13,7 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { navActions } from "./navData";
+import { accountActions } from "./navData";
 import { useQuery } from "@tanstack/react-query";
 import { getMenuProfileService } from "@/services/profile";
 
@@ -164,7 +164,7 @@ export default function AccountMenu() {
           horizontal: "left",
         }}
       >
-        {navActions.map(
+        {accountActions.map(
           ({ label, path, icon, action, color = "#161616" }, index) => (
             <MenuItem
               key={label + index}

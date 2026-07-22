@@ -227,14 +227,17 @@ export type NavAction = {
   color?: string;
 };
 
-export const navActions: NavAction[] = [
-  { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
-  { label: "الإعدادات", path: "/settings", icon: "nav/settings.svg" },
-  { label: "الأسئلة الشائعة", path: "/faq", icon: "nav/question.svg" },
+export const accountActions: NavAction[] = [
   {
     label: "تسجيل الخروج",
     icon: "nav/logout.svg",
     action: "logout",
     color: "#B54708",
   },
+];
+
+export const navActions: NavItem[] = [
+  { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
+  { label: "الإعدادات", path: "/settings", icon: "nav/settings.svg" },
+  { label: "الأسئلة الشائعة", path: "/faq", icon: "nav/question.svg" },
 ];

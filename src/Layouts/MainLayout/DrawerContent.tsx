@@ -1,5 +1,5 @@
-import { List, styled, Toolbar } from "@mui/material";
-import { navData } from "./navData";
+import { Box, List, ListItem, styled, Toolbar } from "@mui/material";
+import { navActions, navData } from "./navData";
 import NavItem from "./NavItem";
 import NavParentItem from "./NavParentItem";
 import { useAbilities } from "@/Contexts/AbilitiesContext";
@@ -21,7 +21,7 @@ const DrawerContent = () => {
         <img src="/assets/images/logo/logo-w.svg" alt="" />
       </Toolbar>
       <DrawerContainer>
-        <List>
+        <List sx={{ flexGrow: 1, overflow: "auto", pb: 0 }}>
           {navData(abilities).map((item) =>
             !item?.canView &&
             typeof item?.canView === "boolean" ? null : item?.children ? (
@@ -30,6 +30,22 @@ const DrawerContent = () => {
               <NavItem key={item.label} {...item} />
             ),
           )}
+        </List>
+
+        <List style={{ paddingTop: 0 }}>
+          <ListItem style={{ paddingTop: 0 }}>
+            <Box
+              sx={{
+                width: 1,
+                maxWidth: "192px",
+                height: "1px",
+                backgroundColor: "rgba(255, 255, 255, 0.30)",
+              }}
+            />
+          </ListItem>
+          {navActions.map((item) => (
+            <NavItem key={item.label} {...item} />
+          ))}
         </List>
       </DrawerContainer>
     </div>
