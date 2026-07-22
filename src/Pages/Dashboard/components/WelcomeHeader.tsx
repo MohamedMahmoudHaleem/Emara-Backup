@@ -75,10 +75,6 @@ export default function WelcomeHeader() {
 
   return (
     <>
-      <Typography variant="subtitle2" sx={{ mb: 3, color: "#384250" }}>
-        الرئيسية
-      </Typography>
-
       <Typography sx={{ color: "#384250", mb: 3 }}>
         اهلا بعودتك 👋,{" "}
         <Typography component="span" color="#161616" fontWeight={700}>

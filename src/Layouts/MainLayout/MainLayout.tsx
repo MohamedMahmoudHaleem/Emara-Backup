@@ -39,11 +39,12 @@ export default function MainLayout({ children }: Props) {
       <CssBaseline />
       <AppBar
         position="fixed"
-        color="inherit"
+        color="transparent"
         elevation={0}
         sx={{
           width: { md: `calc(100% - ${drawerWidth}px)` },
-          ml: { md: `${drawerWidth}px` },
+          pt: 2.5,
+          backgroundColor: "#F9FAFB",
         }}
       >
         <Toolbar>
@@ -99,6 +100,8 @@ export default function MainLayout({ children }: Props) {
           flexGrow: 1,
           py: 3,
           width: { md: `calc(100% - ${drawerWidth}px)` },
+          backgroundColor: "#F9FAFB",
+          pt: 5.5,
         }}
       >
         <Toolbar />
@@ -108,6 +111,7 @@ export default function MainLayout({ children }: Props) {
             position: "relative",
             paddingBottom: "48px",
             minHeight: "calc(100dvh - 150px)",
+            paddingTop: "32px",
           }}
         >
           {children}

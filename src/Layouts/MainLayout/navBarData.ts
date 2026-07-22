@@ -1,0 +1,332 @@
+import { Location } from "react-router-dom";
+
+export type NavBarItem = {
+  label: string;
+  crumbs: { name: string; path?: string }[];
+};
+
+const headerData: Record<string, NavBarItem> = {
+  "/": {
+    label: "الرئيسية",
+    crumbs: [{ name: "الرئيسية" }],
+  },
+  emirate: {
+    label: "يومية الإمارة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "يومية الإمارة و المحافظات" },
+    ],
+  },
+
+  "employee-profile": {
+    label: "الملف التعريفي للموظف",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الملف التعريفي للموظف" },
+    ],
+  },
+  vacations: {
+    label: "الإجازات",
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "الإجازات" }],
+  },
+  tasks: {
+    label: "المهام",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدماتي" },
+      { name: "المهام" },
+    ],
+  },
+
+  "work-card": {
+    label: "بطاقة عمل",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "الطلبات" },
+      { name: "بطاقة عمل" },
+    ],
+  },
+  maintenance: {
+    label: "صيانه",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "الطلبات" },
+      { name: "صيانة" },
+    ],
+  },
+  "technical-support": {
+    label: "دعم فني",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "الطلبات" },
+      { name: "دعم فني" },
+    ],
+  },
+
+  "representative-meeting": {
+    label: "لقاء وكيل الإمارة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "حدمات أخري" },
+      { name: "لقاء وكيل الإمارة" },
+    ],
+  },
+  "media-coverage": {
+    label: "التغطية الإعلامية",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "التغطية الإعلامية" },
+    ],
+  },
+  "hospitality-request": {
+    label: "طلب ضيافة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "طلب ضيافة" },
+    ],
+  },
+  "hall-reservation": {
+    label: "طلب حجز قاعة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "حدمات أخري" },
+      { name: "طلب حجز قاعة" },
+    ],
+  },
+  "employee-voice": {
+    label: "صوت الموظف",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "صوت الموظف" },
+    ],
+  },
+  "calendar-meetings": {
+    label: "التقويم و الإجتماعات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "التقويم و الإجتماعات" },
+    ],
+  },
+  questionnaires: {
+    label: "الإستبيانات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "الإستبيانات" },
+    ],
+  },
+  "emirate-models": {
+    label: "نماذج الإمارة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "نماذج الإمارة" },
+    ],
+  },
+  "greeting-cards": {
+    label: "بطاقات التهنئة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "بطاقات التهنئة" },
+    ],
+  },
+  webex: {
+    label: "تطبيق  WebEx",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "تطبيق WebEx" },
+    ],
+  },
+  files: {
+    label: "مشاركة ملفات الإمارة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "مشاركة ملفات الإمارة" },
+    ],
+  },
+  notes: {
+    label: "ملاحظاتي",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "الملاحظات" },
+    ],
+  },
+  offers: {
+    label: "العروض",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "العروض" },
+    ],
+  },
+  "clinic-appointments": {
+    label: "عيادة الإمارة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "حدمات أخري" },
+      { name: "عيادة الإمارة" },
+    ],
+  },
+  "telephone-directory": {
+    label: "دليل الهاتف",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "دليل الهاتف" },
+    ],
+  },
+
+  business: {
+    label: "الأعمال",
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "الأعمال" }],
+  },
+
+  "text-messages": {
+    label: "الرسائل النصية",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأعمال", path: "/business" },
+      { name: "الرسائل النصية" },
+    ],
+  },
+  archive: {
+    label: "الأرشفة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأعمال", path: "/business" },
+      { name: "الأرشفة" },
+    ],
+  },
+
+  evidence: {
+    label: "الادلة الارشادية",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأدلة و اللوائح" },
+      { name: "الأدلة الإرشادية" },
+    ],
+  },
+  decisions: {
+    label: "القرارات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأنظمة واللوائح" },
+      { name: "القرارات" },
+    ],
+  },
+  circulars: {
+    label: "التعاميم",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأنظمة واللوائح" },
+      { name: "التعاميم" },
+    ],
+  },
+  policies: {
+    label: "السياسات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأنظمة واللوائح" },
+      { name: "السياسات" },
+    ],
+  },
+  rules: {
+    label: "القواعد",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأنظمة واللوائح" },
+      { name: "القواعد" },
+    ],
+  },
+
+  roles: {
+    label: "الأدوار",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأدوار والصلاحيات" },
+      { name: "الأدوار" },
+    ],
+  },
+  employees: {
+    label: "الموظفين",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأدوار والصلاحيات" },
+      { name: "الموظفين" },
+    ],
+  },
+};
+
+const hasSubPages: string[] = ["roles"];
+
+const subPagesData: Record<string, Record<string, NavBarItem>> = {
+  roles: {
+    create: {
+      label: "إضافة دور جديد",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "الأدوار والصلاحيات", path: "/authorization/roles" },
+        { name: "إضافة دور جديد" },
+      ],
+    },
+    show: {
+      label: "عرض الدور",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "الأدوار والصلاحيات", path: "/authorization/roles" },
+        { name: "عرض الدور" },
+      ],
+    },
+    edit: {
+      label: "تعديل الدور",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "الأدوار والصلاحيات", path: "/authorization/roles" },
+        { name: "تعديل الدور" },
+      ],
+    },
+  },
+};
+
+export const getNavBarData = (location: Location): NavBarItem | undefined => {
+  const path = location?.pathname;
+
+  let key: string = path === "/" ? "/" : (path?.split("/")?.at(-1) ?? "");
+  const parentKey: string = path?.split("/")?.at(-2) ?? "";
+
+  if (hasSubPages?.includes(parentKey)) {
+    if (Number(key)) key = "show";
+    if (location?.search?.includes("edit")) key = "edit";
+
+    return subPagesData[parentKey][key];
+  }
+
+  return headerData[key];
+};

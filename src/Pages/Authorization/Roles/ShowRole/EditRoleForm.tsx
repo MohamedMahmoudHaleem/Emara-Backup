@@ -11,6 +11,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import RoleForm from "../components/RoleForm";
 import { IRole } from "../types/role.type";
+import { useSearchParams } from "react-router-dom";
 
 const schema = yup.object({
   name: yup.string().trim().required("اسم الدور مطلوب"),
@@ -27,6 +28,7 @@ type Props = {
 export default function EditRoleForm({ onClose, editing, role }: Props) {
   const queryClient = useQueryClient();
   const toast = useToaster();
+  const [, setSearchParams] = useSearchParams();
 
   const [isEditing, setIsEditing] = useState(editing);
 
@@ -95,7 +97,13 @@ export default function EditRoleForm({ onClose, editing, role }: Props) {
             isLoading={isPending}
             onClose={onClose}
             {...(!isEditing
-              ? { btnClick: () => setIsEditing(true), btnText: "تعديل" }
+              ? {
+                  btnClick: () => {
+                    setIsEditing(true);
+                    setSearchParams({ edit: "true" });
+                  },
+                  btnText: "تعديل",
+                }
               : { btnText: "حفظ التغييرات" })}
           />
         </form>
