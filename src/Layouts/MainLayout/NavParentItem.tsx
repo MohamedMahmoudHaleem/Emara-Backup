@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { NavItem } from "./navData";
 import { SelectIndicator } from "./NavItem";
+import { SvgColor } from "@/Components/SvgColor";
 
 export default function NavParentItem({
   label,
@@ -62,7 +63,11 @@ export default function NavParentItem({
             >
               {icon && (
                 <ListItemIcon sx={{ minWidth: "24px" }}>
-                  <img src={`/assets/images/icons/${icon}`} alt="" />
+                  <SvgColor
+                    color="#FFF"
+                    src={`/assets/images/icons/${icon}`}
+                    width={16}
+                  />
                 </ListItemIcon>
               )}
               {Icon && (
@@ -71,13 +76,18 @@ export default function NavParentItem({
 
               <ListItemText
                 slotProps={{
-                  primary: { variant: "subtitle2", fontWeight: 600 },
+                  primary: {
+                    variant: "subtitle2",
+                    fontWeight: 600,
+                    color: "#FFF",
+                  },
                 }}
                 primary={label}
               />
-              <img
+              <SvgColor
                 src="/assets/images/icons/chevron-down.svg"
-                alt=""
+                color="#FFF"
+                width={16}
                 style={{
                   transform: open ? "rotate(180deg)" : "",
                   transition: "all 0.2s",
@@ -110,34 +120,30 @@ export default function NavParentItem({
                     sx={{
                       pr: 4,
                       borderRadius: "4px",
-                      backgroundColor: selected ? "#F3F4F6" : "",
+                      backgroundColor: selected
+                        ? "rgba(255, 255, 255, 0.30)"
+                        : "",
                       "& > #indicator": {
-                        backgroundColor: selected ? "#9DA4AE" : "transparent",
+                        backgroundColor: selected ? "#FFF" : "transparent",
                       },
                       "&:hover": {
-                        backgroundColor: "#F3F4F6",
+                        backgroundColor: "rgba(255, 255, 255, 0.20)",
+
                         "& > #indicator": {
-                          backgroundColor: "#9DA4AE",
+                          backgroundColor: "rgba(255, 255, 255, 0.40)",
                         },
                       },
                       "&:active": {
-                        backgroundColor: "#E5E7EB",
+                        backgroundColor: "rgba(255, 255, 255, 0.40)",
                         "& > #indicator": {
-                          backgroundColor: "#1F2A37",
+                          backgroundColor: "rgba(255, 255, 255, 0.60)",
                         },
                       },
                       "&:focus-visible": {
-                        border: "2px solid #161616",
-                        backgroundColor: selected ? "#F3F4F6" : "transparent",
-                      },
-                      "&:focus:not(:focus-visible)": {
-                        "& > #indicator": {
-                          backgroundColor: "#1B8354",
-                        },
-                        "& .MuiListItemText-root": {
-                          color: "#1B8354",
-                        },
-                        backgroundColor: "#E5E7EB",
+                        border: "2px solid #fff",
+                        backgroundColor: selected
+                          ? "rgba(255, 255, 255, 0.30)"
+                          : "transparent",
                       },
                     }}
                     component={Link}
@@ -147,7 +153,11 @@ export default function NavParentItem({
 
                     <ListItemText
                       slotProps={{
-                        primary: { variant: "subtitle2", fontWeight: 400 },
+                        primary: {
+                          variant: "subtitle2",
+                          fontWeight: 400,
+                          color: "#FFF",
+                        },
                       }}
                       primary={label}
                     />

@@ -66,6 +66,7 @@ export default function MainLayout({ children }: Props) {
             "& .MuiDrawer-paper": {
               boxSizing: "border-box",
               width: drawerWidth,
+              backgroundColor: "#074D31",
             },
           }}
           slotProps={{
@@ -84,6 +85,7 @@ export default function MainLayout({ children }: Props) {
               boxSizing: "border-box",
               width: drawerWidth,
               border: "none",
+              backgroundColor: "#074D31",
             },
           }}
           open

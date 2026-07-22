@@ -8,6 +8,7 @@ import {
 } from "@mui/material";
 import { Link, useLocation } from "react-router-dom";
 import type { NavItem } from "./navData";
+import { SvgColor } from "@/Components/SvgColor";
 
 export const SelectIndicator = styled(Box)(() => ({
   width: "6px",
@@ -27,35 +28,28 @@ export default function NavItem({ label, icon, path, Icon }: NavItem) {
         {...(path ? { component: Link, to: path } : {})}
         sx={{
           borderRadius: "4px",
-          backgroundColor: selected ? "#F3F4F6" : "",
+          backgroundColor: selected ? "rgba(255, 255, 255, 0.30)" : "",
           "& > #indicator": {
-            backgroundColor: selected ? "#9DA4AE" : "transparent",
+            backgroundColor: selected ? "#FFF" : "transparent",
           },
           "&:hover": {
-            backgroundColor: "#F3F4F6",
+            backgroundColor: "rgba(255, 255, 255, 0.20)",
 
             "& > #indicator": {
-              backgroundColor: "#9DA4AE",
+              backgroundColor: "rgba(255, 255, 255, 0.40)",
             },
           },
           "&:active": {
-            backgroundColor: "#E5E7EB",
+            backgroundColor: "rgba(255, 255, 255, 0.40)",
             "& > #indicator": {
-              backgroundColor: "#1F2A37",
+              backgroundColor: "rgba(255, 255, 255, 0.60)",
             },
           },
           "&:focus-visible": {
-            border: "2px solid #161616",
-            backgroundColor:selected ? "#F3F4F6" : "transparent",
-          },
-          "&:focus:not(:focus-visible)": {
-            "& > #indicator": {
-              backgroundColor: "#1B8354",
-            },
-            "& .MuiListItemText-root": {
-              color: "#1B8354",
-            },
-            backgroundColor: "#E5E7EB",
+            border: "2px solid #fff",
+            backgroundColor: selected
+              ? "rgba(255, 255, 255, 0.30)"
+              : "transparent",
           },
         }}
       >
@@ -63,7 +57,11 @@ export default function NavItem({ label, icon, path, Icon }: NavItem) {
 
         {icon && (
           <ListItemIcon sx={{ minWidth: "24px" }}>
-            <img src={`/assets/images/icons/${icon}`} alt="" />
+            <SvgColor
+              color="#FFF"
+              src={`/assets/images/icons/${icon}`}
+              width={16}
+            />
           </ListItemIcon>
         )}
 
@@ -71,7 +69,11 @@ export default function NavItem({ label, icon, path, Icon }: NavItem) {
 
         <ListItemText
           slotProps={{
-            primary: { variant: "subtitle2", fontWeight: 600 },
+            primary: {
+              variant: "subtitle2",
+              fontWeight: 600,
+              color: "#FFFFFF",
+            },
           }}
           primary={label}
         />

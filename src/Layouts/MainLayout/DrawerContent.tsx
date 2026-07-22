@@ -17,8 +17,8 @@ const DrawerContent = () => {
 
   return (
     <div style={{ height: "100dvh" }}>
-      <Toolbar sx={{ pb: 2 }}>
-        <img src="/assets/images/logo/logo.svg" alt="" />
+      <Toolbar sx={{ py: 2, backgroundColor: "#14573A" }}>
+        <img src="/assets/images/logo/logo-w.svg" alt="" />
       </Toolbar>
       <DrawerContainer>
         <List>

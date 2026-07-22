@@ -203,13 +203,7 @@ export const navData = (abilities: TAbilities): NavItem[] => [
   {
     label: "الأدوار والصلاحيات",
     path: "/authorization",
-    Icon: (
-      <img
-        src={`/assets/images/icons/permissions.svg`}
-        style={{ maxWidth: "16px" }}
-        alt=""
-      />
-    ),
+    icon: "permissions.svg",
     children: [
       {
         label: "الأدوار",
