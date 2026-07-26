@@ -151,7 +151,7 @@ export default function NotificationsButton() {
 
         {notificationsData?.data
           ?.slice(0, 4)
-          ?.map((notification: INotification, i) => {
+          ?.map((notification: INotification, i: number) => {
             const loading = isPending && variables?.id === notification?.id;
 
             return (
