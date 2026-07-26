@@ -46,7 +46,7 @@ export default function Circulars() {
       {
         id: 3,
         title: "الأكثر استخدامًا",
-        icon: "/assets/images/icons/clock.svg",
+        icon: "/assets/images/icons/check-in-circle.svg",
         count: counts.most_used ?? 0,
       },
     ];

@@ -82,7 +82,7 @@ export default function Notifications() {
                 <Stack direction="row" gap={1}>
                   <CustomToolTip
                     title={`${
-                      row?.is_read ? "تحديد كمقروء" : "تحديد كغير مقروء"
+                      row?.is_read ? "تحديد كغير مقروء" : "تحديد كمقروء"
                     }`}
                   >
                     <IconButton
@@ -92,7 +92,7 @@ export default function Notifications() {
                     >
                       <SvgColor
                         src={`/assets/images/icons/${
-                          row?.is_read ? "eye" : "eye-off"
+                          row?.is_read ? "eye-off" : "eye"
                         }.svg`}
                         color={loading ? "#fcfcfc" : "#000"}
                         width={20}

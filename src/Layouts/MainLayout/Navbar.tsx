@@ -1,9 +1,10 @@
+import BreadCrumbs from "@/Components/BreadCrumbs";
 import { Box, IconButton, styled, Typography } from "@mui/material";
-import { Link, useLocation } from "react-router-dom";
+import { useMemo } from "react";
+import { useLocation } from "react-router-dom";
 import AccountMenu from "./AccountMenu";
 import { getNavBarData } from "./navBarData";
-import BreadCrumbs from "@/Components/BreadCrumbs";
-import { useMemo } from "react";
+import NotificationsButton from "./NotificationsButton";
 
 type Props = { handleDrawerToggle: () => void };
 
@@ -51,13 +52,7 @@ export default function Navbar({ handleDrawerToggle }: Props) {
       </Box>
 
       <AccountContainer>
-        <IconButton
-          style={{ margin: "0px 10px", width: "40px", height: "40px" }}
-          component={Link}
-          to="/notifications"
-        >
-          <img width={24} src="/assets/images/icons/bell.svg" alt="" />
-        </IconButton>
+        <NotificationsButton />
         <AccountMenu />
       </AccountContainer>
     </NavbarContainer>

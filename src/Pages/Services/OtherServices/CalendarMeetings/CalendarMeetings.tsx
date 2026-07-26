@@ -5,7 +5,9 @@ import Loader from "@/Components/Loader";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getMeetingsService } from "@/services/meetings";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import { Box, Button, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
@@ -15,8 +17,6 @@ import CreateMeetingModal from "./components/MeetingForms/CreateMeetingModal";
 import ShowMeetingModal from "./components/MeetingForms/ShowMeeting/ShowMeetingModal";
 import Meetings from "./components/Meetings";
 import { Meeting } from "./components/types/meeting";
-import { formatFilters } from "@/utils/helpers/formatFilters";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 interface MeetingsResponse {
   counts: Record<string, number>;
@@ -41,7 +41,7 @@ const meetingsCount = {
   },
   completed: {
     title: "الاجتماعات المكتملة",
-    icon: "/assets/images/icons/clock.svg",
+    icon: "/assets/images/icons/check-in-circle.svg",
   },
   canceled: {
     title: "الاجتماعات الملغية",

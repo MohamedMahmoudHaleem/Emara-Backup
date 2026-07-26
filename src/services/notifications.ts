@@ -21,6 +21,7 @@ export const getNotificationsData = async ({
   });
   return data;
 };
+
 export const toggleReadStatus = async ({
   id,
   isRead,
@@ -32,3 +33,9 @@ export const toggleReadStatus = async ({
     endPoint: notificationApi,
     params: id + (isRead ? "/unread" : "/read"),
   });
+
+  export const readAllNotificationsService = async () =>
+    putRequest({
+      endPoint: notificationApi,
+      params: "read-all",
+    });

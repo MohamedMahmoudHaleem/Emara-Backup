@@ -1,6 +1,8 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import ExportButton from "@/Components/ExportButton";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
+import { getDepartmentsService } from "@/services/department";
 import {
   exportDecisionsService,
   getDecisionsService,
@@ -14,8 +16,6 @@ import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import DecisionsList from "./components/DecisionsList";
-import { getDepartmentsService } from "@/services/department";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 export default function Decisions() {
   const [search, setSearch] = useState<string>("");
@@ -47,7 +47,7 @@ export default function Decisions() {
       {
         id: 3,
         title: "الأكثر استخدامًا",
-        icon: "/assets/images/icons/clock.svg",
+        icon: "/assets/images/icons/check-in-circle.svg",
         count: counts.most_used ?? 0,
       },
     ];

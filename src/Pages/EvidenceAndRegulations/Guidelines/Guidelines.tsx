@@ -31,7 +31,7 @@ const cards = [
   {
     key: "most_used",
     title: "الأكثر استخدامًا",
-    icon: "/assets/images/icons/clock.svg",
+    icon: "/assets/images/icons/check-in-circle.svg",
   },
 ];
 
