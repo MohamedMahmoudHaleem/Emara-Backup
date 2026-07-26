@@ -108,6 +108,7 @@ export default function NotificationsButton() {
               maxWidth: 300,
               border: "none",
               maxHeight: 534,
+              borderRadius: "16px",
             },
           },
         }}
