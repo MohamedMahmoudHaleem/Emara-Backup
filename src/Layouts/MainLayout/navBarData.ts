@@ -282,6 +282,19 @@ const headerData: Record<string, NavBarItem> = {
       { name: "الموظفين" },
     ],
   },
+
+  notifications: {
+    label: "الإشعارات",
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "الإشعارات" }],
+  },
+  settings: {
+    label: "الإعدادات",
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "الإعدادات" }],
+  },
+  faq: {
+    label: "الأسئلة الشائعة",
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "الأسئلة الشائعة" }],
+  },
 };
 
 const hasSubPages: string[] = ["roles"];
