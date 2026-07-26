@@ -31,7 +31,7 @@ export default function NotificationsButton() {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
-  const { data: notificationsData, isLoading } = useQuery({
+  const { data, isLoading } = useQuery({
     queryFn: async () =>
       getNotificationsData({
         page: 1,
@@ -74,9 +74,9 @@ export default function NotificationsButton() {
     if (onClick) onClick();
     setAnchorEl(null);
   };
-  console.log("====================================");
-  console.log(notificationsData?.data);
-  console.log("====================================");
+
+  const notificationsData = data?.data?.slice(0, 4);
+  
   return (
     <>
       <IconButton
@@ -149,101 +149,91 @@ export default function NotificationsButton() {
 
         {isLoading && <Loader size={25} />}
 
-        {notificationsData?.data
-          ?.slice(0, 4)
-          ?.map((notification: INotification, i: number) => {
-            const loading = isPending && variables?.id === notification?.id;
+        {notificationsData?.map((notification: INotification, i: number) => {
+          const loading = isPending && variables?.id === notification?.id;
 
-            return (
-              <MenuItem
-                key={notification?.id}
-                disableRipple
-                disableTouchRipple
+          return (
+            <MenuItem
+              key={notification?.id}
+              disableRipple
+              disableTouchRipple
+              sx={{
+                "&:hover": { bgcolor: "transparent", cursor: "default" },
+                mb: i < notificationsData?.length - 1 ? 1 : 0,
+              }}
+            >
+              <Box
                 sx={{
-                  "&:hover": { bgcolor: "transparent", cursor: "default" },
-                  mb: i < 3 ? 1 : 0,
+                  backgroundColor: notification?.is_read
+                    ? "#F9FAFB"
+                    : "transparent",
+                  display: "flex",
+                  alignItems: "flex-start",
+                  justifyContent: "space-between",
+                  borderRadius: "8px",
+                  width: "100%",
+                  gap: 1.25,
+                  py: 0.5,
+                  px: 1.5,
                 }}
               >
                 <Box
                   sx={{
-                    backgroundColor: notification?.is_read
-                      ? "#F9FAFB"
-                      : "transparent",
+                    width: "48px",
+                    height: "48px",
+                    minWidth: "48px",
+                    borderRadius: "9999px",
+                    backgroundColor: notification?.is_read ? "#fff" : "#F7FDF9",
                     display: "flex",
-                    alignItems: "flex-start",
-                    justifyContent: "space-between",
-                    borderRadius: "8px",
-                    width: "100%",
-                    gap: 1.25,
-                    py: 0.5,
-                    px: 1.5,
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
-                  <Box
-                    sx={{
-                      width: "48px",
-                      height: "48px",
-                      minWidth: "48px",
-                      borderRadius: "9999px",
-                      backgroundColor: notification?.is_read
-                        ? "#fff"
-                        : "#F7FDF9",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
+                  <SvgColor
+                    color={"#067647"}
+                    width={21.5}
+                    src={`/assets/images/icons/${notification?.icon === "clock" ? "timing" : notification?.icon}.svg`}
+                  />
+                </Box>
+
+                <Box>
+                  <Typography variant="caption" fontWeight={700} component="h2">
+                    {notification?.title}
+                  </Typography>
+                  <Typography
+                    variant="caption"
+                    component="p"
+                    sx={{ wordBreak: "break-word", whiteSpace: "pre-line" }}
+                  >
+                    {notification?.message}
+                  </Typography>
+                </Box>
+
+                <CustomToolTip
+                  title={`${
+                    notification?.is_read ? "تحديد كغير مقروء" : "تحديد كمقروء"
+                  }`}
+                >
+                  <IconButton
+                    onClick={() =>
+                      handleToggle(notification?.id, notification?.is_read)
+                    }
+                    sx={{ width: "32px", height: "32px" }}
+                    loading={loading}
                   >
                     <SvgColor
-                      color={"#067647"}
-                      width={21.5}
-                      src={`/assets/images/icons/${notification?.icon === "clock" ? "timing" : notification?.icon}.svg`}
+                      src={`/assets/images/icons/${
+                        notification?.is_read ? "eye-off" : "eye"
+                      }.svg`}
+                      color={loading ? "#fcfcfc" : "#000"}
+                      width={20}
                     />
-                  </Box>
-
-                  <Box>
-                    <Typography
-                      variant="caption"
-                      fontWeight={700}
-                      component="h2"
-                    >
-                      {notification?.title}
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      component="p"
-                      sx={{ wordBreak: "break-word", whiteSpace: "pre-line" }}
-                    >
-                      {notification?.message}
-                    </Typography>
-                  </Box>
-
-                  <CustomToolTip
-                    title={`${
-                      notification?.is_read
-                        ? "تحديد كغير مقروء"
-                        : "تحديد كمقروء"
-                    }`}
-                  >
-                    <IconButton
-                      onClick={() =>
-                        handleToggle(notification?.id, notification?.is_read)
-                      }
-                      sx={{ width: "32px", height: "32px" }}
-                      loading={loading}
-                    >
-                      <SvgColor
-                        src={`/assets/images/icons/${
-                          notification?.is_read ? "eye-off" : "eye"
-                        }.svg`}
-                        color={loading ? "#fcfcfc" : "#000"}
-                        width={20}
-                      />
-                    </IconButton>
-                  </CustomToolTip>
-                </Box>
-              </MenuItem>
-            );
-          })}
+                  </IconButton>
+                </CustomToolTip>
+              </Box>
+            </MenuItem>
+          );
+        })}
 
         <MenuItem
           disableRipple
