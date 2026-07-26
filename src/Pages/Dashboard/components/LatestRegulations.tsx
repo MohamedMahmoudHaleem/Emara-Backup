@@ -3,32 +3,13 @@ import { SvgColor } from "@/Components/SvgColor";
 import { downloadAttachmentService } from "@/services/attachment";
 import { downloadFile } from "@/services/downloadFile";
 import useToaster from "@/utils/hooks/useSnackbar";
-import {
-  Box,
-  Button,
-  CardActionArea,
-  Grid,
-  styled,
-  Typography,
-} from "@mui/material";
+import { Box, Button, CardActionArea, Grid, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 
 interface IRegulationItem {
   label: string;
   value: number;
 }
-
-const StyleIcon = styled(Box)(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  backgroundColor: theme.palette.bg.secondary,
-  borderRadius: 50,
-  padding: "16px",
-  gap: "6px",
-  width: 32,
-  height: 32,
-}));
 
 export default function LatestRegulations({
   regulations,
@@ -49,14 +30,6 @@ export default function LatestRegulations({
           mt: 8,
         }}
       >
-        <StyleIcon>
-          <SvgColor
-            src="/assets/images/icons/document.svg"
-            width={11.667}
-            height={14.334}
-            color="#067647"
-          />
-        </StyleIcon>
         <Box
           sx={{
             width: "100%",
@@ -115,10 +88,12 @@ const Regulation = ({
     >
       <CustomCard
         icon={"/assets/images/icons/document.svg"}
+        iconColor="#067647"
+        iconBgColor="#F3FCF6"
         isLoading={isLoading || isPending}
         style={{ height: "100%" }}
       >
-        <Box
+        <Box 
           sx={{
             display: "flex",
             flexDirection: "column",

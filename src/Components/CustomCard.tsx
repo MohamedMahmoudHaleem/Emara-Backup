@@ -10,6 +10,7 @@ type CustomCardProps = {
   style?: React.CSSProperties;
   settings?: boolean;
   iconColor?: string;
+  iconBgColor?: string;
   isLoading?: boolean;
 };
 
@@ -22,12 +23,13 @@ export default function CustomCard({
   settings,
   iconColor = "#067647",
   isLoading,
+  iconBgColor = "white",
 }: CustomCardProps) {
-  const CardContainer = styled(Box)(({ theme }) => ({
+  const CardContainer = styled(Box)(() => ({
     display: "flex",
     flexDirection: "column",
     alignItems: "start",
-    backgroundColor: theme.palette.bg.secondary,
+    backgroundColor: "#fff",
     padding: "16px",
     borderRadius: 16,
     transition: "all 0.3s ease-in-out",
@@ -60,7 +62,7 @@ export default function CustomCard({
                   width: "48px",
                   height: "48px",
                   borderRadius: "9999px",
-                  backgroundColor: "white",
+                  backgroundColor: iconBgColor,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",

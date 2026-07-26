@@ -16,11 +16,15 @@ const cardData = [
     id: "upcoming_meetings",
     icon: "calendar.svg",
     text: "اجتماعات قادمة",
+    iconColor: "#B54708",
+    iconBgColor: "#FFFAEB",
   },
   {
     id: "tasks",
     icon: "list.svg",
     text: "المهام",
+    iconColor: "#161616",
+    iconBgColor: "#F9FAFB",
   },
 ];
 
@@ -33,13 +37,14 @@ export default function DashboardSummary({
 }) {
   return (
     <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
-      {cardData.map((item) => (
-        <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
+      {cardData.map(({ icon, text, id, ...item }) => (
+        <Grid size={{ xs: 12, md: 6, lg: 3 }} key={id}>
           <CustomCard
-            icon={`/assets/images/icons/${item.icon}`}
-            title={item.text}
-            count={counts?.[item?.id]}
+            icon={`/assets/images/icons/${icon}`}
+            title={text}
+            count={counts?.[id]}
             isLoading={isLoading}
+            {...item}
           />
         </Grid>
       ))}

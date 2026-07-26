@@ -6,7 +6,6 @@ import {
   CardActionArea,
   Grid,
   IconButton,
-  styled,
   Typography,
 } from "@mui/material";
 import { useMemo } from "react";
@@ -20,22 +19,28 @@ const servicesData = [
     des: "إدارة المواعيد و الاجتماعات الخاصة بك",
     url: "/services/other-services/calendar-meetings",
     permissionKey: "meetings.view_any",
+    iconColor: "#B54708",
+    iconBgColor: "#FFFAEB ",
   },
   {
     id: 2,
-    icon: "/assets/images/icons/airplane.svg",
-    title: "الأجازات",
-    des: "تقديم و متابعة طلبات الاجازات",
-    url: "/services/my-services/vacations",
-    permissionKey: "leaves.view_any",
-  },
-  {
-    id: 3,
     icon: "/assets/images/icons/list.svg",
     title: "المهام",
     des: "إنشاء و متابعة المهام",
     url: "/services/my-services/tasks",
     permissionKey: "tasks.view_any",
+    iconColor: "#175CD3",
+    iconBgColor: "#EFF8FF ",
+  },
+  {
+    id: 3,
+    icon: "/assets/images/icons/airplane.svg",
+    title: "الأجازات",
+    des: "تقديم و متابعة طلبات الاجازات",
+    url: "/services/my-services/vacations",
+    permissionKey: "leaves.view_any",
+    iconColor: "#067647",
+    iconBgColor: "#ECFDF3",
   },
   {
     id: 4,
@@ -44,19 +49,10 @@ const servicesData = [
     des: "تفقد العروض و الخصومات الحصرية",
     url: "/services/other-services/offers",
     permissionKey: "offers.view_any",
+    iconColor: "#B42318",
+    iconBgColor: "#FEF3F2",
   },
 ];
-
-const StyleIcon = styled(Box)(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  backgroundColor: theme.palette.bg.secondary,
-  borderRadius: 50,
-  padding: "16px",
-  gap: "6px",
-  width: "fit-content",
-}));
 
 export default function TopServices() {
   const hasPermission = useHasPermission();
@@ -64,7 +60,7 @@ export default function TopServices() {
     () => servicesData?.filter((item) => hasPermission(item.permissionKey)),
     [hasPermission],
   );
-  
+
   return (
     <>
       {services.length > 0 && (
@@ -79,13 +75,6 @@ export default function TopServices() {
               mt: 8,
             }}
           >
-            <StyleIcon>
-              <SvgColor
-                src="/assets/images/icons/service.svg"
-                width="18px"
-                color="#067647"
-              />
-            </StyleIcon>
             <Box
               sx={{
                 width: "100%",
@@ -108,7 +97,11 @@ export default function TopServices() {
                   component={Link}
                   to={item?.url}
                 >
-                  <CustomCard icon={item.icon}>
+                  <CustomCard
+                    icon={item.icon}
+                    iconColor={item.iconColor}
+                    iconBgColor={item.iconBgColor}
+                  >
                     <Typography variant="h6">{item.title}</Typography>
                     <Typography variant="body2" sx={{ marginBlock: 2 }}>
                       {item.des}
@@ -117,7 +110,7 @@ export default function TopServices() {
                       <SvgColor
                         src="/assets/images/icons/open.svg"
                         width={12}
-                        color="#1B8354"
+                        color="#161616"
                       />
                     </IconButton>
                   </CustomCard>
