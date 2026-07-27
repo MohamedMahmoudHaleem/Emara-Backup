@@ -1,9 +1,9 @@
 import CustomInput from "@/Components/CustomInput";
-import { SvgColor } from "@/Components/SvgColor";
 import { getFunctionalDataService } from "@/services/FunctionalData";
 import { Box, Grid, LinearProgress, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import Documents from "./Documents";
+import Career from "./Career";
 
 export default function FunctionalData() {
   const { data } = useQuery({
@@ -49,293 +49,89 @@ export default function FunctionalData() {
 
   return (
     <>
-      <Box>
-        <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
-          <Box
-            sx={{
-              bgcolor: "bg.secondary",
-              width: "40px",
-              height: "40px",
-              borderRadius: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <img
-              style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/user.svg`}
-              alt=""
-            />
-          </Box>
-          <Box>
-            <Typography
-              component="h4"
-              sx={{
-                fontWeight: 700,
-                fontSize: "18px",
-                color: "#161616",
-                mb: 1,
-              }}
-            >
-              البيانات الوظيفية
-            </Typography>
-            <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
-              البيانات الوظيفية الخاصة بالموظف
-            </Typography>
-          </Box>
-        </Box>
+      <Typography component="h4" fontWeight={700} fontSize="20px" mb={2}>
+        البيانات الوظيفية
+      </Typography>
 
-        <Grid container spacing={3}>
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="رقم الوظيفة"
-              value={data?.employment_details?.job_number || "-"}
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="تاريخ اول تعيين بالجهة الحكومية"
-              value={
-                data?.employment_details?.government_hired_at?.string?.split(
-                  " ",
-                )[0] || "-"
-              }
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="المؤهل"
-              value={data?.employment_details?.qualification?.label || "-"}
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="القسم/ الإدارة"
-              value={data?.employment_details?.organization_unit?.label || "-"}
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="المنطقة"
-              value={data?.employment_details?.district?.label || "-"}
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="المدينة"
-              value={data?.employment_details?.city?.label || "-"}
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="الوظيفة"
-              value={data?.employment_details?.job_title || "-"}
-              disabled
-            />
-          </Grid>
-
-          <Grid size={{ md: 12, lg: 6 }}>
-            <CustomInput
-              fullWidth
-              label="فئة الموظف/ الدرجة/ المرتبة"
-              value={data?.employment_details?.grade?.label || "-"}
-              disabled
-            />
-          </Grid>
+      <Grid container spacing={3}>
+        <Grid size={{ xs: 12 }}>
+          <CustomInput
+            fullWidth
+            label="رقم الوظيفة"
+            value={data?.employment_details?.job_number || "-"}
+            disabled
+          />
         </Grid>
-      </Box>
 
-      <Box sx={{ my: 8 }}>
-        <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
-          <Box
-            sx={{
-              bgcolor: "bg.secondary",
-              width: "40px",
-              height: "40px",
-              borderRadius: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <img
-              style={{ marginTop: ".3rem", width: "20px" }}
-              src={`/assets/images/icons/performance.svg`}
-              alt=""
-            />
-          </Box>
-          <Box>
-            <Typography
-              component="h4"
-              sx={{
-                fontWeight: 700,
-                fontSize: "18px",
-                color: "#161616",
-                mb: 1,
-              }}
-            >
-              المسار الوظيفي
-            </Typography>
-            <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
-              المسار الوظيفي الخاص بالموظف
-            </Typography>
-          </Box>
-        </Box>
-        <Box
-          sx={{
-            position: "relative",
-            pl: { md: 4, xs: 2 },
-            mt: 4,
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              left: "8px",
-              top: "10px",
-              bottom: 0,
-              width: "2px",
-              bgcolor: "#1B8354",
-            },
-          }}
-        >
-          {jobs.map((job) => (
-            <Box
-              key={job.id}
-              sx={{
-                bgcolor: "bg.secondary",
-                borderRadius: "12px",
-                p: 2.5,
-                mb: 2.5,
-                display: "flex",
-                flexDirection: "column",
-                position: "relative",
-              }}
-            >
-              <Box
-                sx={{
-                  position: "absolute",
-                  left: "-31px",
-                  top: "2px",
-                  width: "16px",
-                  height: "16px",
-                  bgcolor: "#1B8354",
-                  borderRadius: "50%",
-                }}
-              />
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  paddingInlineEnd: "5rem",
-                }}
-              >
-                <Box sx={{ display: "flex", gap: ".5rem" }}>
-                  <Box
-                    sx={{
-                      mt: ".2rem",
-                      bgcolor: "#fff",
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "100px",
-                      display: "flex",
+        <Grid size={{ xs: 12 }}>
+          <CustomInput
+            fullWidth
+            label="تاريخ اول تعيين بالجهة الحكومية"
+            value={
+              data?.employment_details?.government_hired_at?.string?.split(
+                " ",
+              )[0] || "-"
+            }
+            disabled
+          />
+        </Grid>
 
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
-                  >
-                    <SvgColor
-                      src="/assets/images/icons/nav/suit-case.svg"
-                      color="#1B8354"
-                      width={16}
-                      height={16}
-                    />
-                  </Box>
-                  <Box>
-                    <Typography
-                      sx={{
-                        fontSize: "18px",
-                        fontWeight: 600,
-                        color: "#1f2a37",
-                        mb: 0.5,
-                      }}
-                    >
-                      {job.title}
-                    </Typography>
+        <Grid size={{ xs: 12 }}>
+          <CustomInput
+            fullWidth
+            label="المؤهل"
+            value={data?.employment_details?.qualification?.label || "-"}
+            disabled
+          />
+        </Grid>
 
-                    <Typography sx={{ fontSize: "14px", color: "#6B7280" }}>
-                      {job.subtitle}
-                    </Typography>
-                  </Box>
-                </Box>
+        <Grid size={{ xs: 12 }}>
+          <CustomInput
+            fullWidth
+            label="القسم/ الإدارة"
+            value={data?.employment_details?.organization_unit?.label || "-"}
+            disabled
+          />
+        </Grid>
 
-                <Box>
-                  <Typography
-                    sx={{
-                      color: "#1f2a37",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: ".3rem",
-                      mb: 1.5,
-                    }}
-                  >
-                    <img
-                      src="/assets/images/icons/calendar.svg"
-                      style={{ width: 16, height: 16 }}
-                    />
-                    {job.from} - {job.to}
-                  </Typography>
+        <Grid size={{ xs: 12 }}>
+          <CustomInput
+            fullWidth
+            label="المنطقة"
+            value={data?.employment_details?.district?.label || "-"}
+            disabled
+          />
+        </Grid>
 
-                  <Box
-                    sx={{
-                      bgcolor: job.bg,
-                      color: job.color,
-                      fontSize: "13px",
-                      fontWeight: 500,
-                      borderRadius: "8px",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: ".3rem",
-                      px: 1.5,
-                      py: 0.3,
-                      mb: 1.5,
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        width: 10,
-                        height: 10,
-                        borderRadius: "50%",
-                        bgcolor: job.color,
-                      }}
-                    />
-                    <Typography>{job.status}</Typography>
-                  </Box>
-                </Box>
-              </Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
+        <Grid size={{ xs: 12 }}>
+          <CustomInput
+            fullWidth
+            label="المدينة"
+            value={data?.employment_details?.city?.label || "-"}
+            disabled
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12 }}>
+          <CustomInput
+            fullWidth
+            label="الوظيفة"
+            value={data?.employment_details?.job_title || "-"}
+            disabled
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12 }}>
+          <CustomInput
+            fullWidth
+            label="فئة الموظف/ الدرجة/ المرتبة"
+            value={data?.employment_details?.grade?.label || "-"}
+            disabled
+          />
+        </Grid>
+      </Grid>
+
+      <Career jobs={jobs} />
 
       <Documents />
 

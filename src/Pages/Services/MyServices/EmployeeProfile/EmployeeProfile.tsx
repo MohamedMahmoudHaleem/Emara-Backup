@@ -26,10 +26,10 @@ export default function EmployeeProfile() {
       </Typography>
 
       <Grid container spacing={2.5}>
-        <Grid size={{ xs: 12, md: 3 }}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <EmployeeProfileData />
         </Grid>
-        <Grid size={{ xs: 12, md: 9 }}>
+        <Grid size={{ xs: 12, md: 8 }}>
           <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
             <CustomTabs tabs={getProfileTabs(abilities)} />
           </Box>
