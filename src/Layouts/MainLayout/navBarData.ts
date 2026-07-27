@@ -22,12 +22,19 @@ const headerData: Record<string, NavBarItem> = {
     label: "الملف التعريفي للموظف",
     crumbs: [
       { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدماتي" },
       { name: "الملف التعريفي للموظف" },
     ],
   },
   vacations: {
     label: "الإجازات",
-    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "الإجازات" }],
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدماتي" },
+      { name: "الإجازات" },
+    ],
   },
   tasks: {
     label: "المهام",

@@ -58,7 +58,10 @@ export default function PersonalDataForm({ userData }: Props) {
       });
     },
     onSuccess: () => {
-      toast.success({ msg: "تم تحديث رقم الجوال بنجاح" });
+      toast.success({
+        title: "تم حفظ التغييرات بنجاح!",
+        msg: "تم تحديث البيانات الشخصية",
+      });
       queryClient.invalidateQueries({ queryKey: ["get-personal-data"] });
       setIsEditing(false);
     },
@@ -78,41 +81,12 @@ export default function PersonalDataForm({ userData }: Props) {
             alignItems: "center",
           }}
         >
-          <Box sx={{ mt: 2, mb: 2, display: "flex", gap: "1rem" }}>
-            <Box
-              sx={{
-                bgcolor: "bg.secondary",
-                width: "40px",
-                height: "40px",
-                borderRadius: "100px",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <img
-                style={{ marginTop: ".3rem" }}
-                src={`/assets/images/icons/user.svg`}
-                alt=""
-              />
-            </Box>
-            <Box>
-              <Typography
-                component="h4"
-                sx={{
-                  fontWeight: 700,
-                  fontSize: "18px",
-                  color: "#161616",
-                  mb: 1,
-                }}
-              >
-                البيانات الشخصية
-              </Typography>
-              <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
-                البيانات الشخصية الخاصة بالموظف
-              </Typography>
-            </Box>
-          </Box>
+          <Typography
+            component="h4"
+            sx={{ fontWeight: 700, fontSize: "20px", my: 2 }}
+          >
+            البيانات الشخصية
+          </Typography>
 
           {!isEditing && (
             <Button
@@ -125,10 +99,35 @@ export default function PersonalDataForm({ userData }: Props) {
               تحديث البيانات
             </Button>
           )}
+
+          {isEditing && (
+            <Box sx={{ display: "flex", gap: "1rem" }}>
+              <Button
+                variant="contained"
+                type="submit"
+                disabled={isPending}
+                sx={{ px: "2rem" }}
+                loading={isPending}
+              >
+                حفظ التغييرات
+              </Button>
+              <Button
+                variant="outlined"
+                onClick={() => {
+                  reset({ phone: userData?.phone || "" });
+                  setIsEditing(false);
+                }}
+                disabled={isPending}
+                sx={{ px: "2rem" }}
+              >
+                إلغاء
+              </Button>
+            </Box>
+          )}
         </Box>
 
         <Grid container spacing={3}>
-          <Grid size={{ md: 12, lg: 6 }}>
+          <Grid size={{ xs: 12 }}>
             <CustomInput
               fullWidth
               label="رقم الهوية"
@@ -137,7 +136,7 @@ export default function PersonalDataForm({ userData }: Props) {
             />
           </Grid>
 
-          <Grid size={{ md: 12, lg: 6 }}>
+          <Grid size={{ xs: 12 }}>
             <CustomInput
               fullWidth
               label="اسم الموظف"
@@ -146,7 +145,7 @@ export default function PersonalDataForm({ userData }: Props) {
             />
           </Grid>
 
-          <Grid size={{ md: 12, lg: 6 }}>
+          <Grid size={{ xs: 12 }}>
             <DateInput
               label="تاريخ الميلاد"
               disabled
@@ -159,7 +158,7 @@ export default function PersonalDataForm({ userData }: Props) {
             />
           </Grid>
 
-          <Grid size={{ md: 12, lg: 6 }}>
+          <Grid size={{ xs: 12 }}>
             <CustomInput
               fullWidth
               label="العنوان الوطني للموظف"
@@ -168,7 +167,7 @@ export default function PersonalDataForm({ userData }: Props) {
             />
           </Grid>
 
-          <Grid size={{ md: 12, lg: 6 }}>
+          <Grid size={{ xs: 12 }}>
             <Controller
               name="phone"
               control={control}
@@ -185,31 +184,6 @@ export default function PersonalDataForm({ userData }: Props) {
             />
           </Grid>
         </Grid>
-
-        {isEditing && (
-          <Box sx={{ mt: 4, display: "flex", gap: "1rem" }}>
-            <Button
-              variant="contained"
-              type="submit"
-              disabled={isPending}
-              sx={{ px: "2rem" }}
-              loading={isPending}
-            >
-              {"حفظ التعديل"}
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={() => {
-                reset({ phone: userData?.phone || "" });
-                setIsEditing(false);
-              }}
-              disabled={isPending}
-              sx={{ px: "2rem" }}
-            >
-              إلغاء
-            </Button>
-          </Box>
-        )}
       </Box>
     </form>
   );

@@ -1,23 +1,27 @@
 import { SvgColor } from "@/Components/SvgColor";
 import { getProfileCardService } from "@/services/profileCard";
-import { Box, Grid, Typography } from "@mui/material";
+import { Avatar, Box, styled, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import React from "react";
 
-const FeaturedIcon = ({ children }: { children: React.ReactNode }) => (
-  <Box
-    sx={{
-      backgroundColor: "#fff",
-      width: "32px",
-      height: "32px",
-      display: "grid",
-      placeItems: "center",
-      borderRadius: "50%",
-    }}
-  >
-    {children}
-  </Box>
-);
+const FeaturedIcon = styled(Box)(() => ({
+  backgroundColor: "#fff",
+  width: "48px",
+  height: "48px",
+  display: "grid",
+  placeItems: "center",
+  borderRadius: "50%",
+  color: "#161616",
+}));
+
+const FeatureBox = styled(Box)(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  gap: theme.spacing(1),
+  padding: theme.spacing(1),
+  borderRadius: "16px",
+  backgroundColor: "#F3F4F6",
+  marginBottom: theme.spacing(1.5),
+}));
 
 export default function EmployeeProfileData() {
   const { data, isLoading } = useQuery({
@@ -34,213 +38,103 @@ export default function EmployeeProfileData() {
     <>
       <Box
         sx={{
-          bgcolor: "bg.secondary",
+          bgcolor: "#fff",
           borderRadius: "16px",
-          p: "24px",
-          mt: "3rem",
+          p: 2,
         }}
       >
         <Box>
           <Box
             sx={{
               display: "flex",
-              alignItems: "start",
-              gap: ".8rem",
-            }}
-          >
-            <Box
-              sx={{
-                backgroundColor: "#fff",
-                width: "40px",
-                height: "40px",
-                display: "grid",
-                placeItems: "center",
-                borderRadius: "50%",
-              }}
-            >
-              <img src={`/assets/images/icons/phone.svg`} alt="" />
-            </Box>
-            <Box>
-              <Typography
-                component="h1"
-                sx={{
-                  fontSize: "18px",
-                  color: "#161616",
-                  fontWeight: "700",
-                  p: "0",
-                  m: "0",
-                }}
-              >
-                الملف التعريفي للموظف
-              </Typography>
-              <Typography
-                variant="body2"
-                sx={{
-                  color: "#384250",
-                  mt: ".2rem",
-                }}
-              >
-                البيانات الشخصية و الوظيفية كاملة
-              </Typography>
-            </Box>
-          </Box>
-        </Box>
-        {/* ----------------------------------- */}
-        <Box>
-          <Box
-            sx={{
-              display: "flex",
+              flexDirection: "column",
               alignItems: "center",
+              justifyContent: "center",
               gap: ".5rem",
               my: "1.4rem",
             }}
           >
-            <img
-              style={{ width: "64px", height: "64px", borderRadius: "100px" }}
-              src={user?.avatar?.url || "/assets/images/Image.svg"}
-              alt="avatar"
-            />
-            <Box sx={{ ml: 1.5 }}>
-              <Typography
-                component="h3"
-                sx={{ fontWeight: "700", fontSize: "18px", color: "#161616" }}
-              >
-                {user?.name || "غير محدد"}
+            <Avatar
+              src={user?.avatar?.url || ""}
+              alt={user?.name}
+              style={{
+                width: 120,
+                height: 120,
+              }}
+            >
+              {user?.name?.charAt(0)?.toUpperCase()}
+            </Avatar>
+
+            <Typography
+              component="h3"
+              sx={{ fontWeight: "700", fontSize: "18px", mt: 1 }}
+            >
+              {user?.name}
+            </Typography>
+            <Typography sx={{ color: "#1F2A37", fontSize: "14px", mb: 2 }}>
+              {user?.job_title}
+            </Typography>
+          </Box>
+
+          <FeatureBox>
+            <FeaturedIcon>
+              <SvgColor src={`/assets/images/icons/id.svg`} />
+            </FeaturedIcon>
+
+            <Box>
+              <Typography component="h3" variant="subtitle2" color="#1F2A37">
+                رقم الملف
               </Typography>
-              <Typography sx={{ color: "#384250", fontSize: "14px" }}>
-                {user?.job_title || "موظف"}
+              <Typography fontWeight={700}>{user?.file_number}</Typography>
+            </Box>
+          </FeatureBox>
+
+          <FeatureBox>
+            <FeaturedIcon>
+              <SvgColor src="/assets/images/icons/calendar.svg" />
+            </FeaturedIcon>
+
+            <Box>
+              <Typography component="h3" variant="subtitle2" color="#1F2A37">
+                تاريخ الإلتحاق
+              </Typography>
+              <Typography fontWeight={700}>
+                {" "}
+                {user?.hired_at?.string?.split(" ")[0] || "غير محدد"}
               </Typography>
             </Box>
-          </Box>
-          <Grid container spacing={2}>
-            <Grid size={{ md: 2, lg: 3 }}>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "start",
-                  gap: ".5rem",
-                  pt: ".5rem",
-                }}
-              >
-                <FeaturedIcon>
-                  <img src={`/assets/images/icons/id.svg`} alt="" />
-                </FeaturedIcon>
-                <Box>
-                  <Typography
-                    component="h3"
-                    sx={{
-                      fontWeight: "700",
-                      fontSize: "14px",
-                      color: "#161616",
-                    }}
-                  >
-                    رقم الملف
-                  </Typography>
-                  <Typography sx={{ color: "#384250" }}>
-                    {" "}
-                    {user?.file_number || "غير محدد"}
-                  </Typography>
-                </Box>
-              </Box>
-            </Grid>
-            <Grid size={{ md: 2, lg: 3 }}>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "start",
-                  gap: ".5rem",
-                  pt: ".5rem",
-                }}
-              >
-                <FeaturedIcon>
-                  <SvgColor
-                    src="/assets/images/icons/calendar.svg"
-                    color="#1B8354"
-                    width={16}
-                    height={16}
-                  />
-                </FeaturedIcon>
+          </FeatureBox>
 
-                <Box>
-                  <Typography
-                    component="h3"
-                    sx={{
-                      fontWeight: "700",
-                      fontSize: "14px",
-                      color: "#161616",
-                    }}
-                  >
-                    تاريخ الإلتحاق
-                  </Typography>
-                  <Typography sx={{ color: "#384250" }}>
-                    {" "}
-                    {user?.hired_at?.string?.split(" ")[0] || "غير محدد"}
-                  </Typography>
-                </Box>
-              </Box>
-            </Grid>
-            <Grid size={{ md: 2, lg: 3 }}>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "start",
-                  gap: ".5rem",
-                  pt: ".5rem",
-                }}
-              >
-                <FeaturedIcon>
-                  <img src={`/assets/images/icons/mail-2.svg`} alt="" />
-                </FeaturedIcon>
+          <FeatureBox>
+            <FeaturedIcon>
+              <SvgColor src={`/assets/images/icons/mail-2.svg`} />
+            </FeaturedIcon>
 
-                <Box>
-                  <Typography
-                    component="h3"
-                    sx={{
-                      fontWeight: "700",
-                      fontSize: "14px",
-                      color: "#161616",
-                    }}
-                  >
-                    البريد الإلكتروني
-                  </Typography>
-                  <Typography sx={{ color: "#384250" }}>
-                    {" "}
-                    {user?.email || "غير محدد"}
-                  </Typography>
-                </Box>
-              </Box>
-            </Grid>
-            <Grid size={{ md: 2, lg: 3 }}>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "start",
-                  gap: ".5rem",
-                  pt: ".5rem",
-                }}
-              >
-                <FeaturedIcon>
-                  <img src={`/assets/images/icons/phone.svg`} alt="" />
-                </FeaturedIcon>
+            <Box>
+              <Typography component="h3" variant="subtitle2" color="#1F2A37">
+                البريد الإلكتروني
+              </Typography>
+              <Typography fontWeight={700}>
+                {" "}
+                {user?.email || "غير محدد"}
+              </Typography>
+            </Box>
+          </FeatureBox>
 
-                <Box>
-                  <Typography
-                    component="h3"
-                    sx={{
-                      fontWeight: "700",
-                      fontSize: "14px",
-                      color: "#161616",
-                    }}
-                  >
-                    رقم الجوال
-                  </Typography>
-                  <Typography sx={{ color: "#384250" }}>
-                    {user?.phone || "غير محدد"}
-                  </Typography>
-                </Box>
-              </Box>
-            </Grid>
-          </Grid>
+          <FeatureBox>
+            <FeaturedIcon>
+              <SvgColor src={`/assets/images/icons/phone.svg`} />
+            </FeaturedIcon>
+
+            <Box>
+              <Typography component="h3" variant="subtitle2" color="#1F2A37">
+                رقم الجوال
+              </Typography>
+              <Typography fontWeight={700}>
+                {user?.phone || "غير محدد"}
+              </Typography>
+            </Box>
+          </FeatureBox>
         </Box>
       </Box>
     </>
