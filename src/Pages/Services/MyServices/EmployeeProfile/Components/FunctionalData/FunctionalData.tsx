@@ -142,63 +142,85 @@ export default function FunctionalData() {
 
         <Box
           sx={{
-            bgcolor: "bg.secondary",
-            p: "24px",
+            bgcolor: "#F3F4F6",
+            px: 2,
+            py: 1.75,
             borderRadius: "16px",
             mt: 2,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 5,
           }}
         >
-          <Typography sx={{ color: "#161616", fontSize: "16px" }}>
-            الدرجة الحالية: السابعة
-          </Typography>
-          <Box sx={{ position: "relative", my: 1 }}>
-            <LinearProgress
-              variant="determinate"
-              value={75}
+          <Box sx={{ flexGrow: 1 }}>
+            <Typography>الدرجة الحالية: السابعة</Typography>
+
+            <Box sx={{ position: "relative", my: 1 }}>
+              <LinearProgress
+                variant="determinate"
+                value={75}
+                sx={{
+                  height: 8,
+                  borderRadius: "4px",
+                  backgroundColor: "#E5E7EB",
+                  "& .MuiLinearProgress-bar": {
+                    backgroundColor: "#1B8354",
+                    borderRadius: "4px",
+                  },
+                }}
+              />
+            </Box>
+
+            <Box
               sx={{
-                height: 6,
-                borderRadius: "8px",
-                backgroundColor: "#E5E7EB",
-                "& .MuiLinearProgress-bar": {
-                  backgroundColor: "#1B8354",
-                  borderRadius: "8px",
-                },
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+                mt: 0.5,
               }}
-            />
+            >
+              <img src={`/assets/images/icons/info-circle.svg`} alt="" />
+
+              <Typography variant="body2" sx={{ color: "#1F2A37" }}>
+                3 شهور متبقية للترقية للدرجة الأعلى
+              </Typography>
+            </Box>
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: ".3rem" }}>
-            <img
-              style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/info-circle.svg`}
-              alt=""
-            />
+          <Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
+              <img
+                width={20}
+                src={`/assets/images/icons/calendar.svg`}
+                alt=""
+              />
 
-            <Typography sx={{ color: "#1F2A37", fontSize: "14px", m: 0 }}>
-              3 شهور متبقية للترقية للدرجة الأعلى
-            </Typography>
-          </Box>
-          <Typography
-            sx={{
-              color: "#1F2A37",
-              fontSize: "16px",
-              m: 0,
-              fontWeight: "700",
-              mt: 3,
-            }}
-          >
-            الترقية القادمة المتوقعة
-          </Typography>
-          <Box sx={{ display: "flex", alignItems: "center", gap: ".3rem" }}>
-            <img
-              style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/calendar.svg`}
-              alt=""
-            />
+              <Typography fontWeight={700}>1/01/2026</Typography>
+            </Box>
 
-            <Typography sx={{ color: "#1F2A37", fontSize: "16px", mt: 1 }}>
-              1/01/2026
-            </Typography>
+            <Box
+              sx={{
+                bgcolor: "#FFFAEB",
+                color: "#93370D",
+                borderRadius: "9999px",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 1,
+                px: 2,
+                py: 0.5,
+              }}
+            >
+              <Box
+                sx={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: "50%",
+                  bgcolor: "#93370D",
+                }}
+              />
+              <Typography fontWeight={500}>الترقية القادمة</Typography>
+            </Box>
           </Box>
         </Box>
       </Box>
