@@ -136,43 +136,18 @@ export default function FunctionalData() {
       <Documents />
 
       <Box>
-        <Box sx={{ mt: 8, mb: 0, display: "flex", gap: "1rem" }}>
-          <Box
-            sx={{
-              bgcolor: "bg.secondary",
-              width: "40px",
-              height: "40px",
-              borderRadius: "100px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <img
-              style={{ marginTop: ".3rem" }}
-              src={`/assets/images/icons/medal.svg`}
-              alt=""
-            />
-          </Box>
-          <Box>
-            <Typography
-              component="h4"
-              sx={{
-                fontWeight: 700,
-                fontSize: "18px",
-                color: "#161616",
-                mb: 1,
-              }}
-            >
-              الدرجة الوظيفية
-            </Typography>
-            <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
-              الدرجة الوظيفية الخاصة بالموظف
-            </Typography>
-          </Box>
-        </Box>
+        <Typography component="h4" fontWeight={700} fontSize={"20px"}>
+          الدرجة الوظيفية للموظف
+        </Typography>
 
-        <Box sx={{ bgcolor: "bg.secondary", p: "24px", borderRadius: "16px" }}>
+        <Box
+          sx={{
+            bgcolor: "bg.secondary",
+            p: "24px",
+            borderRadius: "16px",
+            mt: 2,
+          }}
+        >
           <Typography sx={{ color: "#161616", fontSize: "16px" }}>
             الدرجة الحالية: السابعة
           </Typography>

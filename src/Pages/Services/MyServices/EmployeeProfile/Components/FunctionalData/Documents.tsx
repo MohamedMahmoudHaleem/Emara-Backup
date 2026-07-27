@@ -30,43 +30,10 @@ export default function Documents() {
 
   return (
     <Box>
-      <Box sx={{ mt: 2, mb: 0, display: "flex", gap: "1rem" }}>
-        <Box
-          sx={{
-            bgcolor: "bg.secondary",
-            width: "40px",
-            height: "40px",
-            borderRadius: "100px",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <img
-            style={{ marginTop: ".3rem" }}
-            src={`/assets/images/icons/note.svg`}
-            alt=""
-          />
-        </Box>
-        <Box>
-          <Typography
-            component="h4"
-            sx={{
-              fontWeight: 700,
-              fontSize: "18px",
-              color: "#161616",
-              mb: 1,
-            }}
-          >
-            الوثائق
-          </Typography>
-          <Typography sx={{ color: "#384250", fontSize: "14px", mb: 3 }}>
-            الوثائق الخاصة بالموظف
-          </Typography>
-        </Box>
-      </Box>
+      <Typography fontWeight={700} sx={{ fontSize: "20px", mb: 2, mt: 1.5 }}>
+        الوثائق الخاصة بالموظف
+      </Typography>
 
-      {/* ------------------------------------------------------------------ */}
       <Grid container spacing={2}>
         {data?.length > 0 ? (
           data.map((doc: any) => (
