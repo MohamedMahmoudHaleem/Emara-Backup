@@ -72,7 +72,7 @@ export default function TaskContainer({
               variant="contained"
               startIcon={
                 <img
-                  src={"/assets/images/icons/plus.svg"}
+                  src={"/assets/images/icons/plus-circle.svg"}
                   alt="plus icon"
                   style={{ width: 18, height: 18 }}
                 />

@@ -64,7 +64,9 @@ export default function Tasks() {
           <AuthorizationBoundary isElement permissions={"tasks.create"}>
             <Button
               variant="contained"
-              startIcon={<img src="/assets/images/icons/plus.svg" alt="" />}
+              startIcon={
+                <img src="/assets/images/icons/plus-circle.svg" alt="" />
+              }
               onClick={() => openAddTask()}
             >
               إنشاء مهمة

@@ -137,6 +137,7 @@ export default function TelephoneDirectory() {
           {
             key: "actions",
             label: "الإجراءات",
+            sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
             renderValue: (row) => (
               <Stack direction="row" gap={1}>
                 {row?.actions?.is_viewable && (

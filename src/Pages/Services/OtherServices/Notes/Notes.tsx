@@ -78,7 +78,7 @@ export default function Notes() {
         button={
           <AuthorizationBoundary isElement permissions={"notes.create"}>
             <Button
-              startIcon={<img src="/assets/images/icons/plus.svg" />}
+              startIcon={<img src="/assets/images/icons/plus-circle.svg" />}
               variant="contained"
               onClick={() => openNotesModal()}
             >

@@ -90,7 +90,10 @@ export default function CalendarMeetings() {
               onClick={() => openMeetingModal()}
               variant="contained"
               startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
             >
               اضافة اجتماع جديد

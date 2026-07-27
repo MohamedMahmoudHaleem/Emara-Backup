@@ -66,7 +66,10 @@ export default function Governorate() {
             <Button
               variant="contained"
               startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
               onClick={() => setAddNewsOpen(true)}
             >
@@ -105,6 +108,7 @@ export default function Governorate() {
           {
             key: "actions",
             label: "الإجراءات",
+            sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
             renderValue: (row) => (
               <Stack direction="row" gap={1}>
                 <IconButton

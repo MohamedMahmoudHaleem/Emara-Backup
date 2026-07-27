@@ -67,7 +67,7 @@ export function QuestionsBuilder({
               mx: "auto",
             }}
           >
-            <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+            <SvgColor width={20} src="/assets/images/icons/plus-circle.svg" />
           </IconButton>
         </Tooltip>
       )}

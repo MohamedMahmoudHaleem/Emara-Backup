@@ -60,6 +60,7 @@ export default function Employees() {
           {
             key: "actions",
             label: "الإجراءات",
+            sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
             renderValue: (row: any) => {
               return (
                 <Stack direction="row" gap={1}>

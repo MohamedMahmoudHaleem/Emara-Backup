@@ -1,6 +1,4 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
-import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getNewsService } from "@/services/news";
@@ -48,18 +46,12 @@ export default function News() {
 
       <NewsModal open={newsOpen} onClose={closeNews} />
 
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "يومية الإمارة و المحافظات" },
-        ]}
-      />
+      <Typography fontWeight={700} fontSize={"20px"}>
+        متابعة أخبار ويوميات الإمارة
+      </Typography>
 
-      <SectionTitle
-        title="يومية الإمارة"
-        description="الإطلاع على أالأخبار و اليوميات الخاصة بالإمارة"
-        sx={{ my: 5 }}
-        button={
+      <CustomTable
+        buttons={
           <AuthorizationBoundary
             isElement
             permissions={"news_articles.emirate.create"}
@@ -67,7 +59,10 @@ export default function News() {
             <Button
               variant="contained"
               startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
               onClick={() => setAddNewsOpen(true)}
             >
@@ -75,9 +70,6 @@ export default function News() {
             </Button>
           </AuthorizationBoundary>
         }
-      />
-
-      <CustomTable
         isLoading={isLoading}
         title="يومية الإمارة و المحافظات"
         columns={[
@@ -106,6 +98,7 @@ export default function News() {
           {
             key: "actions",
             label: "الإجراءات",
+            sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
             renderValue: (row) => (
               <Stack direction="row" gap={1}>
                 <IconButton

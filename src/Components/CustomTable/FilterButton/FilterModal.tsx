@@ -18,7 +18,7 @@ export default function FilterModal({
         <SvgColor
           width={16}
           color="#067647"
-          src="/assets/images/icons/filter.svg"
+          src="/assets/images/icons/table/filter.svg"
         />
       }
       title="فلتر"

@@ -133,7 +133,10 @@ export default function MediaCoverage() {
               <Button
                 variant="contained"
                 startIcon={
-                  <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                  <SvgColor
+                    width={20}
+                    src="/assets/images/icons/plus-circle.svg"
+                  />
                 }
                 onClick={() => openMediaCoverageModal()}
               >
@@ -186,6 +189,7 @@ export default function MediaCoverage() {
               {
                 key: "actions",
                 label: "الإجراءات",
+                sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
                 renderValue: (row: any) => (
                   <Stack direction="row" gap={1}>
                     {row?.actions?.is_viewable && (

@@ -73,7 +73,10 @@ export default function RolesList() {
               to="/authorization/roles/create"
               variant="contained"
               startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
             >
               إضافة دور جديد
@@ -91,6 +94,7 @@ export default function RolesList() {
           {
             key: "actions",
             label: "الإجراءات",
+            sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
             renderValue: (row: any) => {
               return (
                 <Stack direction="row" gap={1}>

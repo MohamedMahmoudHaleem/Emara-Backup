@@ -173,6 +173,7 @@ export default function Complain() {
       {
         key: "actions",
         label: "الإجراءات",
+        sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
         renderValue: (row: Record<string, any>) => {
           const complaint = row as ComplaintRecord;
           return (
@@ -229,7 +230,10 @@ export default function Complain() {
             <Button
               variant="contained"
               startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
               onClick={() => handleOpenModal("create")}
             >

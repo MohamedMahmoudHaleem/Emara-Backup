@@ -31,7 +31,7 @@ export default function FilterSelect({
       IconComponent={CustomSelectIcon}
       startAdornment={
         <InputAdornment position="start">
-          <img src="/assets/images/icons/filter.svg" alt="" />
+          <img src="/assets/images/icons/table/filter.svg" alt="" />
         </InputAdornment>
       }
     >

@@ -48,7 +48,9 @@ export function QuestionOptionsList({
             spacing={1}
           >
             {questionType === "multiple_choice" ? <Radio disabled /> : null}
-            {questionType === "checkboxes" ? <CustomCheckbox isDisabled /> : null}
+            {questionType === "checkboxes" ? (
+              <CustomCheckbox isDisabled />
+            ) : null}
 
             <Controller
               control={control}
@@ -104,7 +106,7 @@ export function QuestionOptionsList({
       {readOnly ? null : (
         <Button
           startIcon={
-            <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+            <SvgColor width={20} src="/assets/images/icons/plus-circle.svg" />
           }
           sx={{ mt: 2 }}
           type="button"

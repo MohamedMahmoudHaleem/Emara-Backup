@@ -1,6 +1,7 @@
 import {
   Box,
   Skeleton,
+  SxProps,
   Table,
   TableBody,
   TableCell,
@@ -14,6 +15,7 @@ import { type Dispatch, type SetStateAction } from "react";
 import CustomPagination from "./CustomPagination";
 import { IFilter } from "./FilterButton/types/filter.type";
 import TableTopBar from "./TableTopBar";
+import EmptyTable from "./EmptyTable";
 
 interface IColumn {
   key: string;
@@ -22,6 +24,7 @@ interface IColumn {
   renderValue?: (row: Record<string, any>) => React.ReactNode;
   sortable?: boolean;
   nowrap?: boolean;
+  sx?: SxProps;
 }
 
 export interface ISort {
@@ -92,7 +95,7 @@ export default function CustomTable({
   };
 
   return (
-    <Box sx={{ my: 2 }}>
+    <Box sx={{ my: 4, backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
       {/* Top Bar */}
       <TableTopBar
         title={title}
@@ -172,12 +175,12 @@ export default function CustomTable({
                           sx={{
                             py: 1.5,
                             display: column?.hidden ? "none" : "",
-
                             borderBottom:
                               rows?.length - 1 !== index
                                 ? ""
                                 : "none !important",
                             whiteSpace: column.nowrap ? "nowrap" : "wrap",
+                            ...column?.sx,
                           }}
                         >
                           {column?.renderValue?.(row) || (
@@ -196,6 +199,8 @@ export default function CustomTable({
                     </TableRow>
                   );
                 })}
+
+            {!rows?.length && <EmptyTable columnsNumber={columns?.length} />}
             {emptyRows > 0 && (
               <TableRow>
                 <TableCell colSpan={6} />

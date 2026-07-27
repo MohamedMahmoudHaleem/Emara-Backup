@@ -34,10 +34,13 @@ export default function TableTopBar({
       style={{
         display: "flex",
         gap: 8,
-        alignItems: "center",
         justifyContent: "space-between",
         padding: "0.5rem 0",
         width: "100%",
+      }}
+      sx={{
+        flexDirection: { xs: "column", sm: "row" },
+        alignItems: { sm: "center" },
       }}
     >
       {title && (
@@ -76,7 +79,7 @@ export default function TableTopBar({
             handlePageChange={handlePageChange}
           />
         )}
-        {buttons}
+        <Box sx={{ minWidth: "fit-content" }}>{buttons}</Box>
       </Box>
     </Box>
   );

@@ -76,6 +76,7 @@ export default function Notifications() {
           {
             key: "actions",
             label: "الإجراءات",
+            sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
             renderValue: (row) => {
               const loading = isPending && variables?.id === row?.id;
               return (

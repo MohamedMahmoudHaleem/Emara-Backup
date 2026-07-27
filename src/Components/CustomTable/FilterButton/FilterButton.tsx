@@ -36,15 +36,11 @@ export default function FilterButton({
         }
       >
         <Button
-          sx={{
-            width: "40px",
-            height: "40px",
-            minWidth: "unset",
-          }}
           variant="outlined"
           onClick={handleFilterClick}
+          startIcon={<img src="/assets/images/icons/table/filter.svg" alt="" />}
         >
-          <img src="/assets/images/icons/table/filter.svg" alt="" />
+          فلتر
         </Button>
       </Badge>
 

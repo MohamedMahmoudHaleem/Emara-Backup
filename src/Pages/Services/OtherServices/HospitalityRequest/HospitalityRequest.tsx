@@ -113,7 +113,10 @@ export default function HospitalityRequest() {
             <Button
               variant="contained"
               startIcon={
-                <SvgColor width={20} src="/assets/images/icons/plus.svg" />
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
               onClick={() => openHospitalityRequestModal()}
             >
@@ -152,6 +155,7 @@ export default function HospitalityRequest() {
           {
             key: "actions",
             label: "الإجراءات",
+            sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
             renderValue: (row) => {
               return (
                 <Stack direction="row" gap={1}>

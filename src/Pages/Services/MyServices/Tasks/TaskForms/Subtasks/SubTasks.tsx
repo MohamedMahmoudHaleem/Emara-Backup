@@ -43,7 +43,10 @@ export default function SubTasks({
         {!disabled && (
           <Button
             startIcon={
-              <SvgColor src="/assets/images/icons/plus.svg" color="#000" />
+              <SvgColor
+                src="/assets/images/icons/plus-circle.svg"
+                color="#000"
+              />
             }
             sx={{
               backgroundColor: "#F3F4F6",
