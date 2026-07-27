@@ -35,7 +35,7 @@ export default function NotificationsButton() {
     queryFn: async () =>
       getNotificationsData({
         page: 1,
-        filters: { perPage: 5 },
+        filters: { per_page: 4 },
       }),
     queryKey: ["get-getNotificationsData"],
   });
@@ -75,7 +75,7 @@ export default function NotificationsButton() {
     setAnchorEl(null);
   };
 
-  const notificationsData = data?.data?.slice(0, 4);
+  const notificationsData = data?.data;
   
   return (
     <>
