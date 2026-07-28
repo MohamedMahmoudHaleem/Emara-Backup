@@ -131,7 +131,7 @@ export default function Maintenance() {
       </Grid>
 
       <CustomTable
-        title="كشف طلبات الصيانة"
+        title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
           { key: "created_at.human", label: "تاريخ الطلب" },
@@ -222,11 +222,11 @@ export default function Maintenance() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-           <AuthorizationBoundary
+          <AuthorizationBoundary
             isElement
             permissions={"maintenance_requests.create"}
           >
-            <Button  
+            <Button
               variant="contained"
               startIcon={
                 <SvgColor
@@ -236,7 +236,7 @@ export default function Maintenance() {
               }
               onClick={() => openMaintenanceRequestModal()}
             >
-              طلب دعم فني جديد
+              إضافة طلب جديد 
             </Button>
           </AuthorizationBoundary>
         }

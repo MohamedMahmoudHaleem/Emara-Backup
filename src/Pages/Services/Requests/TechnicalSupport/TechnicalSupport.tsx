@@ -1,15 +1,12 @@
-import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteTechnicalSupportRequestService,
-  exportTechnicalSupportRequestsService,
   getTechnicalSupportRequestsService,
 } from "@/services/technicalSupport";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useToaster from "@/utils/hooks/useSnackbar";
-import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
@@ -22,14 +19,29 @@ import CreateTechnicalSupportRequestModal from "./TechnicalSupportModals/CreateT
 import EditTechnicalSupportRequestModal from "./TechnicalSupportModals/EditTechnicalSupportRequestModal";
 
 const techCount = {
-  total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
+  total: {
+    title: "إجمالي الطلبات",
+    icon: "/assets/images/icons/files.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
+  },
   under_review: {
     title: "الطلبات قيد المراجعة",
     icon: "/assets/images/icons/reload.svg",
+    iconBgColor: "#FFFAEB",
+    iconColor: "#b54708",
   },
   completed: {
     title: "الطلبات المكتملة",
     icon: "/assets/images/icons/correct-circle.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
+  },
+  rejected: {
+    title: "الطلبات المرفوضة",
+    icon: "/assets/images/icons/cancel-circle.svg",
+    iconBgColor: "#FEF3F2",
+    iconColor: "#B42318",
   },
 };
 
@@ -91,53 +103,23 @@ export default function TechnicalSupport() {
 
   return (
     <Box>
-      <Box sx={{ mb: 4 }}>
-        <BreadCrumbs
-          crumbs={[
-            { name: "الرئيسية", path: "/" },
-            { name: "الخدمات" },
-            { name: "الطلبات" },
-            { name: "دعم فني" },
-          ]}
-        />
-      </Box>
-      <SectionTitle
-        title="دعم فني"
-        description="طلب المساعدة و الدعم الفني في المشاكل التقنية"
-        button={
-          <AuthorizationBoundary
-            isElement
-            permissions={"technical_support_requests.create"}
-          >
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor
-                  width={20}
-                  src="/assets/images/icons/plus-circle.svg"
-                />
-              }
-              onClick={handleCreateRequest}
-            >
-              طلب دعم فني جديد
-            </Button>
-          </AuthorizationBoundary>
-        }
-      />
+      <SectionTitle title="تقديم ومتابعة طلبات الدعم الفني" />
       <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(techCount).map(([key, item]) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
+          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={key}>
             <CustomCard
               count={count?.[key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
             />
           </Grid>
         ))}
       </Grid>
       <CustomTable
-        title="كشف الدعم الفني"
+        title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
           { key: "created_at.string", label: "تاريخ الطلب" },
@@ -230,13 +212,20 @@ export default function TechnicalSupport() {
         buttons={
           <AuthorizationBoundary
             isElement
-            permissions={"technical_support_requests.export"}
+            permissions={"technical_support_requests.create"}
           >
-            <ExportButton
-              service={() =>
-                exportTechnicalSupportRequestsService(formatFilters(filters))
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
-            />
+              onClick={handleCreateRequest}
+            >
+              إضافة طلب جديد
+            </Button>
           </AuthorizationBoundary>
         }
       />
