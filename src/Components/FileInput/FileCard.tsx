@@ -118,7 +118,7 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
             >
               <SvgColor
                 width={16}
-                src="/assets/images/icons/download.svg"
+                src="/assets/images/icons/download-file.svg"
                 color="#161616"
               />
             </IconButton>
