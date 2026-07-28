@@ -3,46 +3,84 @@ import { SvgColor } from "@/Components/SvgColor";
 import { Box, Grid, Typography } from "@mui/material";
 import { DateCalendar, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { format } from "date-fns";
 import { ar } from "date-fns/locale";
-import { Meeting } from "./types/meeting";
 import { duration } from "./Meetings";
+import { Meeting } from "./types/meeting";
 
 interface AnnualCalendarProps {
   scheduled: Meeting[];
 }
 export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
   return (
-    <Box sx={{ my: 5 }}>
-      <Typography
-        component="h1"
-        sx={{
-          fontSize: "18px",
-          color: "#161616",
-          fontWeight: "700",
-          p: "0",
-          m: "0",
-        }}
-      >
-        التقويم السنوي
-      </Typography>
-
-      <Grid container spacing={2} sx={{ my: "2rem" }}>
+    <Box sx={{ my: 4 }}>
+      <Grid container spacing={2.5}>
         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <Box sx={{ width: "100%" }}>
+          <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+            <Typography
+              component="h1"
+              sx={{ fontSize: "18px", fontWeight: "600" }}
+            >
+              التقويم السنوي
+            </Typography>
             <LocalizationProvider
               dateAdapter={AdapterDateFns}
               adapterLocale={ar}
             >
-              <DateCalendar defaultValue={new Date("2022-04-17")} />
+              <DateCalendar
+                defaultValue={new Date("2022-04-17")}
+                sx={{ width: 1 }}
+                dayOfWeekFormatter={(date) =>
+                  format(date, "EEE", { locale: ar })
+                }
+                slotProps={{ calendarHeader: { sx: { px: 2 } } }}
+                slots={{
+                  leftArrowIcon: (props) => (
+                    <Box
+                      {...props}
+                      sx={{
+                        ...props?.sx,
+                        maxWidth: "17.5px",
+                        rotate: "180deg",
+                      }}
+                      component={SvgColor}
+                      color="#161616"
+                      src="/assets/images/icons/arrow-right.svg"
+                      alt=""
+                    />
+                  ),
+                  rightArrowIcon: (props) => (
+                    <Box
+                      {...props}
+                      sx={{ ...props?.sx, maxWidth: "17.5px" }}
+                      component={SvgColor}
+                      src="/assets/images/icons/arrow-right.svg"
+                      alt=""
+                      color="#161616"
+                    />
+                  ),
+                  switchViewIcon: (props) => (
+                    <Box
+                      {...props}
+                      sx={{ ...props?.sx, maxWidth: "9px" }}
+                      component={SvgColor}
+                      src="/assets/images/icons/arrow-down.svg"
+                      alt=""
+                      color="#161616"
+                    />
+                  ),
+                }}
+              />
             </LocalizationProvider>
           </Box>
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 8 }}>
           <Box
             sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
+              backgroundColor: "#fff",
+              borderRadius: "16px",
+              p: 2,
+              height: 1,
             }}
           >
             <Box
@@ -63,7 +101,7 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
                   m: "0",
                 }}
               >
-                الاجتماعات القادمة
+                الاجتماعات المجدولة
               </Typography>
               <Typography
                 component="h1"
@@ -85,79 +123,70 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
                 {scheduled?.length ?? 0}
               </Typography>
             </Box>
-          </Box>
-          <Grid container spacing={2} sx={{ mt: "1rem" }}>
-            {scheduled.map((meeting, index) => (
-              <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
-                <Box
-                  sx={{
-                    bgcolor: "#F9FAFB",
-                    p: "20px",
-                    borderRadius: "16px",
-                    width: "100%",
-                  }}
-                >
+            <Grid container spacing={2} sx={{ mt: "1rem" }}>
+              {scheduled.map((meeting, index) => (
+                <Grid key={index} size={12}>
                   <Box
                     sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
+                      bgcolor: "#F3F4F6",
+                      p: 2,
+                      borderRadius: "16px",
+                      width: "100%",
                     }}
                   >
                     <Box>
-                      <Typography
-                        sx={{
-                          fontSize: "18px",
-                          color: "#1F2A37",
-                          fontWeight: "700",
-                        }}
-                      >
-                        {meeting?.title}
-                      </Typography>
-                      <Box sx={{ display: "flex", gap: ".3rem" }}>
-                        <Typography
+                      <Box>
+                        <Box
                           sx={{
-                            fontSize: "12px",
-                            color: "#1F2A37",
-                            fontWeight: "400",
                             display: "flex",
                             alignItems: "center",
-                            gap: ".2rem",
-                            mt: ".4rem",
-                            border: "solid 1px #E5E7EB",
-                            borderRadius: "4px",
-                            p: "2px 4px",
+                            justifyContent: "space-between",
+                            mb: 1.75,
+                            width: 1,
                           }}
                         >
-                          <SvgColor
-                            color="#000"
-                            width={12}
-                            src="/assets/images/icons/calendar.svg"
-                          />
-                          {meeting?.scheduled_at?.date}
+                          <Typography
+                            sx={{
+                              fontSize: "18px",
+                              color: "#1F2A37",
+                              fontWeight: "700",
+                            }}
+                          >
+                            {meeting?.title}
+                          </Typography>
+
+                          <Box
+                            sx={{
+                              display: "flex",
+                              gap: ".5rem",
+                            }}
+                          >
+                            <StatusChip
+                              status={
+                                {
+                                  todo: "urgent",
+                                  upcoming: "upcoming",
+                                  done: "completed",
+                                }[
+                                  meeting?.status?.value as string
+                                ] as StatusType
+                              }
+                              text={meeting?.status?.label}
+                            />
+
+                            <StatusChip
+                              removeDot
+                              status={"urgent"}
+                              text={meeting?.type?.label}
+                            />
+                          </Box>
+                        </Box>
+
+                        <Typography color="#1F2A37" mb={1}>
+                          {meeting?.description}
                         </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: "12px",
-                            color: "#1F2A37",
-                            fontWeight: "400",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".2rem",
-                            mt: ".4rem",
-                            border: "solid 1px #E5E7EB",
-                            borderRadius: "4px",
-                            p: "2px 4px",
-                          }}
-                        >
-                          <SvgColor
-                            color="#000"
-                            width={12}
-                            src="/assets/images/icons/timing.svg"
-                          />
-                          {meeting?.scheduled_at?.time}
-                        </Typography>
-                        {meeting?.reminder && (
+
+                        <Box sx={{ display: "flex", gap: ".3rem" }}>
                           <Typography
                             sx={{
                               fontSize: "12px",
@@ -170,47 +199,70 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
                               border: "solid 1px #E5E7EB",
                               borderRadius: "4px",
                               p: "2px 4px",
+                              backgroundColor: "#F9FAFB",
                             }}
                           >
                             <SvgColor
                               color="#000"
                               width={12}
-                              src="/assets/images/icons/bell.svg"
+                              src="/assets/images/icons/calendar.svg"
                             />
-                            {meeting?.reminder && duration[meeting?.reminder]}
+                            {meeting?.scheduled_at?.date}
                           </Typography>
-                        )}
+                          <Typography
+                            sx={{
+                              fontSize: "12px",
+                              color: "#1F2A37",
+                              fontWeight: "400",
+                              display: "flex",
+                              alignItems: "center",
+                              gap: ".2rem",
+                              mt: ".4rem",
+                              border: "solid 1px #E5E7EB",
+                              borderRadius: "4px",
+                              p: "2px 4px",
+                              backgroundColor: "#F9FAFB",
+                            }}
+                          >
+                            <SvgColor
+                              color="#000"
+                              width={12}
+                              src="/assets/images/icons/timing.svg"
+                            />
+                            {meeting?.scheduled_at?.time}
+                          </Typography>
+                          {meeting?.reminder && (
+                            <Typography
+                              sx={{
+                                fontSize: "12px",
+                                color: "#1F2A37",
+                                fontWeight: "400",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: ".2rem",
+                                mt: ".4rem",
+                                border: "solid 1px #E5E7EB",
+                                borderRadius: "4px",
+                                p: "2px 4px",
+                                backgroundColor: "#F9FAFB",
+                              }}
+                            >
+                              <SvgColor
+                                color="#000"
+                                width={12}
+                                src="/assets/images/icons/bell.svg"
+                              />
+                              {meeting?.reminder && duration[meeting?.reminder]}
+                            </Typography>
+                          )}
+                        </Box>
                       </Box>
                     </Box>
-
-                    <Box
-                      sx={{
-                        display: "flex",
-                        gap: ".5rem",
-                      }}
-                    >
-                      <StatusChip
-                        status={
-                          {
-                            todo: "urgent",
-                            upcoming: "upcoming",
-                            done: "completed",
-                          }[meeting?.status?.value as string] as StatusType
-                        }
-                        text={meeting?.status?.label}
-                      />
-
-                      <StatusChip
-                        removeDot
-                        status={"urgent"}
-                        text={meeting?.type?.label}
-                      />
-                    </Box>
                   </Box>
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
         </Grid>
       </Grid>
     </Box>

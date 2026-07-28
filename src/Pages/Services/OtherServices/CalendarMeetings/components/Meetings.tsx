@@ -99,12 +99,13 @@ export default function Meetings({
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
               <Box
                 sx={{
-                  bgcolor: "#F9FAFB",
+                  bgcolor: "#F3F4F6",
                   p: "16px",
                   display: "flex",
                   flexDirection: "column",
                   gap: "1.2rem",
                   cursor: "pointer",
+                  borderRadius: "16px",
                 }}
                 onClick={() => openMeetingModal(item)}
               >
@@ -117,9 +118,9 @@ export default function Meetings({
                 >
                   <Box
                     sx={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: 4,
+                      width: 48,
+                      height: 48,
+                      borderRadius: "50%",
                       backgroundColor: "white",
                       display: "flex",
                       alignItems: "center",
@@ -129,8 +130,8 @@ export default function Meetings({
                   >
                     <SvgColor
                       color="#067647"
-                      width={22}
-                      src="/assets/images/icons/news.svg"
+                      width={24}
+                      src="/assets/images/icons/calendar.svg"
                     />
                   </Box>
                   {menuItems?.length > 0 ? (
@@ -177,7 +178,11 @@ export default function Meetings({
                     text={item?.status?.label}
                   />
 
-                  <StatusChip removeDot status={"urgent"} text={item?.type?.label} />
+                  <StatusChip
+                    removeDot
+                    status={"urgent"}
+                    text={item?.type?.label}
+                  />
                 </Box>
                 <Box sx={{ display: "flex", gap: ".3rem" }}>
                   <Typography
@@ -192,6 +197,7 @@ export default function Meetings({
                       border: "solid 1px #E5E7EB",
                       borderRadius: "4px",
                       p: "2px 4px",
+                      backgroundColor: "#F9FAFB",
                     }}
                   >
                     <SvgColor
@@ -213,6 +219,7 @@ export default function Meetings({
                       border: "solid 1px #E5E7EB",
                       borderRadius: "4px",
                       p: "2px 4px",
+                      backgroundColor: "#F9FAFB",
                     }}
                   >
                     <SvgColor
@@ -235,6 +242,7 @@ export default function Meetings({
                         border: "solid 1px #E5E7EB",
                         borderRadius: "4px",
                         p: "2px 4px",
+                        backgroundColor: "#F9FAFB",
                       }}
                     >
                       <SvgColor
