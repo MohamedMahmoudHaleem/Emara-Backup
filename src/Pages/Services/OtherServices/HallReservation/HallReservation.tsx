@@ -1,15 +1,12 @@
-import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteHallReservationService,
-  exportHallReservationsService,
   getHallReservationService,
 } from "@/services/hallReservation";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
@@ -27,14 +24,26 @@ const requestCounts = {
   total: {
     title: "إجمالي الطلبات",
     icon: "/assets/images/icons/files.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
   },
   under_review: {
     title: "الطلبات قيد المراجعة",
     icon: "/assets/images/icons/reload.svg",
+    iconBgColor: "#FFFAEB",
+    iconColor: "#b54708",
   },
   completed: {
     title: "الطلبات المكتملة",
     icon: "/assets/images/icons/correct-circle.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
+  },
+  rejected: {
+    title: "الطلبات المرفوضة",
+    icon: "/assets/images/icons/cancel-circle.svg",
+    iconBgColor: "#FEF3F2",
+    iconColor: "#B42318",
   },
 };
 
@@ -124,56 +133,26 @@ export default function HallReservation() {
         onDelete={deleteHallReservation.mutate}
       />
 
-      <Box sx={{ mb: 4 }}>
-        <BreadCrumbs
-          crumbs={[
-            { name: "الرئيسية", path: "/" },
-            { name: "الخدمات" },
-            { name: "حدمات أخري" },
-            { name: "طلب حجز قاعة" },
-          ]}
-        />
-      </Box>
       <Box>
-        <SectionTitle
-          title="حجز قاعة"
-          description="تقديم ومتابعة طلبات حجز قاعة"
-          button={
-            <AuthorizationBoundary
-              isElement
-              permissions={"hall_reservation_requests.create"}
-            >
-              <Button
-                variant="contained"
-                startIcon={
-                  <SvgColor
-                    width={20}
-                    src="/assets/images/icons/plus-circle.svg"
-                  />
-                }
-                onClick={() => openHallReservationModal()}
-              >
-                طلب حجز قاعة
-              </Button>
-            </AuthorizationBoundary>
-          }
-        />
+        <SectionTitle title="تقديم ومتابعة طلبات حجز القاعة" />
       </Box>
       <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(requestCounts).map(([key, item]) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
+          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={key}>
             <CustomCard
               count={counts?.[key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
             />
           </Grid>
         ))}
       </Grid>
       <CustomTable
         isLoading={isLoading}
-        title="كشف حجز القاعات"
+        title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
           { key: "created_at.date", label: "تاريخ الطلب" },
@@ -274,16 +253,20 @@ export default function HallReservation() {
         buttons={
           <AuthorizationBoundary
             isElement
-            permissions={"hall_reservation_requests.export"}
+            permissions={"hall_reservation_requests.create"}
           >
-            <ExportButton
-              service={() =>
-                exportHallReservationsService({
-                  ...formatFilters(filters),
-                  q,
-                })
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
-            />
+              onClick={() => openHallReservationModal()}
+            >
+                 إضافة طلب جديد
+            </Button>
           </AuthorizationBoundary>
         }
       />
