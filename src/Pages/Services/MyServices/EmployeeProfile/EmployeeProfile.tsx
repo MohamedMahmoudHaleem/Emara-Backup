@@ -1,11 +1,11 @@
 import CustomTabs from "@/Components/CustomTabs";
+import { TAbilities, useAbilities } from "@/Contexts/AbilitiesContext";
 import { Box, Grid, Typography } from "@mui/material";
 import DefinitionEmployee from "./Components/DefinitionEmployee/DefinitionEmployee";
 import EmployeeProfileData from "./Components/EmployeeProfileData";
 import FunctionalData from "./Components/FunctionalData/FunctionalData";
 import PersonalData from "./Components/PersonalData/PersonalData";
 import Salaries from "./Components/Salaries/Salaries";
-import { TAbilities, useAbilities } from "@/Contexts/AbilitiesContext";
 
 const getProfileTabs = (abilities: TAbilities) => [
   { label: "البيانات الشخصية", content: <PersonalData /> },

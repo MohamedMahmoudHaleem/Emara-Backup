@@ -60,6 +60,7 @@ type Props = {
   sort?: ISort;
   setSort?: Dispatch<SetStateAction<ISort | undefined>>;
   buttons?: React.ReactNode;
+  wrapperSx?: SxProps;
 };
 
 export default function CustomTable({
@@ -83,6 +84,7 @@ export default function CustomTable({
   sort,
   setSort,
   buttons,
+  wrapperSx,
 }: Props) {
   const emptyRows =
     page && perPage && page > 1 ? Math.max(0, page * perPage - rows.length) : 0;
@@ -95,7 +97,7 @@ export default function CustomTable({
   };
 
   return (
-    <Box sx={{ my: 4, backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+    <Box sx={{ my: 4, backgroundColor: "#fff", borderRadius: "16px", p: 2, ...wrapperSx }}>
       {/* Top Bar */}
       <TableTopBar
         title={title}

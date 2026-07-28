@@ -13,11 +13,12 @@ export default function Salaries() {
   });
 
   return (
-    <Box sx={{ mt: 5 }}>
+    <Box>
       <CustomTable
         isLoading={isLoading}
         rows={data}
         title="كشف الراتب"
+        wrapperSx={{ p: 0, m: 0 }}
         columns={[
           { key: "period.year", label: "السنة" },
           { key: "period.month", label: "الشهر" },
