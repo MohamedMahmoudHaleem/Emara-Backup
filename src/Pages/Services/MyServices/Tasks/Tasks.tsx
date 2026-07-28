@@ -5,7 +5,6 @@ import { getTasksService } from "@/services/tasks";
 import { getUsersService } from "@/services/users";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Button, Grid } from "@mui/material";
@@ -18,16 +17,24 @@ const taskCards = {
   todo: {
     icon: "/assets/images/icons/task/todo.svg",
     label: "مهمة لم تنفذ",
+    iconColor: "#161616",
+    iconBgColor: "#F9FAFB",
   },
   in_progress: {
     label: "مهمة قيد التنفيذ",
     icon: "/assets/images/icons/reload.svg",
+    iconColor: "#b54708",
+    iconBgColor: "#FFFAEB",
   },
   done: {
     label: "مهمة مكتملة",
     icon: "/assets/images/icons/correct-circle.svg",
+    iconColor: "#067647",
+    iconBgColor: "#ECFDF3",
   },
 };
+
+
 
 export default function Tasks() {
   const [addTask, setAddTask] = useState<{ status: string }>();
@@ -48,19 +55,31 @@ export default function Tasks() {
     <>
       <CreateTaskModal open={addTask} onClose={closeAddTask} />
 
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "الخدمات" },
-          { name: "خدماتي" },
-          { name: "المهام" },
-        ]}
-      />
+      <SectionTitle title="إنشاء ومتابعة المهام" />
 
-      <SectionTitle
+      <Grid container spacing={3} sx={{ pb: 4 }}>
+        {Object.entries(taskCards).map(
+          ([key, { icon, label, iconBgColor, iconColor }]) => (
+            <Grid key={key} size={{ xs: 12, lg: 4 }}>
+              <CustomCard
+                isLoading={isLoading}
+                title={label}
+                count={data?.counts[key]}
+                icon={icon}
+                iconBgColor={iconBgColor}
+                iconColor={iconColor}
+              />
+            </Grid>
+          ),
+        )}
+      </Grid>
+
+      <TableTopBar
         title="المهام"
-        description="إنشاء ومتابعة المهام"
-        button={
+        hasSearch
+        searchText={search}
+        setSearchText={setSearch}
+        buttons={
           <AuthorizationBoundary isElement permissions={"tasks.create"}>
             <Button
               variant="contained"
@@ -69,31 +88,10 @@ export default function Tasks() {
               }
               onClick={() => openAddTask()}
             >
-              إنشاء مهمة
+              إضافة مهمة جديدة
             </Button>
           </AuthorizationBoundary>
         }
-        sx={{ my: 5 }}
-      />
-
-      <Grid container spacing={3} sx={{ pb: 4 }}>
-        {Object.entries(taskCards).map(([key, { icon, label }]) => (
-          <Grid key={key} size={{ xs: 12, lg: 4 }}>
-            <CustomCard
-              isLoading={isLoading}
-              title={label}
-              count={data?.counts[key]}
-              icon={icon}
-            />
-          </Grid>
-        ))}
-      </Grid>
-
-      <TableTopBar
-        title="إدارة المهام"
-        hasSearch
-        searchText={search}
-        setSearchText={setSearch}
         filters={[
           {
             type: "text",

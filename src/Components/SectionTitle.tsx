@@ -17,11 +17,11 @@ export default function SectionTitle({
     <Box
       display={"flex"}
       justifyContent={"space-between"}
-      mb={3}
+      mb={2}
       sx={{ ...sx }}
     >
       <Box>
-        <Typography fontWeight={700} fontSize={18} mb={1}>
+        <Typography fontWeight={700} fontSize={20} >
           {title}
         </Typography>
         <Typography fontSize={14} color="#384250">

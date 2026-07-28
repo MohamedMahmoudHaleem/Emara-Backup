@@ -96,7 +96,7 @@ const getTheme = (fontSize?: number) =>
         secondary: "#E5E7EB",
       },
       bg: {
-        secondary: "#F9FAFB",
+        secondary: "#F3F4F6",
       },
       text: {
         primary: "#161616",

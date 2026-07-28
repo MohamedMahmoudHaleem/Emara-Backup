@@ -28,7 +28,7 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
     <Box sx={{ padding: 1 }}>
       <Box
         sx={{
-          backgroundColor: "bg.secondary",
+          backgroundColor: "#F3F4F6",
           borderRadius: "16px",
           p: 2,
           display: "flex",
@@ -113,7 +113,7 @@ const BoardSection = ({ id, title, tasks, openAddTask }: BoardSectionProps) => {
       <AuthorizationBoundary isElement permissions={"tasks.create"}>
         <Button
           fullWidth
-          sx={{ fontWeight: 500 }}
+          sx={{ fontWeight: 500, backgroundColor: "#F3F4F6" }}
           onClick={() => openAddTask(title)}
           variant="contained"
           color="secondary"
