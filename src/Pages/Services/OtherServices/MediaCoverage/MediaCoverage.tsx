@@ -1,8 +1,6 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
-import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
 import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
@@ -10,7 +8,6 @@ import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteMediaCoverageService,
-  exportMediaCoverageService,
   getMediaCoverageService,
 } from "@/services/mediaCoverage";
 import { formatFilters } from "@/utils/helpers/formatFilters";
@@ -23,14 +20,29 @@ import EditMediaCoverageModal from "./MediaCoverageModals/EditMediaCoverageModal
 import { TMediaCoverage } from "./mediaCoverage.type";
 
 const mediaCounts = {
-  total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
+  total: {
+    title: "إجمالي الطلبات",
+    icon: "/assets/images/icons/files.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
+  },
   under_review: {
     title: "الطلبات قيد المراجعة",
     icon: "/assets/images/icons/reload.svg",
+    iconBgColor: "#FFFAEB",
+    iconColor: "#b54708",
   },
   completed: {
     title: "الطلبات المكتملة",
     icon: "/assets/images/icons/correct-circle.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
+  },
+  rejected: {
+    title: "الطلبات المرفوضة",
+    icon: "/assets/images/icons/cancel-circle.svg",
+    iconBgColor: "#FEF3F2",
+    iconColor: "#B42318",
   },
 };
 
@@ -111,49 +123,18 @@ export default function MediaCoverage() {
         onDelete={deleteMediaCoverage.mutate}
       />
       <Box>
-        <Box sx={{ mb: 4 }}>
-          <BreadCrumbs
-            crumbs={[
-              { name: "الرئيسية", path: "/" },
-              { name: "الخدمات" },
-              { name: "خدمات أخرى" },
-              { name: "التغطية الإعلامية" },
-            ]}
-          />
-        </Box>
-
-        <SectionTitle
-          title="التغطية الإعلامية"
-          description="لمتابعة آخر الأخبار والفعاليات والتقارير الإعلامية"
-          button={
-            <AuthorizationBoundary
-              isElement
-              permissions={"media_coverages.create"}
-            >
-              <Button
-                variant="contained"
-                startIcon={
-                  <SvgColor
-                    width={20}
-                    src="/assets/images/icons/plus-circle.svg"
-                  />
-                }
-                onClick={() => openMediaCoverageModal()}
-              >
-                طلب تغطية إعلامية
-              </Button>
-            </AuthorizationBoundary>
-          }
-        />
+        <SectionTitle title="تقديم ومتابعة طلبات التغطية الإعلامية" />
 
         <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
           {Object.entries(mediaCounts)?.map(([key, item]) => (
-            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
+            <Grid size={{ xs: 12, md: 6, lg: 3 }} key={key}>
               <CustomCard
                 count={counts?.[key] || 0}
                 title={item.title}
                 icon={item.icon}
                 isLoading={isLoading}
+                iconColor={item?.iconColor}
+                iconBgColor={item?.iconBgColor}
               />
             </Grid>
           ))}
@@ -172,7 +153,7 @@ export default function MediaCoverage() {
         <Box>
           <CustomTable
             isLoading={isLoading}
-            title="كشف التغطيات الإعلامية"
+            title="الطلبات"
             columns={[
               { key: "id", label: "رقم الطلب" },
               { key: "created_at.date", label: "تاريخ الطلب" },
@@ -232,15 +213,20 @@ export default function MediaCoverage() {
             buttons={
               <AuthorizationBoundary
                 isElement
-                permissions={"media_coverages.export"}
+                permissions={"media_coverages.create"}
               >
-                <ExportButton
-                  service={() =>
-                    exportMediaCoverageService({
-                      ...formatFilters(filters),
-                    })
+                <Button
+                  variant="contained"
+                  startIcon={
+                    <SvgColor
+                      width={20}
+                      src="/assets/images/icons/plus-circle.svg"
+                    />
                   }
-                />
+                  onClick={() => openMediaCoverageModal()}
+                >
+               إضافة طلب جديد
+                </Button>
               </AuthorizationBoundary>
             }
             filters={[
