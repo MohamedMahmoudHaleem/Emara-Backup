@@ -1,4 +1,3 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
@@ -18,18 +17,26 @@ const countCards = {
   total: {
     title: " إجمالي النماذج",
     icon: "/assets/images/icons/files.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
   },
   latest: {
     title: "المُضافة حديثًا",
-    icon: "/assets/images/icons/upload.svg",
+    icon: "/assets/images/icons/timing.svg",
+    iconBgColor: "#FFFAEB",
+    iconColor: "#b54708",
   },
   most_used: {
     title: "الأكثر استخدامًا",
     icon: "/assets/images/icons/Astar.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
   },
   downloads: {
     title: "عدد التحميلات",
-    icon: "/assets/images/icons/download.svg",
+    icon: "/assets/images/icons/download-file.svg",
+    iconBgColor: "#F9FAFB",
+    iconColor: "#161616",
   },
 };
 
@@ -52,21 +59,7 @@ export default function EmirateModels() {
   return (
     <>
       <Box>
-        <Box sx={{ mb: 4 }}>
-          <BreadCrumbs
-            crumbs={[
-              { name: "الرئيسية", path: "/" },
-              { name: "الخدمات" },
-              { name: "خدمات أخرى" },
-              { name: "نماذج الإمارة" },
-            ]}
-          />
-        </Box>
-
-        <SectionTitle
-          title="نماذج الإمارة"
-          description="جميع النماذج والطلبات الرسمية المعتمدة للمعاملات"
-        />
+        <SectionTitle title="الإطلاع على النماذج والطلبات الرّسميّة للمعاملات داخل الإمارة" />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {Object.entries(countCards).map(([key, item]) => (
@@ -76,13 +69,15 @@ export default function EmirateModels() {
                 title={item.title}
                 icon={item.icon}
                 isLoading={isLoading}
+                iconColor={item?.iconColor}
+                iconBgColor={item?.iconBgColor}
               />
             </Grid>
           ))}
         </Grid>
 
         <TableTopBar
-          title="النماذج"
+          title="الملفات"
           hasSearch
           searchText={search}
           setSearchText={setSearch}

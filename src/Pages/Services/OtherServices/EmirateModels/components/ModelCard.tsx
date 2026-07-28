@@ -35,11 +35,12 @@ export default function ModelCard({ model }: Props) {
   return (
     <Box
       sx={{
-        bgcolor: "#F9FAFB",
+        bgcolor: "#F3F4F6",
         p: "16px",
         display: "flex",
         flexDirection: "column",
         gap: "1.2rem",
+        borderRadius: "16px",
       }}
     >
       <Box
@@ -51,9 +52,9 @@ export default function ModelCard({ model }: Props) {
       >
         <Box
           sx={{
-            width: 32,
-            height: 32,
-            borderRadius: 4,
+            width: 48,
+            height: 48,
+            borderRadius: "50%",
             backgroundColor: "white",
             display: "flex",
             alignItems: "center",
@@ -63,11 +64,10 @@ export default function ModelCard({ model }: Props) {
         >
           <SvgColor
             color="#067647"
-            width={22}
-            src="/assets/images/icons/news.svg"
+            width={24}
+            src="/assets/images/icons/document.svg"
           />
         </Box>
-        {/* <SettingsButton menuItems={[{ label: "Edit" }]} /> */}
       </Box>
       <Box
         sx={{
@@ -112,6 +112,7 @@ export default function ModelCard({ model }: Props) {
             border: "solid 1px #E5E7EB",
             borderRadius: "4px",
             p: "2px 4px",
+            backgroundColor: "#F9FAFB",
           }}
         >
           <SvgColor
@@ -157,6 +158,7 @@ export default function ModelCard({ model }: Props) {
             border: "solid 1px #E5E7EB",
             borderRadius: "4px",
             p: "2px 4px",
+            backgroundColor: "#F9FAFB",
             textTransform: "uppercase",
           }}
         >
