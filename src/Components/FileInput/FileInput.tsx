@@ -102,6 +102,7 @@ const ControllerRenderer = ({
   return (
     <Grid
       container
+      spacing={1}
       sx={{
         my: 2,
         borderColor: "border.main",
@@ -114,9 +115,9 @@ const ControllerRenderer = ({
     >
       {(multiple ? !readOnly : !value) && (
         <Grid
-          size={{ xs: 12, md: (multiple ? value?.length > 0 : value) ? 6 : 12 }}
+          size={12}
           sx={{
-            border: "1px dashed",
+            border: "2px dashed",
             borderColor: disabled ? "#9DA4AE" : "border.main",
             borderRadius: "4px",
             backgroundColor: disabled ? "transparent" : "#F3F4F6",
@@ -197,7 +198,7 @@ const ControllerRenderer = ({
         (!multiple ? (
           <>
             {value && (
-              <Grid size={{ xs: 12, md: 6 }}>
+              <Grid size={12}>
                 <FileCard
                   file={value}
                   onDelete={() => {
@@ -218,7 +219,7 @@ const ControllerRenderer = ({
           <>
             {value.length > 0 &&
               value.map((file: any, index: number) => (
-                <Grid key={index} size={{ xs: 12, md: 6 }}>
+                <Grid key={index} size={12}>
                   <FileCard
                     file={file}
                     readOnly={disabled || readOnly}

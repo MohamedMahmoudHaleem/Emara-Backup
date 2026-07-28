@@ -1,10 +1,10 @@
-import { IAttachment } from "@/types/attachment.type";
-import { Box, IconButton, Typography } from "@mui/material";
-import { SvgColor } from "../SvgColor";
-import { useMutation } from "@tanstack/react-query";
-import { downloadFile } from "@/services/downloadFile";
-import useToaster from "@/utils/hooks/useSnackbar";
 import { downloadAttachmentService } from "@/services/attachment";
+import { downloadFile } from "@/services/downloadFile";
+import { IAttachment } from "@/types/attachment.type";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { Box, IconButton, Typography } from "@mui/material";
+import { useMutation } from "@tanstack/react-query";
+import { SvgColor } from "../SvgColor";
 
 type Props = {
   file: IAttachment | File;
@@ -41,20 +41,18 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
   return (
     <Box
       sx={{
-        backgroundColor: "#F9FAFB",
-        borderRadius: "16px",
-        m: 2,
-        p: 2,
-        width: "274px",
+        backgroundColor: "#F3F4F6",
+        borderRadius: "4px",
+        p: 1,
+        width: 1,
+        border: "1px solid #D2D6DB",
       }}
     >
-      <img width={242} src="/assets/images/icons/doc-preview.svg" />
       <Box
         sx={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          mt: 1,
         }}
       >
         <Box
@@ -65,8 +63,15 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
             gap: 1,
           }}
         >
-          <SvgColor src="/assets/images/icons/file.svg" color="black" />
+          <SvgColor
+            src="/assets/images/icons/file.svg"
+            width={20}
+            color="black"
+          />
+
           <Typography
+            variant="body2"
+            fontWeight={500}
             sx={{
               WebkitLineClamp: 1,
               overflow: "hidden",
@@ -93,13 +98,13 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
           {!(file instanceof File) && file?.id && (
             <IconButton
               size="small"
-              sx={{ p: "6px" }}
+              sx={{ width: 20, height: 20 }}
               onClick={() => window.open(file?.url)}
             >
               <SvgColor
-                width={18}
+                width={16}
                 src="/assets/images/icons/eye.svg"
-                color="black"
+                color="#161616"
               />
             </IconButton>
           )}
@@ -108,23 +113,27 @@ export default function FileCard({ file, readOnly, onDelete }: Props) {
             <IconButton
               loading={isPending}
               size="small"
-              sx={{ p: "6px" }}
+              sx={{ width: 20, height: 20 }}
               onClick={() => mutate()}
             >
               <SvgColor
-                width={13}
+                width={16}
                 src="/assets/images/icons/download.svg"
-                color="black"
+                color="#161616"
               />
             </IconButton>
           )}
 
           {!readOnly && onDelete && (
-            <IconButton size="small" sx={{ p: "6px" }} onClick={onDelete}>
+            <IconButton
+              size="small"
+              sx={{ width: 20, height: 20 }}
+              onClick={onDelete}
+            >
               <SvgColor
-                width={20}
-                src="/assets/images/icons/delete.svg"
-                color="red"
+                width={16}
+                src="/assets/images/icons/close.svg"
+                color="#161616"
               />
             </IconButton>
           )}
