@@ -13,9 +13,9 @@ import {
 } from "@mui/material";
 import { type Dispatch, type SetStateAction } from "react";
 import CustomPagination from "./CustomPagination";
+import EmptyTable from "./EmptyTable";
 import { IFilter } from "./FilterButton/types/filter.type";
 import TableTopBar from "./TableTopBar";
-import EmptyTable from "./EmptyTable";
 
 interface IColumn {
   key: string;
@@ -110,26 +110,24 @@ export default function CustomTable({
       />
       <TableContainer
         sx={{
-          border: "1px solid",
-          borderColor: "border.main",
-          borderRadius: "22px",
+          // border: "1px solid",
+          // borderColor: "border.main",
+          borderRadius: "8px",
           mt: 2,
         }}
       >
         <Table sx={{ width: 1 }} aria-labelledby="tableTitle">
           <TableHead sx={{ backgroundColor: "#F3F4F6" }}>
             <TableRow>
-              {columns?.map((column, index) => (
+              {columns?.map((column) => (
                 <TableCell
                   key={column?.key}
                   component="th"
                   sx={{
                     pt: 1.5,
                     display: column?.hidden ? "none" : "",
-                    borderRight:
-                      columns?.length - 1 !== index ? "1px solid" : "",
-                    borderColor: "border.main",
                     color: "#384250",
+                    borderBottom: "1px solid #D2D6DB",
                   }}
                 >
                   {column?.sortable ? (
@@ -161,7 +159,7 @@ export default function CustomTable({
                     </TableRow>
                   );
                 })
-              : rows.map((row, index) => {
+              : rows.map((row) => {
                   const clickRow = handleClickRow?.(row);
                   return (
                     <TableRow
@@ -175,10 +173,9 @@ export default function CustomTable({
                           sx={{
                             py: 1.5,
                             display: column?.hidden ? "none" : "",
-                            borderBottom:
-                              rows?.length - 1 !== index
-                                ? ""
-                                : "none !important",
+
+                            borderBottom: "1px solid #D2D6DB",
+
                             whiteSpace: column.nowrap ? "nowrap" : "wrap",
                             ...column?.sx,
                           }}
