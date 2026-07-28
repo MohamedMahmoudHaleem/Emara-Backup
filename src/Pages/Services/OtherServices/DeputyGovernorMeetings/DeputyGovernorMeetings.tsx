@@ -1,8 +1,6 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
-import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
 import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
@@ -10,7 +8,6 @@ import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteDeputyGovernorMeetingRequestService,
-  exportDeputyGovernorMeetingsService,
   getDeputyGovernorMeetingsRequestService,
 } from "@/services/deputyGovernorMeetings";
 import { formatFilters } from "@/utils/helpers/formatFilters";
@@ -32,14 +29,29 @@ import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsR
 import EditDeputyGovernorMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/EditDeputyGoverMeetingRequestModel/EditDeputyGovernorMeetingRequestModal";
 
 const DeputyGovernorMeetingsCounts = {
-  total: { title: "إجمالي الطلبات", icon: "/assets/images/icons/files.svg" },
+  total: {
+    title: "إجمالي الطلبات",
+    icon: "/assets/images/icons/files.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
+  },
   under_review: {
     title: "الطلبات قيد المراجعة",
     icon: "/assets/images/icons/reload.svg",
+    iconBgColor: "#FFFAEB",
+    iconColor: "#b54708",
   },
   finished: {
     title: "الطلبات المكتملة",
     icon: "/assets/images/icons/correct-circle.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
+  },
+  rejected: {
+    title: "الطلبات المرفوضة",
+    icon: "/assets/images/icons/cancel-circle.svg",
+    iconBgColor: "#FEF3F2",
+    iconColor: "#B42318",
   },
 };
 
@@ -107,40 +119,8 @@ export default function DeputyGovernorMeetings() {
 
   return (
     <Box>
-      <Box sx={{ mb: 4 }}>
-        <BreadCrumbs
-          crumbs={[
-            { name: "الرئيسية", path: "/" },
-            { name: "الخدمات" },
-            { name: "حدمات أخري" },
-            { name: "لقاء وكيل الإمارة" },
-          ]}
-        />
-      </Box>
       <Box>
-        <SectionTitle
-          title="لقاء وكيل الإمارة"
-          description="يُمكنك معرفة اليوم المتاح هذا الشهر لإجراء لقاء مع وكيل الإمارة "
-          button={
-            <AuthorizationBoundary
-              isElement
-              permissions={"deputy_governor_meetings.create"}
-            >
-              <Button
-                variant="contained"
-                startIcon={
-                  <SvgColor
-                    width={20}
-                    src="/assets/images/icons/plus-circle.svg"
-                  />
-                }
-                onClick={() => openDeputyGovernorMeetingsRequestModal()}
-              >
-                طلب موعد مقابلة
-              </Button>
-            </AuthorizationBoundary>
-          }
-        />
+        <SectionTitle title="تقديم ومتابعة طلبات لقاء وكيل الإمارة" />
         <Box mb={3} sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           <Box
             sx={{
@@ -171,17 +151,20 @@ export default function DeputyGovernorMeetings() {
       </Box>
       <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {Object.entries(DeputyGovernorMeetingsCounts).map(([key, item]) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
+          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.title}>
             <CustomCard
               count={data?.data?.counts?.[key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
             />
           </Grid>
         ))}
       </Grid>
       <CustomTable
+        title="الطلبات"
         filters={[
           {
             type: "date-range",
@@ -212,7 +195,6 @@ export default function DeputyGovernorMeetings() {
             options: enums?.deputy_governor_meeting?.status,
           },
         ]}
-        title="كشف طلبات لقاء وكيل الإمارة"
         columns={[
           { key: "id", label: "رقم الطلب" },
           { key: "created_at.human", label: "تاريخ الطلب" },
@@ -284,9 +266,20 @@ export default function DeputyGovernorMeetings() {
         buttons={
           <AuthorizationBoundary
             isElement
-            permissions={"deputy_governor_meetings.export"}
+            permissions={"deputy_governor_meetings.create"}
           >
-            <ExportButton service={exportDeputyGovernorMeetingsService} />
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor    
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
+              }
+              onClick={() => openDeputyGovernorMeetingsRequestModal()}
+            >
+              إضافة طلب جديد
+            </Button>
           </AuthorizationBoundary>
         }
       />
