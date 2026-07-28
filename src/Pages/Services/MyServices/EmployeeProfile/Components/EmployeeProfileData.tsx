@@ -114,7 +114,7 @@ export default function EmployeeProfileData() {
               <Typography component="h3" variant="subtitle2" color="#1F2A37">
                 البريد الإلكتروني
               </Typography>
-              <Typography fontWeight={700}>
+              <Typography fontWeight={700} sx={{ wordBreak: "break-word" }}>
                 {" "}
                 {user?.email || "غير محدد"}
               </Typography>

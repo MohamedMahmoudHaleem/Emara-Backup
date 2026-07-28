@@ -29,15 +29,15 @@ export default function Documents() {
   }
 
   return (
-    <Box>
-      <Typography fontWeight={700} sx={{ fontSize: "20px", mb: 2, mt: 1.5 }}>
+    <Box sx={{ mb: 4 }}>
+      <Typography fontWeight={700} sx={{ fontSize: "20px", mb: 2, mt: 2.5 }}>
         الوثائق الخاصة بالموظف
       </Typography>
 
-      <Grid container spacing={2}>
+      <Grid container spacing={2.5}>
         {data?.length > 0 ? (
           data.map((doc: any) => (
-            <Grid key={doc.id} size={{ xs: 12, sm: 6, md: 4 }}>
+            <Grid key={doc.id} size={{ xs: 12, sm: 6, lg: 4 }}>
               <FileCard file={doc} />
             </Grid>
           ))
