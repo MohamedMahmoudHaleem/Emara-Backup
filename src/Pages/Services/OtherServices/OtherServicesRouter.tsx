@@ -13,7 +13,7 @@ const EmirateModels = lazy(() => import("./EmirateModels/EmirateModels"));
 const GreetingCards = lazy(() => import("./GreetingCards/GreetingCards"));
 const ShareFiles = lazy(() => import("./ShareFiles/ShareFiles"));
 const Notes = lazy(() => import("./Notes/Notes"));
-const EmployeeVoice = lazy(() => import("./EmployeeVoice/EmployeeVoice"));
+const EmployeeVoiceRouter = lazy(() => import("./EmployeeVoice/EmployeeVoiceRouter"));
 const Offers = lazy(() => import("./Offers/Offers"));
 const TelephoneDirectory = lazy(
   () => import("./TelephoneDirectory/TelephoneDirectory"),
@@ -109,7 +109,7 @@ const RequestsRouter = () => {
       ),
     },
     {
-      path: "employee-voice",
+      path: "employee-voice/*",
       element: (
         <AuthorizationBoundary
           permissions={[
@@ -118,7 +118,7 @@ const RequestsRouter = () => {
             "inquiries.view_any",
           ]}
         >
-          <EmployeeVoice />
+          <EmployeeVoiceRouter />
         </AuthorizationBoundary>
       ),
     },

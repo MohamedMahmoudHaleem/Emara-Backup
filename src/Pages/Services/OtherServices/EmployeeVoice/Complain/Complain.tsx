@@ -9,12 +9,10 @@ import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
 import useToaster from "@utils/hooks/useSnackbar";
 
-import ExportButton from "@/Components/ExportButton";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteComplaintService,
-  exportComplaintsService,
   getComplaintsService,
 } from "@/services/employeeVoice/complaints";
 import { formatFilters } from "@/utils/helpers/formatFilters";
@@ -222,28 +220,9 @@ export default function Complain() {
 
   return (
     <Box>
-      <SectionTitle
-        title="تقديم شكوى"
-        description="يُمكنك إبلغنا عن أى مشكلة أو صعوبة تواجهك"
-        button={
-          <AuthorizationBoundary isElement permissions={"complaints.create"}>
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor
-                  width={20}
-                  src="/assets/images/icons/plus-circle.svg"
-                />
-              }
-              onClick={() => handleOpenModal("create")}
-            >
-              طلب شكوى جديد
-            </Button>
-          </AuthorizationBoundary>
-        }
-      />
+      <SectionTitle title="تقديم ومتابعة طلبات الشكاوى" />
       <CustomTable
-        title="كشف طلبات الشكاوى"
+        title="الطلبات"
         columns={columns}
         rows={complaints}
         isLoading={isTableLoading}
@@ -284,14 +263,19 @@ export default function Complain() {
           },
         ]}
         buttons={
-          <AuthorizationBoundary isElement permissions={"complaints.export"}>
-            <ExportButton
-              service={() =>
-                exportComplaintsService({
-                  ...formatFilters(filters),
-                })
+          <AuthorizationBoundary isElement permissions={"complaints.create"}>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
-            />
+              onClick={() => handleOpenModal("create")}
+            >
+              إضافة طلب جديد
+            </Button>
           </AuthorizationBoundary>
         }
       />

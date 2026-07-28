@@ -119,6 +119,38 @@ const headerData: Record<string, NavBarItem> = {
       { name: "صوت الموظف" },
     ],
   },
+
+  complain: {
+    label: "الشكاوي",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "صوت الموظف", path: "/services/other-services/employee-voice" },
+      { name: "الشكاوي" },
+    ],
+  },
+  suggestions: {
+    label: "الإقتراحات و المبادرات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "صوت الموظف", path: "/services/other-services/employee-voice" },
+      { name: "الإقتراحات و المبادرات" },
+    ],
+  },
+  inquiries: {
+    label: "الإستفسارات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الخدمات" },
+      { name: "خدمات أخرى" },
+      { name: "صوت الموظف", path: "/services/other-services/employee-voice" },
+      { name: "الإستفسارات" },
+    ],
+  },
+
   "calendar-meetings": {
     label: "التقويم و الإجتماعات",
     crumbs: [

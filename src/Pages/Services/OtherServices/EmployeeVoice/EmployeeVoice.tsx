@@ -1,125 +1,80 @@
-import { Box, Grid } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { CardActionArea, Grid, IconButton, Typography } from "@mui/material";
 
-import CustomTabs from "@/Components/CustomTabs";
-import { getEmployeeVoiceCountsService } from "@/services/employeeVoice/employeeVoice";
-import useToaster from "@/utils/hooks/useSnackbar";
-import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 
-import Complains from "./components/Complain/Complain";
-import Inquiries from "./components/Inquiries/Inquiries";
-import Suggestions from "./components/Suggestions/Suggestions";
+import { SvgColor } from "@/Components/SvgColor";
 import useHasPermission from "@/utils/hooks/useHasPermission";
+import { Link } from "react-router-dom";
 
-const tabs = [
+const pages = [
   {
     label: "الشكاوي",
-    content: <Complains />,
+    url: "/services/other-services/employee-voice/complain",
     permissionKey: "complaints.view_any",
+    desc: "تقديم ومتابعة طلبات الشكاوى",
+    icon: "/assets/images/icons/complain.svg",
+    iconColor: "#B42318",
+    iconBgColor: "#FEF3F2",
   },
   {
     label: "الإقتراحات و المبادرات",
-    content: <Suggestions />,
+    url: "/services/other-services/employee-voice/suggestions",
     permissionKey: "suggestions.view_any",
+    desc: "تقديم ومتابعة طلبات الإقتراحات و المبادرات",
+    icon: "/assets/images/icons/idea.svg",
+    iconColor: "#B54708",
+    iconBgColor: "#FFFAEB",
   },
   {
     label: "الإستفسارات",
-    content: <Inquiries />,
+    url: "/services/other-services/employee-voice/inquiries",
     permissionKey: "inquiries.view_any",
-  },
-];
-
-const cardsConfig = [
-  {
-    key: "total" as const,
-    title: "إجمالي الطلبات",
-    icon: "/assets/images/icons/files.svg",
-  },
-  {
-    key: "complaints" as const,
-    title: "شكوى",
-    icon: "/assets/images/icons/complain.svg",
-  },
-  {
-    key: "suggestions" as const,
-    title: "اقتراح و مبادرة",
-    icon: "/assets/images/icons/idea.svg",
-  },
-  {
-    key: "inquiries" as const,
-    title: "استفسار",
+    desc: "تقديم ومتابعة طلبات الإستفسارات",
     icon: "/assets/images/icons/nav/question.svg",
+    iconColor: "#175CD3",
+    iconBgColor: "#EFF8FF",
   },
 ];
-
-type EmployeeVoiceCountsResponse = {
-  counts: {
-    total: number;
-    complaints: number;
-    suggestions: number;
-    inquiries: number;
-  };
-};
 
 export default function EmployeeVoice() {
-  const toast = useToaster();
   const hasPermission = useHasPermission();
-
-  const { data, isLoading, isError } = useQuery<EmployeeVoiceCountsResponse>({
-    queryKey: ["employee-voice-counts"],
-    queryFn: getEmployeeVoiceCountsService,
-  });
-
-  useEffect(() => {
-    if (!isError) {
-      return;
-    }
-
-    toast.error({
-      title: "حدث خطأ غير متوقع",
-      msg: "تعذر تحميل إحصائيات صوت الموظف.",
-    });
-  }, [isError, toast]);
-
-  const cards = cardsConfig.map((card) => ({
-    ...card,
-    count: data?.counts?.[card.key] ?? 0,
-  }));
 
   return (
     <div>
-      <Box sx={{ mb: 4 }}>
-        <BreadCrumbs
-          crumbs={[
-            { name: "الرئيسية", path: "/" },
-            { name: "الخدمات" },
-            { name: "خدمات أخرى" },
-            { name: "صوت الموظف" },
-          ]}
-        />
-      </Box>
-      <SectionTitle
-        title="صوت الموظف"
-        description="شاركنا آرائك ومقترحاتك واستفساراتك لتحسين بيئة العمل "
-      />
-      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
-        {cards.map((item) => (
-          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.key}>
-            <CustomCard
-              count={item.count}
-              title={item.title}
-              icon={item.icon}
-              isLoading={isLoading}
-            />
-          </Grid>
-        ))}
+      <SectionTitle title="شارك معنا مقترحاتك واستفساراتك لتحسين بيئة العمل" />
+
+      <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
+        {pages
+          ?.filter((tab) => hasPermission(tab.permissionKey) !== false)
+          .map((page) => (
+            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={page.label}>
+              <CardActionArea
+                sx={{ p: 0, borderRadius: "8px" }}
+                component={Link}
+                to={page?.url}
+              >
+                <CustomCard
+                  icon={page.icon}
+                  iconColor={page.iconColor}
+                  iconBgColor={page.iconBgColor}
+                >
+                  <Typography variant="h6">{page.label}</Typography>
+                  <Typography variant="body2" sx={{ marginBlock: 2 }}>
+                    {page.desc}
+                  </Typography>
+                  <IconButton sx={{ alignSelf: "end" }}>
+                    <SvgColor
+                      src="/assets/images/icons/open.svg"
+                      width={12}
+                      color="#161616"
+                    />
+                  </IconButton>
+                </CustomCard>
+              </CardActionArea>
+            </Grid>
+          ))}
       </Grid>
-      <CustomTabs
-        tabs={tabs?.filter((tab) => hasPermission(tab.permissionKey) !== false)}
-      />
     </div>
   );
 }

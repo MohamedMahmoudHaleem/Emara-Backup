@@ -1,26 +1,26 @@
-import ExportButton from "@/Components/ExportButton";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
-import {
-  deleteSuggestionService,
-  exportSuggestionsService,
-  getSuggestionsService,
-} from "@/services/employeeVoice/suggestions";
-import { formatFilters } from "@/utils/helpers/formatFilters";
+import { Box, Button, IconButton, Stack } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
-import { Box, Button, IconButton, Stack } from "@mui/material";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import CreateSuggestionModal from "./CreateSuggestionModal";
+
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
-  type SuggestionRecord,
-  type SuggestionsIndexResponse,
-} from "./suggestions.types";
+  deleteInquiryService,
+  getInquiriesService,
+} from "@/services/employeeVoice/inquiries";
+import { formatFilters } from "@/utils/helpers/formatFilters";
+import CreateInquiryModal from "./CreateInquiryModal";
+import {
+  type InquiriesIndexResponse,
+  type InquiryRecord,
+} from "./inquiries.types";
 
 const statusValues: StatusType[] = [
   "urgent",
@@ -42,7 +42,7 @@ function isKnownStatus(value?: string): value is StatusType {
   return statusValues.includes(value as StatusType);
 }
 
-export default function Suggestions() {
+export default function Inquiries() {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const { enums } = useEnums();
@@ -53,20 +53,17 @@ export default function Suggestions() {
   const [modalMode, setModalMode] = useState<"create" | "edit" | "view">(
     "create",
   );
-  const [selectedSuggestionId, setSelectedSuggestionId] = useState<
-    number | null
-  >(null);
-  const [selectedSuggestionCanEdit, setSelectedSuggestionCanEdit] =
-    useState(false);
-  const [deleteSuggestionId, setDeleteSuggestionId] = useState<number | null>(
+  const [selectedInquiryId, setSelectedInquiryId] = useState<number | null>(
     null,
   );
+  const [selectedInquiryCanEdit, setSelectedInquiryCanEdit] = useState(false);
+  const [deleteInquiryId, setDeleteInquiryId] = useState<number | null>(null);
 
   const { data, isLoading, isFetching, isError } =
-    useQuery<SuggestionsIndexResponse>({
-      queryKey: ["employee-voice-suggestions", currentPage, filters],
+    useQuery<InquiriesIndexResponse>({
+      queryKey: ["employee-voice-inquiries", currentPage, filters],
       queryFn: () =>
-        getSuggestionsService({
+        getInquiriesService({
           page: currentPage,
           filters: formatFilters(filters),
         }),
@@ -80,44 +77,44 @@ export default function Suggestions() {
 
     toast.error({
       title: "حدث خطأ غير متوقع",
-      msg: "تعذر تحميل المبادرات. حاول مرة أخرى.",
+      msg: "تعذر تحميل الاقتراحات. حاول مرة أخرى.",
     });
   }, [isError, toast]);
 
-  const suggestions = data?.data ?? [];
+  const inquiries = data?.data ?? [];
   const meta = data?.meta;
 
   const totalPages = meta?.last_page ?? 1;
-  const totalItems = meta?.total ?? suggestions.length;
-  const perPage = meta?.per_page ?? (suggestions.length || 10);
+  const totalItems = meta?.total ?? inquiries.length;
+  const perPage = meta?.per_page ?? (inquiries.length || 10);
 
-  const deleteSuggestion = useMutation({
+  const deleteInquiry = useMutation({
     mutationFn: async () => {
-      if (!deleteSuggestionId) {
+      if (!deleteInquiryId) {
         return;
       }
 
-      return await deleteSuggestionService({
-        id: deleteSuggestionId,
+      return await deleteInquiryService({
+        id: deleteInquiryId,
       });
     },
     onSuccess: () => {
       toast.success({
         title: "تم الحذف بنجاح",
-        msg: "تم حذف المبادرة بنجاح.",
+        msg: "تم حذف الاقتراح بنجاح.",
       });
       queryClient.invalidateQueries({
-        queryKey: ["employee-voice-suggestions"],
+        queryKey: ["employee-voice-inquiries"],
       });
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-counts"],
       });
-      setDeleteSuggestionId(null);
+      setDeleteInquiryId(null);
     },
     onError: () => {
       toast.error({
         title: "حدث خطأ غير متوقع",
-        msg: "تعذر حذف المبادرة. حاول مرة أخرى.",
+        msg: "تعذر حذف الاقتراح. حاول مرة أخرى.",
       });
     },
   });
@@ -131,10 +128,10 @@ export default function Suggestions() {
   }, []);
 
   const handleOpenModal = useCallback(
-    (mode: "create" | "edit" | "view", suggestion?: SuggestionRecord) => {
+    (mode: "create" | "edit" | "view", inquiry?: InquiryRecord) => {
       setModalMode(mode);
-      setSelectedSuggestionId(suggestion?.id ?? null);
-      setSelectedSuggestionCanEdit(Boolean(suggestion?.actions?.is_editable));
+      setSelectedInquiryId(inquiry?.id ?? null);
+      setSelectedInquiryCanEdit(Boolean(inquiry?.actions?.is_editable));
       setModalOpen(true);
     },
     [],
@@ -144,17 +141,14 @@ export default function Suggestions() {
     () => [
       { key: "id", label: "رقم الطلب" },
       { key: "created_at.human", label: "تاريخ الطلب" },
-      { key: "title", label: "عنوان المبادرة" },
-      { key: "type.label", label: "نوع المبادرة" },
+      { key: "title", label: "عنوان الاقتراح" },
+      { key: "type.label", label: "نوع الاقتراح" },
       {
         key: "status.value",
         label: "حالة الطلب",
         renderValue: (row: Record<string, any>) => {
-          const suggestion = row as SuggestionRecord;
-          return renderStatusChip(
-            suggestion.status?.value,
-            suggestion.status?.label,
-          );
+          const inquiry = row as InquiryRecord;
+          return renderStatusChip(inquiry.status?.value, inquiry.status?.label);
         },
       },
       {
@@ -162,31 +156,31 @@ export default function Suggestions() {
         label: "الإجراءات",
         sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
         renderValue: (row: Record<string, any>) => {
-          const suggestion = row as SuggestionRecord;
+          const inquiry = row as InquiryRecord;
           return (
             <Stack direction="row" gap={1}>
-              {suggestion.actions?.is_viewable && (
+              {inquiry.actions?.is_viewable && (
                 <IconButton
-                  onClick={() => handleOpenModal("view", suggestion)}
+                  onClick={() => handleOpenModal("view", inquiry)}
                   sx={{ width: "32px", height: "32px" }}
                 >
                   <img src="/assets/images/icons/eye.svg" />
                 </IconButton>
               )}
-              {suggestion.actions?.is_editable && (
+              {inquiry.actions?.is_editable && (
                 <IconButton
-                  onClick={() => handleOpenModal("edit", suggestion)}
+                  onClick={() => handleOpenModal("edit", inquiry)}
                   sx={{ width: "32px", height: "32px" }}
                 >
                   <img src="/assets/images/icons/edit.svg" />
                 </IconButton>
               )}
 
-              {suggestion.actions?.is_deletable && (
+              {inquiry.actions?.is_deletable && (
                 <IconButton
                   onClick={() =>
-                    typeof suggestion.id === "number" &&
-                    setDeleteSuggestionId(suggestion.id)
+                    typeof inquiry.id === "number" &&
+                    setDeleteInquiryId(inquiry.id)
                   }
                   sx={{ width: "32px", height: "32px" }}
                 >
@@ -209,30 +203,11 @@ export default function Suggestions() {
 
   return (
     <Box>
-      <SectionTitle
-        title="تقديم مبادرة"
-        description="شاركنا أفكارك ومقترحاتك لتحسين بيئة العمل والخدمات"
-        button={
-          <AuthorizationBoundary isElement permissions={"suggestions.create"}>
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor
-                  width={20}
-                  src="/assets/images/icons/plus-circle.svg"
-                />
-              }
-              onClick={() => handleOpenModal("create")}
-            >
-              طلب مبادرة جديدة
-            </Button>
-          </AuthorizationBoundary>
-        }
-      />
+      <SectionTitle title="تقديم ومتابعة طلبات الاستفسارات" />
       <CustomTable
-        title="طلبات المبادرات"
+        title="الطلبات"
         columns={columns}
-        rows={suggestions}
+        rows={inquiries}
         isLoading={isTableLoading}
         hasPagination
         totalPagesCount={totalPages}
@@ -253,9 +228,9 @@ export default function Suggestions() {
           },
           {
             type: "select",
-            label: "نوع الاقتراح",
+            label: "نوع الاستفسار",
             name: "type",
-            options: enums?.employee_voice?.suggestions?.type,
+            options: enums?.employee_voice?.inquiries?.type,
           },
           {
             type: "select",
@@ -265,37 +240,42 @@ export default function Suggestions() {
           },
         ]}
         buttons={
-          <AuthorizationBoundary isElement permissions={"suggestions.export"}>
-            <ExportButton
-              service={() =>
-                exportSuggestionsService({
-                  ...formatFilters(filters),
-                })
+          <AuthorizationBoundary isElement permissions={"inquiries.create"}>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
               }
-            />
+              onClick={() => handleOpenModal("create")}
+            >
+              إضافة طلب جديد
+            </Button>
           </AuthorizationBoundary>
         }
       />
-      <CreateSuggestionModal
+      <CreateInquiryModal
         open={modalOpen}
         mode={modalMode}
-        suggestionId={selectedSuggestionId}
-        canEdit={selectedSuggestionCanEdit}
+        inquiryId={selectedInquiryId}
+        canEdit={selectedInquiryCanEdit}
         onSwitchToEdit={() => setModalMode("edit")}
         onClose={() => {
           setModalOpen(false);
           setModalMode("create");
-          setSelectedSuggestionId(null);
-          setSelectedSuggestionCanEdit(false);
+          setSelectedInquiryId(null);
+          setSelectedInquiryCanEdit(false);
         }}
       />
       <DeleteDialogue
-        open={Boolean(deleteSuggestionId)}
-        close={() => setDeleteSuggestionId(null)}
-        title="حذف طلب المبادرة"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذه المبادرة؟ لا يمكن التراجع عن هذا الإجراء."
-        onDelete={deleteSuggestion.mutateAsync}
-        loading={deleteSuggestion.isPending}
+        open={Boolean(deleteInquiryId)}
+        close={() => setDeleteInquiryId(null)}
+        title="حذف طلب الاقتراح"
+        subtitle="هل أنت متأكد من أنك تريد حذف هذا الاقتراح؟ لا يمكن التراجع عن هذا الإجراء."
+        onDelete={deleteInquiry.mutateAsync}
+        loading={deleteInquiry.isPending}
       />
     </Box>
   );
