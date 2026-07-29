@@ -1,33 +1,39 @@
+import { SvgColor } from "@/Components/SvgColor";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getNotesService } from "@/services/notes";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomPagination from "@Components/CustomTable/CustomPagination";
 import TableTopBar from "@Components/CustomTable/TableTopBar";
 import SectionTitle from "@Components/SectionTitle";
-import { Button, Grid } from "@mui/material";
+import { Box, Button, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { TNote } from "./note.type";
 import NoteCard from "./NoteCard";
 import CreateNotesModal from "./NotesModal/CreateNotesModal";
 import EditNotesModal from "./NotesModal/EditNotesModal/EditNotesModal";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const NotesCounts = {
   total: {
     title: "إجمالي الملاحظات",
     icon: "/assets/images/icons/notes/sticky-note.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
   },
   favorite: {
     title: "الملاحظات المفضلة",
     icon: "/assets/images/icons/Astar.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
   },
   pinned: {
     title: "الملاحظات المثبتة",
     icon: "/assets/images/icons/notes/pin.svg",
+    iconBgColor: "#F9FAFB",
+    iconColor: "#161616",
   },
 };
 
@@ -63,110 +69,106 @@ export default function Notes() {
 
   return (
     <>
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "الخدمات" },
-          { name: "خدمات أخرى" },
-          { name: "الملاحظات" },
-        ]}
-      />
-
-      <SectionTitle
-        title="الملاحظات"
-        description="دوّن أفكارك وملاحظاتك المهمة الخاصة بك"
-        button={
-          <AuthorizationBoundary isElement permissions={"notes.create"}>
-            <Button
-              startIcon={<img src="/assets/images/icons/plus-circle.svg" />}
-              variant="contained"
-              onClick={() => openNotesModal()}
-            >
-              إضافة ملاحظة جديدة
-            </Button>
-          </AuthorizationBoundary>
-        }
-        sx={{ my: 4 }}
-      />
+      <SectionTitle title="الملاحظات" />
 
       <Grid container spacing={3} sx={{ mb: 4 }}>
         {Object.entries(NotesCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
             <CustomCard
-              count={counts && counts[key]}
+              count={counts?.[key]}
               title={item.title}
               icon={item.icon}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
             />
           </Grid>
         ))}
       </Grid>
 
-      <TableTopBar
-        title="جميع الملاحظات"
-        hasSearch
-        filters={[
-          {
-            type: "date-range",
-            label: "تاريخ الطلب",
-            children: [
-              { name: "created_at_from", label: "من" },
-              { name: "created_at_to", label: "إلى" },
-            ],
-          },
-          {
-            label: "عنوان الملاحظة",
-            name: "title",
-            type: "text",
-          },
-          {
-            name: "type",
-            label: " نوع الملاحظة",
-            type: "select",
-            options: enums?.notes?.type,
-          },
-          {
-            name: "is_favorite",
-            label: "إضافة كمفضلة",
-            type: "checkbox",
-          },
-          {
-            name: "is_pinned",
-            label: "إضافة كمثبتة",
-            type: "checkbox",
-          },
-        ]}
-        setFiltersValue={setFilters}
-        filtersValue={filters}
-        searchText={search}
-        setSearchText={setSearch}
-      />
+      <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+        <TableTopBar
+          title="الملاحظات"
+          hasSearch
+          filters={[
+            {
+              type: "date-range",
+              label: "تاريخ الطلب",
+              children: [
+                { name: "created_at_from", label: "من" },
+                { name: "created_at_to", label: "إلى" },
+              ],
+            },
+            {
+              label: "عنوان الملاحظة",
+              name: "title",
+              type: "text",
+            },
+            {
+              name: "type",
+              label: " نوع الملاحظة",
+              type: "select",
+              options: enums?.notes?.type,
+            },
+            {
+              name: "is_favorite",
+              label: "إضافة كمفضلة",
+              type: "checkbox",
+            },
+            {
+              name: "is_pinned",
+              label: "إضافة كمثبتة",
+              type: "checkbox",
+            },
+          ]}
+          setFiltersValue={setFilters}
+          filtersValue={filters}
+          searchText={search}
+          setSearchText={setSearch}
+          buttons={
+            <AuthorizationBoundary isElement permissions={"notes.create"}>
+              <Button
+                variant="contained"
+                startIcon={
+                  <SvgColor
+                    width={20}
+                    src="/assets/images/icons/plus-circle.svg"
+                  />
+                }
+                onClick={() => openNotesModal()}
+              >
+                إضافة ملاحظة جديدة
+              </Button>
+            </AuthorizationBoundary>
+          }
+        />
 
-      <Grid container spacing={2}>
-        {notes?.map((note: TNote) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={note.id}>
-            <NoteCard note={note} openNotesModal={openNotesModal} />
-          </Grid>
-        ))}
-      </Grid>
-      <CreateNotesModal
-        open={openRequestModal?.open && !openRequestModal?.request}
-        onClose={handleCloseModal}
-      />
-      <EditNotesModal
-        open={
-          openRequestModal?.request?.id && openRequestModal
-            ? openRequestModal
-            : { open: false }
-        }
-        onClose={handleCloseModal}
-      />
-      <CustomPagination
-        page={currentPage}
-        totalPages={meta?.last_page}
-        totalItems={meta?.total}
-        itemsPerPage={12}
-        onPageChange={setCurrentPage}
-      />
+        <Grid container spacing={2}>
+          {notes?.map((note: TNote) => (
+            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={note.id}>
+              <NoteCard note={note} openNotesModal={openNotesModal} />
+            </Grid>
+          ))}
+        </Grid>
+        <CreateNotesModal
+          open={openRequestModal?.open && !openRequestModal?.request}
+          onClose={handleCloseModal}
+        />
+        <EditNotesModal
+          open={
+            openRequestModal?.request?.id && openRequestModal
+              ? openRequestModal
+              : { open: false }
+          }
+          onClose={handleCloseModal}
+        />
+        <CustomPagination
+          page={currentPage}
+          totalPages={meta?.last_page}
+          totalItems={meta?.total}
+          itemsPerPage={12}
+          onPageChange={setCurrentPage}
+        />
+      </Box>
     </>
   );
 }

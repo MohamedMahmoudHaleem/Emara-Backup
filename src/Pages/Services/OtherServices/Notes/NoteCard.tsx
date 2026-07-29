@@ -18,6 +18,7 @@ const AttendingBox = styled(Box)(() => ({
   gap: "5px",
   width: "fit-content",
   border: "1px solid #E5E7EB",
+  backgroundColor: "#F9FAFB",
 }));
 
 const BoxStyled = styled(Box)(() => ({
@@ -98,7 +99,8 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
         sx={{
           borderRadius: "16px",
           p: 2,
-          backgroundColor: "bg.secondary",
+          backgroundColor: "#F3F4F6",
+          height: "100%",
           cursor: "pointer",
         }}
         onClick={() => openNotesModal(note)}
@@ -112,14 +114,18 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
             sx={{
               width: "48px",
               height: "48px",
-              backgroundColor: "background.paper",
               borderRadius: "50%",
+              backgroundColor: "#fff",
               display: "grid",
               placeItems: "center",
               mb: 3,
             }}
           >
-            <img src="/assets/images/icons/notes/note.svg" alt="" />
+            <SvgColor
+              src="/assets/images/icons/notes/note.svg"
+              width={24}
+              color="#067647"
+            />
           </Box>
 
           <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
