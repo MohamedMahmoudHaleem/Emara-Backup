@@ -10,7 +10,7 @@ export default function CompletedRequestsChart() {
 
   const { data, isPending } = useQuery({
     queryFn: () => getWorkCardCompletedChartService({ period }),
-    queryKey: ["work-card-completed-requests", period],
+    queryKey: ["charts", "work-card", "completed-requests", period],
   });
 
   return (

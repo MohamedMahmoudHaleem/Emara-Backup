@@ -8,6 +8,7 @@ import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
+import { invalidateChartQueries } from "@utils/helpers/invalidateChartQueries";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import MaintenanceRequestForm from "./MaintenanceRequestForm";
@@ -73,6 +74,7 @@ export default function CreateMaintenanceRequestModal({
     onSuccess: (data: any) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
+        invalidateChartQueries(queryClient, "maintenance");
         toast.success({
           title: "تم إرسال الطلب بنجاح",
           msg: "تم إنشاء طلب صيانة جديد.",

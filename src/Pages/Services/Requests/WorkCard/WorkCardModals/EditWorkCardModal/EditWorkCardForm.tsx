@@ -4,6 +4,7 @@ import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
+import { invalidateChartQueries } from "@utils/helpers/invalidateChartQueries";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -88,6 +89,7 @@ export default function EditWorkCardForm({
         queryClient.invalidateQueries({
           queryKey: ["show-work-card-request", request?.id],
         });
+        invalidateChartQueries(queryClient, "work-card");
         toast.success({
           title: "تم التعديل بنجاح",
           msg: "تم تعديل الطلب بنجاح",

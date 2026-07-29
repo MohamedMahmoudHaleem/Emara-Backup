@@ -14,6 +14,7 @@ import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
+import { invalidateChartQueries } from "@utils/helpers/invalidateChartQueries";
 import { useState } from "react";
 import { type TWorkCardRequest } from "./workCard.type";
 import WorkCardCharts from "./WorkCardCharts/WorkCardCharts";
@@ -89,6 +90,7 @@ export default function WorkCard() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
+      invalidateChartQueries(queryClient, "work-card");
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف طلب بطاقة العمل.",

@@ -10,7 +10,7 @@ export default function FrequentlyRequestsChart() {
 
   const { data, isPending } = useQuery({
     queryFn: () => getMaintenanceFrequentlyChartService({ period }),
-    queryKey: ["maintenance-frequently-requests", period],
+    queryKey: ["charts", "maintenance", "frequently-requests", period],
   });
 
   return (

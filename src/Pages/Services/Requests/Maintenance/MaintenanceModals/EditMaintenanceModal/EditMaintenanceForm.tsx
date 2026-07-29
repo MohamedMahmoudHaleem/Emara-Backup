@@ -4,6 +4,7 @@ import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
@@ -82,6 +83,7 @@ export default function EditMaintenanceForm({
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
+        invalidateChartQueries(queryClient, "maintenance");
         toast.success({
           title: "تم تعديل الطلب بنجاح",
           msg: "تم تعديل طلب صيانة.",

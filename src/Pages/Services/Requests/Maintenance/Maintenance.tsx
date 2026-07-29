@@ -14,6 +14,7 @@ import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
+import { invalidateChartQueries } from "@utils/helpers/invalidateChartQueries";
 import { useState } from "react";
 import MaintenanceCharts from "./MaintenanceCharts/MaintenanceCharts";
 import CreateMaintenanceRequestModal from "./MaintenanceModals/CreateMaintenanceRequestModal";
@@ -89,6 +90,7 @@ export default function Maintenance() {
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
+      invalidateChartQueries(queryClient, "maintenance");
       toast.success({
         title: "تم حذف الطلب بنجاح",
         msg: "تم حذف طلب صيانة.",

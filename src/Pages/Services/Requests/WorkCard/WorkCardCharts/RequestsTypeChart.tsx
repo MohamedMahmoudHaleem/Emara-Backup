@@ -10,7 +10,7 @@ export default function RequestsTypeChart() {
 
   const { data, isPending } = useQuery({
     queryFn: () => getWorkCardTypeChartService({ period }),
-    queryKey: ["work-card-type-chart", period],
+    queryKey: ["charts", "work-card", "type-chart", period],
   });
 
   return (

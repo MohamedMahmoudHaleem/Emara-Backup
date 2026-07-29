@@ -10,7 +10,7 @@ export default function RequestsTypeChart() {
 
   const { data, isPending } = useQuery({
     queryFn: () => getMaintenanceLevelChartService({ period }),
-    queryKey: ["maintenance-level-chart", period],
+    queryKey: ["charts", "maintenance", "level-chart", period],
   });
 
   return (

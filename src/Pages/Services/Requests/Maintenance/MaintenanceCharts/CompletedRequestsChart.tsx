@@ -10,7 +10,7 @@ export default function CompletedRequestsChart() {
 
   const { data, isPending } = useQuery({
     queryFn: () => getMaintenanceCompletedChartService({ period }),
-    queryKey: ["maintenance-completed-requests", period],
+    queryKey: ["charts", "maintenance", "completed-requests", period],
   });
 
   return (

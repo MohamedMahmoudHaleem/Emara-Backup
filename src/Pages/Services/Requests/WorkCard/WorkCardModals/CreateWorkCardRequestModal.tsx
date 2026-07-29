@@ -8,6 +8,7 @@ import CustomModal from "@Components/CustomModal";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
+import { invalidateChartQueries } from "@utils/helpers/invalidateChartQueries";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { TWorkCardRequest } from "../workCard.type";
@@ -73,6 +74,7 @@ export default function CreateWorkCardRequestModal({ open, onClose }: Props) {
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
+        invalidateChartQueries(queryClient, "work-card");
         toast.success({
           title: "تم ارسال الطلب بنجاح",
           msg: "تم انشاء طلب بطاقة العمل جديد",
