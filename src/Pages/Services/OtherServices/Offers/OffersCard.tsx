@@ -53,7 +53,7 @@ export default function OffersCard({ offer }: OffersCardProps) {
           borderRadius: "16px",
           p: 2,
           backgroundColor: "bg.secondary",
-          mt: 2,
+          height: "100%",
         }}
       >
         <Box
