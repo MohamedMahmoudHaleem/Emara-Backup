@@ -6,6 +6,7 @@ import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
@@ -65,6 +66,7 @@ export default function CreateTechnicalSupportRequestModal({
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-technical-support"] });
+        invalidateChartQueries(queryClient, "technical-support");
         toast.success({
           title: "تم إرسال الطلب بنجاح",
           msg: "تم إنشاء طلب دعم فني جديد.",

@@ -14,9 +14,11 @@ import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useState } from "react";
 import CreateTechnicalSupportRequestModal from "./TechnicalSupportModals/CreateTechnicalSupportRequestModal";
 import EditTechnicalSupportRequestModal from "./TechnicalSupportModals/EditTechnicalSupportRequestModal";
+import TechnicalSupportCharts from "./TechnicalSupportCharts/TechnicalSupportCharts";
 
 const techCount = {
   total: {
@@ -91,6 +93,7 @@ export default function TechnicalSupport() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-technical-support"] });
+      invalidateChartQueries(queryClient, "technical-support");
       toast.success({ title: "تم حذف الطلب", msg: "تم حذف طلب دعم فني." });
       handleCloseDeleteModal();
     },
@@ -118,6 +121,7 @@ export default function TechnicalSupport() {
           </Grid>
         ))}
       </Grid>
+      <TechnicalSupportCharts />
       <CustomTable
         title="الطلبات"
         columns={[
