@@ -1,40 +1,48 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
-import CustomCard from "@Components/CustomCard";
-import SectionTitle from "@Components/SectionTitle";
-import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
-
-import CustomTable from "@/Components/CustomTable/CustomTable";
-import DeleteDialogue from "@/Components/DeleteDialogue";
-import ExportButton from "@/Components/ExportButton";
 import StatusChip, { StatusType } from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteQuestionnaireService,
-  exportQuestionnairesService,
   getQuestionnairesService,
 } from "@/services/questionnaires";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
+import CustomCard from "@Components/CustomCard";
+import CustomTable from "@Components/CustomTable/CustomTable";
+import DeleteDialogue from "@Components/DeleteDialogue";
+import SectionTitle from "@Components/SectionTitle";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { IQuestionnaire } from "./types/questionnaires.type";
 
 const countCards = {
   total: {
     title: "إجمالي الطلبات",
     icon: "/assets/images/icons/files.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
   },
   under_review: {
     title: "الطلبات قيد المراجعة",
     icon: "/assets/images/icons/reload.svg",
+    iconBgColor: "#FFFAEB",
+    iconColor: "#b54708",
   },
   completed: {
     title: "الطلبات المكتملة",
-    icon: "/assets/images/icons/check-circle.svg",
+    icon: "/assets/images/icons/correct-circle.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
+  },
+  rejected: {
+    title: "الطلبات المرفوضة",
+    icon: "/assets/images/icons/cancel-circle.svg",
+    iconBgColor: "#FEF3F2",
+    iconColor: "#B42318",
   },
 };
 
@@ -100,50 +108,17 @@ export default function Questionnaires() {
   return (
     <>
       <Box>
-        <Box sx={{ mb: 4 }}>
-          <BreadCrumbs
-            crumbs={[
-              { name: "الرئيسية", path: "/" },
-              { name: "الخدمات" },
-              { name: "خدمات أخرى" },
-              { name: "الإستبيانات" },
-            ]}
-          />
-        </Box>
-
-        <SectionTitle
-          title="الإستبيانات"
-          description="تابع و أضف الإستبيانات الخاصة بك"
-          button={
-            <AuthorizationBoundary
-              isElement
-              permissions={"questionnaires.create"}
-            >
-              <Button
-                component={Link}
-                to="create"
-                variant="contained"
-                startIcon={
-                  <SvgColor
-                    width={20}
-                    src="/assets/images/icons/plus-circle.svg"
-                  />
-                }
-              >
-                طلب استبيان جديد
-              </Button>
-            </AuthorizationBoundary>
-          }
-        />
-
-        <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
+        <SectionTitle title="تقديم ومتابعة طلبات الاستبيانات" />
+        <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
           {Object.entries(countCards).map(([key, item]) => (
-            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
+            <Grid size={{ xs: 12, md: 6, lg: 3 }} key={key}>
               <CustomCard
-                count={data?.data?.counts?.[key]}
+                count={data?.data?.counts?.[key] || 0}
                 title={item.title}
                 icon={item.icon}
                 isLoading={isLoading}
+                iconColor={item?.iconColor}
+                iconBgColor={item?.iconBgColor}
               />
             </Grid>
           ))}
@@ -153,7 +128,7 @@ export default function Questionnaires() {
       <Box>
         <CustomTable
           isLoading={isLoading}
-          title="كشف طلبات الإستبيانات"
+          title="الطلبات"
           columns={[
             { key: "id", label: "رقم الطلب" },
             { key: "created_at", label: "تاريخ الطلب" },
@@ -166,7 +141,7 @@ export default function Questionnaires() {
               renderValue: (row: any) => {
                 return (
                   <Stack direction="row" gap={1}>
-                    {row.actions?.is_viewable && (
+                    {row?.actions?.is_viewable && (
                       <IconButton
                         onClick={() =>
                           navigate(
@@ -178,7 +153,7 @@ export default function Questionnaires() {
                         <img src="/assets/images/icons/eye.svg" />
                       </IconButton>
                     )}
-                    {row.actions?.is_editable && (
+                    {row?.actions?.is_editable && (
                       <IconButton
                         onClick={() =>
                           navigate(
@@ -190,7 +165,7 @@ export default function Questionnaires() {
                         <img src="/assets/images/icons/edit.svg" />
                       </IconButton>
                     )}
-                    {row.actions?.is_deletable && (
+                    {row?.actions?.is_deletable && (
                       <IconButton
                         onClick={() => handleDeleteRequest(row?.id)}
                         sx={{ width: "32px", height: "32px" }}
@@ -254,16 +229,20 @@ export default function Questionnaires() {
           buttons={
             <AuthorizationBoundary
               isElement
-              permissions={"questionnaires.export"}
+              permissions={"questionnaires.create"}
             >
-              <ExportButton
-                service={() =>
-                  exportQuestionnairesService({
-                    ...formatFilters(filters),
-                    q,
-                  })
+              <Button
+                variant="contained"
+                startIcon={
+                  <SvgColor
+                    width={20}
+                    src="/assets/images/icons/plus-circle.svg"
+                  />
                 }
-              />
+                onClick={() => navigate("create")}
+              >
+                إضافة طلب جديد
+              </Button>
             </AuthorizationBoundary>
           }
         />
