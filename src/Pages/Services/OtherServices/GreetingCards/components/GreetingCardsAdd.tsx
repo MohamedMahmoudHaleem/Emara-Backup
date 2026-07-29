@@ -118,7 +118,9 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
                     {...field}
                     required
                     label="المُرسل إليه"
-                    fetchItems={getUsersService}
+                    fetchItems={async () =>
+                      await getUsersService({ me: false })
+                    }
                     getOptionLabel={(option: any) => option.name}
                     multiple={true}
                     error={!!errors.user_ids}
