@@ -1,13 +1,7 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
-import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
-import {
-  exportTextMessagesDetailsService,
-  getTextMessagesService,
-} from "@/services/textMessages";
+import { getTextMessagesService } from "@/services/textMessages";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import { Box, Grid, IconButton, Stack, Typography } from "@mui/material";
@@ -20,14 +14,20 @@ const messagesCount = {
   total: {
     title: "إجمالي الرسائل",
     icon: "/assets/images/icons/chat.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3",
+  },
+  unread: {
+    title: "الرسائل الغير المقروءة",
+    icon: "/assets/images/icons/timing.svg",
+    iconBgColor: "#FFFAEB",
+    iconColor: "#b54708",
   },
   read: {
     title: "الرسائل المقروءة",
     icon: "/assets/images/icons/card.svg",
-  },
-  unread: {
-    title: "الرسائل الغير المقروءة",
-    icon: "/assets/images/icons/reload.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
   },
 };
 
@@ -62,20 +62,7 @@ export default function TextMessages() {
         message={selectedMessage}
       />
 
-      <Box sx={{ mb: 4 }}>
-        <BreadCrumbs
-          crumbs={[
-            { name: "الرئيسية", path: "/" },
-            { name: "الأعمال", path: "/business" },
-            { name: "الرسائل النصية" },
-          ]}
-        />
-      </Box>
-
-      <SectionTitle
-        title="الرسائل النصية"
-        description="الرسائل النصية المُستلمة"
-      />
+      <SectionTitle title="الرسائل النصية" />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {Object.entries(messagesCount).map(([key, item]) => (
@@ -84,6 +71,8 @@ export default function TextMessages() {
               count={counts?.[key]}
               title={item.title}
               icon={item.icon}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
             />
           </Grid>
         ))}
@@ -164,11 +153,6 @@ export default function TextMessages() {
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch
-        buttons={
-          <AuthorizationBoundary isElement permissions={"text_messages.export"}>
-            <ExportButton service={exportTextMessagesDetailsService} />
-          </AuthorizationBoundary>
-        }
       />
     </Box>
   );
