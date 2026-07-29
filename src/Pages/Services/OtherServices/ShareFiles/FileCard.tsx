@@ -137,7 +137,7 @@ export default function FileCard({ file, onRefetch }: Props) {
         sx={{
           borderRadius: "16px",
           p: 2,
-          backgroundColor: "bg.secondary",
+          backgroundColor: "#F3F4F6",
           height: "100%",
         }}
       >

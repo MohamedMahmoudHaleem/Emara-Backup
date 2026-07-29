@@ -34,7 +34,7 @@ export function CircularCard({ item }: Props) {
     <Grid size={{ xs: 12, md: 6, lg: 4 }}>
       <Box
         sx={{
-          bgcolor: "#F9FAFB",
+          bgcolor: "#F3F4F6",
           p: "16px",
           display: "flex",
           flexDirection: "column",
@@ -97,6 +97,7 @@ export function CircularCard({ item }: Props) {
               border: "solid 1px #E5E7EB",
               borderRadius: "4px",
               p: "2px 4px",
+              backgroundColor: "#F9FAFB",
             }}
             fontWeight={500}
           >
@@ -120,7 +121,7 @@ export function CircularCard({ item }: Props) {
                 border: "solid 1px",
                 borderRadius: "4px",
                 p: "2px 4px",
-                backgroundColor: `#FFFAEB`,
+                backgroundColor: "#F9FAFB",
                 borderColor: "#FEDF89",
               }}
               fontWeight={500}
@@ -148,6 +149,7 @@ export function CircularCard({ item }: Props) {
                 border: "solid 1px #E5E7EB",
                 borderRadius: "4px",
                 p: "2px 4px",
+                backgroundColor: "#F9FAFB",
                 textTransform: "uppercase",
               }}
               fontWeight={500}

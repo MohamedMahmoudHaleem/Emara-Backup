@@ -34,7 +34,7 @@ export function DecisionCard({ item }: Props) {
     <Grid size={{ xs: 12, md: 6, lg: 4 }}>
       <Box
         sx={{
-          bgcolor: "#F9FAFB",
+          bgcolor: "#F3F4F6",
           p: "16px",
           display: "flex",
           flexDirection: "column",
@@ -96,19 +96,20 @@ export function DecisionCard({ item }: Props) {
               mt: ".4rem",
               border: "solid 1px #E5E7EB",
               borderRadius: "4px",
-              p: "2px 4px",
-            }}
-            fontWeight={500}
-          >
-            <SvgColor
-              color="#000"
-              width={12}
-              src="/assets/images/icons/calendar.svg"
-            />
-            {item.created_at?.human}
-          </Typography>
+               p: "2px 4px",
+               backgroundColor: "#F9FAFB",
+             }}
+             fontWeight={500}
+           >
+             <SvgColor
+               color="#000"
+               width={12}
+               src="/assets/images/icons/calendar.svg"
+             />
+             {item.created_at?.human}
+           </Typography>
 
-          {item.is_most_used && (
+           {item.is_most_used && (
             <Typography
               sx={{
                 fontSize: "12px",
@@ -147,8 +148,9 @@ export function DecisionCard({ item }: Props) {
                 mt: ".4rem",
                 border: "solid 1px #E5E7EB",
                 borderRadius: "4px",
-                p: "2px 4px",
-                textTransform: "uppercase",
+                 p: "2px 4px",
+                 backgroundColor: "#F9FAFB",
+                 textTransform: "uppercase",
               }}
               fontWeight={500}
             >

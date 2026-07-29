@@ -1,15 +1,9 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
-import ExportButton from "@/Components/ExportButton";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getDepartmentsService } from "@/services/department";
-import {
-  exportPoliciesService,
-  getPoliciesService,
-} from "@/services/regulations/policies";
+import { getPoliciesService } from "@/services/regulations/policies";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
@@ -37,18 +31,24 @@ export default function Policies() {
         title: "إجمالي السياسات",
         icon: "/assets/images/icons/calendar.svg",
         count: counts.total ?? 0,
+        iconBgColor: "#EFF8FF",
+        iconColor: "#175cd3",
       },
       {
         id: 2,
         title: "المُضافة حديثًا",
         icon: "/assets/images/icons/timing.svg",
         count: counts.latest ?? 0,
+        iconBgColor: "#FFFAEB",
+        iconColor: "#b54708",
       },
       {
         id: 3,
         title: "الأكثر استخدامًا",
         icon: "/assets/images/icons/check-in-circle.svg",
         count: counts.most_used ?? 0,
+        iconBgColor: "#ECFDF3",
+        iconColor: "#067647",
       },
     ];
   }, [data]);
@@ -60,17 +60,7 @@ export default function Policies() {
   return (
     <>
       <Box>
-        <Box sx={{ mb: 4 }}>
-          <BreadCrumbs
-            crumbs={[
-              { name: "الرئيسية", path: "/" },
-              { name: "الأنظمة واللوائح" },
-              { name: "السياسات" },
-            ]}
-          />
-        </Box>
-
-        <SectionTitle title="السياسات" description="السياسات داخل الإمارة" />
+        <SectionTitle title="السياسات" />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {cards.map((item) => (
@@ -80,72 +70,61 @@ export default function Policies() {
                 title={item.title}
                 icon={item.icon}
                 isLoading={isLoading}
+                iconColor={item?.iconColor}
+                iconBgColor={item?.iconBgColor}
               />
             </Grid>
           ))}
         </Grid>
 
-        <TableTopBar
-          title="الملفات"
-          hasSearch
-          filters={[
-            {
-              type: "date-range",
-              label: "تاريخ الطلب",
-              children: [
-                { name: "created_at_from", label: "من" },
-                { name: "created_at_to", label: "إلى" },
-              ],
-            },
-            {
-              type: "text",
-              label: "اسم الملف",
-              name: "title",
-            },
-            {
-              type: "async-select",
-              label: "الإدارة",
-              name: "department_id",
-              getOptionLabel: (option: any) => option.name,
-              getOptionKey: (option: any) => option.id,
-              service: getDepartmentsService,
-            },
-            {
-              name: "is_most_used",
-              label: "الأكثر استخدامًا",
-              type: "checkbox",
-            },
-          ]}
-          setFiltersValue={setFilters}
-          filtersValue={filters}
-          searchText={search}
-          setSearchText={setSearch}
-          buttons={
-            <AuthorizationBoundary
-              isElement
-              permissions={"regulations.policies.export"}
-            >
-              <ExportButton
-                service={() =>
-                  exportPoliciesService({
-                    ...formatFilters(filters),
-                    q,
-                  })
-                }
-              />
-            </AuthorizationBoundary>
-          }
-        />
-        <PoliciesList items={items} isLoading={isLoading} />
+        <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+          <TableTopBar
+            title="الملفات"
+            hasSearch
+            filters={[
+              {
+                type: "date-range",
+                label: "تاريخ الطلب",
+                children: [
+                  { name: "created_at_from", label: "من" },
+                  { name: "created_at_to", label: "إلى" },
+                ],
+              },
+              {
+                type: "text",
+                label: "اسم الملف",
+                name: "title",
+              },
+              {
+                type: "async-select",
+                label: "الإدارة",
+                name: "department_id",
+                getOptionLabel: (option: any) => option.name,
+                getOptionKey: (option: any) => option.id,
+                service: getDepartmentsService,
+              },
+              {
+                name: "is_most_used",
+                label: "الأكثر استخدامًا",
+                type: "checkbox",
+              },
+            ]}
+            setFiltersValue={setFilters}
+            filtersValue={filters}
+            searchText={search}
+            setSearchText={setSearch}
+          />
+          <PoliciesList items={items} isLoading={isLoading} />
 
-        <CustomPagination
-          page={page}
-          totalPages={data?.meta?.last_page}
-          totalItems={data?.meta?.total}
-          itemsPerPage={data?.meta?.per_page}
-          onPageChange={setPage}
-          isLoading={isLoading}
-        />
+          <CustomPagination
+            page={page}
+            totalPages={data?.meta?.last_page}
+            totalItems={data?.meta?.total}
+            itemsPerPage={data?.meta?.per_page}
+            onPageChange={setPage}
+            isLoading={isLoading}
+          />
+        </Box>
       </Box>
     </>
   );
