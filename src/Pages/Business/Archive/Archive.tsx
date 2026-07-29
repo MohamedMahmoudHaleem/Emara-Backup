@@ -1,18 +1,12 @@
-import ExportButton from "@/Components/ExportButton";
 import StatusChip from "@/Components/StatusChip";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
-import {
-  deleteArchiveService,
-  exportArchiveService,
-  getArchivesService,
-} from "@/services/archives";
+import { deleteArchiveService, getArchivesService } from "@/services/archives";
 import { downloadAttachmentService } from "@/services/attachment";
 import { downloadFile } from "@/services/downloadFile";
 import { IAttachment } from "@/types/attachment.type";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
@@ -30,14 +24,20 @@ const archiveCounts = {
   total: {
     title: "إجمالي الملفات",
     icon: "/assets/images/icons/file.svg",
-  },
-  archived: {
-    title: "الملفات المؤرشفة",
-    icon: "/assets/images/icons/archived.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3",
   },
   unarchived: {
     title: "الملفات الغير المؤرشفة",
     icon: "/assets/images/icons/unArchive.svg",
+    iconBgColor: "#FFFAEB",
+    iconColor: "#b54708",
+  },
+  archived: {
+    title: "الملفات المؤرشفة",
+    icon: "/assets/images/icons/archived.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
   },
 };
 
@@ -103,35 +103,7 @@ export default function Archive() {
 
   return (
     <Box>
-      <Box sx={{ mb: 4 }}>
-        <BreadCrumbs
-          crumbs={[
-            { name: "الرئيسية", path: "/" },
-            { name: "الأعمال", path: "/business" },
-            { name: "الأرشفة" },
-          ]}
-        />
-      </Box>
-      <SectionTitle
-        title="الأرشفة"
-        description="نظام أرشفة وإدارة الوثائق والمستندات الرسمية"
-        button={
-          <AuthorizationBoundary isElement permissions={"contacts.create"}>
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor
-                  width={20}
-                  src="/assets/images/icons/plus-circle.svg"
-                />
-              }
-              onClick={() => openArchiveRequestModal()}
-            >
-              أرشفة ملف جديد
-            </Button>
-          </AuthorizationBoundary>
-        }
-      />
+      <SectionTitle title="قراءة ومتابعة الرسائل النصّية المُستلمة" />
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {Object.entries(archiveCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
@@ -140,6 +112,8 @@ export default function Archive() {
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
             />
           </Grid>
         ))}
@@ -242,8 +216,19 @@ export default function Archive() {
         filtersValue={filters}
         hasSearch
         buttons={
-          <AuthorizationBoundary isElement permissions={"contacts.export"}>
-            <ExportButton service={exportArchiveService} />
+          <AuthorizationBoundary isElement permissions={"contacts.create"}>
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
+              }
+              onClick={() => openArchiveRequestModal()}
+            >
+              أرشفة ملف جديد
+            </Button>
           </AuthorizationBoundary>
         }
       />
