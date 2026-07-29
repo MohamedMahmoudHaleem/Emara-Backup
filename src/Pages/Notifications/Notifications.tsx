@@ -46,13 +46,10 @@ export default function Notifications() {
 
   return (
     <div>
-      <SectionTitle
-        title="الإشعارات"
-        description="جميع الإشعارات و التحديثات الخاصة بك"
-      />
+      <SectionTitle title="متابعة الإشعارات والتحديثات الأخيرة" />
 
       <CustomTable
-        title="كل الإشعارات"
+        title="الإشعارات"
         columns={[
           {
             key: "message",
