@@ -2,7 +2,7 @@ import { getRequest } from "@/utils/connection/network";
 
 const statisticsAPI = "statistics";
 
-interface IChartsParams {
+export interface IChartsParams {
   period?: string;
 }
 

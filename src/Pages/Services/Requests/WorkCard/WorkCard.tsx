@@ -4,7 +4,7 @@ import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
   deleteWorkCardRequestService,
   getWorkCardRequestsService,
-} from "@/services/workCard";
+} from "@/services/workCard/workCard";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
@@ -15,9 +15,10 @@ import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
+import { type TWorkCardRequest } from "./workCard.type";
+import WorkCardCharts from "./WorkCardCharts/WorkCardCharts";
 import CreateWorkCardRequestModal from "./WorkCardModals/CreateWorkCardRequestModal";
 import EditWorkCardRequestModal from "./WorkCardModals/EditWorkCardModal/EditWorkCardRequestModal";
-import { type TWorkCardRequest } from "./workCard.type";
 
 const workCardCounts = {
   total: {
@@ -114,7 +115,7 @@ export default function WorkCard() {
     <Box>
       <SectionTitle title="تقديم ومتابعة طلبات بطاقة العمل" />
 
-      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {Object.entries(workCardCounts).map(([key, item]) => (
           <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.title}>
             <CustomCard
@@ -128,6 +129,10 @@ export default function WorkCard() {
           </Grid>
         ))}
       </Grid>
+
+      <Box sx={{ mb: 4 }}>
+        <WorkCardCharts />
+      </Box>
 
       <CustomTable
         title="الطلبات"
@@ -228,7 +233,7 @@ export default function WorkCard() {
               }
               onClick={() => openWordCardRequestModal()}
             >
-             إضافة طلب جديد
+              إضافة طلب جديد
             </Button>
           </AuthorizationBoundary>
         }

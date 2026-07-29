@@ -1,6 +1,6 @@
 import CustomModal from "@/Components/CustomModal";
 import { SvgColor } from "@/Components/SvgColor";
-import { showWorkCardRequestService } from "@/services/workCard";
+import { showWorkCardRequestService } from "@/services/workCard/workCard";
 import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { TWorkCardRequest } from "../../workCard.type";

@@ -1,6 +1,6 @@
 import { SvgColor } from "@/Components/SvgColor";
 import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
-import { createWorkCardRequestService } from "@/services/workCard";
+import { createWorkCardRequestService } from "@/services/workCard/workCard";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";

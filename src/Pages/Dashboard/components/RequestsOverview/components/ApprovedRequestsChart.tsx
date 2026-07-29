@@ -1,4 +1,4 @@
-import FilterSelect from "@/Pages/Dashboard/FilterSelect";
+import FilterSelect from "@/Components/FilterSelect";
 import { getApprovedRequestsChartService } from "@/services/dashboard";
 import { Box, Typography } from "@mui/material";
 import { areaElementClasses, LineChart } from "@mui/x-charts";

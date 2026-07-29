@@ -1,4 +1,4 @@
-import FilterSelect from "@/Pages/Dashboard/FilterSelect";
+import FilterSelect from "@/Components/FilterSelect";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { PieChart, PieSeries } from "@mui/x-charts/PieChart";

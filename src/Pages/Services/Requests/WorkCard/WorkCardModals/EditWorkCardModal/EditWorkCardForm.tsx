@@ -1,5 +1,5 @@
 import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
-import { editWorkCardRequestService } from "@/services/workCard";
+import { editWorkCardRequestService } from "@/services/workCard/workCard";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
