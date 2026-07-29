@@ -1,10 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import SectionTitle from "@/Components/SectionTitle";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getShareFilesService } from "@/services/shareFiles";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
@@ -13,7 +13,6 @@ import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
 import UploadFileModal from "./components/UploadFileModal";
 import FileCard from "./FileCard";
 import { type ShareFilesResponse } from "./shareFiles.types";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 export default function ShareFiles() {
   const [filters, setFilters] = useState<Record<string, any>>();
@@ -60,40 +59,13 @@ export default function ShareFiles() {
 
   return (
     <>
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "الخدمات" },
-          { name: "خدمات أخرى" },
-          { name: "مشاركة ملفات الإمارة" },
-        ]}
-      />
-
-      <SectionTitle
-        title="مشاركة ملفات الإمارة"
-        description="نظام مشاركة وإدارة الملفات للإمارة"
-        button={
-          <AuthorizationBoundary
-            isElement
-            permissions={"emirate_shared_files.create"}
-          >
-            <Button
-              startIcon={<img src="/assets/images/icons/upload.svg" />}
-              variant="contained"
-              onClick={() => setUploadModalOpen(true)}
-            >
-              رفع ملف جديد
-            </Button>
-          </AuthorizationBoundary>
-        }
-        sx={{ my: 4 }}
-      />
+      <SectionTitle title="متابعة ومشاركة الملفات داخل الإمارة" />
 
       <Box
         sx={{
-          backgroundColor: "bg.secondary",
+          backgroundColor: "#fff",
           borderRadius: "16px",
-          p: 3,
+          p: 2,
           mb: 4,
           display: "flex",
           alignItems: "flex-start",
@@ -113,91 +85,125 @@ export default function ShareFiles() {
           <img src="/assets/images/icons/drive.svg" alt="" />
         </Box>
         <Box width={1}>
-          <Typography mb={1}>المساحة التخزينية</Typography>
-
-          <Typography
-            variant="subtitle2"
-            fontWeight={400}
-            color="text.secondary"
-          >
-            15.2 جيجابايت من 50 جيجابايت مستخدمة
+          <Typography fontWeight={600} variant="h6">
+            المساحة التخزينية
           </Typography>
 
           <LinearProgress
             variant="determinate"
-            value={50}
-            sx={{ height: 8, borderRadius: "4px", mt: 2 }}
+            value={20}
+            sx={{
+              height: 50,
+              mb: 1,
+              mt: 2,
+              borderRadius: 0,
+              backgroundColor: "transparent",
+              backgroundImage:
+                'url("/assets/images/progress/progress-empty.svg")',
+              backgroundRepeat: "repeat-x",
+              backgroundSize: "21px 50px",
+              backgroundPosition: "right center",
+
+              "& .MuiLinearProgress-bar": {
+                backgroundColor: "transparent",
+                backgroundImage:
+                  'url("/assets/images/progress/progress-filled.svg")',
+                backgroundRepeat: "repeat-x",
+                backgroundSize: "21px 50px",
+                backgroundPosition: "right center",
+              },
+            }}
           />
+
+          <Typography color="#384250">
+            15.2 جيجابايت من 50 جيجابايت مستخدمة
+          </Typography>
         </Box>
       </Box>
 
-      <TableTopBar
-        title="الملفات"
-        hasSearch
-        searchText={search}
-        setSearchText={handleSearchChange}
-        filters={[
-          {
-            type: "date-range",
-            label: "تاريخ الطلب",
-            children: [
-              { name: "created_at_from", label: "من" },
-              { name: "created_at_to", label: "إلى" },
-            ],
-          },
-          {
-            type: "text",
-            label: "اسم الملف",
-            name: "title",
-          },
-          {
-            type: "checkbox",
-            label: "إضافة كمفضلة",
-            name: "is_favorite",
-          },
-        ]}
-        setFiltersValue={setFilters}
-        filtersValue={filters}
-      />
-
-      <Grid container spacing={2}>
-        {isLoading ? (
-          <Grid size={{ xs: 12 }}>
-            <Typography sx={{ textAlign: "center", py: 4 }}>
-              جاري التحميل...
-            </Typography>
-          </Grid>
-        ) : files.length === 0 ? (
-          <Grid size={{ xs: 12 }}>
-            <Typography sx={{ textAlign: "center", py: 4 }}>
-              لا توجد ملفات
-            </Typography>
-          </Grid>
-        ) : (
-          files.map((file) => (
-            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={file.id}>
-              <FileCard
-                file={file}
-                onRefetch={() => {
-                  queryClient.invalidateQueries({
-                    queryKey: ["share-files"],
-                  });
-                }}
-              />
-            </Grid>
-          ))
-        )}
-      </Grid>
-
-      {meta && (
-        <CustomPagination
-          page={meta.current_page}
-          totalPages={meta.last_page}
-          totalItems={meta.total}
-          itemsPerPage={meta.per_page}
-          onPageChange={handlePageChange}
+      <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+        <TableTopBar
+          title="الملفات"
+          hasSearch
+          searchText={search}
+          setSearchText={handleSearchChange}
+          filters={[
+            {
+              type: "date-range",
+              label: "تاريخ الطلب",
+              children: [
+                { name: "created_at_from", label: "من" },
+                { name: "created_at_to", label: "إلى" },
+              ],
+            },
+            {
+              type: "text",
+              label: "اسم الملف",
+              name: "title",
+            },
+            {
+              type: "checkbox",
+              label: "إضافة كمفضلة",
+              name: "is_favorite",
+            },
+          ]}
+          setFiltersValue={setFilters}
+          filtersValue={filters}
+          buttons={
+            <AuthorizationBoundary
+              isElement
+              permissions={"emirate_shared_files.create"}
+            >
+              <Button
+                startIcon={<img src="/assets/images/icons/upload.svg" />}
+                variant="contained"
+                onClick={() => setUploadModalOpen(true)}
+              >
+                إضافة ملف جديد
+              </Button>
+            </AuthorizationBoundary>
+          }
         />
-      )}
+
+        <Grid container spacing={2}>
+          {isLoading ? (
+            <Grid size={{ xs: 12 }}>
+              <Typography sx={{ textAlign: "center", py: 4 }}>
+                جاري التحميل...
+              </Typography>
+            </Grid>
+          ) : files.length === 0 ? (
+            <Grid size={{ xs: 12 }}>
+              <Typography sx={{ textAlign: "center", py: 4 }}>
+                لا توجد ملفات
+              </Typography>
+            </Grid>
+          ) : (
+            files.map((file) => (
+              <Grid size={{ xs: 12, md: 6, lg: 4 }} key={file.id}>
+                <FileCard
+                  file={file}
+                  onRefetch={() => {
+                    queryClient.invalidateQueries({
+                      queryKey: ["share-files"],
+                    });
+                  }}
+                />
+              </Grid>
+            ))
+          )}
+        </Grid>
+
+        {meta && (
+          <CustomPagination
+            page={meta.current_page}
+            totalPages={meta.last_page}
+            totalItems={meta.total}
+            itemsPerPage={meta.per_page}
+            onPageChange={handlePageChange}
+          />
+        )}
+      </Box>
 
       <UploadFileModal
         open={uploadModalOpen}
