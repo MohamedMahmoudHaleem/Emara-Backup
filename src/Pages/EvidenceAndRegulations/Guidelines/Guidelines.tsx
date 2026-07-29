@@ -52,7 +52,7 @@ export default function Guidelines() {
   return (
     <>
       <Box>
-        <SectionTitle title="الأدلة الإرشادية" />
+        <SectionTitle title="إدارة ومتابعة الأدلة الإرشادية داخل الإمارة" />
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {cards?.map((item) => (
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.key}>

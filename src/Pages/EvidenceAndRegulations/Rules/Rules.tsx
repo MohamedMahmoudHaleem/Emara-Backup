@@ -59,7 +59,7 @@ export default function Rules() {
   return (
     <>
       <Box>
-        <SectionTitle title="القواعد" />
+        <SectionTitle title="إدارة ومتابعة القواعد داخل الإمارة" />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {cards.map((item) => (

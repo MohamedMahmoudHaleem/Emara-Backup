@@ -59,7 +59,7 @@ export default function Circulars() {
   return (
     <>
       <Box>
-        <SectionTitle title="التعاميم" />
+        <SectionTitle title="إدارة ومتابعة التعاميم الرسمية داخل الإمارة" />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {cards.map((item) => (

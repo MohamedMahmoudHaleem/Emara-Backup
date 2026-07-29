@@ -60,7 +60,7 @@ export default function Policies() {
   return (
     <>
       <Box>
-        <SectionTitle title="السياسات" />
+        <SectionTitle title="إدارة ومتابعة السياسات داخل الإمارة" />
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {cards.map((item) => (
