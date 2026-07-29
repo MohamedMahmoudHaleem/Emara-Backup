@@ -15,6 +15,7 @@ import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
+import MaintenanceCharts from "./MaintenanceCharts/MaintenanceCharts";
 import CreateMaintenanceRequestModal from "./MaintenanceModals/CreateMaintenanceRequestModal";
 import EditMaintenanceRequestModal from "./MaintenanceModals/EditMaintenanceModal/EditMaintenanceRequestModal";
 import { TMaintenanceRequest } from "./maintenance.type";
@@ -129,6 +130,10 @@ export default function Maintenance() {
           </Grid>
         ))}
       </Grid>
+
+      <Box sx={{ mb: 4 }}>
+        <MaintenanceCharts />
+      </Box>
 
       <CustomTable
         title="الطلبات"

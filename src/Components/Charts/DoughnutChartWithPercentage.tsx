@@ -17,22 +17,24 @@ export default function DoughnutChartWithPercentage({
 }: Props) {
   const percentage = useMemo(() => {
     const max = Math.max(...(data?.counts?.map((item) => item.value) ?? []));
-    return Math.round((max / (data?.total ?? 1)) * 100);
+    return max && data?.total ? Math.round((max / data?.total) * 100) : 0;
   }, [data]);
   return (
     <Box sx={{ width: 1, position: "relative", height: 1 }}>
-      <Typography
-        fontWeight={700}
-        fontSize={20}
-        sx={{
-          position: "absolute",
-          top: "42%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-        }}
-      >
-        {percentage ? `${percentage}%` : "0%"}
-      </Typography>
+      {percentage > 0 && (
+        <Typography
+          fontWeight={700}
+          fontSize={20}
+          sx={{
+            position: "absolute",
+            top: "42%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+          }}
+        >
+          {percentage ? `${percentage ?? 0}%` : "0%"}
+        </Typography>
+      )}
       <PieChart
         loading={isPending}
         localeText={{
