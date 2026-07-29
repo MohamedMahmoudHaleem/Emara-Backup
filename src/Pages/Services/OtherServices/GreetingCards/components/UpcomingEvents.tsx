@@ -1,8 +1,9 @@
-import { StatusType } from "@Components/StatusChip";
+import StatusChip, { StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
-import { Box, Button, Grid, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import { DateCalendar, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 
 interface Task {
@@ -20,7 +21,7 @@ const leaves: Task[] = [
     title: "يوم التأسيس",
     date: "22 فبراير، 2026",
     months: "3 أشهر مُتبقية تقريباً",
-    suitable: "مناسبة وطنية تاريخية",
+    suitable: "مناسبة وطنية",
     status: "under_review",
     color: "#93370D",
     bg: "#FFFAEB",
@@ -81,95 +82,123 @@ const leaves: Task[] = [
 export default function UpcomingEvents() {
   return (
     <Box sx={{ my: 5 }}>
-      <Grid container spacing={2} sx={{ my: "2rem" }}>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <Box sx={{ width: "100%" }}>
+      <Grid container spacing={2.5} sx={{ my: "2rem" }}>
+        <Grid size={{ xs: 12, sm: 6, md: 5 }}>
+          <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
             <LocalizationProvider
               dateAdapter={AdapterDateFns}
               adapterLocale={ar}
             >
-              <DateCalendar disabled={true} defaultValue={new Date()} />
+              <DateCalendar
+                disabled={true}
+                defaultValue={new Date()}
+                sx={{ width: 1 }}
+                dayOfWeekFormatter={(date) =>
+                  format(date, "EEE", { locale: ar })
+                }
+                slots={{
+                  leftArrowIcon: (props) => (
+                    <Box
+                      {...props}
+                      sx={{
+                        ...props?.sx,
+                        maxWidth: "17.5px",
+                        rotate: "180deg",
+                      }}
+                      component={SvgColor}
+                      color="#161616"
+                      src="/assets/images/icons/arrow-right.svg"
+                      alt=""
+                    />
+                  ),
+                  rightArrowIcon: (props) => (
+                    <Box
+                      {...props}
+                      sx={{ ...props?.sx, maxWidth: "17.5px" }}
+                      component={SvgColor}
+                      src="/assets/images/icons/arrow-right.svg"
+                      alt=""
+                      color="#161616"
+                    />
+                  ),
+                  switchViewIcon: (props) => (
+                    <Box
+                      {...props}
+                      sx={{ ...props?.sx, maxWidth: "9px" }}
+                      component={SvgColor}
+                      src="/assets/images/icons/arrow-down.svg"
+                      alt=""
+                      color="#161616"
+                    />
+                  ),
+                }}
+              />
             </LocalizationProvider>
           </Box>
         </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 8 }}>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
+        <Grid size={{ xs: 12, sm: 6, md: 7 }}>
+          <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
             <Box
               sx={{
                 display: "flex",
                 alignItems: "center",
-                gap: "10px",
-                mt: "1.5rem",
+                justifyContent: "space-between",
+                mb: 2,
               }}
             >
-              <Typography
-                component="h1"
+              <Box
                 sx={{
-                  fontSize: "16px",
-                  color: "#161616",
-                  fontWeight: "600",
-                  p: "0",
-                  m: "0",
-                }}
-              >
-                المناسبات القادمة
-              </Typography>
-              <Typography
-                component="h1"
-                sx={{
-                  fontSize: "16px",
-                  color: "#1F2A37",
-                  fontWeight: "500",
-                  p: "0",
-                  m: "0",
-                  width: "32px",
-                  height: "32px",
-                  border: "solid #E5E7EB 1px",
-                  borderRadius: "4px",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
+                  gap: "10px",
                 }}
               >
-                {leaves.length}
-              </Typography>
-            </Box>
-          </Box>
-          <Grid
-            container
-            spacing={2}
-            sx={{ mt: "1rem" }}
-            height={300}
-            overflow="auto"
-          >
-            {leaves.map((leave, index) => (
-              <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
-                <Box
+                <Typography
+                  component="h1"
                   sx={{
-                    bgcolor: "#F9FAFB",
-                    p: "20px",
-                    borderRadius: "16px",
-                    width: "100%",
+                    fontSize: "16px",
+                    color: "#161616",
+                    fontWeight: "600",
                   }}
                 >
+                  المناسبات القادمة
+                </Typography>
+                <Typography
+                  component="h1"
+                  sx={{
+                    fontSize: "16px",
+                    color: "#1F2A37",
+                    fontWeight: "500",
+                    width: "32px",
+                    height: "32px",
+                    border: "solid #E5E7EB 1px",
+                    borderRadius: "4px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  {leaves.length}
+                </Typography>
+              </Box>
+            </Box>
+            <Grid container spacing={2} height="532px" overflow="auto">
+              {leaves.map((leave, index) => (
+                <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
                   <Box
                     sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
+                      bgcolor: "#F3F4F6",
+                      p: 2,
+                      borderRadius: "16px",
                     }}
                   >
                     <Box
                       sx={{
                         display: "flex",
-                        gap: "1rem",
+                        gap: 2,
                         alignItems: "center",
+                        justifyContent: "space-between",
+                        mb: 1.5,
                       }}
                     >
                       <Typography
@@ -181,85 +210,58 @@ export default function UpcomingEvents() {
                       >
                         {leave.title}
                       </Typography>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          gap: ".3rem",
-                          alignItems: "center",
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            fontSize: "12px",
-                            color: "#1F2A37",
-                            fontWeight: "400",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".2rem",
-                            mt: ".4rem",
-                            border: "solid 1px #E5E7EB",
-                            borderRadius: "4px",
-                            p: "2px 4px",
-                          }}
-                        >
-                          <SvgColor
-                            color="#000"
-                            width={12}
-                            src="/assets/images/icons/calendar.svg"
-                          />
-                          {leave.date}
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: "12px",
-                            color: "#80519F",
-                            fontWeight: "400",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".2rem",
-                            mt: ".4rem",
-                            border: "solid 1px #E5E7EB",
-                            borderRadius: "4px",
-                            p: "2px 4px",
-                          }}
-                        >
-                          {leave.months}
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: "12px",
-                            color: "#1849A9",
-                            fontWeight: "400",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".2rem",
-                            mt: ".4rem",
-                            border: "solid 1px #E5E7EB",
-                            borderRadius: "4px",
-                            p: "2px 4px",
-                          }}
-                        >
-                          {leave.suitable}
-                        </Typography>
-                      </Box>
+
+                      <StatusChip status="normal" text={leave.suitable} />
                     </Box>
-                    <Button
-                      sx={{ bgcolor: "#000" }}
-                      variant="contained"
-                      startIcon={
-                        <SvgColor
-                          width={20}
-                          src="/assets/images/icons/chat/send.svg"
-                        />
-                      }
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        gap: 0.5,
+                        alignItems: "center",
+                        mb: 1,
+                      }}
                     >
-                      إرسال تهنئة
-                    </Button>
+                      <SvgColor
+                        color="#000"
+                        width={20}
+                        src="/assets/images/icons/calendar.svg"
+                      />
+                      <Typography color="#1F2A37" variant="body2">
+                        تاريخ المناسبة:{" "}
+                      </Typography>
+                      <Typography
+                        color="#1F2A37"
+                        variant="body2"
+                        fontWeight={700}
+                      >
+                        {leave.date}
+                      </Typography>
+                    </Box>
+
+                    <Typography
+                      sx={{
+                        fontSize: "12px",
+                        color: "#80519F",
+                        fontWeight: "500",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: ".2rem",
+                        border: "solid 1px #FEDF89",
+                        backgroundColor: "#FFFAEB",
+                        borderRadius: "4px",
+                        p: "2px 4px",
+                        width: "fit-content",
+                      }}
+                    >
+                      <img src="/assets/images/icons/sand-watch.svg" alt="" />
+                      {leave.months}
+                    </Typography>
                   </Box>
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
         </Grid>
       </Grid>
     </Box>

@@ -93,7 +93,7 @@ export default function Cards({ data, isLoading }: CardsProps) {
         loading={deleteArchiveRequest.isPending}
       />
 
-      <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
+      <Grid container spacing={2.5} mt={2}>
         {isLoading ? (
           <Skeleton variant="rectangular" width={100} height={100} />
         ) : (
@@ -101,7 +101,7 @@ export default function Cards({ data, isLoading }: CardsProps) {
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
               <Box
                 sx={{
-                  bgcolor: "#F9FAFB",
+                  bgcolor: "#F3F4F6",
                   p: "16px",
                   display: "flex",
                   flexDirection: "column",
@@ -117,9 +117,9 @@ export default function Cards({ data, isLoading }: CardsProps) {
                 >
                   <Box
                     sx={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: 4,
+                      width: 48,
+                      height: 48,
+                      borderRadius: "50%",
                       backgroundColor: "white",
                       display: "flex",
                       alignItems: "center",
@@ -129,8 +129,14 @@ export default function Cards({ data, isLoading }: CardsProps) {
                   >
                     <SvgColor
                       color="#067647"
-                      width={22}
-                      src="/assets/images/icons/moon.svg"
+                      width={24}
+                      src={
+                        {
+                          foundation_day: "/assets/images/icons/foundation.svg",
+                          saudi_national_day:
+                            "/assets/images/icons/national.svg",
+                        }[item?.type?.value] || "/assets/images/icons/moon.svg"
+                      }
                     />
                   </Box>
                   {item?.actions?.is_deletable && (
@@ -174,7 +180,17 @@ export default function Cards({ data, isLoading }: CardsProps) {
                 </Box>
                 <Box sx={{ display: "flex", gap: ".5rem" }}>
                   <StatusChip status="normal" text={item.type.label} />
-                  <StatusChip status="normal" text={item.status.label} />
+                  <StatusChip
+                    removeDot
+                    status="completed"
+                    text={item.status.label}
+                    color={
+                      item?.status?.value === "sent" ? "#1F2A37" : undefined
+                    }
+                    backgroundColor={
+                      item?.status?.value === "sent" ? "#F9FAFB" : undefined
+                    }
+                  />
                 </Box>
 
                 <Box sx={{ display: "flex", gap: ".3rem" }}>
@@ -190,6 +206,7 @@ export default function Cards({ data, isLoading }: CardsProps) {
                       border: "solid 1px #E5E7EB",
                       borderRadius: "4px",
                       p: "2px 4px",
+                      backgroundColor: "#F9FAFB",
                     }}
                   >
                     <SvgColor
@@ -211,6 +228,7 @@ export default function Cards({ data, isLoading }: CardsProps) {
                       border: "solid 1px #E5E7EB",
                       borderRadius: "4px",
                       p: "2px 4px",
+                      backgroundColor: "#F9FAFB",
                     }}
                   >
                     <SvgColor

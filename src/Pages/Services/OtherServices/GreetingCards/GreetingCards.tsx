@@ -1,4 +1,3 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor";
@@ -6,6 +5,7 @@ import { Box, Button, Grid } from "@mui/material";
 
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getGreetingCardsService } from "@/services/greetingCards";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import { useQuery } from "@tanstack/react-query";
@@ -13,20 +13,25 @@ import { useCallback, useState } from "react";
 import Cards from "./components/Cards";
 import GreetingCardsAdd from "./components/GreetingCardsAdd";
 import UpcomingEvents from "./components/UpcomingEvents";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 
 const greetingsCount = {
   total: {
     title: "إجمالي البطاقات ",
     icon: "/assets/images/icons/gift-card.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
   },
   sent: {
     title: "البطاقات المُرسلة",
-    icon: "/assets/images/icons/chat/send.svg",
+    icon: "/assets/images/icons/sent.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
   },
   received: {
     title: "البطاقات المُستلمة",
-    icon: "/assets/images/icons/mailOpen.svg",
+    icon: "/assets/images/icons/received.svg",
+    iconBgColor: "#F9FAFB",
+    iconColor: "#161616",
   },
 };
 
@@ -50,40 +55,7 @@ export default function GreetingCards() {
   return (
     <>
       <Box>
-        <Box sx={{ mb: 4 }}>
-          <BreadCrumbs
-            crumbs={[
-              { name: "الرئيسية", path: "/" },
-              { name: "الخدمات" },
-              { name: "خدمات أخرى" },
-              { name: "بطاقات التهنئة" },
-            ]}
-          />
-        </Box>
-
-        <SectionTitle
-          title="بطاقات التهنئة"
-          description="إدارة المواعيد والاجتماعات الخاصة بك"
-          button={
-            <AuthorizationBoundary
-              isElement
-              permissions={"greeting_cards.create"}
-            >
-              <Button
-                onClick={openAddNewVacation}
-                variant="contained"
-                startIcon={
-                  <SvgColor
-                    width={20}
-                    src="/assets/images/icons/chat/send.svg"
-                  />
-                }
-              >
-                إرسال بطاقة تهنئة
-              </Button>
-            </AuthorizationBoundary>
-          }
-        />
+        <SectionTitle title="الاطلاع على المناسبة الرّسميّة ومشاركة الزملاء داخل الإمارة" />
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {Object.entries(greetingsCount).map(([key, item]) => (
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
@@ -92,6 +64,8 @@ export default function GreetingCards() {
                 title={item.title}
                 icon={item.icon}
                 isLoading={isLoading}
+                iconColor={item?.iconColor}
+                iconBgColor={item?.iconBgColor}
               />
             </Grid>
           ))}
@@ -101,38 +75,56 @@ export default function GreetingCards() {
 
         <UpcomingEvents />
 
-        <TableTopBar
-          title="البطاقات"
-          filters={[
-            {
-              type: "date-range",
-              label: "التاريخ",
-              children: [
-                { name: "created_at_from", label: "من" },
-                { name: "created_at_to", label: "إلى" },
-              ],
-            },
-            {
-              name: "type",
-              label: "نوع البطاقة",
-              type: "select",
-              options: enums?.greeting_cards?.type,
-            },
-            {
-              name: "status",
-              label: "حالة البطاقة",
-              type: "select",
-              options: enums?.greeting_cards?.status,
-            },
-          ]}
-          setFiltersValue={setFilters}
-          filtersValue={filters}
-        />
+        <Box sx={{ backgroundColor: "#FFFFFF", borderRadius: "16px", p: 2 }}>
+          <TableTopBar
+            title="البطاقات"
+            filters={[
+              {
+                type: "date-range",
+                label: "التاريخ",
+                children: [
+                  { name: "created_at_from", label: "من" },
+                  { name: "created_at_to", label: "إلى" },
+                ],
+              },
+              {
+                name: "type",
+                label: "نوع البطاقة",
+                type: "select",
+                options: enums?.greeting_cards?.type,
+              },
+              {
+                name: "status",
+                label: "حالة البطاقة",
+                type: "select",
+                options: enums?.greeting_cards?.status,
+              },
+            ]}
+            setFiltersValue={setFilters}
+            filtersValue={filters}
+            buttons={
+              <AuthorizationBoundary
+                isElement
+                permissions={"greeting_cards.create"}
+              >
+                <Button
+                  onClick={openAddNewVacation}
+                  variant="contained"
+                  endIcon={
+                    <SvgColor width={20} src="/assets/images/icons/sent.svg" />
+                  }
+                >
+                  إرسال بطاقة تهنئة
+                </Button>
+              </AuthorizationBoundary>
+            }
+          />
 
-        <Cards
-          data={greetingDataResponse?.data?.greeting_cards}
-          isLoading={isLoading}
-        />
+          <Cards
+            data={greetingDataResponse?.data?.greeting_cards}
+            isLoading={isLoading}
+          />
+        </Box>
       </Box>
     </>
   );

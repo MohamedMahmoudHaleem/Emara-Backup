@@ -33,7 +33,6 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
                 dayOfWeekFormatter={(date) =>
                   format(date, "EEE", { locale: ar })
                 }
-                slotProps={{ calendarHeader: { sx: { px: 2 } } }}
                 slots={{
                   leftArrowIcon: (props) => (
                     <Box
