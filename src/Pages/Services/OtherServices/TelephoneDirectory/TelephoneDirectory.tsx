@@ -2,18 +2,12 @@ import { Box, Grid, IconButton, Stack } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 
-import {
-  exportTelephoneDirectoryService,
-  getTelephoneDirectoryService,
-} from "@/services/telephoneDirectory";
+import { getTelephoneDirectoryService } from "@/services/telephoneDirectory";
 import TelephoneDirectoryModal from "./TelephoneDirectoryModal";
 
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
-import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getDepartmentsService } from "@/services/department";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
@@ -50,16 +44,22 @@ const workCardData = [
     key: "total",
     title: "إجمالي الموظفين",
     icon: "/assets/images/icons/users.svg",
-  },
-  {
-    key: "latest_employees",
-    title: "الموظفون المضافون مؤخرًا",
-    icon: "/assets/images/icons/addUser.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3",
   },
   {
     key: "management",
     title: "إجمالي الإدارات",
     icon: "/assets/images/icons/nav/building.svg",
+    iconBgColor: "#F9FAFB",
+    iconColor: "#161616",
+  },
+  {
+    key: "latest_employees",
+    title: "الموظفون المضافون مؤخرًا",
+    icon: "/assets/images/icons/addUser.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
   },
 ];
 
@@ -93,19 +93,7 @@ export default function TelephoneDirectory() {
     <Box>
       <TelephoneDirectoryModal open={messageOpen} onClose={closeMessage} />
 
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "الخدمات" },
-          { name: "خدمات أخرى" },
-          { name: "دليل الهاتف" },
-        ]}
-      />
-
-      <SectionTitle
-        title="دليل الهاتف"
-        description="اعثر على أرقام التواصل مع الإدارات والزملاء داخل الإمارة"
-      />
+      <SectionTitle title="الاطلاع على أرقام التواصل مع الزملاء داخل الإمارة" />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {workCardData.map((item) => (
@@ -114,6 +102,8 @@ export default function TelephoneDirectory() {
               count={counts?.[item?.key as keyof Counts] ?? 0}
               title={item.title}
               icon={item.icon}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
             />
           </Grid>
         ))}
@@ -179,11 +169,6 @@ export default function TelephoneDirectory() {
         hasPagination
         totalPagesCount={meta?.last_page ?? 1}
         page={meta?.current_page ?? 1}
-        buttons={
-          <AuthorizationBoundary isElement permissions={"contacts.export"}>
-            <ExportButton service={exportTelephoneDirectoryService} />
-          </AuthorizationBoundary>
-        }
       />
     </Box>
   );
