@@ -28,6 +28,17 @@ export const questionnaireFormSchema = yup.object({
           .trim()
           .max(255, "نص السؤال طويل للغاية")
           .required("نص السؤال مطلوب"),
+        placeholder: yup
+          .string()
+          .trim()
+          .when("type", {
+            is: (val: QuestionTypeValue) => val === "paragraph",
+            then: (placeholderSchema) =>
+              placeholderSchema.max(1000, "الفقرة طويلة للغاية"),
+            otherwise: (placeholderSchema) =>
+              placeholderSchema.max(255, "النص التوضيحي طويل للغاية"),
+          })
+          .default(""),
         is_required: yup.boolean().required(),
         options: yup
           .array()

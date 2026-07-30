@@ -1,24 +1,16 @@
-import {
-  Button,
-  FormHelperText,
-  IconButton,
-  Input,
-  Radio,
-  Stack,
-} from "@mui/material";
+import { Button, IconButton, Stack, TextField } from "@mui/material";
 import { Controller, type FieldArrayWithId } from "react-hook-form";
 
 import { SvgColor } from "@/Components/SvgColor";
 
 import { type QuestionOptionsListProps } from "./question-item.types";
-import CustomCheckbox from "@/Components/CustomCheckbox";
+import { SettingsFieldLabel } from "./settings-panel-fields";
 
 const MIN_OPTIONS = 2;
 
 export function QuestionOptionsList({
   control,
   index,
-  questionType,
   options,
   onAddOption,
   onRemoveOption,
@@ -35,58 +27,29 @@ export function QuestionOptionsList({
   };
 
   return (
-    <Stack spacing={1}>
+    <Stack gap="8px">
+      <SettingsFieldLabel>الخيارات</SettingsFieldLabel>
+
       {options.map(
         (
           option: FieldArrayWithId<any, "questions", "id">,
-          optionIndex: number,
+          optionIndex: number
         ) => (
-          <Stack
-            key={option.id}
-            direction="row"
-            alignItems="center"
-            spacing={1}
-          >
-            {questionType === "multiple_choice" ? <Radio disabled /> : null}
-            {questionType === "checkboxes" ? (
-              <CustomCheckbox isDisabled />
-            ) : null}
-
+          <Stack key={option.id} direction="row" alignItems="center" gap="4px">
             <Controller
               control={control}
               name={`questions.${index}.options.${optionIndex}.value`}
               defaultValue=""
               render={({ field, fieldState }) => (
-                <Stack width="100%">
-                  <Input
-                    {...field}
-                    value={field.value ?? ""}
-                    fullWidth
-                    placeholder={`الخيار ${optionIndex + 1}`}
-                    error={Boolean(fieldState.error)}
-                    disableUnderline
-                    disabled={readOnly}
-                    sx={{
-                      borderBottom: "none",
-                      fontWeight: "600",
-                      color: "rgba(22, 22, 22, 1)",
-                      "& .MuiInputBase-input": {
-                        pb: 0,
-                      },
-                      "& input::placeholder": {
-                        color: "rgba(22, 22, 22, 1)",
-                        opacity: 1,
-                      },
-                    }}
-                  />
-                  {fieldState.error ? (
-                    <FormHelperText
-                      sx={{ color: "error.main", textAlign: "right" }}
-                    >
-                      {fieldState.error.message}
-                    </FormHelperText>
-                  ) : null}
-                </Stack>
+                <TextField
+                  {...field}
+                  value={field.value ?? ""}
+                  fullWidth
+                  placeholder={`الخيار ${optionIndex + 1}`}
+                  error={Boolean(fieldState.error)}
+                  helperText={fieldState.error?.message}
+                  disabled={readOnly}
+                />
               )}
             />
 
@@ -95,12 +58,13 @@ export function QuestionOptionsList({
                 type="button"
                 onClick={() => handleRemoveOption(optionIndex)}
                 disabled={!canRemoveOption}
+                sx={{ flexShrink: 0 }}
               >
                 <SvgColor width={20} src="/assets/images/icons/delete.svg" />
               </IconButton>
             )}
           </Stack>
-        ),
+        )
       )}
 
       {readOnly ? null : (
@@ -108,9 +72,9 @@ export function QuestionOptionsList({
           startIcon={
             <SvgColor width={20} src="/assets/images/icons/plus-circle.svg" />
           }
-          sx={{ mt: 2 }}
           type="button"
           onClick={() => onAddOption()}
+          sx={{ alignSelf: "flex-start" }}
         >
           إضافة خيار
         </Button>

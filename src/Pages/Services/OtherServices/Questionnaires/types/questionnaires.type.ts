@@ -37,6 +37,7 @@ export type QuestionFormValue = {
   id?: number;
   type: QuestionTypeValue;
   question_name: string;
+  placeholder?: string;
   is_required: boolean;
   options: QuestionOptionFormValue[];
   file_settings: QuestionFileSettingsFormValue;
@@ -54,6 +55,7 @@ export type QuestionnaireQuestionPayload = {
   type: QuestionTypeValue;
   is_required: boolean;
   id?: number;
+  placeholder?: string;
   multiple_choice_options?: string[];
   checkboxes_options?: string[];
   dropdown_list_options?: string[];
@@ -97,6 +99,8 @@ export type QuestionnaireQuestionResponse = {
   id: number;
   title: string;
   type: QuestionnaireTypeResponse;
+  description?: string | null;
+  placeholder?: string | null;
   is_required: boolean;
   multiple_choice_options?: string[];
   checkboxes_options?: string[];

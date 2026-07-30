@@ -6,10 +6,14 @@ import {
   type SxProps,
   Typography,
 } from "@mui/material";
+import { type ReactNode } from "react";
 import { type Accept, useDropzone } from "react-dropzone";
 import { type Control, Controller } from "react-hook-form";
 import { SvgColor } from "../SvgColor/SvgColor";
 import FileCard from "./FileCard";
+
+const DEFAULT_HINT =
+  "الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و .pdf.";
 
 type FileInputProps = {
   control: Control<any>;
@@ -22,6 +26,8 @@ type FileInputProps = {
   errorMessage?: string;
   setDeletedFiles?: (id: number) => void;
   required?: boolean;
+  /** Overrides the default size/format line under the drop zone title. */
+  hint?: ReactNode;
 };
 
 interface ControllerRendererProps {
@@ -36,6 +42,7 @@ interface ControllerRendererProps {
   readOnly?: boolean;
   setDeletedFiles?: (id: number) => void;
   required?: boolean;
+  hint?: ReactNode;
 }
 
 export default function FileInput({
@@ -50,6 +57,7 @@ export default function FileInput({
   errorMessage,
   setDeletedFiles,
   required,
+  hint,
 }: FileInputProps & { sx?: SxProps }) {
   return (
     <Controller
@@ -70,6 +78,7 @@ export default function FileInput({
           readOnly={readOnly}
           setDeletedFiles={setDeletedFiles}
           required={required}
+          hint={hint}
         />
       )}
     />
@@ -87,6 +96,7 @@ const ControllerRenderer = ({
   readOnly,
   setDeletedFiles,
   required,
+  hint,
 }: ControllerRendererProps & { sx?: SxProps }) => {
   const onDrop = (acceptedFiles: File[]) => {
     if (disabled) return;
@@ -178,8 +188,7 @@ const ControllerRenderer = ({
                 variant="caption"
                 color={disabled ? "#9DA4AE" : "#384250"}
               >
-                الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ
-                المدعومة .jpg و .png و .pdf.
+                {hint ?? DEFAULT_HINT}
               </Typography>
             )}
             <Typography

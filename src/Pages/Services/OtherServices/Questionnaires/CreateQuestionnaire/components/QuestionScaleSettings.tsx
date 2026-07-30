@@ -1,7 +1,8 @@
-import { MenuItem, Stack, TextField, Typography } from "@mui/material";
+import { MenuItem, Stack, TextField } from "@mui/material";
 import { Controller } from "react-hook-form";
 
 import { type QuestionScaleSettingsProps } from "./question-item.types";
+import { SettingsField } from "./settings-panel-fields";
 
 export function QuestionScaleSettings({
   control,
@@ -13,22 +14,13 @@ export function QuestionScaleSettings({
   readOnly = false,
 }: QuestionScaleSettingsProps) {
   return (
-    <Stack spacing={2}>
-      <Typography sx={{ fontWeight: 600 }}>نطاق التقييم</Typography>
-
+    <Stack gap="20px">
       <Controller
         control={control}
         name={`questions.${index}.scale_settings.from`}
         defaultValue={scaleDefaults.from}
         render={({ field, fieldState }) => (
-          <Stack
-            direction="row"
-            alignItems="center"
-            justifyContent="space-between"
-          >
-            <Typography variant="body1" width="100%">
-              من
-            </Typography>
+          <SettingsField label="من">
             <TextField
               {...field}
               select
@@ -37,7 +29,6 @@ export function QuestionScaleSettings({
               error={Boolean(fieldState.error)}
               helperText={fieldState.error?.message}
               disabled={readOnly}
-              sx={{ width: "220px" }}
             >
               {scaleFromOptions.map((option) => (
                 <MenuItem key={option} value={option}>
@@ -45,7 +36,7 @@ export function QuestionScaleSettings({
                 </MenuItem>
               ))}
             </TextField>
-          </Stack>
+          </SettingsField>
         )}
       />
 
@@ -57,14 +48,7 @@ export function QuestionScaleSettings({
           const fromValue = currentScaleSettings?.from ?? scaleDefaults.from;
 
           return (
-            <Stack
-              direction="row"
-              alignItems="center"
-              justifyContent="space-between"
-            >
-              <Typography variant="body1" width="100%">
-                إلى
-              </Typography>
+            <SettingsField label="إلى">
               <TextField
                 {...field}
                 select
@@ -73,7 +57,6 @@ export function QuestionScaleSettings({
                 error={Boolean(fieldState.error)}
                 helperText={fieldState.error?.message}
                 disabled={readOnly}
-                sx={{ width: "220px" }}
               >
                 {scaleToOptions
                   .filter((option) => option > fromValue)
@@ -83,7 +66,7 @@ export function QuestionScaleSettings({
                     </MenuItem>
                   ))}
               </TextField>
-            </Stack>
+            </SettingsField>
           );
         }}
       />
