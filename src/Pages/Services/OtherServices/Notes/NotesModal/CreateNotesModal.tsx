@@ -5,6 +5,7 @@ import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
@@ -47,6 +48,7 @@ export default function CreateNotesModal({ open, onClose }: props) {
         queryClient.invalidateQueries({
           queryKey: ["get-notes"],
         });
+        invalidateChartQueries(queryClient, "notes");
         reset();
         toast.success({
           title: "تم ارسال الطلب بنجاح",

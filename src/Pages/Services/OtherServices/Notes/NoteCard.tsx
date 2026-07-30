@@ -1,6 +1,7 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import { deleteNoteService } from "@/services/notes";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import useToaster from "@/utils/hooks/useSnackbar";
 import SettingsButton from "@Components/SettingsButton";
 import StatusChip from "@Components/StatusChip";
@@ -51,6 +52,7 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-notes"] });
+      invalidateChartQueries(queryClient, "notes");
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف الملاحظة.",
