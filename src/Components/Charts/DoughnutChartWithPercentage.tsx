@@ -1,6 +1,6 @@
 import { IChartItem } from "@/types/chart.type";
 import { generateColorFromRange } from "@/utils/helpers/genrateColorFromRange";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import { PieChart } from "@mui/x-charts";
 import { useMemo } from "react";
 
@@ -21,7 +21,7 @@ export default function DoughnutChartWithPercentage({
   }, [data]);
   return (
     <Box sx={{ width: 1, position: "relative", height: 1 }}>
-      {percentage > 0 && (
+      {/* {percentage > 0 && (
         <Typography
           fontWeight={700}
           fontSize={20}
@@ -34,7 +34,7 @@ export default function DoughnutChartWithPercentage({
         >
           {percentage ? `${percentage ?? 0}%` : "0%"}
         </Typography>
-      )}
+      )} */}
       <PieChart
         loading={isPending}
         localeText={{
@@ -61,7 +61,21 @@ export default function DoughnutChartWithPercentage({
           },
         }}
         sx={{ width: "100%", height: 1 }}
-      />
+      >
+        <text
+          x="50%"
+          y="50%"
+          textAnchor="middle"
+          dominantBaseline="central"
+          style={{
+            fontSize: 20,
+            fontWeight: 700,
+            color: "#161616",
+          }}
+        >
+          {percentage ? `${percentage ?? 0}%` : "0%"}
+        </text>
+      </PieChart>
     </Box>
   );
 }
