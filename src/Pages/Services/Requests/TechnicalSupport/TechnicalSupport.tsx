@@ -94,7 +94,10 @@ export default function TechnicalSupport() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-technical-support"] });
       invalidateChartQueries(queryClient, "technical-support");
-      toast.success({ title: "تم حذف الطلب", msg: "تم حذف طلب دعم فني." });
+      toast.success({
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
+      });
       handleCloseDeleteModal();
     },
     onError: () => {

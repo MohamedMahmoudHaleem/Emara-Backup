@@ -64,8 +64,8 @@ export default function CreateClinicRequestModal({ open, onClose }: Props) {
         invalidateChartQueries(queryClient, "clinic");
         reset();
         toast.success({
-          title: "تم إرسال الطلب بنجاح",
-          msg: "تم إنشاء طلب حجز موعد.",
+          title: "تم الإرسال بنجاح!",
+          msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         onClose();
       } else {

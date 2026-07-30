@@ -10,6 +10,7 @@ interface DeleteDialogueProps {
   loading?: boolean;
   icon?: React.ReactNode;
   btnText?: string;
+  btnCancelText?: string;
 }
 
 const DeleteDialogue = ({
@@ -21,6 +22,7 @@ const DeleteDialogue = ({
   loading,
   icon,
   btnText = "حذف",
+  btnCancelText = "إلغاء",
 }: DeleteDialogueProps) => {
   return (
     <CustomModal
@@ -79,7 +81,7 @@ const DeleteDialogue = ({
           {btnText}
         </Button>
         <Button color="inherit" onClick={close}>
-          إلغاء
+          {btnCancelText}
         </Button>
       </Box>
     </CustomModal>

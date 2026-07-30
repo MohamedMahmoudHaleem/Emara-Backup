@@ -208,10 +208,8 @@ export default function CreateSuggestionModal({
         });
         invalidateChartQueries(queryClient, "employee-voice-suggestions");
         toast.success({
-          title: isEditMode ? "تم تحديث المبادرة" : "تم إرسال المبادرة بنجاح",
-          msg: isEditMode
-            ? "تم تحديث بيانات المبادرة بنجاح."
-            : "تم تسجيل المبادرة وسيتم مراجعتها قريباً.",
+          title: "تم الإرسال بنجاح!",
+          msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         reset(defaultValues);
         onClose();

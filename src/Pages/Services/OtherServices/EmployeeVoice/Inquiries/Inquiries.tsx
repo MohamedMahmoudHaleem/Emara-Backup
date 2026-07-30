@@ -102,8 +102,8 @@ export default function Inquiries() {
     },
     onSuccess: () => {
       toast.success({
-        title: "تم الحذف بنجاح",
-        msg: "تم حذف الاقتراح بنجاح.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-inquiries"],

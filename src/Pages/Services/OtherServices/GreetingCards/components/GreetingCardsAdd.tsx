@@ -64,8 +64,8 @@ export default function GreetingCardsAdd({ open, onClose }: Props) {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-greeting-cards"] });
         toast.success({
-          title: "تم إرسال الطلب بنجاح",
-          msg: "تم إنشاء بطاقة تهنئة جديدة.",
+          title: "تم الإرسال بنجاح!",
+          msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         reset();
         onClose();

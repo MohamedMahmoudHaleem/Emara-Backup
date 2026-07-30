@@ -222,10 +222,8 @@ export default function ComplaintModal({
         });
         invalidateChartQueries(queryClient, "employee-voice-complaints");
         toast.success({
-          title: isEditMode ? "تم تحديث الشكوى" : "تم إرسال الشكوى بنجاح",
-          msg: isEditMode
-            ? "تم تحديث بيانات الشكوى بنجاح."
-            : "تم تسجيل الشكوى وسيتم مراجعتها قريباً.",
+          title: "تم الإرسال بنجاح!",
+          msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         reset(defaultValues);
         onClose();

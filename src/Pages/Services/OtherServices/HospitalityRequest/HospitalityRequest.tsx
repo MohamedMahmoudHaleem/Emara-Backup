@@ -84,8 +84,8 @@ export default function HospitalityRequest() {
       queryClient.invalidateQueries({ queryKey: ["get-hospitality-request"] });
       invalidateChartQueries(queryClient, "hospitality-request");
       toast.success({
-        title: "تم الحذف بنجاح",
-        msg: "تم حذف طلب الضيافة.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
       handleCloseDeleteModal();
     },

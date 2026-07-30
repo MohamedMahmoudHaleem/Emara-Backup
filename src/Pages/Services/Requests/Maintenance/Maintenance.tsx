@@ -92,8 +92,8 @@ export default function Maintenance() {
       queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
       invalidateChartQueries(queryClient, "maintenance");
       toast.success({
-        title: "تم حذف الطلب بنجاح",
-        msg: "تم حذف طلب صيانة.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
 
       handleCloseDeleteModal();
@@ -243,7 +243,7 @@ export default function Maintenance() {
               }
               onClick={() => openMaintenanceRequestModal()}
             >
-              إضافة طلب جديد 
+              إضافة طلب جديد
             </Button>
           </AuthorizationBoundary>
         }

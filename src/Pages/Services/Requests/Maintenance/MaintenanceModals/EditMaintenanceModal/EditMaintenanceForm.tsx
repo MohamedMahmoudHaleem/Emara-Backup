@@ -85,8 +85,8 @@ export default function EditMaintenanceForm({
         queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
         invalidateChartQueries(queryClient, "maintenance");
         toast.success({
-          title: "تم تعديل الطلب بنجاح",
-          msg: "تم تعديل طلب صيانة.",
+          title: "تم حفظ التغييرات بنجاح!",
+          msg: "تم تعديل الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
 
         onClose();

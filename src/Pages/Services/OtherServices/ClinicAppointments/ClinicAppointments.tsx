@@ -84,8 +84,8 @@ export default function ClinicAppointments() {
       queryClient.invalidateQueries({ queryKey: ["get-clinic"] });
       invalidateChartQueries(queryClient, "clinic");
       toast.success({
-        title: "تم الحذف بنجاح",
-        msg: "تم حذف طلب حجز موعد.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
       handleCloseDeleteModal();
     },

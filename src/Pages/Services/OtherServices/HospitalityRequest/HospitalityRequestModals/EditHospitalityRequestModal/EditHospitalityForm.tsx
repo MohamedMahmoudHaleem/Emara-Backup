@@ -111,8 +111,8 @@ export default function EditHospitalityForm({
           queryKey: ["show-hospitality-request", request?.id],
         });
         toast.success({
-          title: "تم التعديل بنجاح",
-          msg: "تم تعديل طلب الضيافة بنجاح",
+          title: "تم حفظ التغييرات بنجاح!",
+          msg: "تم تعديل الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         onClose();
       } else {

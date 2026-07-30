@@ -86,7 +86,10 @@ export default function WebExApp() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
       invalidateChartQueries(queryClient, "webex-meetings");
-      toast.success({ msg: "تم حذف الطلب بنجاح" });
+      toast.success({
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
+      });
       handleCloseDeleteModal();
     },
     onError: () => {

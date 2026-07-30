@@ -105,8 +105,8 @@ export default function EditMeetingForm({
           queryKey: ["show-meeting", meetingData?.id],
         });
         toast.success({
-          title: "تم التعديل بنجاح",
-          msg: "تم تعديل الاجتماع.",
+          title: "تم حفظ التغييرات بنجاح!",
+          msg: "تم تعديل تفاصيل الاجتماع الخاص بك، وسيتم إرسال إشعارات إلى جميع الحضور",
         });
         reset();
         onClose();

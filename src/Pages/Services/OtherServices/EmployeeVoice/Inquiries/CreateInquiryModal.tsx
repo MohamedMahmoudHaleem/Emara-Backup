@@ -158,10 +158,8 @@ export default function CreateInquiryModal({
         });
         invalidateChartQueries(queryClient, "employee-voice-inquiries");
         toast.success({
-          title: isEditMode ? "تم تحديث الاستفسار" : "تم إرسال الاستفسار بنجاح",
-          msg: isEditMode
-            ? "تم تحديث بيانات الاستفسار بنجاح."
-            : "تم تسجيل الاستفسار وسيتم مراجعته قريباً.",
+          title: "تم الإرسال بنجاح!",
+          msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         reset(defaultValues);
         onClose();
