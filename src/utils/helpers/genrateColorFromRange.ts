@@ -15,16 +15,18 @@ const rgbToHex = (r: number, g: number, b: number) =>
 export const generateColorFromRange = (
   label: string,
   start = "#074D31",
-  end = "#F3FCF6"
+  end = "#F3FCF6",
 ): string => {
-  let hash = 0;
+  const normalized = label.toLowerCase().trim();
 
-  for (let i = 0; i < label.length; i++) {
-    hash = label.charCodeAt(i) + ((hash << 5) - hash);
+  // Similar words will have similar scores
+  let score = 0;
+
+  for (let i = 0; i < normalized.length; i++) {
+    score += normalized.charCodeAt(i) * (i + 1);
   }
 
-  // Normalize to 0..1
-  const t = (Math.abs(hash) % 1000) / 1000;
+  const t = (score % 100) / 100;
 
   const c1 = hexToRgb(start);
   const c2 = hexToRgb(end);
@@ -32,6 +34,6 @@ export const generateColorFromRange = (
   return rgbToHex(
     c1.r + (c2.r - c1.r) * t,
     c1.g + (c2.g - c1.g) * t,
-    c1.b + (c2.b - c1.b) * t
+    c1.b + (c2.b - c1.b) * t,
   );
 };
