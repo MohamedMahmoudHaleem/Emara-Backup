@@ -12,11 +12,13 @@ import {
 } from "@/services/mediaCoverage";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useToaster from "@/utils/hooks/useSnackbar";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import CreateMediaCoverageModal from "./MediaCoverageModals/CreateMediaCoverageModal";
 import EditMediaCoverageModal from "./MediaCoverageModals/EditMediaCoverageModal/EditMediaCoverageModal";
+import MediaCoverageCharts from "./MediaCoverageCharts/MediaCoverageCharts";
 import { TMediaCoverage } from "./mediaCoverage.type";
 
 const mediaCounts = {
@@ -76,6 +78,7 @@ export default function MediaCoverage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-media-coverage"] });
+      invalidateChartQueries(queryClient, "media-coverage");
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف طلب التغطية.",
@@ -140,16 +143,7 @@ export default function MediaCoverage() {
           ))}
         </Grid>
 
-        <Box
-          sx={{
-            display: "flex",
-            gap: 2,
-            alignItems: "center",
-            justifyContent: "space-between",
-            p: "0.5rem",
-            width: "100%",
-          }}
-        ></Box>
+        <MediaCoverageCharts />
         <Box>
           <CustomTable
             isLoading={isLoading}

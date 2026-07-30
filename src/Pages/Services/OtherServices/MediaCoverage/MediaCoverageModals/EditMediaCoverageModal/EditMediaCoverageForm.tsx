@@ -7,6 +7,7 @@ import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -104,6 +105,7 @@ export default function EditMediaCoverageForm({
         queryClient.invalidateQueries({
           queryKey: ["get-media-coverage"],
         });
+        invalidateChartQueries(queryClient, "media-coverage");
         queryClient.invalidateQueries({
           queryKey: ["show-media-coverage", request?.id],
         });
