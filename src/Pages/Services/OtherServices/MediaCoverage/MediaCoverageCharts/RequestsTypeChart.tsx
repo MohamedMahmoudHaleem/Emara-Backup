@@ -21,7 +21,7 @@ export default function RequestsTypeChart() {
         borderRadius: "16px",
       }}
     >
-      <ChartTitle title="تصنيف الطلبات" period={period} setPeriod={setPeriod} />
+      <ChartTitle title="حالات الطلبات" period={period} setPeriod={setPeriod} />
 
       <DoughnutChartWithPercentage data={data} isPending={isPending} />
     </Box>

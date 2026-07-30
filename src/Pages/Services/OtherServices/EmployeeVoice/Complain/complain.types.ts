@@ -41,7 +41,7 @@ export type ComplaintsIndexResponse = {
   success: boolean;
   code: number;
   message: string;
-  data: ComplaintRecord[];
+  data: { data: ComplaintRecord[] };
   meta: ComplaintMeta;
 };
 

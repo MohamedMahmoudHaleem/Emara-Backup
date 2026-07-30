@@ -1,3 +1,4 @@
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { Box, Button, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -16,6 +17,7 @@ import {
   getComplaintsService,
 } from "@/services/employeeVoice/complaints";
 import { formatFilters } from "@/utils/helpers/formatFilters";
+import ComplainCharts from "./ComplainCharts/ComplainCharts";
 import ComplaintModal from "./CreateComplaintModal";
 import {
   type ComplaintRecord,
@@ -84,7 +86,7 @@ export default function Complain() {
     });
   }, [isError, toast]);
 
-  const complaints = data?.data ?? [];
+  const complaints = data?.data?.data ?? [];
   const meta = data?.meta;
 
   const totalPages = meta?.last_page ?? 1;
@@ -112,6 +114,7 @@ export default function Complain() {
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-counts"],
       });
+      invalidateChartQueries(queryClient, "employee-voice-complaints");
       setDeleteComplaintId(null);
     },
     onError: () => {
@@ -221,10 +224,11 @@ export default function Complain() {
   return (
     <Box>
       <SectionTitle title="تقديم ومتابعة طلبات الشكاوى" />
+      <ComplainCharts />
       <CustomTable
         title="الطلبات"
         columns={columns}
-        rows={complaints}
+        rows={complaints ?? []}
         isLoading={isTableLoading}
         hasPagination
         totalPagesCount={totalPages}

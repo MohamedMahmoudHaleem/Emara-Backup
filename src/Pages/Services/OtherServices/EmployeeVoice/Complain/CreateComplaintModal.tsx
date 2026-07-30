@@ -15,9 +15,10 @@ import {
   getComplaintDetailsService,
   updateComplaintService,
 } from "@/services/employeeVoice/complaints";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
-import useToaster from "@/utils/hooks/useSnackbar";
+import useToaster from "@utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
@@ -219,6 +220,7 @@ export default function ComplaintModal({
         queryClient.invalidateQueries({
           queryKey: ["employee-voice-complaints"],
         });
+        invalidateChartQueries(queryClient, "employee-voice-complaints");
         toast.success({
           title: isEditMode ? "تم تحديث الشكوى" : "تم إرسال الشكوى بنجاح",
           msg: isEditMode
