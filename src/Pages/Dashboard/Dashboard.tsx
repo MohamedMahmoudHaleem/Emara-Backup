@@ -3,9 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import DashboardSummary from "./components/DashboardSummary";
 import LatestRegulations from "./components/LatestRegulations";
 import PerformanceOverview from "./components/PerformanceOverview/PerformanceOverview";
+import RequestsOverview from "./components/RequestsOverview/RequestsOverview";
 import TopServices from "./components/TopServices/TopServices";
 import WelcomeHeader from "./components/WelcomeHeader";
-import RequestsOverview from "./components/RequestsOverview/RequestsOverview";
 
 export default function Dashboard() {
   const { data, isLoading } = useQuery({
@@ -18,7 +18,7 @@ export default function Dashboard() {
       <WelcomeHeader />
       <DashboardSummary counts={data?.counts} isLoading={isLoading} />
 
-      <PerformanceOverview />
+      <PerformanceOverview upcomingMeetings={data?.latest_upcoming_meeting} />
 
       <TopServices />
 
