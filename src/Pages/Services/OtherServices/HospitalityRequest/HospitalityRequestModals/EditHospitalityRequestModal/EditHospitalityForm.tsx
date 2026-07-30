@@ -6,6 +6,7 @@ import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -105,6 +106,7 @@ export default function EditHospitalityForm({
         queryClient.invalidateQueries({
           queryKey: ["get-hospitality-request"],
         });
+        invalidateChartQueries(queryClient, "hospitality-request");
         queryClient.invalidateQueries({
           queryKey: ["show-hospitality-request", request?.id],
         });
