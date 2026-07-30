@@ -5,6 +5,7 @@ import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import CustomModal from "@Components/CustomModal";
 import { SvgColor } from "@Components/SvgColor";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
@@ -68,6 +69,7 @@ export default function CreateHallReservationModal({ open, onClose }: Props) {
         queryClient.invalidateQueries({
           queryKey: ["get-hall-reservation"],
         });
+        invalidateChartQueries(queryClient, "hall-reservation");
         reset();
         toast.success({
           title: "تم إرسال الطلب بنجاح",

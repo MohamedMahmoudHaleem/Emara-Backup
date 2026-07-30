@@ -12,12 +12,14 @@ import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import CreateHallReservationModal from "./HallReservationForms/CreateHallReservationModal";
 import ShowHallReservationModal from "./HallReservationForms/ShowHallReservation/ShowHallReservationModal";
+import HallReservationCharts from "./HallReservationCharts/HallReservationCharts";
 import { IHallReservation } from "./types/hallReservation.type";
 
 const requestCounts = {
@@ -86,6 +88,7 @@ export default function HallReservation() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-hall-reservation"] });
+      invalidateChartQueries(queryClient, "hall-reservation");
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف طلب حجز القاعة.",
@@ -150,6 +153,7 @@ export default function HallReservation() {
           </Grid>
         ))}
       </Grid>
+      <HallReservationCharts />
       <CustomTable
         isLoading={isLoading}
         title="الطلبات"
