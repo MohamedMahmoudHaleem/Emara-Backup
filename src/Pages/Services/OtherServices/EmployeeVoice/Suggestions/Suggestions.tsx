@@ -5,6 +5,7 @@ import {
   getSuggestionsService,
 } from "@/services/employeeVoice/suggestions";
 import { formatFilters } from "@/utils/helpers/formatFilters";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
@@ -15,6 +16,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import CreateSuggestionModal from "./CreateSuggestionModal";
+import SuggestionsCharts from "./SuggestionsCharts/SuggestionsCharts";
 import {
   type SuggestionRecord,
   type SuggestionsIndexResponse,
@@ -82,7 +84,7 @@ export default function Suggestions() {
     });
   }, [isError, toast]);
 
-  const suggestions = data?.data ?? [];
+  const suggestions = data?.data?.data ?? [];
   const meta = data?.meta;
 
   const totalPages = meta?.last_page ?? 1;
@@ -110,6 +112,7 @@ export default function Suggestions() {
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-counts"],
       });
+      invalidateChartQueries(queryClient, "employee-voice-suggestions");
       setDeleteSuggestionId(null);
     },
     onError: () => {
@@ -208,6 +211,7 @@ export default function Suggestions() {
   return (
     <Box>
       <SectionTitle title="تقديم ومتابعة طلبات الاقتراحات والمبادرات" />
+      <SuggestionsCharts />
       <CustomTable
         title="الطلبات"
         columns={columns}
