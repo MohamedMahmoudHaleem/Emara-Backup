@@ -7,7 +7,7 @@ const CustomSelectIcon = (props: { className?: string }) => {
     <Box {...props} id="select-icon">
       <SvgColor
         src="/assets/images/icons/chevron-down.svg"
-        width={20}
+        width={12}
         color="black"
       />
     </Box>
@@ -31,9 +31,11 @@ export default function FilterSelect({
       IconComponent={CustomSelectIcon}
       startAdornment={
         <InputAdornment position="start">
-          <img src="/assets/images/icons/table/filter.svg" alt="" />
+          <img src="/assets/images/icons/table/filter.svg" width={16} alt="" />
         </InputAdornment>
       }
+      size="small"
+      sx={{ fontSize: "12px", minWidth: "81px", minHeight: "28px" }}
     >
       {enums?.statistics?.period?.map((p: { label: string; value: string }) => (
         <MenuItem key={p?.value} value={p?.value}>

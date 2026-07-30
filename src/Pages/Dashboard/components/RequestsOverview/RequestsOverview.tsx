@@ -1,26 +1,26 @@
-import { Grid, Skeleton } from "@mui/material";
+import RequestsTypeChart from "@/Pages/Services/OtherServices/Notes/NotesCharts/RequestsTypeChart";
+import { Grid, Skeleton, Stack } from "@mui/material";
 import { lazy, Suspense } from "react";
+import FrequentlyRequestsChart from "./components/FrequentlyRequestsChart";
 
 const RequestsChart = lazy(() => import("./components/RequestsChart"));
-const ApprovedRequestsChart = lazy(
-  () => import("./components/ApprovedRequestsChart")
-);
 
 export default function RequestsOverview() {
   return (
-    <>
-      <Suspense
-        fallback={<Skeleton variant="rounded" width={"100%"} height={350} />}
-      >
-        <Grid container spacing={3} sx={{ mt: 8, flexGrow: 1 }}>
-          <Grid size={{ xs: 12, lg: 4 }}>
+    <Suspense
+      fallback={<Skeleton variant="rounded" width={"100%"} height={350} />}
+    >
+      <Grid container spacing={3} sx={{ mt: 8, flexGrow: 1 }}>
+        <Grid size={{ xs: 12, lg: 3 }}>
+          <Stack gap={2.5}>
+            <RequestsTypeChart />
             <RequestsChart title="الطلبات المُقدمة" />
-          </Grid>
-          <Grid size={{ xs: 12, lg: 8 }}>
-            <ApprovedRequestsChart title="نسبة الطلبات المُعتمدة" />
-          </Grid>
+          </Stack>
         </Grid>
-      </Suspense>
-    </>
+        <Grid size={{ xs: 12, lg: 9 }}>
+          <FrequentlyRequestsChart />
+        </Grid>
+      </Grid>
+    </Suspense>
   );
 }
