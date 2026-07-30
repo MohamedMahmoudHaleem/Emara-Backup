@@ -2,27 +2,31 @@ import CustomCard from "@Components/CustomCard";
 import { Grid } from "@mui/material";
 
 const cardData = [
-  // {
-  //   id: "leave_balances",
-  //   icon: "airplane.svg",
-  //   text: "رصيد الإجازات",
-  // },
-  // {
-  //   id: "leave_requests",
-  //   icon: "files.svg",
-  //   text: "طلبات الإجازات",
-  // },
+  {
+    id: "total_requests",
+    icon: "note.svg",
+    text: "الطلبات",
+    iconColor: "#175cd3",
+    iconBgColor: "#EFF8FF",
+  },
   {
     id: "upcoming_meetings",
     icon: "calendar.svg",
-    text: "اجتماعات قادمة",
+    text: "الاجتماعات القادمة",
     iconColor: "#B54708",
     iconBgColor: "#FFFAEB",
   },
   {
+    id: "read_messages",
+    icon: "card.svg",
+    text: "الرسائل المقروءة",
+    iconColor: "#067647",
+    iconBgColor: "#ECFDF3",
+  },
+  {
     id: "tasks",
     icon: "list.svg",
-    text: "المهام",
+    text: "المهام لم تُنفذ بعد",
     iconColor: "#161616",
     iconBgColor: "#F9FAFB",
   },
@@ -35,6 +39,9 @@ export default function DashboardSummary({
   counts?: Record<string, number>;
   isLoading?: boolean;
 }) {
+  console.log("====================================");
+  console.log(counts);
+  console.log("====================================");
   return (
     <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
       {cardData.map(({ icon, text, id, ...item }) => (
