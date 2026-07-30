@@ -16,7 +16,7 @@ export default function FrequentlyRequestsChart() {
   return (
     <Box sx={{ backgroundColor: "#fff", p: 2, borderRadius: "16px" }}>
       <ChartTitle
-        title="الطلبات الأكثر طلبًا"
+        title="الاستبيانات الأكثر طلبًا"
         period={period}
         setPeriod={setPeriod}
       />
