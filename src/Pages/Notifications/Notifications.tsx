@@ -102,7 +102,7 @@ export default function Notifications() {
             },
           },
         ]}
-        rows={notificationsData?.data || []}
+        rows={notificationsData?.data?.data || []}
         isLoading={isLoading}
         hasPagination={true}
         totalPagesCount={notificationsData?.meta?.last_page}
