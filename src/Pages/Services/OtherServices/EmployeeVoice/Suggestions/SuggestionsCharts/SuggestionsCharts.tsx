@@ -6,10 +6,10 @@ import RequestsTypeChart from "./RequestsTypeChart";
 export default function SuggestionsCharts() {
   return (
     <Grid container spacing={2.5}>
-      <Grid size={{ xs: 12, lg: 8 }}>
+      <Grid size={{ xs: 12, lg: 9 }}>
         <FrequentlyRequestsChart />
       </Grid>
-      <Grid size={{ xs: 12, lg: 4 }}>
+      <Grid size={{ xs: 12, lg: 3 }}>
         <Stack direction="column" spacing={2.5}>
           <CompletedRequestsChart />
           <RequestsTypeChart />

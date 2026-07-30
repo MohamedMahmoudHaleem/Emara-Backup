@@ -88,7 +88,7 @@ export default function Notes() {
 
       <NotesCharts />
 
-      <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+      <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2, mt: 4 }}>
         <TableTopBar
           title="الملاحظات"
           hasSearch
