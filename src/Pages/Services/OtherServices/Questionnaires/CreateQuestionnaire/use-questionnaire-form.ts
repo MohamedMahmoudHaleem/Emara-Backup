@@ -8,8 +8,9 @@ import {
   getQuestionnaireDetailsService,
   updateQuestionnaireService,
 } from "@/services/questionnaires";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
-import useToaster from "@/utils/hooks/useSnackbar";
+import useToaster from "@utils/hooks/useSnackbar";
 
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
@@ -125,6 +126,7 @@ export function useQuestionnaireForm({
           : "تم إرسال الإستبيان بنجاح.",
       });
       queryClient.invalidateQueries({ queryKey: ["get-questionnaires"] });
+      invalidateChartQueries(queryClient, "questionnaires");
 
       if (isEditMode && questionnaireId) {
         queryClient.invalidateQueries({

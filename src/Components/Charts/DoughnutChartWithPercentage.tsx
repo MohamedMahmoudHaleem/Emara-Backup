@@ -21,20 +21,6 @@ export default function DoughnutChartWithPercentage({
   }, [data]);
   return (
     <Box sx={{ width: 1, position: "relative", height: 1 }}>
-      {/* {percentage > 0 && (
-        <Typography
-          fontWeight={700}
-          fontSize={20}
-          sx={{
-            position: "absolute",
-            top: "42%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-          }}
-        >
-          {percentage ? `${percentage ?? 0}%` : "0%"}
-        </Typography>
-      )} */}
       <PieChart
         loading={isPending}
         localeText={{
@@ -62,19 +48,21 @@ export default function DoughnutChartWithPercentage({
         }}
         sx={{ width: "100%", height: 1 }}
       >
-        <text
-          x="50%"
-          y="50%"
-          textAnchor="middle"
-          dominantBaseline="central"
-          style={{
-            fontSize: 20,
-            fontWeight: 700,
-            color: "#161616",
-          }}
-        >
-          {percentage ? `${percentage ?? 0}%` : "0%"}
-        </text>
+        {data && (
+          <text
+            x="50%"
+            y="50%"
+            textAnchor="middle"
+            dominantBaseline="central"
+            style={{
+              fontSize: 20,
+              fontWeight: 700,
+              color: "#161616",
+            }}
+          >
+            {percentage ? `${percentage ?? 0}%` : "0%"}
+          </text>
+        )}
       </PieChart>
     </Box>
   );
