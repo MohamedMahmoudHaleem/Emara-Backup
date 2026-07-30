@@ -1,5 +1,6 @@
 import CustomInput from "@/Components/CustomInput";
 import DeleteDialogue from "@/Components/DeleteDialogue";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { SvgColor } from "@/Components/SvgColor";
 import {
   Box,
@@ -15,6 +16,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function PersonalAccount() {
+  const toast = useToaster();
   const [image, setImage] = useState<string | null>(null);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
 
@@ -259,7 +261,7 @@ export default function PersonalAccount() {
             placeholder="1010682415"
           />
         </Grid>
-      
+
         {/* رقم الجوال */}
         <Grid size={{ md: 12, lg: 6 }}>
           <CustomInput
@@ -316,6 +318,10 @@ export default function PersonalAccount() {
         onDelete={() => {
           setImage(null);
           setOpenDeleteModal(false);
+          toast.success({
+            title: "تم الحذف!",
+            msg: "تم حذف صورة الملف الشخصي الخاص بك",
+          });
         }}
       />
     </>
