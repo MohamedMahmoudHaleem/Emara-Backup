@@ -256,8 +256,6 @@ export default function WorkCard() {
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف الطلب"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteWorkCardRequest.mutate}
       />
     </Box>

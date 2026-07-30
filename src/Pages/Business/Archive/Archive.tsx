@@ -248,10 +248,10 @@ export default function Archive() {
       />
 
       <DeleteDialogue
+        title="حذف الملف"
+        subtitle="هل أنت متأكد من حذف هذا الملف؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف ملف من الأرشيف"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الملف؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteArchiveRequest.mutate}
       />
     </Box>

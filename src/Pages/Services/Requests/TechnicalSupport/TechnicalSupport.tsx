@@ -245,8 +245,6 @@ export default function TechnicalSupport() {
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف طلب الدعم الفني"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteTSRequest.mutate}
       />
     </Box>

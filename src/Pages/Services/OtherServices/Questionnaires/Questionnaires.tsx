@@ -251,9 +251,7 @@ export default function Questionnaires() {
       <DeleteDialogue
         open={openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف الإستبيان"
-        subtitle="هل أنت متأكد من حذف هذا الإستبيان؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه."
-        onDelete={handleConfirmDelete}
+         onDelete={handleConfirmDelete}
       />
     </>
   );

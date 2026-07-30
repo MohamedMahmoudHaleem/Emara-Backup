@@ -122,8 +122,6 @@ export default function ClinicAppointments() {
       <DeleteDialogue
         open={!!deleteModalOpen}
         close={handleCloseDeleteModal}
-        title="حذف طلب حجز موعد"
-        subtitle="هل أنت متأكد من حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteClinic.mutate}
       />
 

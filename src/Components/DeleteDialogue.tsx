@@ -4,8 +4,8 @@ import CustomModal from "./CustomModal";
 interface DeleteDialogueProps {
   open: boolean;
   close: () => void;
-  title: string;
-  subtitle: string;
+  title?: string;
+  subtitle?: string;
   onDelete: () => void;
   loading?: boolean;
   icon?: React.ReactNode;
@@ -15,8 +15,8 @@ interface DeleteDialogueProps {
 const DeleteDialogue = ({
   open,
   close,
-  title,
-  subtitle,
+  title = "حذف الطلب",
+  subtitle = "هل أنت متأكد من حذف هذا الطلب؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه",
   onDelete,
   loading,
   icon,

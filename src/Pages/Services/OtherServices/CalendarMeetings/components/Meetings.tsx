@@ -77,14 +77,14 @@ export default function Meetings({
           ]
         : []),
     ],
-    [openMeetingModal, openDelete]
+    [openMeetingModal, openDelete],
   );
 
   return (
     <Box>
       <DeleteDialogue
-        title="إلغاء الإجتماع"
-        subtitle="هل أنت متأكد من حذف هذه المهمة؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
+        title="إلغاء الاجتماع"
+        subtitle="هل أنت متأكد من إلغاء هذا الإجتماع؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
         open={!!deleteOpen}
         onDelete={mutate}
         close={closeDelete}
