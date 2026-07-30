@@ -45,7 +45,7 @@ export default function ShareFiles() {
     }
   }, [isError, toast]);
 
-  const files = data?.data ?? [];
+  const files = data?.data?.data ?? [];
   const meta = data?.meta;
 
   const handlePageChange = (newPage: number) => {
