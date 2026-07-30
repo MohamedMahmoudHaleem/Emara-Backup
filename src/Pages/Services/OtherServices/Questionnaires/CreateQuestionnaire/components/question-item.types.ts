@@ -1,18 +1,13 @@
 import { type Control, type UseFormSetValue, type FieldArrayWithId } from 'react-hook-form'
 
-export type QuestionTypeOption = {
-  value: string
-  label: string
-}
-
 export type QuestionItemProps = {
   control: Control<any>
   index: number
-  questionTypes: QuestionTypeOption[]
+  selected?: boolean
   disableRemove: boolean
+  onSelect: () => void
   onDuplicate: () => void
   onRemove: () => void
-  setValue: UseFormSetValue<any>
   readOnly?: boolean
 }
 
@@ -52,13 +47,6 @@ export type UseQuestionItemResult = {
   scaleToOptions: number[]
 }
 
-export type QuestionItemHeaderProps = {
-  control: Control<any>
-  index: number
-  questionTypes: QuestionTypeOption[]
-  readOnly?: boolean
-}
-
 export type QuestionOptionsListProps = {
   control: Control<any>
   index: number
@@ -90,12 +78,4 @@ export type QuestionScaleSettingsProps = {
   readOnly?: boolean
 }
 
-export type QuestionItemFooterProps = {
-  control: Control<any>
-  index: number
-  disableRemove: boolean
-  onDuplicate: () => void
-  onRemove: () => void
-  readOnly?: boolean
-}
 

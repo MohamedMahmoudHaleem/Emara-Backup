@@ -16,7 +16,7 @@ type Props = {
   btnText?: string;
   isLoading?: boolean;
   inputs?: React.ReactNode;
-  setIsEditingSub:any
+  setIsEditingSub: any;
 };
 
 export default function TaskForm({
@@ -25,7 +25,7 @@ export default function TaskForm({
   btnText = "إنشاء",
   isLoading,
   inputs,
-  setIsEditingSub
+  setIsEditingSub,
 }: Props) {
   const {
     control,

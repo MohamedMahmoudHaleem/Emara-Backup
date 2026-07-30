@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
@@ -17,10 +17,10 @@ import {
   type CreateQuestionnaireFormValues,
   type CreateQuestionnairePayload,
   type QuestionnaireDetailsApiResponse,
+  type QuestionTypeValue,
 } from "../types/questionnaires.type";
 import {
   MAX_FILE_SIZE_DEFAULT,
-  QUESTION_TYPES,
   createDefaultQuestion,
   getFormDefaultValues,
   mapQuestionnaireDetailsToFormValues,
@@ -149,12 +149,34 @@ export function useQuestionnaireForm({
     },
   });
 
-  const handleAddQuestion = () => {
+  const [selectedQuestionIndex, setSelectedQuestionIndex] = useState(0);
+
+  // Keep the selection inside the array as questions are added or removed.
+  useEffect(() => {
+    if (questions.length === 0) {
+      return;
+    }
+
+    if (selectedQuestionIndex > questions.length - 1) {
+      setSelectedQuestionIndex(questions.length - 1);
+    }
+  }, [questions.length, selectedQuestionIndex]);
+
+  const handleSelectQuestion = (index: number) => {
+    if (isReadOnly) {
+      return;
+    }
+
+    setSelectedQuestionIndex(index);
+  };
+
+  const handleAddQuestion = (type: QuestionTypeValue = "paragraph") => {
     if (isReadOnly || !append) {
       return;
     }
 
-    append(createDefaultQuestion());
+    append(createDefaultQuestion(type));
+    setSelectedQuestionIndex(questions.length);
   };
 
   const handleDuplicateQuestion = (index: number) => {
@@ -172,10 +194,11 @@ export function useQuestionnaireForm({
     insert(index + 1, {
       ...question,
       id: undefined,
+      placeholder: question.placeholder ?? "",
       options: question.options
         ? question.options.map((option) => ({
-            value: option?.value ?? "",
-          }))
+          value: option?.value ?? "",
+        }))
         : [],
       file_settings: {
         allowSpecificTypes: Boolean(question.file_settings?.allowSpecificTypes),
@@ -202,6 +225,8 @@ export function useQuestionnaireForm({
             : 5,
       },
     });
+
+    setSelectedQuestionIndex(index + 1);
   };
 
   const handleRemoveQuestion = (index: number) => {
@@ -214,6 +239,19 @@ export function useQuestionnaireForm({
     }
 
     remove(index);
+
+    setSelectedQuestionIndex((current) => {
+      if (index < current) {
+        return current - 1;
+      }
+
+      // The removed question was selected: fall back to the previous one.
+      if (index === current) {
+        return Math.max(0, current - 1);
+      }
+
+      return current;
+    });
   };
 
   const handleFormSubmit = handleSubmit((formValues) => {
@@ -232,8 +270,8 @@ export function useQuestionnaireForm({
 
     const removedQuestionIds = isEditMode
       ? originalQuestionIds.filter(
-          (originalId) => !currentQuestionIds.includes(originalId)
-        )
+        (originalId) => !currentQuestionIds.includes(originalId)
+      )
       : [];
 
     const payload: CreateQuestionnairePayload = {
@@ -269,13 +307,18 @@ export function useQuestionnaireForm({
   const pageTitle = isViewMode
     ? "عرض طلب الإستبيان"
     : isEditMode
-    ? " تعديل طلب الاستبيان"
-    : "طلب إستبيان جديد";
+      ? " تعديل طلب الاستبيان"
+      : "إضافة طلب جديد";
   const pageDescription = isViewMode
     ? "عرض تفاصيل الإستبيان الخاصة بك"
     : isEditMode
-    ? "قم بتعديل تفاصيل الإستبيان الخاصة بك"
-    : "أنشىء الإستبيان الخاصة بك";
+      ? "قم بتعديل تفاصيل الإستبيان الخاصة بك"
+      : "أنشىء الإستبيان الخاصة بك";
+  const workspaceTitle = isViewMode
+    ? "معاينة طلب الاستبيان الخاص بك"
+    : isEditMode
+    ? "تعديل طلب الاستبيان الخاص بك"
+    : "مساحة إنشاء الاستبيان الخاص بك";
   const submitLabel = isEditMode ? "حفظ التغييرات" : "إرسال";
   const crumbs = [
     { name: "الرئيسية", path: "/" },
@@ -303,6 +346,8 @@ export function useQuestionnaireForm({
     control,
     questions,
     setValue,
+    selectedQuestionIndex,
+    handleSelectQuestion,
     handleAddQuestion,
     handleDuplicateQuestion,
     handleRemoveQuestion,
@@ -311,11 +356,11 @@ export function useQuestionnaireForm({
     crumbs,
     pageTitle,
     pageDescription,
+    workspaceTitle,
     submitLabel,
     isDetailsLoading,
     isDetailsMissing,
     isSubmitting: isReadOnly ? false : questionnaireMutation.isPending,
-    questionTypes: QUESTION_TYPES,
     data: questionnaireDetailsResponse,
   };
 }

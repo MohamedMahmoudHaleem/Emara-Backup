@@ -21,7 +21,23 @@ const DrawerContent = () => {
         <img src="/assets/images/logo/logo-w.svg" alt="" />
       </Toolbar>
       <DrawerContainer>
-        <List sx={{ flexGrow: 1, overflow: "auto", pb: 0 }}>
+        <List
+          sx={{
+            flexGrow: 1,
+            overflow: "auto",
+            pb: 0,
+
+            "&::-webkit-scrollbar": {
+              width: "6px",
+              backgroundColor: "#fff",
+              borderRadius: "4px",
+              "&-thumb": {
+                backgroundColor: "#14573ace",
+                borderRadius: "2px",
+              },
+            },
+          }}
+        >
           {navData(abilities).map((item) =>
             !item?.canView &&
             typeof item?.canView === "boolean" ? null : item?.children ? (
