@@ -14,8 +14,9 @@ import {
   getInquiryDetailsService,
   updateInquiryService,
 } from "@/services/employeeVoice/inquiries";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
-import useToaster from "@/utils/hooks/useSnackbar";
+import useToaster from "@utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   type CreateInquiryFormValues,
@@ -155,6 +156,7 @@ export default function CreateInquiryModal({
         queryClient.invalidateQueries({
           queryKey: ["employee-voice-counts"],
         });
+        invalidateChartQueries(queryClient, "employee-voice-inquiries");
         toast.success({
           title: isEditMode ? "تم تحديث الاستفسار" : "تم إرسال الاستفسار بنجاح",
           msg: isEditMode
