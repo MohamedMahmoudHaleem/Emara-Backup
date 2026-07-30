@@ -1,7 +1,7 @@
 import { Grid, Stack } from "@mui/material";
 import CompletedRequestsChart from "./CompletedRequestsChart";
 import FrequentlyRequestsChart from "./FrequentlyRequestsChart";
-import RequestsTypeChart from "./RequestsTypeChart";
+import RequestsLevelChart from "./RequestsLevelChart";
 
 export default function MaintenanceCharts() {
   return (
@@ -12,7 +12,7 @@ export default function MaintenanceCharts() {
       <Grid size={{ xs: 12, lg: 4 }}>
         <Stack direction="column" spacing={2.5}>
           <CompletedRequestsChart />
-          <RequestsTypeChart />
+          <RequestsLevelChart />
         </Stack>
       </Grid>
     </Grid>

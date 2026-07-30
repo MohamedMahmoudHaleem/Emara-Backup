@@ -1,7 +1,7 @@
 import { Grid, Stack } from "@mui/material";
 import CompletedRequestsChart from "./CompletedRequestsChart";
 import FrequentlyRequestsChart from "./FrequentlyRequestsChart";
-import RequestsTypeChart from "./RequestsTypeChart";
+import RequestsStatusChart from "./RequestsStatusChart";
 
 export default function MediaCoverageCharts() {
   return (
@@ -12,7 +12,7 @@ export default function MediaCoverageCharts() {
       <Grid size={{ xs: 12, lg: 4 }}>
         <Stack direction="column" spacing={2.5}>
           <CompletedRequestsChart />
-          <RequestsTypeChart />
+          <RequestsStatusChart />
         </Stack>
       </Grid>
     </Grid>
