@@ -1,4 +1,7 @@
+import { SvgColor } from "@/Components/SvgColor";
+import { getUnreadNotificationsCountService } from "@/services/notifications";
 import {
+  Badge,
   Box,
   ListItem,
   ListItemButton,
@@ -6,9 +9,9 @@ import {
   ListItemText,
   styled,
 } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router-dom";
 import type { NavItem } from "./navData";
-import { SvgColor } from "@/Components/SvgColor";
 
 export const SelectIndicator = styled(Box)(() => ({
   width: "6px",
@@ -18,9 +21,16 @@ export const SelectIndicator = styled(Box)(() => ({
   left: 0,
 }));
 
-export default function NavItem({ label, icon, path, Icon }: NavItem) {
+export default function NavItem({ label, icon, path, Icon, type }: NavItem) {
   const pathname = useLocation().pathname;
   const selected = new RegExp(`^${path}(\\/|$)`).test(pathname);
+
+  const { data } = useQuery({
+    queryFn: getUnreadNotificationsCountService,
+    queryKey: ["get-unread-notifications-count"],
+    enabled: type === "notification",
+  });
+
   return (
     <ListItem key={label} disablePadding>
       <ListItemButton
@@ -77,6 +87,14 @@ export default function NavItem({ label, icon, path, Icon }: NavItem) {
           }}
           primary={label}
         />
+        {type === "notification" && data && (
+          <Badge
+            color="primary"
+            badgeContent={data?.data?.count ?? 0}
+            max={20}
+            sx={{ mr: 5 }}
+          />
+        )}
       </ListItemButton>
     </ListItem>
   );

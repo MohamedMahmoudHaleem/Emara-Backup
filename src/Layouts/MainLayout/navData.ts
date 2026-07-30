@@ -222,7 +222,7 @@ export const navData = (abilities: TAbilities): NavItem[] => [
 export type NavAction = {
   label: string;
   icon?: string;
-  action?: "logout";
+  action?: "logout" | "notification";
   path?: string;
   color?: string;
 };
@@ -237,7 +237,12 @@ export const accountActions: NavAction[] = [
 ];
 
 export const navActions: NavItem[] = [
-  { label: "الإشعارات", path: "/notifications", icon: "bell.svg" },
+  {
+    label: "الإشعارات",
+    path: "/notifications",
+    icon: "bell.svg",
+    type: "notification",
+  },
   { label: "الإعدادات", path: "/settings", icon: "nav/settings.svg" },
   { label: "الأسئلة الشائعة", path: "/faq", icon: "nav/question.svg" },
 ];
