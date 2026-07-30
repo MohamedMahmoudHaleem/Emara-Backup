@@ -6,6 +6,7 @@ import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
@@ -52,6 +53,7 @@ export default function CreateWebAppRequestModal({ open, onClose }: Props) {
     onSuccess: (data) => {
       if (data?.code === 200) {
         queyClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
+        invalidateChartQueries(queryClient, "webex-meetings");
         toast.success({
           title: "تم ارسال الطلب بنجاح",
           msg: "تم انشاء طلب جديد",
