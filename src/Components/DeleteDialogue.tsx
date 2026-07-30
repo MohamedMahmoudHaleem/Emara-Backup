@@ -29,21 +29,9 @@ const DeleteDialogue = ({
       paperSx={{ minWidth: { xs: "90%", sm: "600px" } }}
       sx={{ maxWidth: "600px" }}
       boxSx={{ pt: 1 }}
+      iconBgColor="#FEF3F2"
       icon={
-        <Box
-          style={{
-            borderRadius: "50%",
-            backgroundColor: "#FEF3F2",
-            width: "40px",
-            height: "40px",
-            display: "grid",
-            placeItems: "center",
-          }}
-        >
-          {icon ?? (
-            <img src={"/assets/images/icons/delete.svg"} alt="Delete " />
-          )}
-        </Box>
+        icon ?? <img src={"/assets/images/icons/delete.svg"} alt="Delete " />
       }
     >
       <Box
