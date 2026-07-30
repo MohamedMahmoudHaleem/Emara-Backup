@@ -12,11 +12,13 @@ import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { TArchiveRequest } from "./archive.types";
+import ArchiveCharts from "./ArchiveCharts/ArchiveCharts";
 import CreateArchiveModal from "./components/CreateArchiveModal";
 import EditArchiveRequestModal from "./components/EditArchiveModal/EditArchiveRequestModal";
 
@@ -75,6 +77,7 @@ export default function Archive() {
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-archives"] });
+      invalidateChartQueries(queryClient, "archives");
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف ملف من الأرشيف.",
@@ -118,6 +121,7 @@ export default function Archive() {
           </Grid>
         ))}
       </Grid>
+      <ArchiveCharts />
       <CustomTable
         searchText={search}
         setSearchText={setSearch}

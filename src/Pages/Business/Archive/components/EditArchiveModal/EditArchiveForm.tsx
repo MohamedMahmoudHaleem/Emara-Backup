@@ -6,6 +6,7 @@ import { formatDateServer } from "@/utils/helpers/formatDateServer";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
@@ -84,6 +85,7 @@ export default function EditArchiveForm({ request, onClose }: Props) {
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-archives"] });
+        invalidateChartQueries(queryClient, "archives");
         toast.success({
           title: "تم تعديل الملف بنجاح",
           msg: "تم تعديل ملف مؤرشف.",
