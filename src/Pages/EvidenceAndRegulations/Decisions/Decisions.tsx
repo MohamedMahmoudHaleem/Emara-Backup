@@ -9,6 +9,7 @@ import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
+import DecisionsCharts from "./DecisionsCharts/DecisionsCharts";
 import DecisionsList from "./components/DecisionsList";
 
 export default function Decisions() {
@@ -77,7 +78,11 @@ export default function Decisions() {
           ))}
         </Grid>
 
-        <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+        <DecisionsCharts />
+
+        <Box
+          sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2, mt: 4 }}
+        >
           <TableTopBar
             title="الملفات"
             hasSearch

@@ -9,6 +9,7 @@ import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import GuidelinesCharts from "./GuidelinesCharts/GuidelinesCharts";
 import GuidelinesList from "./components/GuidelinesList";
 
 const cards = [
@@ -68,7 +69,11 @@ export default function Guidelines() {
           ))}
         </Grid>
 
-        <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+        <GuidelinesCharts />
+
+        <Box
+          sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2, mt: 4 }}
+        >
           <TableTopBar
             title="الملفات"
             hasSearch

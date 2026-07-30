@@ -9,6 +9,7 @@ import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
+import RulesCharts from "./RulesCharts/RulesCharts";
 import RulesList from "./components/RulesList";
 
 export default function Rules() {
@@ -76,7 +77,11 @@ export default function Rules() {
           ))}
         </Grid>
 
-        <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+        <RulesCharts />
+
+        <Box
+          sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2, mt: 4 }}
+        >
           <TableTopBar
             title="الملفات"
             hasSearch
