@@ -123,7 +123,7 @@ export default function ShowTask({ onClose, task, editing }: Props) {
         queryClient.invalidateQueries({ queryKey: ["show-task", task?.id] });
         toast.success({
           title: "تم إرسال الطلب بنجاح",
-          msg: "تم تعديل المهمة.",
+          msg: "تم تعديل المهمة الخاصة بك",
         });
         reset();
         onClose();

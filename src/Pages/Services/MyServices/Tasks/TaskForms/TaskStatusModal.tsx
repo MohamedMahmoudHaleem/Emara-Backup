@@ -46,8 +46,8 @@ export default function TaskStatusModal({ open, onClose }: Props) {
           queryKey: ["show-task", open?.task_id || open?.id],
         });
         toast.success({
-          title: "تم إرسال الطلب بنجاح",
-          msg: "تم تعديل المهمة.",
+          title: "تم حفظ التغييرات بنجاح!",
+          msg: "تم تعديل المهمة الخاصة بك",
         });
       } else {
         toast.error(data?.message);
