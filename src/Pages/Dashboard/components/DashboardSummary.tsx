@@ -39,9 +39,7 @@ export default function DashboardSummary({
   counts?: Record<string, number>;
   isLoading?: boolean;
 }) {
-  console.log("====================================");
-  console.log(counts);
-  console.log("====================================");
+
   return (
     <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
       {cardData.map(({ icon, text, id, ...item }) => (
