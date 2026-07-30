@@ -9,6 +9,7 @@ import StatusChip, { type StatusType } from "@Components/StatusChip";
 import { SvgColor } from "@Components/SvgColor";
 import useToaster from "@utils/hooks/useSnackbar";
 
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
@@ -17,6 +18,7 @@ import {
 } from "@/services/employeeVoice/inquiries";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import CreateInquiryModal from "./CreateInquiryModal";
+import InquiriesCharts from "./InquiriesCharts/InquiriesCharts";
 import {
   type InquiriesIndexResponse,
   type InquiryRecord,
@@ -81,7 +83,7 @@ export default function Inquiries() {
     });
   }, [isError, toast]);
 
-  const inquiries = data?.data ?? [];
+  const inquiries = data?.data?.data ?? [];
   const meta = data?.meta;
 
   const totalPages = meta?.last_page ?? 1;
@@ -109,6 +111,7 @@ export default function Inquiries() {
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-counts"],
       });
+      invalidateChartQueries(queryClient, "employee-voice-inquiries");
       setDeleteInquiryId(null);
     },
     onError: () => {
@@ -204,6 +207,7 @@ export default function Inquiries() {
   return (
     <Box>
       <SectionTitle title="تقديم ومتابعة طلبات الاستفسارات" />
+      <InquiriesCharts />
       <CustomTable
         title="الطلبات"
         columns={columns}

@@ -5,6 +5,7 @@ import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -74,6 +75,7 @@ export default function EditWebExForm({
     onSuccess: (data) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
+        invalidateChartQueries(queryClient, "webex-meetings");
         queryClient.invalidateQueries({
           queryKey: ["show-webEx-request", request?.id],
         });

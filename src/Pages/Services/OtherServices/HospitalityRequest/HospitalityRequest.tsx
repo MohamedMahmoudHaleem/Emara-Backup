@@ -11,12 +11,14 @@ import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHospitalityRequestModal";
 import EditHospitalityRequestModal from "./HospitalityRequestModals/EditHospitalityRequestModal/EditHospitalityRequestModal";
+import HospitalityRequestCharts from "./HospitalityRequestCharts/HospitalityRequestCharts";
 import { THospitalityRequest } from "./hospitalityRequest.type";
 
 const hospitalityCounts = {
@@ -80,6 +82,7 @@ export default function HospitalityRequest() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-hospitality-request"] });
+      invalidateChartQueries(queryClient, "hospitality-request");
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف طلب الضيافة.",
@@ -121,6 +124,7 @@ export default function HospitalityRequest() {
         ))}
       </Grid>
 
+      <HospitalityRequestCharts />
       <CustomTable
         title="الطلبات"
         columns={[

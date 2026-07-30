@@ -4,7 +4,7 @@ import { IChartsParams } from "../dashboard";
 
 const statisticsAPI = "media-coverages/charts";
 
-export const getMediaCoverageTypeChartService = async ({
+export const getMediaCoverageStatusChartService = async ({
   period,
 }: IChartsParams) => {
   const { data } = await getRequest({

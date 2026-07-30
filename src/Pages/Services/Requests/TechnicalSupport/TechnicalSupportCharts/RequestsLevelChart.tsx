@@ -21,7 +21,11 @@ export default function RequestsLevelChart() {
         borderRadius: "16px",
       }}
     >
-      <ChartTitle title="مستوي الأهمية" period={period} setPeriod={setPeriod} />
+      <ChartTitle
+        title="أولوية الطلبات"
+        period={period}
+        setPeriod={setPeriod}
+      />
 
       <DoughnutChartWithPercentage data={data} isPending={isPending} />
     </Box>

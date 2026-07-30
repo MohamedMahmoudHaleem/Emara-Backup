@@ -3,14 +3,15 @@ import { SvgColor } from "@/Components/SvgColor";
 import { createWebExRequestService } from "@/services/webEx";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import { getTodayDate } from "@/utils/helpers/getTodayDate";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import WebExAppRequestForm from "./WebExAppRequestForm";
-import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   title: yup.string().trim().required("عنوان الاستفسار مطلوب"),
@@ -32,7 +33,7 @@ type Props = {
 };
 export default function CreateWebAppRequestModal({ open, onClose }: Props) {
   const toast = useToaster();
-  const queyClient = useQueryClient();
+  const queryClient = useQueryClient();
   const methods = useForm({
     resolver: yupResolver(schema),
   });
@@ -51,7 +52,8 @@ export default function CreateWebAppRequestModal({ open, onClose }: Props) {
     },
     onSuccess: (data) => {
       if (data?.code === 200) {
-        queyClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
+        queryClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
+        invalidateChartQueries(queryClient, "webex-meetings");
         toast.success({
           title: "تم ارسال الطلب بنجاح",
           msg: "تم انشاء طلب جديد",

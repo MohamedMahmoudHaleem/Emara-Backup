@@ -13,6 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { TNote } from "./note.type";
 import NoteCard from "./NoteCard";
+import NotesCharts from "./NotesCharts/NotesCharts";
 import CreateNotesModal from "./NotesModal/CreateNotesModal";
 import EditNotesModal from "./NotesModal/EditNotesModal/EditNotesModal";
 
@@ -85,7 +86,9 @@ export default function Notes() {
         ))}
       </Grid>
 
-      <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+      <NotesCharts />
+
+      <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2, mt: 4 }}>
         <TableTopBar
           title="الملاحظات"
           hasSearch

@@ -9,6 +9,7 @@ import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
+import CircularsCharts from "./CircularsCharts/CircularsCharts";
 import CircularsList from "./components/CircularsList";
 
 export default function Circulars() {
@@ -76,7 +77,11 @@ export default function Circulars() {
           ))}
         </Grid>
 
-        <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
+        <CircularsCharts />
+
+        <Box
+          sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2, mt: 4 }}
+        >
           <TableTopBar
             title="الملفات"
             hasSearch

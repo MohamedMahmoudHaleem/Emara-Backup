@@ -11,12 +11,14 @@ import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import CreateClinicRequestModal from "./ClinicForms/CreateClinicRequestModal";
 import ShowClinicRequestModal from "./ClinicForms/ShowClinic/ShowClinicRequestModal";
+import ClinicAppointmentsCharts from "./ClinicAppointmentsCharts/ClinicAppointmentsCharts";
 import { IClinic } from "./types/clinic.type";
 
 const clinicCounts = {
@@ -80,6 +82,7 @@ export default function ClinicAppointments() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-clinic"] });
+      invalidateChartQueries(queryClient, "clinic");
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف طلب حجز موعد.",
@@ -144,6 +147,7 @@ export default function ClinicAppointments() {
         ))}
       </Grid>
 
+      <ClinicAppointmentsCharts />
       <CustomTable
         isLoading={isLoading}
         title="الطلبات"

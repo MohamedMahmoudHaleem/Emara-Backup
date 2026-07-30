@@ -4,6 +4,7 @@ import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
@@ -90,6 +91,7 @@ export default function EditHallReservationForm({
         queryClient.invalidateQueries({
           queryKey: ["get-hall-reservation"],
         });
+        invalidateChartQueries(queryClient, "hall-reservation");
         queryClient.invalidateQueries({
           queryKey: ["show-hall-reservation", request?.id],
         });

@@ -15,9 +15,10 @@ import {
     getSuggestionDetailsService,
     updateSuggestionService,
 } from "@/services/employeeVoice/suggestions";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
-import useToaster from "@/utils/hooks/useSnackbar";
+import useToaster from "@utils/hooks/useSnackbar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
@@ -205,6 +206,7 @@ export default function CreateSuggestionModal({
         queryClient.invalidateQueries({
           queryKey: ["employee-voice-counts"],
         });
+        invalidateChartQueries(queryClient, "employee-voice-suggestions");
         toast.success({
           title: isEditMode ? "تم تحديث المبادرة" : "تم إرسال المبادرة بنجاح",
           msg: isEditMode

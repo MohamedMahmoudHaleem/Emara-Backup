@@ -41,7 +41,7 @@ export type SuggestionsIndexResponse = {
   success: boolean;
   code: number;
   message: string;
-  data: SuggestionRecord[];
+  data: { data: SuggestionRecord[] };
   meta: SuggestionMeta;
 };
 

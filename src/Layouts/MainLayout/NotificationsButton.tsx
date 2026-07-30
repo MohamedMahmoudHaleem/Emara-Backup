@@ -75,7 +75,7 @@ export default function NotificationsButton() {
     setAnchorEl(null);
   };
 
-  const notificationsData = data?.data;
+  const notificationsData = data?.data?.data;
   
   return (
     <>

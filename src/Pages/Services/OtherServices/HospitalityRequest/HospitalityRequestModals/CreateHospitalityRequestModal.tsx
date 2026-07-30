@@ -5,6 +5,7 @@ import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import CustomModal from "@Components/CustomModal";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
@@ -73,6 +74,7 @@ export default function CreateHospitalityRequestModal({
         queryClient.invalidateQueries({
           queryKey: ["get-hospitality-request"],
         });
+        invalidateChartQueries(queryClient, "hospitality-request");
         reset();
         toast.success({
           title: "تم ارسال الطلب بنجاح",

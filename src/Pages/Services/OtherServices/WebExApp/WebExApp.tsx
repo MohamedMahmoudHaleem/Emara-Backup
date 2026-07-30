@@ -13,11 +13,13 @@ import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import CreateWebAppRequestModal from "./WebExAppRequestModal/CreateWebAppRequestModal";
 import EditWebExModal from "./WebExAppRequestModal/EditWebExAppModal/EditWebExModal";
+import WebExAppCharts from "./WebExAppCharts/WebExAppCharts";
 import { TWebExAppMeetingRequest } from "./WebExAppTypes";
 
 const WebExAppDataCounts = {
@@ -83,6 +85,7 @@ export default function WebExApp() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
+      invalidateChartQueries(queryClient, "webex-meetings");
       toast.success({ msg: "تم حذف الطلب بنجاح" });
       handleCloseDeleteModal();
     },
@@ -121,6 +124,7 @@ export default function WebExApp() {
           </Grid>
         ))}
       </Grid>
+      <WebExAppCharts />
       <CustomTable
         title="الطلبات"
         columns={[

@@ -4,6 +4,7 @@ import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -111,6 +112,7 @@ export default function EditDeputyMeetingsForm({
         queryClient.invalidateQueries({
           queryKey: ["show-deputyGovernorMeetings-request", request?.id],
         });
+        invalidateChartQueries(queryClient, "deputy-governor-meetings");
         toast.success({
           title: "تم التعديل بنجاح",
           msg: "تم تعديل طلب المقابلة بنجاح",

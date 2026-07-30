@@ -34,8 +34,16 @@ export const toggleReadStatus = async ({
     params: id + (isRead ? "/unread" : "/read"),
   });
 
-  export const readAllNotificationsService = async () =>
-    putRequest({
-      endPoint: notificationApi,
-      params: "read-all",
-    });
+export const readAllNotificationsService = async () =>
+  putRequest({
+    endPoint: notificationApi,
+    params: "read-all",
+  });
+
+export const getUnreadNotificationsCountService = async () => {
+  const data = await getRequest({
+    endPoint: notificationApi,
+    params: "unread-count",
+  });
+  return data;
+};

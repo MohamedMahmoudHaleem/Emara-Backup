@@ -13,6 +13,7 @@ import {
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import useDebounce from "@/utils/hooks/useDebounce";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import useToaster from "@/utils/hooks/useSnackbar";
 import {
   Box,
@@ -25,6 +26,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { TDeputyGovernorMeetingRequest } from "./deputyGovernorMeetings.type";
+import DeputyGovernorMeetingsCharts from "./DeputyGovernorMeetingsCharts/DeputyGovernorMeetingsCharts";
 import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/CreateDeputyGovernmentMeetingRequestModal";
 import EditDeputyGovernorMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/EditDeputyGoverMeetingRequestModel/EditDeputyGovernorMeetingRequestModal";
 
@@ -94,6 +96,7 @@ export default function DeputyGovernorMeetings() {
       queryClient.invalidateQueries({
         queryKey: ["get-deputyGovernorMeetings-request"],
       });
+      invalidateChartQueries(queryClient, "deputy-governor-meetings");
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف طلب المقابلة.",
@@ -163,6 +166,9 @@ export default function DeputyGovernorMeetings() {
           </Grid>
         ))}
       </Grid>
+
+      <DeputyGovernorMeetingsCharts />
+
       <CustomTable
         title="الطلبات"
         filters={[

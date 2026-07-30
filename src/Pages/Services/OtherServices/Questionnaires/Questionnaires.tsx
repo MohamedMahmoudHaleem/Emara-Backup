@@ -13,10 +13,12 @@ import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import QuestionnairesCharts from "./QuestionnairesCharts/QuestionnairesCharts";
 import { IQuestionnaire } from "./types/questionnaires.type";
 
 const countCards = {
@@ -89,6 +91,7 @@ export default function Questionnaires() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-questionnaires"] });
+      invalidateChartQueries(queryClient, "questionnaires");
       toast.success({
         title: "تم الحذف بنجاح",
         msg: "تم حذف الإستبيان بنجاح.",
@@ -124,7 +127,7 @@ export default function Questionnaires() {
           ))}
         </Grid>
       </Box>
-
+      <QuestionnairesCharts />
       <Box>
         <CustomTable
           isLoading={isLoading}

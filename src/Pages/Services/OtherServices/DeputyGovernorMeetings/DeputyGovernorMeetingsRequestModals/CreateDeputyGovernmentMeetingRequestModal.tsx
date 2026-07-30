@@ -5,6 +5,7 @@ import { createDeputyGovernorMeetingRequestService } from "@/services/deputyGove
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -89,6 +90,7 @@ export default function CreateDeputyGovernmentMeetingRequestModal({
         queryClient.invalidateQueries({
           queryKey: ["get-deputyGovernorMeetings-request"],
         });
+        invalidateChartQueries(queryClient, "deputy-governor-meetings");
         toast.success({
           title: "تم إرسال الطلب بنجاح",
           msg: "تم إنشاء طلب مقابلة جديد.",
