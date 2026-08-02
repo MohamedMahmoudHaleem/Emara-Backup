@@ -131,8 +131,6 @@ export default function HallReservation() {
       <DeleteDialogue
         open={!!deleteModalOpen}
         close={handleCloseDeleteModal}
-        title="حذف طلب حجز القاعة"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteHallReservation.mutate}
       />
 

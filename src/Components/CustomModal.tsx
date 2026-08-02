@@ -20,6 +20,7 @@ interface CustomModalProps {
   icon?: React.ReactNode;
   underTitleContent?: React.ReactNode;
   isLoading?: boolean;
+  iconBgColor?: string;
 }
 
 const modalStyle: SxProps = {
@@ -41,6 +42,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
   closeBtnSx,
   underTitleContent,
   isLoading = false,
+  iconBgColor,
 }) => {
   return (
     <Modal
@@ -78,7 +80,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
                   sx={{
                     width: "40px",
                     height: "40px",
-                    backgroundColor: "bg.secondary",
+                    backgroundColor: iconBgColor || "bg.secondary",
                     borderRadius: "50%",
                     display: "grid",
                     placeItems: "center",

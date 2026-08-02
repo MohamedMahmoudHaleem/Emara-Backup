@@ -86,7 +86,10 @@ export default function WebExApp() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
       invalidateChartQueries(queryClient, "webex-meetings");
-      toast.success({ msg: "تم حذف الطلب بنجاح" });
+      toast.success({
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
+      });
       handleCloseDeleteModal();
     },
     onError: () => {
@@ -256,8 +259,6 @@ export default function WebExApp() {
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف طلب اجتماع WebEx"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteWebExAppMeetingRequest.mutate}
       />
     </Box>

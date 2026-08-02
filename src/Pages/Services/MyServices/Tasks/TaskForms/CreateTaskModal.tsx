@@ -114,8 +114,8 @@ export default function CreateTaskModal({ open, onClose }: Props) {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-tasks"] });
         toast.success({
-          title: "تم إرسال الطلب بنجاح",
-          msg: "تم إنشاء مهمة جديدة.",
+          title: "تمت الإضافة بنجاح!",
+          msg: "تم إضافة المهمة الجديدة الخاصة بك",
         });
         reset();
         onClose();

@@ -110,8 +110,8 @@ export default function EditMediaCoverageForm({
           queryKey: ["show-media-coverage", request?.id],
         });
         toast.success({
-          title: "تم التعديل بنجاح",
-          msg: "تم تعديل طلب التغطية بنجاح",
+          title: "تم حفظ التغييرات بنجاح!",
+          msg: "تم تعديل الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         onClose();
       } else {

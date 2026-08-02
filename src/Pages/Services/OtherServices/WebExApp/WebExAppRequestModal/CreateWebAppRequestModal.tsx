@@ -55,8 +55,8 @@ export default function CreateWebAppRequestModal({ open, onClose }: Props) {
         queryClient.invalidateQueries({ queryKey: ["get-webEx-request"] });
         invalidateChartQueries(queryClient, "webex-meetings");
         toast.success({
-          title: "تم ارسال الطلب بنجاح",
-          msg: "تم انشاء طلب جديد",
+          title: "تم الإرسال بنجاح!",
+          msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         reset();
         onClose();

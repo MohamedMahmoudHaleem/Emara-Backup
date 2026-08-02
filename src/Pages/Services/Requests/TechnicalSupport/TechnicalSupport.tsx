@@ -94,7 +94,10 @@ export default function TechnicalSupport() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-technical-support"] });
       invalidateChartQueries(queryClient, "technical-support");
-      toast.success({ title: "تم حذف الطلب", msg: "تم حذف طلب دعم فني." });
+      toast.success({
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
+      });
       handleCloseDeleteModal();
     },
     onError: () => {
@@ -245,8 +248,6 @@ export default function TechnicalSupport() {
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف طلب الدعم الفني"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteTSRequest.mutate}
       />
     </Box>

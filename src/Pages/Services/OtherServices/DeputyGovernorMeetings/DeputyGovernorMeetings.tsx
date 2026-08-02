@@ -305,8 +305,6 @@ export default function DeputyGovernorMeetings() {
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف طلب لقاء وكيل الإمارة"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteDeputyGovernorMeetingsRequest.mutate}
       />
     </Box>

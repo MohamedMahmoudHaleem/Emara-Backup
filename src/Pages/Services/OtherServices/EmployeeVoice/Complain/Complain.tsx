@@ -105,8 +105,8 @@ export default function Complain() {
     },
     onSuccess: () => {
       toast.success({
-        title: "تم الحذف بنجاح",
-        msg: "تم حذف الشكوى بنجاح.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-complaints"],

@@ -1,4 +1,6 @@
 import CustomInput from "@/Components/CustomInput";
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { SvgColor } from "@/Components/SvgColor";
 import {
   Box,
@@ -14,7 +16,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function PersonalAccount() {
+  const toast = useToaster();
   const [image, setImage] = useState<string | null>(null);
+  const [openDeleteModal, setOpenDeleteModal] = useState(false);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -129,6 +133,7 @@ export default function PersonalAccount() {
                 </Typography>
               </label>
               <Button
+                onClick={() => setOpenDeleteModal(true)}
                 sx={{
                   border: "solid 1px #D2D6DB",
                   borderRadius: "4px",
@@ -256,7 +261,7 @@ export default function PersonalAccount() {
             placeholder="1010682415"
           />
         </Grid>
-      
+
         {/* رقم الجوال */}
         <Grid size={{ md: 12, lg: 6 }}>
           <CustomInput
@@ -305,6 +310,20 @@ export default function PersonalAccount() {
           </Grid>
         </Grid>
       </Grid>
+      <DeleteDialogue
+        open={openDeleteModal}
+        close={() => setOpenDeleteModal(false)}
+        title="حذف صورة الملف الشخصي"
+        subtitle="هل أنت متأكد من حذف هذا صورة الملف الشخصي؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
+        onDelete={() => {
+          setImage(null);
+          setOpenDeleteModal(false);
+          toast.success({
+            title: "تم الحذف!",
+            msg: "تم حذف صورة الملف الشخصي الخاص بك",
+          });
+        }}
+      />
     </>
   );
 }

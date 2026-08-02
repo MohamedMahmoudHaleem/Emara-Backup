@@ -103,8 +103,8 @@ export default function Suggestions() {
     },
     onSuccess: () => {
       toast.success({
-        title: "تم الحذف بنجاح",
-        msg: "تم حذف المبادرة بنجاح.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
       queryClient.invalidateQueries({
         queryKey: ["employee-voice-suggestions"],

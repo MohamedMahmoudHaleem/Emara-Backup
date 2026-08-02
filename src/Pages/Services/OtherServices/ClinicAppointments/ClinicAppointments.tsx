@@ -84,8 +84,8 @@ export default function ClinicAppointments() {
       queryClient.invalidateQueries({ queryKey: ["get-clinic"] });
       invalidateChartQueries(queryClient, "clinic");
       toast.success({
-        title: "تم الحذف بنجاح",
-        msg: "تم حذف طلب حجز موعد.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
       handleCloseDeleteModal();
     },
@@ -125,8 +125,6 @@ export default function ClinicAppointments() {
       <DeleteDialogue
         open={!!deleteModalOpen}
         close={handleCloseDeleteModal}
-        title="حذف طلب حجز موعد"
-        subtitle="هل أنت متأكد من حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteClinic.mutate}
       />
 

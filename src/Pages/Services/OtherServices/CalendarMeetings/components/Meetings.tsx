@@ -44,8 +44,8 @@ export default function Meetings({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-meetings"] });
       toast.success({
-        title: "تم حذف الاجتماع بنجاح",
-        msg: "تم حذف الاجتماع.",
+        title: "تم الإلغاء!",
+        msg: "تم إلغاء الاجتماع الخاص بك",
       });
 
       closeDelete();
@@ -77,18 +77,20 @@ export default function Meetings({
           ]
         : []),
     ],
-    [openMeetingModal, openDelete]
+    [openMeetingModal, openDelete],
   );
 
   return (
     <Box>
       <DeleteDialogue
-        title="إلغاء الإجتماع"
-        subtitle="هل أنت متأكد من حذف هذه المهمة؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
+        title="إلغاء الاجتماع"
+        subtitle="هل أنت متأكد من إلغاء هذا الإجتماع؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
         open={!!deleteOpen}
         onDelete={mutate}
         close={closeDelete}
         loading={isPending}
+        btnText="إلغاء الاجتماع"
+        btnCancelText="تراجع"
       />
 
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>

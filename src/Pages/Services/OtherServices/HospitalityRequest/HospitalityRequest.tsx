@@ -84,8 +84,8 @@ export default function HospitalityRequest() {
       queryClient.invalidateQueries({ queryKey: ["get-hospitality-request"] });
       invalidateChartQueries(queryClient, "hospitality-request");
       toast.success({
-        title: "تم الحذف بنجاح",
-        msg: "تم حذف طلب الضيافة.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
       handleCloseDeleteModal();
     },
@@ -256,8 +256,6 @@ export default function HospitalityRequest() {
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف طلب الضيافة"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteHospitalityRequest.mutate}
       />
     </Box>

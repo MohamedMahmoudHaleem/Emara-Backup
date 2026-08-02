@@ -80,8 +80,8 @@ export default function MediaCoverage() {
       queryClient.invalidateQueries({ queryKey: ["get-media-coverage"] });
       invalidateChartQueries(queryClient, "media-coverage");
       toast.success({
-        title: "تم الحذف بنجاح",
-        msg: "تم حذف طلب التغطية.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
       handleCloseDeleteModal();
     },
@@ -121,8 +121,6 @@ export default function MediaCoverage() {
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف طلب الضيافة"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteMediaCoverage.mutate}
       />
       <Box>

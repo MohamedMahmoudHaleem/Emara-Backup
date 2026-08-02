@@ -71,8 +71,8 @@ export default function Cards({ data, isLoading }: CardsProps) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-greeting-cards"] });
       toast.success({
-        title: "تم الحذف بنجاح",
-        msg: ".تم حذف البطاقة بنجاح",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
 
       closeDelete();

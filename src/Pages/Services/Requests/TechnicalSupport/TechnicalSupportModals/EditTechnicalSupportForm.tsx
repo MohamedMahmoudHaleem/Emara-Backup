@@ -89,8 +89,8 @@ export default function EditTechnicalSupportForm({
         queryClient.invalidateQueries({ queryKey: ["get-technical-support"] });
         invalidateChartQueries(queryClient, "technical-support");
         toast.success({
-          title: "تم تحديث الطلب بنجاح",
-          msg: "تم تحديث طلب دعم فني.",
+          title: "تم حفظ التغييرات بنجاح!",
+          msg: "تم تعديل الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         onClose();
       } else {

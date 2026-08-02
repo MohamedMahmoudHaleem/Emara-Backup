@@ -76,11 +76,11 @@ export default function CreateWorkCardRequestModal({ open, onClose }: Props) {
         queryClient.invalidateQueries({ queryKey: ["get-work-card"] });
         invalidateChartQueries(queryClient, "work-card");
         toast.success({
-          title: "تم ارسال الطلب بنجاح",
-          msg: "تم انشاء طلب بطاقة العمل جديد",
-        });
+          title: "تم الإرسال بنجاح!",
+          msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
+        }); 
         reset();
-        onClose();
+        onClose(); 
       } else {
         toast.error(data?.message);
       }

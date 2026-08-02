@@ -31,8 +31,8 @@ export default function StatusSelect({ index, subTask, disabled }: Props) {
           queryKey: ["show-task", subTask?.task_id],
         });
         toast.success({
-          title: "تم إرسال الطلب بنجاح",
-          msg: "تم تعديل المهمة.",
+          title: "تم حفظ التغييرات بنجاح!",
+          msg: "تم تعديل المهمة الخاصة بك",
         });
       } else {
         toast.error(data?.message);

@@ -88,8 +88,8 @@ export default function EditClinicRequestForm({
           queryKey: ["show-clinic", request?.id],
         });
         toast.success({
-          title: "تم تحديث الطلب بنجاح",
-          msg: "تم تحديث طلب حجز الموعد.",
+          title: "تم حفظ التغييرات بنجاح!",
+          msg: "تم تعديل الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         onClose();
       } else {

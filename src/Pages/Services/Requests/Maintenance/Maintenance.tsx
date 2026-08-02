@@ -92,8 +92,8 @@ export default function Maintenance() {
       queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
       invalidateChartQueries(queryClient, "maintenance");
       toast.success({
-        title: "تم حذف الطلب بنجاح",
-        msg: "تم حذف طلب صيانة.",
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
       });
 
       handleCloseDeleteModal();
@@ -243,7 +243,7 @@ export default function Maintenance() {
               }
               onClick={() => openMaintenanceRequestModal()}
             >
-              إضافة طلب جديد 
+              إضافة طلب جديد
             </Button>
           </AuthorizationBoundary>
         }
@@ -267,8 +267,6 @@ export default function Maintenance() {
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        title="حذف طلب بطاقة الصيانة"
-        subtitle="هل أنت متأكد من أنك تريد حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
         onDelete={deleteMaintenanceRequest.mutate}
       />
     </Box>

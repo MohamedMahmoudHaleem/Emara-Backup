@@ -41,7 +41,7 @@ const FavoriteButton = styled(IconButton)(
       backgroundColor: "transparent",
       borderColor: isFavorite ? "#F79009" : "#E5E7EB",
     },
-  })
+  }),
 );
 
 type Props = {
@@ -59,14 +59,13 @@ export default function FileCard({ file, onRefetch }: Props) {
     onSuccess: () => {
       toast.success({
         title: "تم الحذف",
-        msg: "تم حذف الملف بنجاح.",
+        msg: "تم حذف الملف الخاص بك",
       });
       onRefetch();
       setDeleteDialogOpen(false);
     },
     onError: () => {
-      toast.error({
-        title: "حدث خطأ غير متوقع",
+      toast.error({ 
         msg: "تعذر حذف الملف. حاول مرة أخرى.",
       });
     },
@@ -80,10 +79,10 @@ export default function FileCard({ file, onRefetch }: Props) {
     onSuccess: (response) => {
       if (response?.code === 200 || response?.success) {
         toast.success({
-          title: file.is_favorite ? "تم إلغاء المفضلة" : "تم الإضافة للمفضلة",
+          title: file.is_favorite ? "تم الإلغاء!" : "تمت الإضافة بنجاح!",
           msg: file.is_favorite
-            ? "تم إلغاء إضافة الملف للمفضلة."
-            : "تم إضافة الملف للمفضلة.",
+            ? "تم إزالة الملف الخاص بك من المُفضلة"
+            : "تم إضافة الملف الخاص بك إلى المُفضلة",
         });
         onRefetch();
         return;
@@ -126,7 +125,7 @@ export default function FileCard({ file, onRefetch }: Props) {
           ]
         : []),
     ],
-    [file.actions, file.is_favorite, favoriteMutation]
+    [file.actions, file.is_favorite, favoriteMutation],
   );
 
   const fileExtension = file.attachment.extension.toUpperCase();
@@ -236,7 +235,7 @@ export default function FileCard({ file, onRefetch }: Props) {
         open={deleteDialogOpen}
         close={() => setDeleteDialogOpen(false)}
         title="حذف الملف"
-        subtitle="هل أنت متأكد من رغبتك في حذف هذا الملف؟ لا يمكن التراجع عن هذا الإجراء."
+        subtitle="هل أنت متأكد من حذف هذا الملف؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
         onDelete={() => deleteMutation.mutate()}
         loading={deleteMutation.isPending}
       />

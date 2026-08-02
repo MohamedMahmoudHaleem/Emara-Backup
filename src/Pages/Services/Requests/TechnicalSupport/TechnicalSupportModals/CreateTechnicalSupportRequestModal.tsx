@@ -68,8 +68,8 @@ export default function CreateTechnicalSupportRequestModal({
         queryClient.invalidateQueries({ queryKey: ["get-technical-support"] });
         invalidateChartQueries(queryClient, "technical-support");
         toast.success({
-          title: "تم إرسال الطلب بنجاح",
-          msg: "تم إنشاء طلب دعم فني جديد.",
+          title: "تم الإرسال بنجاح!",
+          msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         reset();
         onClose();

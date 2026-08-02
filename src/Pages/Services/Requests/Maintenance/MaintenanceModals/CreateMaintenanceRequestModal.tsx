@@ -76,8 +76,8 @@ export default function CreateMaintenanceRequestModal({
         queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
         invalidateChartQueries(queryClient, "maintenance");
         toast.success({
-          title: "تم إرسال الطلب بنجاح",
-          msg: "تم إنشاء طلب صيانة جديد.",
+          title: "تم الإرسال بنجاح!",
+          msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         reset();
         onClose();

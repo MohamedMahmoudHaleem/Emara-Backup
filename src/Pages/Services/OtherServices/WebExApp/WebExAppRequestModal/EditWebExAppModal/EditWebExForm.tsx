@@ -80,8 +80,8 @@ export default function EditWebExForm({
           queryKey: ["show-webEx-request", request?.id],
         });
         toast.success({
-          title: "تم التعديل بنجاح",
-          msg: "تم تعديل الطلب بنجاح",
+          title: "تم حفظ التغييرات بنجاح!",
+          msg: "تم تعديل الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",
         });
         onClose();
       } else {
