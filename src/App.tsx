@@ -10,19 +10,19 @@ import CustomSnackbarProvider from "./utils/Providers/SnackbarProvider/SnackbarP
 
 function App() {
   return (
-    <Suspense fallback={<RenderFallback />}>
-      <QueryProvider>
-        <SettingsContextProvider>
-            <MuiThemeProvider>
-              <ErrorBoundary>
-                <CustomSnackbarProvider>
-                  <Router />
-                </CustomSnackbarProvider>
-              </ErrorBoundary>
-            </MuiThemeProvider>
-        </SettingsContextProvider>
-      </QueryProvider>
-    </Suspense>
+    <MuiThemeProvider>
+      <Suspense fallback={<RenderFallback />}>
+        <QueryProvider>
+          <SettingsContextProvider>
+            <ErrorBoundary>
+              <CustomSnackbarProvider>
+                <Router />
+              </CustomSnackbarProvider>
+            </ErrorBoundary>
+          </SettingsContextProvider>
+        </QueryProvider>
+      </Suspense>
+    </MuiThemeProvider>
   );
 }
 
