@@ -36,6 +36,12 @@ const NotesCounts = {
     iconBgColor: "#F9FAFB",
     iconColor: "#161616",
   },
+  deleted: {
+    title: "الملاحظات المحذوفة",
+    icon: "/assets/images/icons/files/deleted.svg",
+    iconColor: "#B42318",
+    iconBgColor: "#FEF3F2",
+  },
 };
 
 export default function Notes() {
@@ -74,7 +80,7 @@ export default function Notes() {
 
       <Grid container spacing={3} sx={{ mb: 4 }}>
         {Object.entries(NotesCounts).map(([key, item]) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={key}>
+          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={key}>
             <CustomCard
               count={counts?.[key]}
               title={item.title}

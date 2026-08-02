@@ -50,6 +50,14 @@ export default function Circulars() {
         iconBgColor: "#ECFDF3",
         iconColor: "#067647",
       },
+      {
+        id: 4,
+        title: "التحميلات",
+        icon: "/assets/images/icons/download-file.svg",
+        count: counts.downloads ?? 0,
+        iconBgColor: "#F9FAFB",
+        iconColor: "#161616",
+      },
     ];
   }, [data]);
 
@@ -64,7 +72,7 @@ export default function Circulars() {
 
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {cards.map((item) => (
-            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.id}>
+            <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
               <CustomCard
                 count={isLoading ? undefined : item.count}
                 title={item.title}
