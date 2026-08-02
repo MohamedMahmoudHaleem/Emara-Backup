@@ -8,7 +8,14 @@ export default function UpcomingMeetings({
   upcomingMeetings: Meeting[];
 }) {
   return (
-    <Box sx={{ backgroundColor: "#fff", p: 2, borderRadius: "16px" }}>
+    <Box
+      sx={{
+        backgroundColor: "#fff",
+        p: 2,
+        borderRadius: "16px",
+        minHeight: "235px",
+      }}
+    >
       <Typography fontWeight={600} mb={2} variant="h6">
         الاجتماعات القادمة
       </Typography>
