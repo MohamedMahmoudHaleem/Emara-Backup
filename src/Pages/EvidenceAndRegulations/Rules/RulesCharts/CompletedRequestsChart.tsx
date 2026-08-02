@@ -15,7 +15,7 @@ export default function CompletedRequestsChart() {
 
   return (
     <Box sx={{ backgroundColor: "#fff", p: 2, borderRadius: "16px" }}>
-      <ChartTitle title="إنجاز الطلبات" period={period} setPeriod={setPeriod} />
+      <ChartTitle title="تحميل الملفات" period={period} setPeriod={setPeriod} />
 
       <LineChartWithGradientArea data={data} isPending={isPending} />
     </Box>

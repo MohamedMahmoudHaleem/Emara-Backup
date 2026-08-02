@@ -21,7 +21,7 @@ export default function RequestsStatusChart() {
         borderRadius: "16px",
       }}
     >
-      <ChartTitle title="حالة الطلبات" period={period} setPeriod={setPeriod} />
+      <ChartTitle title="تصنيف الملفات" period={period} setPeriod={setPeriod} />
 
       <DoughnutChartWithPercentage data={data} isPending={isPending} />
     </Box>
