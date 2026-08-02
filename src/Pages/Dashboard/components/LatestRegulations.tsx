@@ -27,7 +27,7 @@ export default function LatestRegulations({
           justifyContent: "right",
           gap: "8px",
           mb: 3,
-          mt: 8,
+          mt: 4,
         }}
       >
         <Box

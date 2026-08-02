@@ -10,7 +10,7 @@ export default function RequestsOverview() {
     <Suspense
       fallback={<Skeleton variant="rounded" width={"100%"} height={350} />}
     >
-      <Grid container spacing={3} sx={{ mt: 8, flexGrow: 1 }}>
+      <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
         <Grid size={{ xs: 12, lg: 3 }}>
           <Stack gap={2.5}>
             <RequestsTypeChart />

@@ -72,7 +72,7 @@ export default function TopServices() {
               justifyContent: "right",
               gap: "8px",
               mb: 3,
-              mt: 8,
+              mt: 4,
             }}
           >
             <Box
@@ -89,9 +89,9 @@ export default function TopServices() {
             </Box>
           </Box>
 
-          <Grid container spacing={3} sx={{ mt: 4, flexGrow: 1 }}>
+          <Grid container spacing={3}>
             {services.map((item) => (
-              <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.id}>
+              <Grid size={{ xs: 12, md: 6 }} key={item.id}>
                 <CardActionArea
                   sx={{ p: 0, borderRadius: "8px" }}
                   component={Link}
