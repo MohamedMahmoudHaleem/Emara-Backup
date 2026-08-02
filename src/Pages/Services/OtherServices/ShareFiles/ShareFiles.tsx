@@ -13,6 +13,34 @@ import { Box, Button, Grid, LinearProgress, Typography } from "@mui/material";
 import UploadFileModal from "./components/UploadFileModal";
 import FileCard from "./FileCard";
 import { type ShareFilesResponse } from "./shareFiles.types";
+import CustomCard from "@/Components/CustomCard";
+
+const filesCards = {
+  total: {
+    label: "إجمالي الملفات",
+    icon: "/assets/images/icons/files/total.svg",
+    iconColor: "#175CD3",
+    iconBgColor: "#EFF8FF",
+  },
+  favorite: {
+    label: "الملفات المُفضلة",
+    icon: "/assets/images/icons/files/favorite.svg",
+    iconColor: "#067647",
+    iconBgColor: "#ECFDF3",
+  },
+  deleted: {
+    label: "الملفات المحذوفة",
+    icon: "/assets/images/icons/files/deleted.svg",
+    iconColor: "#B42318",
+    iconBgColor: "#FEF3F2",
+  },
+  latest: {
+    label: "الملفات المرفوعة حديثًا",
+    icon: "/assets/images/icons/files/latest.svg",
+    iconColor: "#161616",
+    iconBgColor: "#F9FAFB",
+  },
+};
 
 export default function ShareFiles() {
   const [filters, setFilters] = useState<Record<string, any>>();
@@ -45,7 +73,7 @@ export default function ShareFiles() {
     }
   }, [isError, toast]);
 
-  const files = data?.data?.data ?? [];
+  const files = data?.data?.entries || [];
   const meta = data?.meta;
 
   const handlePageChange = (newPage: number) => {
@@ -60,6 +88,23 @@ export default function ShareFiles() {
   return (
     <>
       <SectionTitle title="متابعة ومشاركة الملفات داخل الإمارة" />
+
+      <Grid container spacing={3} sx={{ pb: 4 }}>
+        {Object.entries(filesCards).map(
+          ([key, { icon, label, iconBgColor, iconColor }]) => (
+            <Grid key={key} size={{ xs: 12, md: 6, lg: 3 }}>
+              <CustomCard
+                isLoading={isLoading}
+                title={label}
+                count={data?.data?.counts[key as keyof typeof filesCards]}
+                icon={icon}
+                iconBgColor={iconBgColor}
+                iconColor={iconColor}
+              />
+            </Grid>
+          ),
+        )}
+      </Grid>
 
       <Box
         sx={{

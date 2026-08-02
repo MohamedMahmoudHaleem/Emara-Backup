@@ -14,6 +14,12 @@ import DndTasks from "./DndTasks/DndTasks";
 import CreateTaskModal from "./TaskForms/CreateTaskModal";
 
 const taskCards = {
+  total: {
+    label: "إجمالي المهام",
+    icon: "/assets/images/icons/task/total.svg",
+    iconColor: "#175CD3",
+    iconBgColor: "#EFF8FF",
+  },
   todo: {
     icon: "/assets/images/icons/task/todo.svg",
     label: "مهمة لم تنفذ",
@@ -33,8 +39,6 @@ const taskCards = {
     iconBgColor: "#ECFDF3",
   },
 };
-
-
 
 export default function Tasks() {
   const [addTask, setAddTask] = useState<{ status: string }>();
@@ -60,7 +64,7 @@ export default function Tasks() {
       <Grid container spacing={3} sx={{ pb: 4 }}>
         {Object.entries(taskCards).map(
           ([key, { icon, label, iconBgColor, iconColor }]) => (
-            <Grid key={key} size={{ xs: 12, lg: 4 }}>
+            <Grid key={key} size={{ xs: 12, md: 6, lg: 3 }}>
               <CustomCard
                 isLoading={isLoading}
                 title={label}

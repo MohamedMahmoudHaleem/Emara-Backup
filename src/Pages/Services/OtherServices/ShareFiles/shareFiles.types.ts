@@ -54,11 +54,18 @@ export type ShareFile = {
   actions: ShareFileActions
 }
 
+export type ShareFilesCounts = {
+  total: number
+  favorite: number
+  deleted: number
+  latest: number
+}
+
 export type ShareFilesResponse = {
   success: boolean;
   code: number;
   message: string;
-  data: { data: ShareFile[] };
+  data: { counts: ShareFilesCounts; entries: ShareFile[] };
   links: {
     first: string;
     last: string;

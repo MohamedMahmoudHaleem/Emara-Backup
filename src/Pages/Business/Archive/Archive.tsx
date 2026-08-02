@@ -41,6 +41,12 @@ const archiveCounts = {
     iconBgColor: "#ECFDF3",
     iconColor: "#067647",
   },
+  downloads: {
+    title: "إجمالي التحميلات",
+    icon: "/assets/images/icons/download-file.svg",
+    iconBgColor: "#F9FAFB",
+    iconColor: "#161616",
+  },
 };
 
 export default function Archive() {
@@ -109,7 +115,7 @@ export default function Archive() {
       <SectionTitle title="قراءة ومتابعة الرسائل النصّية المُستلمة" />
       <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
         {Object.entries(archiveCounts).map(([key, item]) => (
-          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
+          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.title}>
             <CustomCard
               count={data?.data?.counts?.[key]}
               title={item.title}

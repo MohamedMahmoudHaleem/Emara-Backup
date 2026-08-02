@@ -1,3 +1,4 @@
+import CustomCard from "@/Components/CustomCard";
 import CustomToolTip from "@/Components/CustomToolTip";
 import {
   getNotificationsData,
@@ -8,9 +9,30 @@ import useDebounce from "@/utils/hooks/useDebounce";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor/SvgColor";
-import { IconButton, Stack, Typography } from "@mui/material";
+import { Grid, IconButton, Stack, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+
+const notificationCards = {
+  total: {
+    label: "إجمالي الإشعارات",
+    icon: "/assets/images/icons/notification/total.svg",
+    iconColor: "#175CD3",
+    iconBgColor: "#EFF8FF",
+  },
+  unread: {
+    icon: "/assets/images/icons/notification/unread.svg",
+    label: "إشعارات غير مقروءة",
+    iconColor: "#B54708",
+    iconBgColor: "#FFFAEB",
+  },
+  read: {
+    label: "إشعارات مقروءة",
+    icon: "/assets/images/icons/notification/read.svg",
+    iconColor: "#067647",
+    iconBgColor: "#ECFDF3",
+  },
+};
 
 export default function Notifications() {
   const queryClient = useQueryClient();
@@ -47,6 +69,23 @@ export default function Notifications() {
   return (
     <div>
       <SectionTitle title="متابعة الإشعارات والتحديثات الأخيرة" />
+
+      <Grid container spacing={3} sx={{ pb: 4 }}>
+        {Object.entries(notificationCards).map(
+          ([key, { icon, label, iconBgColor, iconColor }]) => (
+            <Grid key={key} size={{ xs: 12, md: 6, lg: 4 }}>
+              <CustomCard
+                isLoading={isLoading}
+                title={label}
+                count={notificationsData?.data?.counts[key]}
+                icon={icon}
+                iconBgColor={iconBgColor}
+                iconColor={iconColor}
+              />
+            </Grid>
+          ),
+        )}
+      </Grid>
 
       <CustomTable
         title="الإشعارات"
@@ -102,7 +141,7 @@ export default function Notifications() {
             },
           },
         ]}
-        rows={notificationsData?.data?.data || []}
+        rows={notificationsData?.data?.entries || []}
         isLoading={isLoading}
         hasPagination={true}
         totalPagesCount={notificationsData?.meta?.last_page}

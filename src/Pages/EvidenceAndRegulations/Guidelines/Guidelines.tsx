@@ -34,6 +34,13 @@ const cards = [
     iconBgColor: "#ECFDF3",
     iconColor: "#067647",
   },
+  {
+    key: "downloads",
+    title: "التحميلات",
+    icon: "/assets/images/icons/download-file.svg",
+    iconBgColor: "#F9FAFB",
+    iconColor: "#161616",
+  },
 ];
 
 export default function Guidelines() {
@@ -56,7 +63,7 @@ export default function Guidelines() {
         <SectionTitle title="إدارة ومتابعة الأدلة الإرشادية داخل الإمارة" />
         <Grid container spacing={3} sx={{ my: 4, flexGrow: 1 }}>
           {cards?.map((item) => (
-            <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.key}>
+            <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.key}>
               <CustomCard
                 count={counts?.[item.key]}
                 title={item.title}
