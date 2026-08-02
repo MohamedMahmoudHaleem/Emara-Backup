@@ -19,6 +19,7 @@ export default function LineChartWithGradientArea({ data, isPending }: Props) {
         width: 1,
         height: 1,
         direction: "rtl",
+        minHeight: "155px",
       }}
     >
       <LineChart
@@ -59,7 +60,7 @@ export default function LineChartWithGradientArea({ data, isPending }: Props) {
             filter: "none",
           },
           [`& .${lineElementClasses.root}`]: {
-            strokeWidth: 0,
+            stroke: "#B8EACB",
           },
         }}
       >
