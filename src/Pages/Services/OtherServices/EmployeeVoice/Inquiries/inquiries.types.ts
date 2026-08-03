@@ -34,11 +34,18 @@ export type InquiryRecord = {
   actions?: InquiryActions;
 };
 
+export type InquiriesCounts = {
+  total?: number;
+  under_review?: number;
+  completed?: number;
+  rejected?: number;
+};
+
 export type InquiriesIndexResponse = {
   success: boolean;
   code: number;
   message: string;
-  data: { inquiries: InquiryRecord[] };
+  data: { inquiries: InquiryRecord[]; counts?: InquiriesCounts };
   meta: InquiryMeta;
 };
 

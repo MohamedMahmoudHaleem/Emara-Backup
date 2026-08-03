@@ -37,11 +37,18 @@ export type SuggestionRecord = {
   actions?: SuggestionActions;
 };
 
+export type SuggestionsCounts = {
+  total?: number;
+  under_review?: number;
+  completed?: number;
+  rejected?: number;
+};
+
 export type SuggestionsIndexResponse = {
   success: boolean;
   code: number;
   message: string;
-  data: { suggestions: SuggestionRecord[] };
+  data: { suggestions: SuggestionRecord[]; counts?: SuggestionsCounts };
   meta: SuggestionMeta;
 };
 

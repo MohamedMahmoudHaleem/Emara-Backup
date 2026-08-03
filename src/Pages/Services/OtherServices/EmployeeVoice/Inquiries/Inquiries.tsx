@@ -1,7 +1,8 @@
-import { Box, Button, IconButton, Stack } from "@mui/material";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import CustomCard from "@Components/CustomCard";
 import CustomTable from "@Components/CustomTable/CustomTable";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SectionTitle from "@Components/SectionTitle";
@@ -35,6 +36,33 @@ const statusValues: StatusType[] = [
   "presence",
   "upcoming",
 ];
+
+const requestCounts = {
+  total: {
+    title: "إجمالي الاستفسارات",
+    icon: "/assets/images/icons/files.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
+  },
+  under_review: {
+    title: "الاستفسارات قيد المراجعة",
+    icon: "/assets/images/icons/reload.svg",
+    iconBgColor: "#FFFAEB",
+    iconColor: "#b54708",
+  },
+  completed: {
+    title: "الاستفسارات المكتملة",
+    icon: "/assets/images/icons/correct-circle.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
+  },
+  rejected: {
+    title: "الاستفسارات المرفوضة",
+    icon: "/assets/images/icons/cancel-circle.svg",
+    iconBgColor: "#FEF3F2",
+    iconColor: "#B42318",
+  },
+};
 
 function isKnownStatus(value?: string): value is StatusType {
   if (!value) {
@@ -207,6 +235,20 @@ export default function Inquiries() {
   return (
     <Box>
       <SectionTitle title="تقديم ومتابعة طلبات الاستفسارات" />
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
+        {Object.entries(requestCounts).map(([key, item]) => (
+          <Grid size={{ xs: 12, md: 6, lg: 3 }} key={key}>
+            <CustomCard
+              count={data?.data?.counts?.[key as keyof typeof requestCounts] ?? 0}
+              title={item.title}
+              icon={item.icon}
+              isLoading={isLoading}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
+            />
+          </Grid>
+        ))}
+      </Grid>
       <InquiriesCharts />
       <CustomTable
         title="الطلبات"

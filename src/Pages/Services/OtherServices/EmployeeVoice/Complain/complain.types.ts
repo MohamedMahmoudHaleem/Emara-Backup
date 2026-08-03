@@ -37,11 +37,18 @@ export type ComplaintRecord = {
   actions?: ComplaintActions;
 };
 
+export type ComplaintsCounts = {
+  total?: number;
+  under_review?: number;
+  completed?: number;
+  rejected?: number;
+};
+
 export type ComplaintsIndexResponse = {
   success: boolean;
   code: number;
   message: string;
-  data: { complaints: ComplaintRecord[] };
+  data: { complaints: ComplaintRecord[]; counts?: ComplaintsCounts };
   meta: ComplaintMeta;
 };
 
