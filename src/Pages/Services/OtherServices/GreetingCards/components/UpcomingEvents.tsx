@@ -18,8 +18,18 @@ interface Task {
 }
 const leaves: Task[] = [
   {
+    title: "اليوم الوطني السعودي",
+    date: "23 سبتمبر، 2026",
+    months: "≈11 أشهر مُتبقية",
+    suitable: "مناسبة وطنية",
+    status: "under_review",
+    color: "#0078D4",
+    bg: "#E8F4FF",
+    border: "#0078D472",
+  },
+  {
     title: "يوم التأسيس",
-    date: "22 فبراير، 2026",
+    date: "22 فبراير، 2027",
     months: "3 أشهر مُتبقية تقريباً",
     suitable: "مناسبة وطنية",
     status: "under_review",
@@ -29,7 +39,7 @@ const leaves: Task[] = [
   },
   {
     title: "يوم العلم",
-    date: "11 مارس، 2026",
+    date: "11 مارس، 2027",
     months: "4 أشهر مُتبقية تقريباً",
     suitable: "مناسبة وطنية",
     status: "under_review",
@@ -39,7 +49,7 @@ const leaves: Task[] = [
   },
   {
     title: "عيد الفطر",
-    date: "31 مارس – 3 أبريل، 2026",
+    date: "31 مارس – 3 أبريل، 2027",
     months: "6–7 أشهر مُتبقية تقريباً",
     suitable: "مناسبة دينية",
     status: "under_review",
@@ -49,7 +59,7 @@ const leaves: Task[] = [
   },
   {
     title: "يوم عرفة",
-    date: "5 يونيو، 2026",
+    date: "5 يونيو، 2027",
     months: "9 أشهر مُتبقية تقريباً",
     suitable: "مناسبة دينية",
     status: "under_review",
@@ -59,23 +69,13 @@ const leaves: Task[] = [
   },
   {
     title: "عيد الأضحى",
-    date: "6 – 8 يونيو، 2026",
+    date: "6 – 8 يونيو، 2027",
     months: "9 أشهر مُتبقية تقريباً",
     suitable: "مناسبة دينية",
     status: "under_review",
     color: "#B91C1C",
     bg: "#FFEBEB",
     border: "#B91C1C72",
-  },
-  {
-    title: "اليوم الوطني السعودي",
-    date: "23 سبتمبر، 2026",
-    months: "≈11 أشهر مُتبقية",
-    suitable: "مناسبة وطنية",
-    status: "under_review",
-    color: "#0078D4",
-    bg: "#E8F4FF",
-    border: "#0078D472",
   },
 ];
 
@@ -182,7 +182,7 @@ export default function UpcomingEvents() {
                 </Typography>
               </Box>
             </Box>
-            <Grid container spacing={2} height="532px" overflow="auto">
+            <Grid container spacing={2} height="290px" overflow="auto">
               {leaves.map((leave, index) => (
                 <Grid key={index} size={{ xs: 12, sm: 12, md: 12 }}>
                   <Box
