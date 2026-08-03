@@ -41,7 +41,7 @@ const getSchema = (type: TNewsType) =>
     content: yup
       .string()
       .trim()
-      .max(255, "محتوى الخبر طويل جداً")
+      .max(1000, "محتوى الخبر طويل جداً")
       .required("محتوى الخبر مطلوب"),
 
     ...(type === "governorate"

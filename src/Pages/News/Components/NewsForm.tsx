@@ -23,6 +23,7 @@ export default function NewsForm({
     control,
     formState: { errors },
   } = useFormContext<TEmirateNewsForm | TGovernmentNewsForm>();
+
   return (
     <>
       <Grid container spacing={2}>
@@ -53,8 +54,8 @@ export default function NewsForm({
                 required
                 fullWidth
                 {...field}
-                helperText={errors?.title?.message}
-                error={!!errors?.title?.message}
+                helperText={errors?.content?.message}
+                error={!!errors?.content?.message}
               />
             )}
           />
@@ -71,8 +72,8 @@ export default function NewsForm({
                   required
                   fullWidth
                   {...field}
-                  helperText={errors?.title?.message}
-                  error={!!errors?.title?.message}
+                  helperText={errors?.governorate_name?.message}
+                  error={!!errors?.governorate_name?.message}
                 />
               )}
             />

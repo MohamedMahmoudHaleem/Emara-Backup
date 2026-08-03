@@ -13,6 +13,7 @@ export type TEmirateNewsForm = {
   title: string;
   content: string;
   featured_image: File;
+  governorate_name: never;
 };
 
 export type TNewsType = "governorate" | "emirate";
