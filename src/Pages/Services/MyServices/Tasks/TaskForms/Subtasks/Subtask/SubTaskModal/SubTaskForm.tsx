@@ -84,7 +84,11 @@ export default function SubTaskForm({
               <TimeInput
                 {...field}
                 label="وقت الإستحقاق"
-                disablePast
+                disablePast={
+                  watch("deadline.date") &&
+                  watch("deadline.date")?.toDateString() ===
+                    new Date().toDateString()
+                }
                 required
                 error={!!errors?.deadline}
                 helperText={errors?.deadline?.message}

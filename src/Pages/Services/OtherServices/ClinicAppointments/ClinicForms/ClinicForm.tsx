@@ -21,6 +21,7 @@ export default function ClinicForm({
   const {
     control,
     formState: { errors },
+    watch,
   } = useFormContext<IClinicForm>();
 
   return (
@@ -36,8 +37,10 @@ export default function ClinicForm({
                 label="تاريخ حجز الموعد"
                 disablePast
                 required
-                helperText={errors.reserved_at?.date?.message}
-                error={!!errors.reserved_at?.date}
+                helperText={
+                  errors.reserved_at?.date?.message || errors.reserved_at?.message
+                }
+                error={!!errors.reserved_at?.date || !!errors.reserved_at?.message}
                 sx={{ width: "fullWidth" }}
               />
             )}
@@ -52,10 +55,19 @@ export default function ClinicForm({
               <TimeInput
                 {...field}
                 label="وقت حجز الموعد"
-                disablePast
+                disablePast={
+                  watch("reserved_at.date") &&
+                  watch("reserved_at.date")?.toDateString() ===
+                    new Date().toDateString()
+                }
                 required
-                helperText={errors?.reserved_at?.time?.message}
-                error={!!errors?.reserved_at?.time}
+                helperText={
+                  errors?.reserved_at?.time?.message ||
+                  errors.reserved_at?.message
+                }
+                error={
+                  !!errors?.reserved_at?.time || !!errors.reserved_at?.message
+                }
               />
             )}
           />

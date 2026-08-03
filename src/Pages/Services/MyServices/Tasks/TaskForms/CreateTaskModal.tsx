@@ -11,6 +11,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
+import { isToday } from "date-fns";
 import SubTaskModal from "./Subtasks/Subtask/SubTaskModal/SubTaskModal";
 import TaskForm from "./TaskForm";
 const subTaskSchema = yup.object({
@@ -18,14 +19,36 @@ const subTaskSchema = yup.object({
   description: yup.string().trim().optional(),
   assigned_to_id: yup.number().optional(),
   reviewer_id: yup.number().optional(),
-  deadline: yup.object({
-    date: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-      .optional(),
-    time: yup.date().typeError("التاريخ غير صالح").optional(),
-  }),
+  deadline: yup
+    .object({
+      date: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+        .optional(),
+      time: yup.date().typeError("التاريخ غير صالح").optional(),
+    })
+    .test(
+      "future-time",
+      "يجب اختيار وقت في المستقبل",
+      function (deadline: { time: Date; date: Date }) {
+        const date = deadline?.date;
+        const time = deadline?.time;
+
+        if (!date || !time) return true;
+        if (!isToday(date)) return true;
+
+        const selected = new Date(date);
+        selected.setHours(
+          time.getHours(),
+          time.getMinutes(),
+          time.getSeconds(),
+          0,
+        );
+
+        return selected >= new Date();
+      },
+    ),
   status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup
     .array(
@@ -64,6 +87,27 @@ const schema = yup.object({
         .typeError("التاريخ غير صالح")
         .required("وقت الاجتماع مطلوب"),
     })
+    .test(
+      "future-time",
+      "يجب اختيار وقت في المستقبل",
+      function (deadline: { time: Date; date: Date }) {
+        const date = deadline?.date;
+        const time = deadline?.time;
+
+        if (!date || !time) return true;
+        if (!isToday(date)) return true;
+
+        const selected = new Date(date);
+        selected.setHours(
+          time.getHours(),
+          time.getMinutes(),
+          time.getSeconds(),
+          0,
+        );
+
+        return selected >= new Date();
+      },
+    )
     .required("هذا الحقل مطلوب"),
   status: yup.string().trim().required("هذا الحقل مطلوب"),
   attachments: yup

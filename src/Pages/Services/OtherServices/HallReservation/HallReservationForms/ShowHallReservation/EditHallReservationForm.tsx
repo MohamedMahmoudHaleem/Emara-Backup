@@ -10,20 +10,43 @@ import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
+import { isToday } from "date-fns";
 import { IHallReservation } from "../../types/hallReservation.type";
 import HallReservationForm from "./../HallReservationForm";
 import { getTodayDate } from "@/utils/helpers/getTodayDate";
 
 const schema = yup.object({
   hall_id: yup.string().trim().required("اسم القاعة مطلوب"),
-  reserved_at: yup.object({
-    date: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-      .optional(),
-    time: yup.date().typeError("التاريخ غير صالح").optional(),
-  }),
+  reserved_at: yup
+    .object({
+      date: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+        .optional(),
+      time: yup.date().typeError("التاريخ غير صالح").optional(),
+    })
+    .test(
+      "future-time",
+      "يجب اختيار وقت في المستقبل",
+      function (reserved_at: { time: Date; date: Date }) {
+        const date = reserved_at?.date;
+        const time = reserved_at?.time;
+
+        if (!date || !time) return true;
+        if (!isToday(date)) return true;
+
+        const selected = new Date(date);
+        selected.setHours(
+          time.getHours(),
+          time.getMinutes(),
+          time.getSeconds(),
+          0,
+        );
+
+        return selected >= new Date();
+      },
+    ),
   reason: yup
     .string()
     .trim()

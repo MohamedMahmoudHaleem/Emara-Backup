@@ -12,21 +12,44 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
+import { isToday } from "date-fns";
 import { TMediaCoverage } from "../../mediaCoverage.type";
 import HospitalityRequestForm from "../MediaCoverageForm";
 
 const schema = yup.object({
-  coverage_at: yup.object({
-    date: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-      .required("تاريخ التغطية مطلوب"),
-    time: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .required("وقت التغطية مطلوب"),
-  }),
+  coverage_at: yup
+    .object({
+      date: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+        .required("تاريخ التغطية مطلوب"),
+      time: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .required("وقت التغطية مطلوب"),
+    })
+    .test(
+      "future-time",
+      "يجب اختيار وقت في المستقبل",
+      function (coverage_at: { time: Date; date: Date }) {
+        const date = coverage_at?.date;
+        const time = coverage_at?.time;
+
+        if (!date || !time) return true;
+        if (!isToday(date)) return true;
+
+        const selected = new Date(date);
+        selected.setHours(
+          time.getHours(),
+          time.getMinutes(),
+          time.getSeconds(),
+          0,
+        );
+
+        return selected >= new Date();
+      },
+    ),
   reason_for_coverage: yup
     .string()
     .trim()

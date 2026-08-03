@@ -20,6 +20,7 @@ export default function HospitalityRequestForm({
   const {
     control,
     formState: { errors },
+    watch,
   } = useFormContext<THospitalityRequestForm>();
   return (
     <>
@@ -33,8 +34,11 @@ export default function HospitalityRequestForm({
                 {...field}
                 label="تاريخ الضيافة"
                 required
-                helperText={errors.reserved_at?.date?.message}
-                error={!!errors.reserved_at?.date}
+                helperText={
+                  errors.reserved_at?.date?.message ||
+                  errors.reserved_at?.message
+                }
+                error={!!errors.reserved_at?.date || !!errors.reserved_at?.message}
                 sx={{ width: "fullWidth" }}
               />
             )}
@@ -50,8 +54,18 @@ export default function HospitalityRequestForm({
                 {...field}
                 label="وقت الضيافة"
                 required
-                helperText={errors?.reserved_at?.time?.message}
-                error={!!errors?.reserved_at?.time}
+                helperText={
+                  errors?.reserved_at?.time?.message ||
+                  errors.reserved_at?.message
+                }
+                error={
+                  !!errors?.reserved_at?.time || !!errors.reserved_at?.message
+                }
+                disablePast={
+                  watch("reserved_at.date") &&
+                  watch("reserved_at.date")?.toDateString() ===
+                    new Date().toDateString()
+                }
               />
             )}
           />

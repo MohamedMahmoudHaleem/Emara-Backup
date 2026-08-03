@@ -10,6 +10,7 @@ import { createMeetingsService } from "@/services/meetings";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import MeetingForm from "./MeetingForm";
 import { getTodayDate } from "@/utils/helpers/getTodayDate";
+import { isToday } from "date-fns";
 
 type Props = {
   open: boolean;
@@ -19,17 +20,39 @@ type Props = {
 const schema = yup.object().shape({
   title: yup.string().trim().required("عنوان الاجتماع مطلوب"),
   type: yup.string().trim().required("طريقة الاجتماع مطلوبة"),
-  scheduled_at: yup.object({
-    date: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-      .required("تاريخ الاجتماع مطلوب"),
-    time: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .required("وقت الاجتماع مطلوب"),
-  }),
+  scheduled_at: yup
+    .object({
+      date: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+        .required("تاريخ الاجتماع مطلوب"),
+      time: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .required("وقت الاجتماع مطلوب"),
+    })
+    .test(
+      "future-time",
+      "يجب اختيار وقت في المستقبل",
+      function (scheduled_at: { time: Date; date: Date }) {
+        const date = scheduled_at?.date;
+        const time = scheduled_at?.time;
+
+        if (!date || !time) return true;
+        if (!isToday(date)) return true;
+
+        const selected = new Date(date);
+        selected.setHours(
+          time.getHours(),
+          time.getMinutes(),
+          time.getSeconds(),
+          0,
+        );
+
+        return selected >= new Date();
+      },
+    ),
   duration: yup.string().trim().required("مدة الاجتماع مطلوبة"),
   location: yup
     .string()

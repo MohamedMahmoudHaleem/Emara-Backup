@@ -20,6 +20,7 @@ export default function WebExAppRequestForm({
   const {
     control,
     formState: { errors },
+    watch,
   } = useFormContext<TWebExAppRequestForm>();
   return (
     <>
@@ -49,8 +50,10 @@ export default function WebExAppRequestForm({
                 {...field}
                 required
                 label="تاريخ الاجتماع"
-                helperText={errors.meeting_at?.date?.message}
-                error={!!errors.meeting_at?.date}
+                helperText={
+                  errors.meeting_at?.date?.message || errors.meeting_at?.message
+                }
+                error={!!errors.meeting_at?.date || !!errors.meeting_at?.message}
                 sx={{ width: "fullWidth" }}
               />
             )}
@@ -65,9 +68,16 @@ export default function WebExAppRequestForm({
                 {...field}
                 required
                 label="وقت الاجتماع"
-                helperText={errors.meeting_at?.date?.message}
-                error={!!errors.meeting_at?.date}
+                helperText={
+                  errors.meeting_at?.time?.message || errors.meeting_at?.message
+                }
+                error={!!errors.meeting_at?.time || !!errors.meeting_at?.message}
                 sx={{ width: "fullWidth" }}
+                disablePast={
+                  watch("meeting_at.date") &&
+                  watch("meeting_at.date")?.toDateString() ===
+                    new Date().toDateString()
+                }
               />
             )}
           />

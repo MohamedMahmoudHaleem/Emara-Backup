@@ -95,8 +95,13 @@ export default function MeetingForm({
                 {...field}
                 label="تاريخ الاجتماع"
                 required
-                error={!!errors.scheduled_at?.date}
-                helperText={errors?.scheduled_at?.date?.message}
+                error={
+                  !!errors.scheduled_at?.date || !!errors.scheduled_at?.message
+                }
+                helperText={
+                  errors?.scheduled_at?.date?.message ||
+                  errors?.scheduled_at?.message
+                }
               />
             )}
           />
@@ -112,8 +117,18 @@ export default function MeetingForm({
                 label="وقت الاجتماع"
                 required
                 placeholder="وقت الاجتماع"
-                error={!!errors.scheduled_at?.time}
-                helperText={errors?.scheduled_at?.time?.message}
+                error={
+                  !!errors.scheduled_at?.time || !!errors.scheduled_at?.message
+                }
+                helperText={
+                  errors?.scheduled_at?.time?.message ||
+                  errors?.scheduled_at?.message
+                }
+                disablePast={
+                  watch("scheduled_at.date") &&
+                  watch("scheduled_at.date")?.toDateString() ===
+                    new Date().toDateString()
+                }
               />
             )}
           />

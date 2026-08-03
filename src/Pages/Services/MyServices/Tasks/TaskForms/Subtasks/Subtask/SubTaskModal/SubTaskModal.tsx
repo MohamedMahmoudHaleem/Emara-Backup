@@ -10,6 +10,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
+import { isToday } from "date-fns";
 import SubTaskForm from "./SubTaskForm";
 
 const schema = yup.object({
@@ -26,6 +27,27 @@ const schema = yup.object({
         .optional(),
       time: yup.date().typeError("الوقت غير صالح").optional(),
     })
+    .test(
+      "future-time",
+      "يجب اختيار وقت في المستقبل",
+      function (deadline: { time: Date; date: Date }) {
+        const date = deadline?.date;
+        const time = deadline?.time;
+
+        if (!date || !time) return true;
+        if (!isToday(date)) return true;
+
+        const selected = new Date(date);
+        selected.setHours(
+          time.getHours(),
+          time.getMinutes(),
+          time.getSeconds(),
+          0,
+        );
+
+        return selected >= new Date();
+      },
+    )
     .optional(),
   status: yup.string().nullable().required("هذا الحقل مطلوب"),
   attachments: yup

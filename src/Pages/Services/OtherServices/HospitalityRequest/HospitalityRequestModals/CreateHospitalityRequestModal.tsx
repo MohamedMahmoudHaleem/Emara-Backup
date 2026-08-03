@@ -10,6 +10,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
+import { isToday } from "date-fns";
 import { THospitalityRequest } from "../hospitalityRequest.type";
 import HospitalityRequestForm from "./HospitalityRequestForm";
 import { getTodayDate } from "@/utils/helpers/getTodayDate";
@@ -22,17 +23,39 @@ type Props = {
 };
 
 const schema = yup.object({
-  reserved_at: yup.object({
-    date: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-      .required("تاريخ الضيافة مطلوب"),
-    time: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .required("وقت الضيافة مطلوب"),
-  }),
+  reserved_at: yup
+    .object({
+      date: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+        .required("تاريخ الضيافة مطلوب"),
+      time: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .required("وقت الضيافة مطلوب"),
+    })
+    .test(
+      "future-time",
+      "يجب اختيار وقت في المستقبل",
+      function (reserved_at: { time: Date; date: Date }) {
+        const date = reserved_at?.date;
+        const time = reserved_at?.time;
+
+        if (!date || !time) return true;
+        if (!isToday(date)) return true;
+
+        const selected = new Date(date);
+        selected.setHours(
+          time.getHours(),
+          time.getMinutes(),
+          time.getSeconds(),
+          0,
+        );
+
+        return selected >= new Date();
+      },
+    ),
   number_of_people: yup
     .number()
     .typeError("عدد الأشخاص يجب أن يكون رقماً")
