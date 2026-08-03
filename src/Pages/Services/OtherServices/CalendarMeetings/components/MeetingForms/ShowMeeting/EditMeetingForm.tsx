@@ -35,7 +35,7 @@ const schema = yup.object().shape({
     .test(
       "future-time",
       "يجب اختيار وقت في المستقبل",
-      function (scheduled_at: { time: Date; date: Date }) {
+      function (scheduled_at: { time?: Date; date?: Date }) {
         const date = scheduled_at?.date;
         const time = scheduled_at?.time;
 

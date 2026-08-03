@@ -30,7 +30,7 @@ const schema = yup.object({
     .test(
       "future-time",
       "يجب اختيار وقت في المستقبل",
-      function (deadline: { time: Date; date: Date }) {
+      function (deadline: { time?: Date; date?: Date }) {
         const date = deadline?.date;
         const time = deadline?.time;
 
