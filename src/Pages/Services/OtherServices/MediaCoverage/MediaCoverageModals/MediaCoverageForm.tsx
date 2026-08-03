@@ -19,7 +19,9 @@ export default function MediaCoverageRequestForm({
   const {
     control,
     formState: { errors },
+    watch,
   } = useFormContext<TMediaCoverageForm>();
+
   return (
     <>
       <Grid container spacing={2}>
@@ -32,8 +34,13 @@ export default function MediaCoverageRequestForm({
                 {...field}
                 label="تاريخ التغطية"
                 required
-                helperText={errors.coverage_at?.date?.message}
-                error={!!errors.coverage_at?.date}
+                helperText={
+                  errors.coverage_at?.date?.message ||
+                  errors.coverage_at?.message
+                }
+                error={
+                  !!errors.coverage_at?.date || !!errors?.coverage_at?.message
+                }
                 sx={{ width: "fullWidth" }}
               />
             )}
@@ -49,8 +56,18 @@ export default function MediaCoverageRequestForm({
                 {...field}
                 label="وقت التغطية"
                 required
-                helperText={errors?.coverage_at?.time?.message}
-                error={!!errors?.coverage_at?.time}
+                helperText={
+                  errors?.coverage_at?.time?.message ||
+                  errors.coverage_at?.message
+                }
+                error={
+                  !!errors?.coverage_at?.time || !!errors?.coverage_at?.message
+                }
+                disablePast={
+                  watch("coverage_at.date") &&
+                  watch("coverage_at.date")?.toDateString() ===
+                    new Date().toDateString()
+                }
               />
             )}
           />

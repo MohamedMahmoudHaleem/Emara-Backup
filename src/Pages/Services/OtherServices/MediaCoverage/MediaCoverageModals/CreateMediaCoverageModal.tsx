@@ -13,6 +13,7 @@ import * as yup from "yup";
 import { TMediaCoverage } from "../mediaCoverage.type";
 import MediaCoverageForm from "./MediaCoverageForm";
 import { getTodayDate } from "@/utils/helpers/getTodayDate";
+import { isToday } from "date-fns";
 
 type Props = {
   open: boolean;
@@ -22,17 +23,39 @@ type Props = {
 };
 
 const schema = yup.object({
-  coverage_at: yup.object({
-    date: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
-      .required("تاريخ التغطية مطلوب"),
-    time: yup
-      .date()
-      .typeError("التاريخ غير صالح")
-      .required("وقت التغطية مطلوب"),
-  }),
+  coverage_at: yup
+    .object({
+      date: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .min(getTodayDate(), "يجب ان يكون التاريخ في المستقبل")
+        .required("تاريخ التغطية مطلوب"),
+      time: yup
+        .date()
+        .typeError("التاريخ غير صالح")
+        .required("وقت التغطية مطلوب"),
+    })
+    .test(
+      "future-time",
+      "يجب اختيار وقت في المستقبل",
+      function (coverage_at: { time: Date; date: Date }) {
+        const date = coverage_at?.date;
+        const time = coverage_at?.time;
+        
+        if (!date || !time) return true;
+        if (!isToday(date)) return true;
+
+        const selected = new Date(date);
+        selected.setHours(
+          time.getHours(),
+          time.getMinutes(),
+          time.getSeconds(),
+          0,
+        );
+
+        return selected >= new Date();
+      },
+    ),
   reason_for_coverage: yup
     .string()
     .trim()
