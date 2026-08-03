@@ -86,7 +86,7 @@ export default function Complain() {
     });
   }, [isError, toast]);
 
-  const complaints = data?.data?.data ?? [];
+  const complaints = data?.data?.complaints ?? [];
   const meta = data?.meta;
 
   const totalPages = meta?.last_page ?? 1;

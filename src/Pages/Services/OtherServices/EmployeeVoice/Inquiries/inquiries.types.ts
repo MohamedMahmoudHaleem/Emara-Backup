@@ -38,7 +38,7 @@ export type InquiriesIndexResponse = {
   success: boolean;
   code: number;
   message: string;
-  data: { data: InquiryRecord[] };
+  data: { inquiries: InquiryRecord[] };
   meta: InquiryMeta;
 };
 

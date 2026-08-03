@@ -84,7 +84,7 @@ export default function Suggestions() {
     });
   }, [isError, toast]);
 
-  const suggestions = data?.data?.data ?? [];
+  const suggestions = data?.data?.suggestions ?? [];
   const meta = data?.meta;
 
   const totalPages = meta?.last_page ?? 1;

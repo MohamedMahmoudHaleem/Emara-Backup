@@ -83,7 +83,7 @@ export default function Inquiries() {
     });
   }, [isError, toast]);
 
-  const inquiries = data?.data?.data ?? [];
+  const inquiries = data?.data?.inquiries ?? [];
   const meta = data?.meta;
 
   const totalPages = meta?.last_page ?? 1;
