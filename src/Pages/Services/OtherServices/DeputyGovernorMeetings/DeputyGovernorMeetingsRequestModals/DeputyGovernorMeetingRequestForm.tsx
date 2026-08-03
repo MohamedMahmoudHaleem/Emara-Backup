@@ -55,6 +55,7 @@ export default function DeputyGovernorMeetingRequestForm({
                 control={control}
                 render={({ field }) => (
                   <TimeInput
+                    disablePast
                     {...field}
                     label="الوقت من"
                     required
@@ -70,6 +71,7 @@ export default function DeputyGovernorMeetingRequestForm({
                 control={control}
                 render={({ field }) => (
                   <TimeInput
+                    disablePast
                     {...field}
                     label="الوقت إلى"
                     required

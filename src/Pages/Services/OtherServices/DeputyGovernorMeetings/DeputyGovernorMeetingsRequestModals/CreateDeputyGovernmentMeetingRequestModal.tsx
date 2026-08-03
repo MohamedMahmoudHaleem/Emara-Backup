@@ -17,10 +17,12 @@ const schema = yup.object({
   interview_started_at: yup
     .date()
     .typeError("التاريخ غير صالح")
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("وقت بداية المقابلة مطلوب"),
   interview_ended_at: yup
     .date()
     .typeError("التاريخ غير صالح")
+    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
     .required("وقت انتهاء المقابلة مطلوب"),
   interview_topic: yup
     .string()
