@@ -32,7 +32,7 @@ type PaginatedSelectProps = {
   error?: boolean;
   helperText?: string;
   required?: boolean;
-} & Omit<SelectProps, "value" | "onChange">;
+} & SelectProps;
 
 export function AsyncSelect({
   label,
