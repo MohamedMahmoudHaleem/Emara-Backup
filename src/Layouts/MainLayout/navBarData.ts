@@ -321,6 +321,14 @@ const headerData: Record<string, NavBarItem> = {
       { name: "الموظفين" },
     ],
   },
+  "organizational-structure": {
+    label: "الهيكل التنظيمي",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "الهيكل التنظيمي" },
+    ],
+  },
 
   notifications: {
     label: "الإشعارات",
@@ -336,9 +344,23 @@ const headerData: Record<string, NavBarItem> = {
   },
 };
 
-const hasSubPages: string[] = ["roles"];
+const hasSubPages: string[] = ["roles", "organizational-structure"];
 
 const subPagesData: Record<string, Record<string, NavBarItem>> = {
+  "organizational-structure": {
+    show: {
+      label: "الهيكل التنظيمي",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "إدارة الوحدات" },
+        {
+          name: "الهيكل التنظيمي",
+          path: "/unit-management/organizational-structure",
+        },
+        { name: "عرض الإدارة" },
+      ],
+    },
+  },
   roles: {
     create: {
       label: "إضافة دور جديد",

@@ -25,7 +25,7 @@ export default function IconsPage() {
             key={svg?.name}
             size={1}
             sx={{
-              backgroundColor: "#f3f3f2",
+              backgroundColor: "#d4d4da",
               borderRadius: "16px",
               position: "relative",
               overflow: "hidden",

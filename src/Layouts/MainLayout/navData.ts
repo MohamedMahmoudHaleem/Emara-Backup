@@ -217,6 +217,19 @@ export const navData = (abilities: TAbilities): NavItem[] => [
       },
     ],
   },
+
+  {
+    label: "إدارة الوحدات",
+    path: "/unit-management",
+    icon: "file-settings.svg",
+    children: [
+      {
+        label: "الهيكل التنظيمي",
+        path: "/organizational-structure",
+        // canView: abilities?.organizational_structure?.roles?.view_any,
+      },
+    ],
+  },
 ];
 
 export type NavAction = {

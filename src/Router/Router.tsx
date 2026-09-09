@@ -25,6 +25,9 @@ const Notifications = lazy(
 const AuthorizationRouter = lazy(
   () => import("../Pages/Authorization/AuthorizationRouter"),
 );
+const UnitManagementRouter = lazy(
+  () => import("../Pages/UnitManagement/UnitManagementRouter"),
+);
 
 let IconsPage: React.LazyExoticComponent<() => React.ReactElement> | undefined;
 if (import.meta.env.DEV) {
@@ -57,6 +60,7 @@ const MainRouter = () => {
         },
         { path: "business/*", element: <BusinessRouter /> },
         { path: "authorization/*", element: <AuthorizationRouter /> },
+        { path: "unit-management/*", element: <UnitManagementRouter /> },
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },
         { path: "settings", element: <Settings /> },
