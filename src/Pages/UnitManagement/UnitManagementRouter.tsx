@@ -1,15 +1,13 @@
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
-const OrganizationalStructureRouter = lazy(
-  () => import("./OrganizationalStructure/OrganizationalStructureRouter"),
-);
+const DepartmentsRouter = lazy(() => import("./Departments/DepartmentsRouter"));
 
 const UnitManagementRouter = () => {
   return useRoutes([
     {
       path: "organizational-structure/*",
-      element: <OrganizationalStructureRouter />,
+      element: <DepartmentsRouter />,
     },
     {
       path: "*",
