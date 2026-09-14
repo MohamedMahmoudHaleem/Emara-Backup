@@ -226,7 +226,7 @@ export const navData = (abilities: TAbilities): NavItem[] => [
       {
         label: "الهيكل التنظيمي",
         path: "/organizational-structure",
-        // canView: abilities?.organizational_structure?.roles?.view_any,
+        canView: abilities?.departments?.view_any,
       },
     ],
   },

@@ -1,8 +1,8 @@
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
-import DepartmentGraph from "./DepartmentGraph/DepartmentGraph";
 
 const DepartmentsList = lazy(() => import("./DepartmentsList/DepartmentsList"));
+const DepartmentGraph = lazy(() => import("./DepartmentGraph/DepartmentGraph"));
 
 const DepartmentsRouter = () => {
   return useRoutes([

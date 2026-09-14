@@ -1,10 +1,65 @@
-import { getRequest } from "@/utils/connection/network";
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  putRequest,
+  TBody,
+} from "@/utils/connection/network";
 
 const departmentsAPI = "departments";
 
-export const getDepartmentsService = async ({ page }: { page?: number }) => {
+export const getDepartmentsService = async ({
+  page,
+  filters,
+}: {
+  page?: number;
+  filters?: Record<string, any>;
+}) => {
   return await getRequest({
     endPoint: departmentsAPI,
-    query: { page },
+    query: { page, ...filters },
   });
+};
+
+export const createDepartmentService = async ({
+  sendData,
+}: {
+  sendData: TBody;
+}) => {
+  const data = await postRequest({
+    endPoint: departmentsAPI,
+    body: sendData,
+  });
+  return data;
+};
+
+export const showDepartmentService = async ({ id }: { id: string }) => {
+  const data = await getRequest({
+    endPoint: departmentsAPI,
+    params: id,
+  });
+  return data;
+};
+
+export const editDepartmentService = async ({
+  sendData,
+  id,
+}: {
+  sendData: TBody;
+  id: string;
+}) => {
+  const data = await putRequest({
+    endPoint: departmentsAPI,
+    body: sendData,
+    params: id,
+  });
+  return data;
+};
+
+export const deleteDepartmentService = async ({ id }: { id: number }) => {
+  const data = await delRequest({
+    endPoint: departmentsAPI,
+    params: id,
+  });
+  return data;
 };
