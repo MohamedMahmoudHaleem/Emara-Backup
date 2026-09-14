@@ -2,16 +2,25 @@ import CustomTable from "@/Components/CustomTable/CustomTable";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
-import { getDepartmentsService } from "@/services/department";
+import {
+  deleteDepartmentService,
+  getDepartmentsService,
+} from "@/services/department";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import { Box, Button, IconButton, Stack, Typography } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DepartmentCreateModal from "../DepartmentForms/DepartmentCreateModal";
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import useToaster from "@/utils/hooks/useSnackbar";
+import SettingsButton from "@/Components/SettingsButton";
 
 export default function DepartmentsList() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const toast = useToaster();
+  
   const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState<Record<string, any>>();
    const [openCreateModal, setOpenCreateModal] = useState<{
@@ -31,6 +40,36 @@ export default function DepartmentsList() {
      });
    };
 
+     const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(
+       null,
+     );
+
+     const openDelete = (id: number) => setOpenDeleteModal(id);
+     const handleCloseDeleteModal = () => setOpenDeleteModal(null);
+
+     const deleteDepartment = useMutation({
+       mutationFn: async () => {
+         if (openDeleteModal)
+           return await deleteDepartmentService({
+             id: openDeleteModal,
+           });
+       },
+
+       onSuccess: () => {
+         queryClient.invalidateQueries({ queryKey: ["get-departments"] });
+         toast.success({
+           title: "تم الحذف!",
+           msg: "تم حذف الطلب الخاص بك",
+         });
+
+         handleCloseDeleteModal();
+       },
+       onError: () => {
+         toast.error({ msg: "حدث خطأ غير متوقع" });
+       },
+     });
+
+
 
   const { data, isLoading } = useQuery({
     queryFn: async () =>
@@ -48,6 +87,14 @@ export default function DepartmentsList() {
       <DepartmentCreateModal
         open={openCreateModal?.open}
         onClose={closeCreateModal}
+      />
+
+      <DeleteDialogue
+        open={!!openDeleteModal}
+        close={handleCloseDeleteModal}
+        onDelete={deleteDepartment.mutate}
+        title="حذف الإدارة"
+        subtitle="هل أنت متأكد من حذف هذه الإدارة؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
       />
 
       <CustomTable
@@ -100,21 +147,25 @@ export default function DepartmentsList() {
                     <img src="/assets/images/icons/edit.svg" />
                   </IconButton>
                 )} */}
-                {/* {row?.abilities?.delete && (
-                  <IconButton
-                    onClick={() =>
-                      typeof row?.id === "number" &&
-                      handleDeleteRequest(row?.id)
-                    }
-                    sx={{ width: "32px", height: "32px" }}
-                  >
-                    <SvgColor
-                      src="/assets/images/icons/delete.svg"
-                      color="black"
-                      width={20}
-                    />
-                  </IconButton>
-                )} */}
+
+                {(row?.abilities?.delete || row?.abilities?.create) && (
+                  <SettingsButton
+                    btnSx={{ rotate: "90deg" }}
+                    menuItems={[
+                      ...(row?.abilities?.delete
+                        ? [
+                            {
+                              label: "حذف",
+                              icon: "/assets/images/icons/delete.svg",
+                              color: "#B42318",
+                              onClick: () => openDelete(row?.id),
+                              loading: deleteDepartment?.isPending,
+                            },
+                          ]
+                        : []),
+                    ]}
+                  />
+                )}
               </Stack>
             ),
           },
