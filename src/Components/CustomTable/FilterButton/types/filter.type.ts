@@ -6,7 +6,7 @@ export type IFilter =
       type?: "text" | "date" | "checkbox" | "rate" | "number";
       label: string;
       options?: never;
-      children?: never;
+      children?: IFilter[];
       service?: never;
       getOptionLabel?: never;
       getOptionKey?: never;

@@ -102,34 +102,27 @@ export default function DepartmentsList() {
         totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
-        // filters={[
-        //   {
-        //     type: "date-range",
-        //     label: "تاريخ الطلب",
-        //     children: [
-        //       { name: "created_at_from", label: "من" },
-        //       { name: "created_at_to", label: "إلى" },
-        //     ],
-        //   },
-        //   {
-        //     name: "type",
-        //     label: "نوع الصيانة",
-        //     type: "select",
-        //     options: enums?.maintenance_requests?.type,
-        //   },
-        //   {
-        //     name: "level",
-        //     label: "مستوى الأهميه",
-        //     type: "select",
-        //     options: enums?.maintenance_requests?.level,
-        //   },
-        //   {
-        //     name: "status",
-        //     label: "حالة الطلب",
-        //     type: "select",
-        //     options: enums?.maintenance_requests?.status,
-        //   },
-        // ]}
+        filters={[
+          {
+            label: "عدد الموظفين",
+            children: [
+              { name: "employees_count_from", label: "من", type: "number" },
+              { name: "employees_count_to", label: "إلى", type: "number" },
+            ],
+          },
+          {
+            label: "المساحة التخزينية",
+            children: [
+              { name: "storage_from", label: "من", type: "number" },
+              { name: "storage_to", label: "إلى", type: "number" },
+            ],
+          },
+          {
+            name: "only_parents",
+            label: "بدون ادارات فرعية",
+            type: "checkbox",
+          },
+        ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
