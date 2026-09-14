@@ -8,11 +8,29 @@ import { Box, Button, IconButton, Stack, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import DepartmentCreateModal from "../DepartmentForms/DepartmentCreateModal";
 
 export default function DepartmentsList() {
   const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState<Record<string, any>>();
+   const [openCreateModal, setOpenCreateModal] = useState<{
+     open: boolean;
+     isEditing?: boolean;
+   }>({ open: false });
+
+   const closeCreateModal = () => setOpenCreateModal({ open: false });
+   const openCreateDepartmentModal = (
+     // data?: TMaintenanceRequest,
+     isEditing?: boolean,
+   ) => {
+     return setOpenCreateModal({
+       open: true,
+       // request: data,
+       isEditing,
+     });
+   };
+
 
   const { data, isLoading } = useQuery({
     queryFn: async () =>
@@ -26,6 +44,11 @@ export default function DepartmentsList() {
   return (
     <Box>
       <SectionTitle title="إدارة ومتابعة الهيكل والتنظيم الإداري" />
+
+      <DepartmentCreateModal
+        open={openCreateModal?.open}
+        onClose={closeCreateModal}
+      />
 
       <CustomTable
         title="الطلبات"
@@ -135,7 +158,7 @@ export default function DepartmentsList() {
                   src="/assets/images/icons/plus-circle.svg"
                 />
               }
-              // onClick={() => openMaintenanceRequestModal()}
+              onClick={() => openCreateDepartmentModal()}
             >
               إضافة إدارة جديدة
             </Button>

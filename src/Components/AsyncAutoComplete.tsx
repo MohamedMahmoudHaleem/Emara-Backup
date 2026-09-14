@@ -206,10 +206,14 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
                       </Avatar>
                     }
                     deleteIcon={
-                      <img
-                        style={{ paddingLeft: 8, width: 20 }}
-                        src="/assets/images/icons/close.svg"
-                      />
+                      multiple ? (
+                        <img
+                          style={{ paddingLeft: 8, width: 20 }}
+                          src="/assets/images/icons/close.svg"
+                        />
+                      ) : (
+                        <></>
+                      )
                     }
                     label={label}
                     sx={{

@@ -24,7 +24,7 @@ type FetchResponse = {
 type PaginatedSelectProps = {
   label?: string;
   value: string | number | "";
-  fetchItems: ({ page }: { page?: number }) => Promise<FetchResponse>;
+  fetchItems: ({ page }: { page: number }) => Promise<FetchResponse>;
   queryKey?: string;
   isDisabled?: boolean;
   renderLabel?: (option: any) => string;

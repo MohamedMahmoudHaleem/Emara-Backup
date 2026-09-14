@@ -1,10 +1,10 @@
 import { format } from "date-fns";
 
 export const appendFormData = (formData: FormData, key: string, value: any) => {
-   if (key === "attachment" && value?.id) {
+   if ((key === "attachment") && value?.id) {
      return;
    }
-   if (key === "attachments") {
+   if (key === "attachments" && Array.isArray(value)) {
      value = value?.filter((v: any) => !v?.id);
    }
    if (value instanceof Date) {

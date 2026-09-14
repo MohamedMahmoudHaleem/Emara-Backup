@@ -3,6 +3,7 @@ import {
   FormControl,
   FormHelperText,
   Grid,
+  InputLabel,
   type SxProps,
   Typography,
 } from "@mui/material";
@@ -97,6 +98,7 @@ const ControllerRenderer = ({
   setDeletedFiles,
   required,
   hint,
+  label,
 }: ControllerRendererProps & { sx?: SxProps }) => {
   const onDrop = (acceptedFiles: File[]) => {
     if (disabled) return;
@@ -110,151 +112,165 @@ const ControllerRenderer = ({
   });
 
   return (
-    <Grid
-      container
-      spacing={1}
-      sx={{
-        my: 2,
-        borderColor: "border.main",
-        borderRadius: "4px",
-        display: "flex",
-        alignItems: "center",
-        flexWrap: "wrap",
-        ...sx,
-      }}
-    >
-      {(multiple ? !readOnly : !value) && (
-        <Grid
-          size={12}
-          sx={{
-            border: "2px dashed",
-            borderColor: disabled ? "#9DA4AE" : "border.main",
-            borderRadius: "4px",
-            backgroundColor: disabled ? "transparent" : "#F3F4F6",
-            position: "relative",
-            "&:hover": disabled
-              ? {}
-              : {
-                  backgroundColor: "#F6FEF9",
-                  border: "2px dashed #067647",
-                  "& p": {
-                    color: "#067647",
-                  },
-                  "& span": {
-                    color: "#067647",
-                  },
-                  "& #browse": {
-                    color: "#1B8354",
-                  },
-                },
-          }}
-        >
-          <Box
-            {...getRootProps()}
-            sx={{
-              p: 3,
-              pointerEvents: disabled ? "none" : "auto",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "100%",
-              cursor: disabled ? "default" : "pointer",
-            }}
-          >
-            <Box color={disabled ? "#9DA4AE" : "#161616"}>
-              <SvgColor src="/assets/images/icons/file-upload.svg" />
-            </Box>
-
-            <Typography
-              sx={{ mb: 1, mt: 3 }}
-              color={disabled ? "#9DA4AE" : "#1F2A37"}
-              fontWeight={500}
-            >
-              {required && !disabled && !readOnly && (
-                <Typography component="span" color="error" mr={0.5}>
-                  *
-                </Typography>
-              )}
-              اسحب و أفلت الملفات هنا للرفع
-            </Typography>
-
-            <input {...getInputProps()} />
-
-            {isDragActive ? (
-              <Typography variant="body2">اسحب الملفات هنا</Typography>
-            ) : (
-              <Typography
-                variant="caption"
-                color={disabled ? "#9DA4AE" : "#384250"}
-              >
-                {hint ?? DEFAULT_HINT}
+    <>
+      {label && (
+        <InputLabel style={{ marginBottom: 8 }}>
+          <Typography variant="body2" color="text.primary">
+            {required && !disabled && (
+              <Typography component="span" color="error" mr={0.5}>
+                *
               </Typography>
             )}
-            <Typography
-              variant="body2"
-              fontWeight={500}
-              color={disabled ? "#9DA4AE" : "text.primary"}
-              sx={{ px: 1.5, py: 0.75, mt: 3 }}
-              id="browse"
-            >
-              تصفح الملفات
-            </Typography>
-          </Box>
-        </Grid>
+            {label}
+          </Typography>
+        </InputLabel>
       )}
-      {(multiple ? value?.length > 0 : value) &&
-        (!multiple ? (
-          <>
-            {value && (
-              <Grid size={12}>
-                <FileCard
-                  file={value}
-                  onDelete={() => {
-                    if (disabled || readOnly) {
-                      return;
-                    }
-                    onChange(null);
-                    if (value?.id && setDeletedFiles) {
-                      setDeletedFiles(value?.id);
-                    }
-                  }}
-                  readOnly={disabled || readOnly}
-                />
-              </Grid>
-            )}
-          </>
-        ) : (
-          <>
-            {value.length > 0 &&
-              value.map((file: any, index: number) => (
-                <Grid key={index} size={12}>
+      <Grid
+        container
+        spacing={1}
+        sx={{
+          my: 2,
+          borderColor: "border.main",
+          borderRadius: "4px",
+          display: "flex",
+          alignItems: "center",
+          flexWrap: "wrap",
+          ...sx,
+        }}
+      >
+        {(multiple ? !readOnly : !value) && (
+          <Grid
+            size={12}
+            sx={{
+              border: "2px dashed",
+              borderColor: disabled ? "#9DA4AE" : "border.main",
+              borderRadius: "4px",
+              backgroundColor: disabled ? "transparent" : "#F3F4F6",
+              position: "relative",
+              "&:hover": disabled
+                ? {}
+                : {
+                    backgroundColor: "#F6FEF9",
+                    border: "2px dashed #067647",
+                    "& p": {
+                      color: "#067647",
+                    },
+                    "& span": {
+                      color: "#067647",
+                    },
+                    "& #browse": {
+                      color: "#1B8354",
+                    },
+                  },
+            }}
+          >
+            <Box
+              {...getRootProps()}
+              sx={{
+                p: 3,
+                pointerEvents: disabled ? "none" : "auto",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
+                height: "100%",
+                cursor: disabled ? "default" : "pointer",
+              }}
+            >
+              <Box color={disabled ? "#9DA4AE" : "#161616"}>
+                <SvgColor src="/assets/images/icons/file-upload.svg" />
+              </Box>
+
+              <Typography
+                sx={{ mb: 1, mt: 3 }}
+                color={disabled ? "#9DA4AE" : "#1F2A37"}
+                fontWeight={500}
+              >
+                {required && !disabled && !readOnly && (
+                  <Typography component="span" color="error" mr={0.5}>
+                    *
+                  </Typography>
+                )}
+                اسحب و أفلت الملفات هنا للرفع
+              </Typography>
+
+              <input {...getInputProps()} />
+
+              {isDragActive ? (
+                <Typography variant="body2">اسحب الملفات هنا</Typography>
+              ) : (
+                <Typography
+                  variant="caption"
+                  color={disabled ? "#9DA4AE" : "#384250"}
+                >
+                  {hint ?? DEFAULT_HINT}
+                </Typography>
+              )}
+              <Typography
+                variant="body2"
+                fontWeight={500}
+                color={disabled ? "#9DA4AE" : "text.primary"}
+                sx={{ px: 1.5, py: 0.75, mt: 3 }}
+                id="browse"
+              >
+                تصفح الملفات
+              </Typography>
+            </Box>
+          </Grid>
+        )}
+        {(multiple ? value?.length > 0 : value) &&
+          (!multiple ? (
+            <>
+              {value && (
+                <Grid size={12}>
                   <FileCard
-                    file={file}
-                    readOnly={disabled || readOnly}
+                    file={value}
                     onDelete={() => {
                       if (disabled || readOnly) {
                         return;
                       }
-                      onChange(
-                        value?.filter?.((f: any, i: number) =>
-                          f?.id ? f?.id !== file?.id : i !== index,
-                        ),
-                      );
-                      if (file?.id && setDeletedFiles) {
-                        setDeletedFiles(file?.id);
+                      onChange(null);
+                      if (value?.id && setDeletedFiles) {
+                        setDeletedFiles(value?.id);
                       }
                     }}
+                    readOnly={disabled || readOnly}
                   />
                 </Grid>
-              ))}
-          </>
-        ))}
-      {errorMessage && (
-        <FormControl error>
-          <FormHelperText>{errorMessage || "هذا الحقل مطلوب"}</FormHelperText>
-        </FormControl>
-      )}
-    </Grid>
+              )}
+            </>
+          ) : (
+            <>
+              {value.length > 0 &&
+                value.map((file: any, index: number) => (
+                  <Grid key={index} size={12}>
+                    <FileCard
+                      file={file}
+                      readOnly={disabled || readOnly}
+                      onDelete={() => {
+                        if (disabled || readOnly) {
+                          return;
+                        }
+                        onChange(
+                          value?.filter?.((f: any, i: number) =>
+                            f?.id ? f?.id !== file?.id : i !== index,
+                          ),
+                        );
+                        if (file?.id && setDeletedFiles) {
+                          setDeletedFiles(file?.id);
+                        }
+                      }}
+                    />
+                  </Grid>
+                ))}
+            </>
+          ))}
+        {errorMessage && (
+          <FormControl error>
+            <FormHelperText>{errorMessage || "هذا الحقل مطلوب"}</FormHelperText>
+          </FormControl>
+        )}
+      </Grid>
+    </>
   );
 };
