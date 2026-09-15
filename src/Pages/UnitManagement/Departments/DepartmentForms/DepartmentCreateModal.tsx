@@ -2,9 +2,7 @@ import CustomModal from "@/Components/CustomModal";
 import DynamicForm from "@/Components/DynamicForm/DynamicForm";
 import { SvgColor } from "@/Components/SvgColor";
 import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
-import { getRolesService } from "@/services/authorization";
 import { createDepartmentService } from "@/services/department";
-import { getUsersService } from "@/services/users";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
@@ -16,6 +14,7 @@ import { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { IDepartment } from "../department.type";
+import { departmentInputs } from "./department.inputs";
 
 const schema = yup.object({
   department_id: yup.number().integer().positive().optional(),
@@ -138,82 +137,7 @@ export default function DepartmentCreateModal({
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <DynamicForm
-            inputs={[
-              {
-                type: "text",
-                name: "name",
-                label: "اسم الإدارة",
-                placeholder: "اسم الإدارة",
-                required: true,
-              },
-              {
-                type: "asyncSelect",
-                name: "manager_id",
-                label: "مدير الإدارة",
-                placeholder: "مدير الإدارة",
-                service: getUsersService,
-                renderLabel: (option) => option.name,
-                required: true,
-              },
-              {
-                type: "asyncSelect",
-                name: "manager_role_id",
-                label: "الدور",
-                placeholder: "مدير الإدارة",
-                service: getRolesService,
-                renderLabel: (option) => option.name,
-                required: true,
-              },
-              {
-                type: "asyncSelect",
-                name: "general_manager_id",
-                label: "مدير عام الإدارة",
-                placeholder: "مدير عام الإدارة",
-                service: getUsersService,
-                renderLabel: (option) => option.name,
-                required: true,
-              },
-              {
-                type: "asyncSelect",
-                name: "general_manager_role_id",
-                label: "الدور",
-                placeholder: "مدير عام الإدارة",
-                service: getRolesService,
-                renderLabel: (option) => option.name,
-                required: true,
-              },
-              {
-                type: "users",
-                name: "employee_ids",
-                label: "الموظفون",
-                placeholder: "الموظفون",
-                required: true,
-                multiple: true,
-              },
-              {
-                type: "number",
-                name: "storage",
-                label: "المساحة التخزينية المخصصة",
-                placeholder: "المساحة التخزينية المخصصة",
-                required: true,
-                min: 5,
-              },
-              {
-                type: "text",
-                name: "description",
-                label: "وصف الإدارة",
-                placeholder: "وصف الإدارة",
-                required: true,
-                rows: 3,
-              },
-              {
-                type: "file",
-                name: "attachment",
-                label: "إرفاق صورة",
-              },
-            ]}
-          />
+          <DynamicForm inputs={departmentInputs} />
 
           <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>
             <Button

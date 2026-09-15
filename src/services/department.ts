@@ -33,8 +33,8 @@ export const createDepartmentService = async ({
   return data;
 };
 
-export const showDepartmentService = async ({ id }: { id: string }) => {
-  const data = await getRequest({
+export const showDepartmentService = async ({ id }: { id: number }) => {
+  const { data } = await getRequest({
     endPoint: departmentsAPI,
     params: id,
   });
@@ -46,7 +46,7 @@ export const editDepartmentService = async ({
   id,
 }: {
   sendData: TBody;
-  id: string;
+  id: number;
 }) => {
   const data = await putRequest({
     endPoint: departmentsAPI,

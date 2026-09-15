@@ -14,8 +14,9 @@ import { Box, Button, IconButton, Stack, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import DepartmentCreateModal from "../DepartmentForms/DepartmentCreateModal";
 import { IDepartment } from "../department.type";
+import DepartmentCreateModal from "../DepartmentForms/DepartmentCreateModal";
+import DepartmentEditModal from "../DepartmentForms/DepartmentsUpdate/DepartmentEditModal";
 
 export default function DepartmentsList() {
   const navigate = useNavigate();
@@ -34,6 +35,20 @@ export default function DepartmentsList() {
     department,
   }: { department?: IDepartment } = {}) => {
     return setOpenCreateModal({
+      open: true,
+      department,
+    });
+  };
+  const [openEditModal, setOpenEditModal] = useState<{
+    open: boolean;
+    department?: IDepartment;
+  }>({ open: false });
+
+  const closeEditModal = () => setOpenEditModal({ open: false });
+  const openEditDepartmentModal = ({
+    department,
+  }: { department?: IDepartment } = {}) => {
+    return setOpenEditModal({
       open: true,
       department,
     });
@@ -83,6 +98,12 @@ export default function DepartmentsList() {
         open={openCreateModal?.open}
         onClose={closeCreateModal}
         department={openCreateModal?.department}
+      />
+
+      <DepartmentEditModal
+        open={openEditModal?.open}
+        onClose={closeEditModal}
+        department={openEditModal?.department}
       />
 
       <DeleteDialogue
@@ -135,14 +156,18 @@ export default function DepartmentsList() {
                     <img src="/assets/images/icons/eye.svg" />
                   </IconButton>
                 )}
-                {/* {row?.abilities?.update && (
+                {row?.abilities?.update && (
                   <IconButton
-                    onClick={() => openMaintenanceRequestModal(row, true)}
+                    onClick={() =>
+                      openEditDepartmentModal({
+                        department: row as IDepartment,
+                      })
+                    }
                     sx={{ width: "32px", height: "32px" }}
                   >
                     <img src="/assets/images/icons/edit.svg" />
                   </IconButton>
-                )} */}
+                )}
 
                 {(row?.abilities?.delete || row?.abilities?.create) && (
                   <SettingsButton
