@@ -1,5 +1,7 @@
 import CustomTable from "@/Components/CustomTable/CustomTable";
+import DeleteDialogue from "@/Components/DeleteDialogue";
 import SectionTitle from "@/Components/SectionTitle";
+import SettingsButton from "@/Components/SettingsButton";
 import { SvgColor } from "@/Components/SvgColor";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
@@ -7,69 +9,62 @@ import {
   getDepartmentsService,
 } from "@/services/department";
 import { formatFilters } from "@/utils/helpers/formatFilters";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, IconButton, Stack, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DepartmentCreateModal from "../DepartmentForms/DepartmentCreateModal";
-import DeleteDialogue from "@/Components/DeleteDialogue";
-import useToaster from "@/utils/hooks/useSnackbar";
-import SettingsButton from "@/Components/SettingsButton";
+import { IDepartment } from "../department.type";
 
 export default function DepartmentsList() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const toast = useToaster();
-  
+
   const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState<Record<string, any>>();
-   const [openCreateModal, setOpenCreateModal] = useState<{
-     open: boolean;
-     isEditing?: boolean;
-   }>({ open: false });
+  const [openCreateModal, setOpenCreateModal] = useState<{
+    open: boolean;
+    department?: IDepartment;
+  }>({ open: false });
 
-   const closeCreateModal = () => setOpenCreateModal({ open: false });
-   const openCreateDepartmentModal = (
-     // data?: TMaintenanceRequest,
-     isEditing?: boolean,
-   ) => {
-     return setOpenCreateModal({
-       open: true,
-       // request: data,
-       isEditing,
-     });
-   };
+  const closeCreateModal = () => setOpenCreateModal({ open: false });
+  const openCreateDepartmentModal = ({
+    department,
+  }: { department?: IDepartment } = {}) => {
+    return setOpenCreateModal({
+      open: true,
+      department,
+    });
+  };
 
-     const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(
-       null,
-     );
+  const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
-     const openDelete = (id: number) => setOpenDeleteModal(id);
-     const handleCloseDeleteModal = () => setOpenDeleteModal(null);
+  const openDelete = (id: number) => setOpenDeleteModal(id);
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
 
-     const deleteDepartment = useMutation({
-       mutationFn: async () => {
-         if (openDeleteModal)
-           return await deleteDepartmentService({
-             id: openDeleteModal,
-           });
-       },
+  const deleteDepartment = useMutation({
+    mutationFn: async () => {
+      if (openDeleteModal)
+        return await deleteDepartmentService({
+          id: openDeleteModal,
+        });
+    },
 
-       onSuccess: () => {
-         queryClient.invalidateQueries({ queryKey: ["get-departments"] });
-         toast.success({
-           title: "تم الحذف!",
-           msg: "تم حذف الطلب الخاص بك",
-         });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-departments"] });
+      toast.success({
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
+      });
 
-         handleCloseDeleteModal();
-       },
-       onError: () => {
-         toast.error({ msg: "حدث خطأ غير متوقع" });
-       },
-     });
-
-
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ غير متوقع" });
+    },
+  });
 
   const { data, isLoading } = useQuery({
     queryFn: async () =>
@@ -87,6 +82,7 @@ export default function DepartmentsList() {
       <DepartmentCreateModal
         open={openCreateModal?.open}
         onClose={closeCreateModal}
+        department={openCreateModal?.department}
       />
 
       <DeleteDialogue
@@ -152,6 +148,19 @@ export default function DepartmentsList() {
                   <SettingsButton
                     btnSx={{ rotate: "90deg" }}
                     menuItems={[
+                      ...(row?.abilities?.create
+                        ? [
+                            {
+                              label: "إضافة إدارة فرعية",
+                              icon: "/assets/images/icons/questionnaire/add.svg",
+                              color: "#161616",
+                              onClick: () =>
+                                openCreateDepartmentModal({
+                                  department: row as IDepartment,
+                                }),
+                            },
+                          ]
+                        : []),
                       ...(row?.abilities?.delete
                         ? [
                             {

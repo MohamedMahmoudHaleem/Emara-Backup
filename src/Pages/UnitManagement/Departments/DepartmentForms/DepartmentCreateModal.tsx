@@ -12,10 +12,13 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Button } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
+import { IDepartment } from "../department.type";
 
 const schema = yup.object({
+  department_id: yup.number().integer().positive().optional(),
   name: yup.string().trim().required("الاسم مطلوب"),
   description: yup.string().trim().required("الوصف مطلوب"),
   manager_id: yup.number().integer().positive().required("يجب اختيار مدير"),
@@ -63,14 +66,22 @@ const schema = yup.object({
 type Props = {
   open: boolean;
   onClose: () => void;
+  department?: IDepartment;
 };
 
-export default function DepartmentCreateModal({ open, onClose }: Props) {
+export default function DepartmentCreateModal({
+  open,
+  onClose,
+  department,
+}: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
 
   const methods = useForm({
     resolver: yupResolver(schema),
+    defaultValues: {
+      department_id: department?.id,
+    },
   });
   const { handleSubmit, reset, setError } = methods;
 
@@ -107,11 +118,16 @@ export default function DepartmentCreateModal({ open, onClose }: Props) {
     },
   });
 
+  useEffect(() => {
+    if (!department?.id) return;
+    reset({ department_id: department?.id });
+  }, [reset, department?.id]);
+
   return (
     <CustomModal
       open={open}
       onClose={onClose}
-      title={"إضافة إدارة جديدة"}
+      title={`إضافة إدارة ${department ? "فرعية" : "جديدة"}`}
       icon={
         <SvgColor
           width={20}
