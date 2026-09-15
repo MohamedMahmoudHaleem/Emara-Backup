@@ -1,4 +1,3 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import SectionTitle from "@/Components/SectionTitle";
 import { getEmployeesService } from "@/services/authorization";
@@ -35,19 +34,7 @@ export default function Employees() {
 
   return (
     <>
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "الأدوار والصلاحيات" },
-          { name: "الموظفين" },
-        ]}
-      />
-
-      <SectionTitle
-        title="الموظفين"
-        description="تحديد الادوار للموظفين."
-        sx={{ my: 5 }}
-      />
+      <SectionTitle title="الاطلاع على بيانات الموظفون" />
 
       <CustomTable
         isLoading={isLoading}

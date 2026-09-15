@@ -1,4 +1,3 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import SectionTitle from "@/Components/SectionTitle";
@@ -51,39 +50,7 @@ export default function RolesList() {
 
   return (
     <div>
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "الأدوار والصلاحيات" },
-          { name: "الأدوار" },
-        ]}
-      />
-
-      <SectionTitle
-        title="الأدوار"
-        description="قائمة الأدوار وصلاحياتها"
-        sx={{ my: 5 }}
-        button={
-          <AuthorizationBoundary
-            isElement
-            permissions={"authorization.roles.create"}
-          >
-            <Button
-              component={Link}
-              to="/authorization/roles/create"
-              variant="contained"
-              startIcon={
-                <SvgColor
-                  width={20}
-                  src="/assets/images/icons/plus-circle.svg"
-                />
-              }
-            >
-              إضافة دور جديد
-            </Button>
-          </AuthorizationBoundary>
-        }
-      />
+      <SectionTitle title="إدارة ومتابعة الأدوار" />
 
       <CustomTable
         isLoading={isLoading}
@@ -138,6 +105,26 @@ export default function RolesList() {
         totalPagesCount={data?.meta?.last_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
+        buttons={
+          <AuthorizationBoundary
+            isElement
+            permissions={"authorization.roles.create"}
+          >
+            <Button
+              component={Link}
+              to="/authorization/roles/create"
+              variant="contained"
+              startIcon={
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
+              }
+            >
+              إضافة دور جديد
+            </Button>
+          </AuthorizationBoundary>
+        }
       />
 
       <DeleteDialogue

@@ -1,4 +1,3 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import { createRoleService } from "@/services/authorization";
 import { TObject } from "@/utils/connection/network";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
@@ -61,14 +60,6 @@ export default function CreateRole() {
 
   return (
     <>
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "الأدوار والصلاحيات", path: "/authorization/roles" },
-          { name: "إضافة دور جديد" },
-        ]}
-      />
-
       <Typography variant="h6" fontWeight={700} sx={{ mt: "40px", mb: 1 }}>
         إضافة دور جديد
       </Typography>

@@ -7,8 +7,8 @@ import { useNavigate } from "react-router-dom";
 import MainInformation from "./components/MainInformation";
 import { QuestionElementsPanel } from "./components/QuestionElementsPanel";
 import { QuestionnaireFormHeader } from "./components/QuestionnaireFormHeader";
-import { QuestionSettingsPanel } from "./components/QuestionSettingsPanel";
 import { QuestionsBuilder } from "./components/QuestionsBuilder";
+import { QuestionSettingsPanel } from "./components/QuestionSettingsPanel";
 import { useQuestionnaireForm } from "./use-questionnaire-form";
 
 /** Width of the questions column in the design (1144 - two 270px panels - gaps). */

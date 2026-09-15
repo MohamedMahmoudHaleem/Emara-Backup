@@ -1,5 +1,4 @@
 import useHasPermission from "@/utils/hooks/useHasPermission";
-import BreadCrumbs from "@Components/BreadCrumbs";
 import SectionTitle from "@Components/SectionTitle";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Card, CardActionArea, Grid, Typography } from "@mui/material";
@@ -57,15 +56,7 @@ export default function Business() {
   const hasPermission = useHasPermission();
   return (
     <div>
-      <BreadCrumbs
-        crumbs={[{ name: "الرئيسية", path: "/" }, { name: "الأعمال" }]}
-      />
-
-      <SectionTitle
-        title="الأعمال"
-        description="اكتشف أقسام الأعمال المختلفة مثل الأرشفة، الرسائل النصية، تسهيل الموارد، والدعم الفني"
-        sx={{ my: 5 }}
-      />
+      <SectionTitle title="اكتشف أقسام الأعمال المختلفة مثل الأرشفة، الرسائل النصية، تسهيل الموارد، والدعم الفني" />
 
       <Grid container spacing={3}>
         {businessRoutes

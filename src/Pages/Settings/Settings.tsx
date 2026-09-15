@@ -1,4 +1,3 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTabs from "@/Components/CustomTabs";
 import Loader from "@/Components/Loader";
 import { useSettings } from "@/Contexts/SettingsContext";
@@ -21,9 +20,6 @@ export default function EmployeeProfile() {
 
   return (
     <>
-      <BreadCrumbs
-        crumbs={[{ name: "الرئيسية", path: "/" }, { name: "الإعدادات" }]}
-      />
       <Box sx={{ mt: "2rem" }}>
         <Typography
           component="h1"

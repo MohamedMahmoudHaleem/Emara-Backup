@@ -1,4 +1,3 @@
-import BreadCrumbs from "@Components/BreadCrumbs";
 import { Box, Grid, Typography } from "@mui/material";
 import VacationsCard from "./Components/VacationsCard";
 
@@ -6,13 +5,13 @@ import Loader from "@/Components/Loader";
 import { downloadFile } from "@/services/downloadFile";
 import { exportLeavesService, getLeavesService } from "@/services/leaves";
 import { generateColor, getContrastHSL } from "@/utils/helpers/generateColor";
+import useHasPermission from "@/utils/hooks/useHasPermission";
 import useToaster from "@/utils/hooks/useSnackbar";
 import arLocale from "@fullcalendar/core/locales/ar-sa";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import FullCalendar from "@fullcalendar/react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import useHasPermission from "@/utils/hooks/useHasPermission";
 
 function vacationToEvent(item: any) {
   const bgColor = generateColor(item?.reference_id);
@@ -72,9 +71,6 @@ export default function Vacations() {
 
   return (
     <>
-      <BreadCrumbs
-        crumbs={[{ name: "الرئيسية", path: "/" }, { name: "الإجازات" }]}
-      />
       <Box
         sx={{
           justifyContent: "space-between",

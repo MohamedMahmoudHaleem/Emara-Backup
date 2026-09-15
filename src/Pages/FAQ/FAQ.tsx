@@ -1,6 +1,5 @@
 import { getFaqData } from "@/services/faq";
 import useDebounce from "@/utils/hooks/useDebounce";
-import BreadCrumbs from "@Components/BreadCrumbs";
 import TableTopBar from "@Components/CustomTable/TableTopBar";
 import SectionTitle from "@Components/SectionTitle";
 import {
@@ -33,17 +32,7 @@ export default function FAQ() {
   });
   return (
     <div>
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "الاسئلة الشائعة" },
-        ]}
-      />
-      <SectionTitle
-        title="الأسئلة الشائعة"
-        description="إجابات سريعة على الأسئلة الأكثر شيوعاً"
-        sx={{ my: 5 }}
-      />
+      <SectionTitle title="إجابات سريعة على الأسئلة الأكثر شيوعاً" />
 
       <TableTopBar
         title="الأسئلة"

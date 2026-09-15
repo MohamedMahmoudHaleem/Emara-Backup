@@ -1,4 +1,3 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import SectionTitle from "@/Components/SectionTitle";
 import { SvgColor } from "@/Components/SvgColor";
@@ -47,37 +46,7 @@ export default function Governorate() {
       />
       <NewsModal open={newsOpen} onClose={closeNews} />
 
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "يومية الإمارة و المحافظات" },
-        ]}
-      />
-
-      <SectionTitle
-        title="يومية المحافظات"
-        description="الإطلاع على أالأخبار و اليوميات الخاصة بالمحافظات"
-        sx={{ my: 5 }}
-        button={
-          <AuthorizationBoundary
-            isElement
-            permissions={"news_articles.governorate.create"}
-          >
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor
-                  width={20}
-                  src="/assets/images/icons/plus-circle.svg"
-                />
-              }
-              onClick={() => setAddNewsOpen(true)}
-            >
-              إضافة خبر
-            </Button>
-          </AuthorizationBoundary>
-        }
-      />
+      <SectionTitle title="الإطلاع على أالأخبار و اليوميات الخاصة بالمحافظات" />
 
       <CustomTable
         isLoading={isLoading}
@@ -141,6 +110,25 @@ export default function Governorate() {
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
+        buttons={
+          <AuthorizationBoundary
+            isElement
+            permissions={"news_articles.governorate.create"}
+          >
+            <Button
+              variant="contained"
+              startIcon={
+                <SvgColor
+                  width={20}
+                  src="/assets/images/icons/plus-circle.svg"
+                />
+              }
+              onClick={() => setAddNewsOpen(true)}
+            >
+              إضافة خبر
+            </Button>
+          </AuthorizationBoundary>
+        }
       />
     </div>
   );

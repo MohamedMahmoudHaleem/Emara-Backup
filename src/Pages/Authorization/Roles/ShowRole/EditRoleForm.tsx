@@ -1,4 +1,3 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import { editRoleService } from "@/services/authorization";
 import { TObject } from "@/utils/connection/network";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
@@ -8,10 +7,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
+import { useSearchParams } from "react-router-dom";
 import * as yup from "yup";
 import RoleForm from "../components/RoleForm";
 import { IRole } from "../types/role.type";
-import { useSearchParams } from "react-router-dom";
 
 const schema = yup.object({
   name: yup.string().trim().required("اسم الدور مطلوب"),
@@ -77,14 +76,6 @@ export default function EditRoleForm({ onClose, editing, role }: Props) {
 
   return (
     <>
-      <BreadCrumbs
-        crumbs={[
-          { name: "الرئيسية", path: "/" },
-          { name: "الأدوار والصلاحيات", path: "/authorization/roles" },
-          { name: isEditing ? "تعديل الدور" : "عرض الدور" },
-        ]}
-      />
-
       <Typography variant="h6" fontWeight={700} sx={{ mt: "40px", mb: 1 }}>
         {isEditing ? "تعديل الدور" : "عرض الدور"}
       </Typography>

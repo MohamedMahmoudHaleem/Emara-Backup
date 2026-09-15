@@ -1,5 +1,5 @@
 import {
-  Breadcrumbs,
+  Breadcrumbs as MuiBreadcrumbs,
   Link as MuiLink,
   styled,
   Typography,
@@ -16,7 +16,7 @@ const Crumb = styled(MuiLink)(({ theme }) => ({
 
 export default function BreadCrumbs({ crumbs, sx }: Props) {
   return (
-    <Breadcrumbs
+    <MuiBreadcrumbs
       sx={sx}
       separator={
         <div style={{ transform: "rotate(90deg)" }}>
@@ -64,6 +64,6 @@ export default function BreadCrumbs({ crumbs, sx }: Props) {
           </Typography>
         ),
       )}
-    </Breadcrumbs>
+    </MuiBreadcrumbs>
   );
 }
