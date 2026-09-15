@@ -115,7 +115,7 @@ export default function DepartmentsList() {
       />
 
       <CustomTable
-        title="الطلبات"
+        title="الإدارات"
         columns={[
           { key: "name", label: "اسم الإدارة" },
           { key: "manager.name", label: "رئيس الإدارة" },
