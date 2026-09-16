@@ -2,7 +2,7 @@ import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
 const DepartmentsList = lazy(() => import("./DepartmentsList/DepartmentsList"));
-const DepartmentGraph = lazy(() => import("./DepartmentGraph/DepartmentGraph"));
+const ShowDepartment = lazy(() => import("./DepartmentGraph/ShowDepartment"));
 
 const DepartmentsRouter = () => {
   return useRoutes([
@@ -12,7 +12,7 @@ const DepartmentsRouter = () => {
     },
     {
       path: ":id",
-      element: <DepartmentGraph />,
+      element: <ShowDepartment />,
     },
     {
       path: "*",

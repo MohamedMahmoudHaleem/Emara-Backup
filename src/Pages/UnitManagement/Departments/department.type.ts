@@ -16,4 +16,5 @@ export interface IDepartment {
   employees: IUser[];
   employee_role: IRole;
   attachment: IAttachment | null;
+  children?: IDepartment[];
 }

@@ -104,6 +104,9 @@ export default function DepartmentUpdateForm({ department, onClose }: Props) {
     onSuccess: (data: any) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-departments"] });
+        queryClient.invalidateQueries({
+          queryKey: ["show-department", department?.id],
+        });
         toast.success({
           title: "تم حفظ التغييرات بنجاح!",
           msg: "تم تعديل بيانات الإدارة",

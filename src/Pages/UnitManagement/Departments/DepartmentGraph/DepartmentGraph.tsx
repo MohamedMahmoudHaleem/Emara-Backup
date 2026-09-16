@@ -3,51 +3,38 @@ import {
   Background,
   BackgroundVariant,
   Controls,
+  Edge,
+  Node,
   ReactFlow,
-  addEdge,
-  applyEdgeChanges,
-  applyNodeChanges,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { useCallback, useState } from "react";
+import { useEffect, useState } from "react";
+import { IDepartment } from "../department.type";
+import { getCircularLayout } from "./utils/elkLayout";
+import { TGraphEdge, TGraphNode } from "./types/graph.types";
 
-const initialNodes = [
-  { id: "n1", position: { x: 0, y: 0 }, data: { label: "Node 1" } },
-  { id: "n2", position: { x: 0, y: 100 }, data: { label: "Node 2" } },
-];
-const initialEdges = [{ id: "n1-n2", source: "n1", target: "n2" }];
+type Props = { department: IDepartment };
 
-export default function DepartmentGraph() {
-  const [nodes, setNodes] = useState(initialNodes);
-  const [edges, setEdges] = useState(initialEdges);
+export default function DepartmentGraph({ department }: Props) {
+  const [nodes, setNodes] = useState<Node<TGraphNode>[]>([]);
+  const [edges, setEdges] = useState<Edge<TGraphEdge>[]>([]);
 
-  const onNodesChange = useCallback(
-    (changes) =>
-      setNodes((nodesSnapshot) => applyNodeChanges(changes, nodesSnapshot)),
-    [],
-  );
-  const onEdgesChange = useCallback(
-    (changes) =>
-      setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot)),
-    [],
-  );
-  const onConnect = useCallback(
-    (params) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
-    [],
-  );
+  useEffect(() => {
+    getCircularLayout([], []).then((layouted) => {
+      setNodes(layouted.nodes);
+      setEdges(layouted.edges);
+    });
+  }, []);
 
   return (
     <Box sx={{ height: "calc(100dvh - 210px)", flexGrow: 1, display: "flex" }}>
       <ReactFlow
         nodes={nodes}
         edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
         fitView
         nodesDraggable={false}
         deleteKeyCode={null}
-        proOptions={{ hideAttribution: true }}
+        nodesConnectable={false}
       >
         <Box sx={{ color: "#000" }}>
           <Controls

@@ -33,7 +33,7 @@ export const createDepartmentService = async ({
   return data;
 };
 
-export const showDepartmentService = async ({ id }: { id: number }) => {
+export const showDepartmentService = async ({ id }: { id: number | string }) => {
   const { data } = await getRequest({
     endPoint: departmentsAPI,
     params: id,
