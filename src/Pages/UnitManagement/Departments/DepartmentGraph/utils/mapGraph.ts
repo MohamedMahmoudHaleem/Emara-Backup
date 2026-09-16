@@ -1,4 +1,4 @@
-import { Edge, Node } from "@xyflow/react";
+import { Edge, MarkerType, Node } from "@xyflow/react";
 import { IDepartment } from "../../department.type";
 import { TGraphEdge, TGraphNode } from "../types/graph.types";
 
@@ -33,7 +33,13 @@ function traverseDepartment(
         source: String(dept.id),
         target: String(child.id),
         type: "smoothstep",
-        style: { stroke: "#999" },
+        style: { stroke: "#D2D6DB" },
+        markerEnd: {
+          type: MarkerType.Arrow,
+          color: "#D2D6DB",
+          width: 16,
+          height: 16,
+        },
       });
       traverseDepartment(child, level + 1, nodes, edges);
     }
