@@ -45,6 +45,7 @@ export default function DepartmentGraph({ department }: Props) {
         nodesDraggable={false}
         deleteKeyCode={null}
         nodesConnectable={false}
+        maxZoom={1.5}
       >
         <Box sx={{ color: "#000" }}>
           <Controls
@@ -55,7 +56,12 @@ export default function DepartmentGraph({ department }: Props) {
             position="top-left"
           />
         </Box>
-        <Background variant={BackgroundVariant.Dots} gap={20} size={2} />
+        <Background
+          variant={BackgroundVariant.Dots}
+          gap={20}
+          size={4}
+          color="#EBEBEB"
+        />
       </ReactFlow>
     </Box>
   );

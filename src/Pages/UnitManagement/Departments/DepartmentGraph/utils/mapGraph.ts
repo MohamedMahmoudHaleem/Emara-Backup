@@ -33,12 +33,13 @@ function traverseDepartment(
         source: String(dept.id),
         target: String(child.id),
         type: "smoothstep",
-        style: { stroke: "#D2D6DB" },
+        style: { stroke: "#D2D6DB", strokeWidth: 2 },
         markerEnd: {
           type: MarkerType.Arrow,
           color: "#D2D6DB",
           width: 16,
           height: 16,
+          strokeWidth: 1.5,
         },
       });
       traverseDepartment(child, level + 1, nodes, edges);
