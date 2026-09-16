@@ -55,6 +55,15 @@ export const departmentInputs: IFormInput[] = [
     multiple: true,
   },
   {
+    type: "asyncSelect",
+    name: "employee_role_id",
+    label: "الدور",
+    placeholder: "الموظفون",
+    service: getRolesService,
+    renderLabel: (option) => option.name,
+    required: true,
+  },
+  {
     type: "number",
     name: "storage",
     label: "المساحة التخزينية المخصصة",

@@ -14,5 +14,6 @@ export interface IDepartment {
   general_manager: IUser;
   general_manager_role: IRole;
   employees: IUser[];
+  employee_role: IRole;
   attachment: IAttachment | null;
 }

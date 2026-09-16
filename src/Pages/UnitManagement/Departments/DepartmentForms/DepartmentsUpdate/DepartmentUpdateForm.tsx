@@ -36,6 +36,11 @@ const schema = yup.object({
   employee_ids: yup
     .array(yup.number().integer().positive().required("يجب اختيار موظفين"))
     .required("يجب اختيار موظفين"),
+  employee_role_id: yup
+    .number()
+    .integer()
+    .positive()
+    .required("يجب اختيار دور الموظفين"),
   storage: yup
     .number()
     .integer()
@@ -75,6 +80,7 @@ export default function DepartmentUpdateForm({ department, onClose }: Props) {
       general_manager_id: department?.general_manager?.id,
       general_manager_role_id: department?.general_manager_role?.id,
       employee_ids: department?.employees?.map((emp) => emp.id),
+      employee_role_id: department?.employee_role?.id,
       storage: department?.storage,
       attachment: department?.attachment,
     },

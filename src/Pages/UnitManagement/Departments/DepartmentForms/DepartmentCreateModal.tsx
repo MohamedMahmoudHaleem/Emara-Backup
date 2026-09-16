@@ -39,6 +39,11 @@ const schema = yup.object({
   employee_ids: yup
     .array(yup.number().integer().positive().required("يجب اختيار موظفين"))
     .required("يجب اختيار موظفين"),
+  employee_role_id: yup
+    .number()
+    .integer()
+    .positive()
+    .required("يجب اختيار دور الموظفين"),
   storage: yup
     .number()
     .integer()
