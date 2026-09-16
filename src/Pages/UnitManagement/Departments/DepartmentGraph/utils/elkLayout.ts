@@ -20,8 +20,8 @@ export async function getCircularLayout(
     },
     children: nodes.map((node) => ({
       id: node.id,
-      width: 100,
-      height: 100,
+      width: 368,
+      height: 250,
       layoutOptions: {
         ...(node.data?.level
           ? {

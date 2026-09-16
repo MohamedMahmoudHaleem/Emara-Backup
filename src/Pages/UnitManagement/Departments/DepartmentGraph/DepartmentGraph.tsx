@@ -45,7 +45,7 @@ export default function DepartmentGraph({ department }: Props) {
         nodesDraggable={false}
         deleteKeyCode={null}
         nodesConnectable={false}
-        maxZoom={1.5}
+        maxZoom={1}
       >
         <Box sx={{ color: "#000" }}>
           <Controls

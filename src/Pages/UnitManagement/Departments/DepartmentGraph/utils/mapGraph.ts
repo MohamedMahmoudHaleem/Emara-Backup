@@ -21,8 +21,8 @@ function traverseDepartment(
       level: String(level),
       department: dept,
     },
-    width: 100,
-    height: 100,
+    width: 368,
+    height: 250,
     position: { x: 0, y: 0 },
   });
 
