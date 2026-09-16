@@ -20,7 +20,7 @@ export default function DepartmentEditModal({
   const { data, isLoading } = useQuery({
     queryFn: () =>
       department?.id && showDepartmentService({ id: department?.id }),
-    queryKey: ["show-maintenance-department", department?.id],
+    queryKey: ["show-department", department?.id],
     enabled: !!department?.id,
   });
 
