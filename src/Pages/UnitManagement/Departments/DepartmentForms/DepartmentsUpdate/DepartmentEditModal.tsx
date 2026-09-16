@@ -9,6 +9,7 @@ import DepartmentUpdateForm from "./DepartmentUpdateForm";
 type Props = {
   open: boolean;
   onClose: () => void;
+  onSuccess?: () => void;
   department?: IDepartment;
 };
 
@@ -16,6 +17,7 @@ export default function DepartmentEditModal({
   open,
   onClose,
   department,
+  onSuccess
 }: Props) {
   const { data, isLoading } = useQuery({
     queryFn: () =>
@@ -40,7 +42,7 @@ export default function DepartmentEditModal({
       {isLoading ? (
         <Loader />
       ) : (
-        <DepartmentUpdateForm department={data} onClose={onClose} />
+        <DepartmentUpdateForm department={data} onClose={onClose} onSuccess={onSuccess} />
       )}
     </CustomModal>
   );

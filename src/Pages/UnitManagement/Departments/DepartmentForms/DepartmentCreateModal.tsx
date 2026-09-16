@@ -71,12 +71,14 @@ type Props = {
   open: boolean;
   onClose: () => void;
   department?: IDepartment;
+  onSuccess?: () => void;
 };
 
 export default function DepartmentCreateModal({
   open,
   onClose,
   department,
+  onSuccess,
 }: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
@@ -106,6 +108,12 @@ export default function DepartmentCreateModal({
     onSuccess: (data: any) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-departments"] });
+        if (department?.id)
+          queryClient.invalidateQueries({
+            queryKey: ["show-department", department?.id],
+          });
+        onSuccess?.();
+
         toast.success({
           title: "تمت الإضافة بنجاح!",
           msg: "تم إضافة إدارة جديدة",

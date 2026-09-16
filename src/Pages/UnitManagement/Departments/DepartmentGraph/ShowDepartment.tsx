@@ -7,11 +7,11 @@ import Loader from "@/Components/Loader";
 export default function ShowDepartment() {
   const { id } = useParams();
 
-  const { data, isLoading } = useQuery({
+  const { data, isFetching } = useQuery({
     queryFn: () => id && showDepartmentService({ id: id }),
     queryKey: ["show-department", id],
     enabled: !!id,
   });
 
-  return isLoading ? <Loader /> : <DepartmentGraph department={data} />;
+  return isFetching ? <Loader /> : <DepartmentGraph department={data} />;
 }

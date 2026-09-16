@@ -17,4 +17,10 @@ export interface IDepartment {
   employee_role: IRole;
   attachment: IAttachment | null;
   children?: IDepartment[];
+  abilities?: {
+    create: boolean;
+    delete: boolean;
+    view: boolean;
+    update: boolean;
+  };
 }

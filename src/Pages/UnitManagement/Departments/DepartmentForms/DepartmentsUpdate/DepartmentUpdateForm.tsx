@@ -64,9 +64,17 @@ const schema = yup.object({
     .optional(),
 });
 
-type Props = { department: IDepartment; onClose: () => void };
+type Props = {
+  department: IDepartment;
+  onClose: () => void;
+  onSuccess?: () => void;
+};
 
-export default function DepartmentUpdateForm({ department, onClose }: Props) {
+export default function DepartmentUpdateForm({
+  department,
+  onClose,
+  onSuccess,
+}: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
 
@@ -107,6 +115,7 @@ export default function DepartmentUpdateForm({ department, onClose }: Props) {
         queryClient.invalidateQueries({
           queryKey: ["show-department", department?.id],
         });
+        onSuccess?.();
         toast.success({
           title: "تم حفظ التغييرات بنجاح!",
           msg: "تم تعديل بيانات الإدارة",
