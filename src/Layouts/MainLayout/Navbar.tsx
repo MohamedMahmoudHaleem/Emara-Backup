@@ -1,5 +1,5 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
-import { Box, IconButton, styled, Typography } from "@mui/material";
+import { Box, Container, IconButton, styled, Typography } from "@mui/material";
 import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import AccountMenu from "./AccountMenu";
@@ -28,33 +28,35 @@ export default function Navbar({ handleDrawerToggle }: Props) {
   const pageData = useMemo(() => getNavBarData(location), [location]);
 
   return (
-    <NavbarContainer>
-      <Box sx={{ display: "flex", alignItems: "center" }}>
-        <IconButton
-          color="inherit"
-          aria-label="open drawer"
-          edge="start"
-          onClick={handleDrawerToggle}
-          sx={{ mr: 1, display: { md: "none" } }}
-          size="small"
-        >
-          <img width={22} src="/assets/images/icons/menu.svg" alt="" />
-        </IconButton>
+    <Container>
+      <NavbarContainer>
+        <Box sx={{ display: "flex", alignItems: "center" }}>
+          <IconButton
+            color="inherit"
+            aria-label="open drawer"
+            edge="start"
+            onClick={handleDrawerToggle}
+            sx={{ mr: 1, display: { md: "none" } }}
+            size="small"
+          >
+            <img width={22} src="/assets/images/icons/menu.svg" alt="" />
+          </IconButton>
 
-        {pageData && (
-          <Box>
-            <Typography mb={1.5} fontWeight={700} variant="h5">
-              {pageData?.label}
-            </Typography>
-            <BreadCrumbs crumbs={pageData?.crumbs} />
-          </Box>
-        )}
-      </Box>
+          {pageData && (
+            <Box>
+              <Typography mb={1.5} fontWeight={700} variant="h5">
+                {pageData?.label}
+              </Typography>
+              <BreadCrumbs crumbs={pageData?.crumbs} />
+            </Box>
+          )}
+        </Box>
 
-      <AccountContainer>
-        <NotificationsButton />
-        <AccountMenu />
-      </AccountContainer>
-    </NavbarContainer>
+        <AccountContainer>
+          <NotificationsButton />
+          <AccountMenu />
+        </AccountContainer>
+      </NavbarContainer>
+    </Container>
   );
 }
