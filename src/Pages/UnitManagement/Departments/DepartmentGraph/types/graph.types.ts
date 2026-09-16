@@ -1,11 +1,12 @@
+import { IDepartment } from "../../department.type";
+
 export type TGraphNode = {
   id: string;
   label: string;
   size: number;
   color: string;
-  department: string;
   level: string;
-  position: string;
+  department: IDepartment;
 };
 
 export type TGraphEdge = {

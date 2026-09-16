@@ -1,27 +1,51 @@
 import { Edge, Node } from "@xyflow/react";
+import { IDepartment } from "../../department.type";
 import { TGraphEdge, TGraphNode } from "../types/graph.types";
 
-export function mapRawToReactFlowNodes(
-  rawNodes: TGraphNode[]
-): Node<TGraphNode>[] {
-  return rawNodes.map((n) => ({
-    id: n.id,
-    type: "graph",
-    data: { ...n },
+let edgeIndex = 0;
+
+function traverseDepartment(
+  dept: IDepartment,
+  level: number,
+  nodes: Node<TGraphNode>[],
+  edges: Edge<TGraphEdge>[]
+) {
+  nodes.push({
+    id: String(dept.id),
+    type: "department",
+    data: {
+      id: String(dept.id),
+      label: dept.name,
+      size: dept.employees_count,
+      color: level === 0 ? "#1976d2" : "#4caf50",
+      level: String(level),
+      department: dept,
+    },
     width: 100,
     height: 100,
     position: { x: 0, y: 0 },
-  }));
+  });
+
+  if (dept.children) {
+    for (const child of dept.children) {
+      edges.push({
+        id: `e-${edgeIndex++}`,
+        source: String(dept.id),
+        target: String(child.id),
+        type: "smoothstep",
+        style: { stroke: "#999" },
+      });
+      traverseDepartment(child, level + 1, nodes, edges);
+    }
+  }
 }
 
-export function mapRawToReactFlowEdges(
-  rawEdges: TGraphEdge[]
-): Edge<TGraphEdge>[] {
-  return rawEdges.map((e, index) => ({
-    id: `e-${index}`,
-    source: e.source,
-    target: e.target,
-    // type: e.type,
-    style: { stroke: "#999" },
-  }));
+export function buildDepartmentGraph(
+  department: IDepartment
+): { nodes: Node<TGraphNode>[]; edges: Edge<TGraphEdge>[] } {
+  edgeIndex = 0;
+  const nodes: Node<TGraphNode>[] = [];
+  const edges: Edge<TGraphEdge>[] = [];
+  traverseDepartment(department, 0, nodes, edges);
+  return { nodes, edges };
 }
