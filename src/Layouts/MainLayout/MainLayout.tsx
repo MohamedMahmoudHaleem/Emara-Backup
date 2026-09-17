@@ -47,7 +47,7 @@ export default function MainLayout({ children }: Props) {
           backgroundColor: "#F9FAFB",
         }}
       >
-        <Toolbar>
+        <Toolbar disableGutters>
           <Navbar handleDrawerToggle={handleDrawerToggle} />
         </Toolbar>
       </AppBar>
