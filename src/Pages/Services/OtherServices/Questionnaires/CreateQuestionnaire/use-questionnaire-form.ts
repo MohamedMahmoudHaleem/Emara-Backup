@@ -8,8 +8,8 @@ import {
   getQuestionnaireDetailsService,
   updateQuestionnaireService,
 } from "@/services/questionnaires";
-import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import useToaster from "@utils/hooks/useSnackbar";
 
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -21,11 +21,11 @@ import {
   type QuestionTypeValue,
 } from "../types/questionnaires.type";
 import {
-  MAX_FILE_SIZE_DEFAULT,
   createDefaultQuestion,
   getFormDefaultValues,
   mapQuestionnaireDetailsToFormValues,
   mapQuestionsToPayload,
+  MAX_FILE_SIZE_DEFAULT,
 } from "./questionnaire-form.constants";
 import { questionnaireFormSchema } from "./questionnaire-form.schema";
 
@@ -85,7 +85,7 @@ export function useQuestionnaireForm({
       (isEditMode || isViewMode) && editInitialValues
         ? editInitialValues
         : createModeDefaults,
-    [createModeDefaults, editInitialValues, isEditMode, isViewMode]
+    [createModeDefaults, editInitialValues, isEditMode, isViewMode],
   );
 
   const { control, handleSubmit, reset, watch, setValue, setError } =
@@ -199,8 +199,8 @@ export function useQuestionnaireForm({
       placeholder: question.placeholder ?? "",
       options: question.options
         ? question.options.map((option) => ({
-          value: option?.value ?? "",
-        }))
+            value: option?.value ?? "",
+          }))
         : [],
       file_settings: {
         allowSpecificTypes: Boolean(question.file_settings?.allowSpecificTypes),
@@ -272,8 +272,8 @@ export function useQuestionnaireForm({
 
     const removedQuestionIds = isEditMode
       ? originalQuestionIds.filter(
-        (originalId) => !currentQuestionIds.includes(originalId)
-      )
+          (originalId) => !currentQuestionIds.includes(originalId),
+        )
       : [];
 
     const payload: CreateQuestionnairePayload = {
@@ -319,19 +319,9 @@ export function useQuestionnaireForm({
   const workspaceTitle = isViewMode
     ? "معاينة طلب الاستبيان الخاص بك"
     : isEditMode
-    ? "تعديل طلب الاستبيان الخاص بك"
-    : "مساحة إنشاء الاستبيان الخاص بك";
+      ? "تعديل طلب الاستبيان الخاص بك"
+      : "مساحة إنشاء الاستبيان الخاص بك";
   const submitLabel = isEditMode ? "حفظ التغييرات" : "إرسال";
-  const crumbs = [
-    { name: "الرئيسية", path: "/" },
-    { name: "الخدمات", path: "/services" },
-    { name: "خدمات أخرى", path: "/services/other-services" },
-    {
-      name: "الإستبيانات",
-      path: "/services/other-services/questionnaires",
-    },
-    { name: pageTitle },
-  ];
 
   const isDetailsLoading =
     (isEditMode || isViewMode) && (isLoadingDetails || isFetchingDetails);
@@ -355,7 +345,6 @@ export function useQuestionnaireForm({
     handleRemoveQuestion,
     handleFormSubmit,
     handleReset,
-    crumbs,
     pageTitle,
     pageDescription,
     workspaceTitle,

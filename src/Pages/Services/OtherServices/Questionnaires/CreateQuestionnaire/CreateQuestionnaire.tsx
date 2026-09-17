@@ -1,9 +1,9 @@
-import BreadCrumbs from "@/Components/BreadCrumbs";
 import Loader from "@/Components/Loader";
 import { Box, Stack, Typography } from "@mui/material";
 
 import StatusChip, { StatusType } from "@/Components/StatusChip";
 import { useNavigate } from "react-router-dom";
+import SectionTitle from "../../../../../Components/SectionTitle";
 import MainInformation from "./components/MainInformation";
 import { QuestionElementsPanel } from "./components/QuestionElementsPanel";
 import { QuestionnaireFormHeader } from "./components/QuestionnaireFormHeader";
@@ -35,7 +35,6 @@ export default function CreateQuestionnaire({
     handleDuplicateQuestion,
     handleRemoveQuestion,
     handleFormSubmit,
-    crumbs,
     pageTitle,
     workspaceTitle,
     submitLabel,
@@ -49,20 +48,7 @@ export default function CreateQuestionnaire({
 
   return (
     <Box>
-      <Box sx={{ mb: 4 }}>
-        <BreadCrumbs crumbs={crumbs} />
-      </Box>
-
-      <Typography
-        sx={{
-          my: 4,
-          color: "text.primary",
-          fontSize: 20,
-          fontWeight: 700,
-        }}
-      >
-        {workspaceTitle}
-      </Typography>
+      <SectionTitle title={workspaceTitle} />
 
       {isEditMode || isReadOnly ? (
         <Stack

@@ -344,9 +344,28 @@ const headerData: Record<string, NavBarItem> = {
   },
 };
 
-const hasSubPages: string[] = ["roles", "organizational-structure"];
+const hasSubPages: string[] = [
+  "roles",
+  "organizational-structure",
+  "questionnaires",
+];
 
 const subPagesData: Record<string, Record<string, NavBarItem>> = {
+  questionnaires: {
+    create: {
+      label: "إنشاء استبيان",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "الخدمات" },
+        { name: "خدمات أخرى" },
+        {
+          name: "الإستبيانات",
+          path: "/services/other-services/questionnaires",
+        },
+        { name: "إنشاء استبيان" },
+      ],
+    },
+  },
   "organizational-structure": {
     show: {
       label: "الهيكل التنظيمي",
