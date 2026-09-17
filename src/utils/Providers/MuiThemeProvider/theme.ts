@@ -388,7 +388,7 @@ const getTheme = (fontSize?: number) =>
         },
       },
       MuiContainer: {
-        defaultProps: { maxWidth: "xl", disableGutters: true },
+        defaultProps: { maxWidth: "xl" },
       },
     },
   });
