@@ -121,7 +121,6 @@ export default function MainLayout({ children }: Props) {
             sx={{
               position: "absolute",
               bottom: 0,
-              backgroundColor: "#fff",
             }}
             fontWeight={700}
             variant="body2"
