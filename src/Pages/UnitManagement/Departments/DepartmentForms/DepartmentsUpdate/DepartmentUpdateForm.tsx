@@ -81,6 +81,7 @@ export default function DepartmentUpdateForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
+      department_id: department?.department_id,
       name: department?.name,
       description: department?.description,
       manager_id: department?.manager?.id,

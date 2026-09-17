@@ -3,6 +3,7 @@ import { IAttachment } from "@/types/attachment.type";
 import { IUser } from "@/types/user.type";
 
 export interface IDepartment {
+  department_id?: number;
   id: number;
   name: string;
   description: string;
