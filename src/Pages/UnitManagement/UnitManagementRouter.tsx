@@ -18,9 +18,9 @@ const UnitManagementRouter = () => {
     {
       path: "forms/*",
       element: (
-        <AuthorizationBoundary permissions={"forms.view_any"}>
-          <FormsRouter />
-        </AuthorizationBoundary>
+        // <AuthorizationBoundary permissions={"forms.view_any"}>
+        <FormsRouter />
+        // </AuthorizationBoundary>
       ),
     },
     {
