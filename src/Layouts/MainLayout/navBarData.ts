@@ -330,6 +330,15 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  forms: {
+    label: "النماذج",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "النماذج" },
+    ],
+  },
+
   notifications: {
     label: "الإشعارات",
     crumbs: [{ name: "الرئيسية", path: "/" }, { name: "الإشعارات" }],
