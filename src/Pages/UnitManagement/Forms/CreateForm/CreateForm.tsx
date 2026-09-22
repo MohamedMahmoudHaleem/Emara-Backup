@@ -6,9 +6,9 @@ import StatusChip, { StatusType } from "@/Components/StatusChip";
 import { useNavigate } from "react-router-dom";
 import { FormFormHeader } from "./components/FormHeader";
 import { InputsBuilder } from "./components/InputsBuilder";
+import { InputElementsPanel } from "./components/InputsElementsPanel";
+import { InputSettingsPanel } from "./components/InputSettingsPanel";
 import MainInformation from "./components/MainInformation";
-import { QuestionElementsPanel } from "./components/InputsElementsPanel";
-import { QuestionSettingsPanel } from "./components/InputSettingsPanel";
 import { useFormForm } from "./use-form";
 
 /** Width of the inputs column in the design (1144 - two 270px panels - gaps). */
@@ -29,11 +29,11 @@ export default function CreateForm({
     control,
     inputs,
     setValue,
-    selectedQuestionIndex,
-    handleSelectQuestion,
-    handleAddQuestion,
-    handleDuplicateQuestion,
-    handleRemoveQuestion,
+    selectedInputIndex,
+    handleSelectInput,
+    handleAddInput,
+    handleDuplicateInput,
+    handleRemoveInput,
     handleFormSubmit,
     pageTitle,
     workspaceTitle,
@@ -103,7 +103,7 @@ export default function CreateForm({
                   top: 24,
                 }}
               >
-                <QuestionElementsPanel onSelectType={handleAddQuestion} />
+                <InputElementsPanel onSelectType={handleAddInput} />
               </Box>
             )}
 
@@ -134,10 +134,10 @@ export default function CreateForm({
               <InputsBuilder
                 control={control}
                 inputs={inputs}
-                selectedQuestionIndex={selectedQuestionIndex}
-                onSelectQuestion={handleSelectQuestion}
-                onDuplicateQuestion={handleDuplicateQuestion}
-                onRemoveQuestion={handleRemoveQuestion}
+                selectedInputIndex={selectedInputIndex}
+                onSelectInput={handleSelectInput}
+                onDuplicateInput={handleDuplicateInput}
+                onRemoveInput={handleRemoveInput}
                 readOnly={isReadOnly}
               />
             </Stack>
@@ -151,10 +151,10 @@ export default function CreateForm({
                   top: 24,
                 }}
               >
-                <QuestionSettingsPanel
-                  key={inputs[selectedQuestionIndex]?.id}
+                <InputSettingsPanel
+                  key={inputs[selectedInputIndex]?.id}
                   control={control}
-                  index={selectedQuestionIndex}
+                  index={selectedInputIndex}
                   setValue={setValue}
                 />
               </Box>

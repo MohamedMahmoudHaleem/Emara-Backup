@@ -14,14 +14,14 @@ import {
 } from "@/services/form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
-  QuestionFormValue,
+  InputFormValue,
   type CreateFormFormValues,
   type CreateFormPayload,
   type FormDetailsApiResponse,
-  type QuestionTypeValue,
+  type InputTypeValue,
 } from "../types/forms.type";
 import {
-  createDefaultQuestion,
+  createDefaultInput,
   getFormDefaultValues,
   mapFormDetailsToFormValues,
   mapInputsToPayload,
@@ -147,7 +147,7 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
     },
   });
 
-  const [selectedQuestionIndex, setSelectedQuestionIndex] = useState(0);
+  const [selectedInputIndex, setSelectedInputIndex] = useState(0);
 
   // Keep the selection inside the array as inputs are added or removed.
   useEffect(() => {
@@ -155,79 +155,69 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
       return;
     }
 
-    if (selectedQuestionIndex > inputs.length - 1) {
-      setSelectedQuestionIndex(inputs.length - 1);
+    if (selectedInputIndex > inputs.length - 1) {
+      setSelectedInputIndex(inputs.length - 1);
     }
-  }, [inputs.length, selectedQuestionIndex]);
+  }, [inputs.length, selectedInputIndex]);
 
-  const handleSelectQuestion = (index: number) => {
+  const handleSelectInput = (index: number) => {
     if (isReadOnly) {
       return;
     }
 
-    setSelectedQuestionIndex(index);
+    setSelectedInputIndex(index);
   };
 
-  const handleAddQuestion = (type: QuestionTypeValue = "paragraph") => {
+  const handleAddInput = (type: InputTypeValue = "text") => {
     if (isReadOnly || !append) {
       return;
     }
 
-    append(createDefaultQuestion(type));
-    setSelectedQuestionIndex(inputs.length);
+    append(createDefaultInput(type));
+    setSelectedInputIndex(inputs.length);
   };
 
-  const handleDuplicateQuestion = (index: number) => {
+  const handleDuplicateInput = (index: number) => {
     if (isReadOnly) {
       return;
     }
 
     const values = watch("inputs") ?? [];
-    const question = values[index];
+    const input = values[index];
 
-    if (!question) {
+    if (!input) {
       return;
     }
 
     insert(index + 1, {
-      ...question,
+      ...input,
       id: undefined,
-      placeholder: question.placeholder ?? "",
-      options: question.options
-        ? question.options.map((option) => ({
+      placeholder: input.placeholder ?? "",
+      options: input.options
+        ? input.options.map((option) => ({
             value: option?.value ?? "",
           }))
         : [],
       file_settings: {
-        allowSpecificTypes: Boolean(question.file_settings?.allowSpecificTypes),
-        allowedTypes: question.file_settings?.allowedTypes
-          ? [...question.file_settings.allowedTypes]
+        allowSpecificTypes: Boolean(input.file_settings?.allowSpecificTypes),
+        allowedTypes: input.file_settings?.allowedTypes
+          ? [...input.file_settings.allowedTypes]
           : [],
         maxFiles:
-          question.file_settings?.maxFiles !== undefined
-            ? question.file_settings.maxFiles
+          input.file_settings?.maxFiles !== undefined
+            ? input.file_settings.maxFiles
             : 1,
         maxFileSize:
-          question.file_settings?.maxFileSize !== undefined
-            ? question.file_settings.maxFileSize
+          input.file_settings?.maxFileSize !== undefined
+            ? input.file_settings.maxFileSize
             : MAX_FILE_SIZE_DEFAULT,
-      },
-      scale_settings: {
-        from:
-          question.scale_settings?.from !== undefined
-            ? question.scale_settings.from
-            : 1,
-        to:
-          question.scale_settings?.to !== undefined
-            ? question.scale_settings.to
-            : 5,
       },
     });
 
-    setSelectedQuestionIndex(index + 1);
+    setSelectedInputIndex(index + 1);
   };
 
-  const handleRemoveQuestion = (index: number) => {
+  const handleRemoveInput = (index: number) => {
     if (isReadOnly) {
       return;
     }
@@ -238,12 +228,12 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
 
     remove(index);
 
-    setSelectedQuestionIndex((current) => {
+    setSelectedInputIndex((current) => {
       if (index < current) {
         return current - 1;
       }
 
-      // The removed question was selected: fall back to the previous one.
+      // The removed input was selected: fall back to the previous one.
       if (index === current) {
         return Math.max(0, current - 1);
       }
@@ -257,18 +247,18 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
       return;
     }
 
-    const originalQuestionIds =
+    const originalInputIds =
       formDetails?.inputs
         ?.map((item) => item.id)
         .filter((id): id is number => typeof id === "number") ?? [];
 
-    const currentQuestionIds = formValues.inputs
-      .map((question: QuestionFormValue) => question.id)
+    const currentInputIds = formValues.inputs
+      .map((input: InputFormValue) => input.id)
       .filter((id): id is number => typeof id === "number");
 
-    const removedQuestionIds = isEditMode
-      ? originalQuestionIds.filter(
-          (originalId) => !currentQuestionIds.includes(originalId),
+    const removedInputIds = isEditMode
+      ? originalInputIds.filter(
+          (originalId) => !currentInputIds.includes(originalId),
         )
       : [];
 
@@ -279,8 +269,8 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
     };
 
     if (isEditMode) {
-      payload.deleted_question_ids =
-        removedQuestionIds.length > 0 ? removedQuestionIds : null;
+      payload.deleted_input_ids =
+        removedInputIds.length > 0 ? removedInputIds : null;
     }
 
     formMutation.mutate(payload);
@@ -334,11 +324,11 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
     control,
     inputs,
     setValue,
-    selectedQuestionIndex,
-    handleSelectQuestion,
-    handleAddQuestion,
-    handleDuplicateQuestion,
-    handleRemoveQuestion,
+    selectedInputIndex,
+    handleSelectInput,
+    handleAddInput,
+    handleDuplicateInput,
+    handleRemoveInput,
     handleFormSubmit,
     handleReset,
     pageTitle,

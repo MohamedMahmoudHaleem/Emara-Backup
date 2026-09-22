@@ -11,75 +11,70 @@ export interface IForm {
   };
 }
 
-export type QuestionTypeValue =
-  | "paragraph"
-  | "multiple_choice"
-  | "checkboxes"
-  | "dropdown_list"
-  | "file_upload"
-  | "linear_scale"
+export type InputTypeValue =
+  | "text"
+  | "textarea"
+  | "file"
+  | "select"
+  | "radio"
+  | "checkbox"
   | "date"
   | "time";
 
-export type QuestionOptionFormValue = {
+export type InputOptionFormValue = {
   value: string;
 };
 
-export type QuestionFileSettingsFormValue = {
+export type InputFileSettingsFormValue = {
   allowSpecificTypes: boolean;
   allowedTypes: string[];
   maxFiles: number;
   maxFileSize: number;
 };
 
-export type QuestionScaleSettingsFormValue = {
+export type InputScaleSettingsFormValue = {
   from: number;
   to: number;
 };
 
-export type QuestionFormValue = {
+export type InputFormValue = {
   id?: number;
-  type: QuestionTypeValue;
-  question_name: string;
+  type: InputTypeValue;
+  input_name: string;
   placeholder?: string;
   is_required: boolean;
-  options: QuestionOptionFormValue[];
-  file_settings: QuestionFileSettingsFormValue;
-  scale_settings: QuestionScaleSettingsFormValue;
+  options: InputOptionFormValue[];
+  file_settings: InputFileSettingsFormValue;
 };
 
 export type CreateFormFormValues = {
   form_name: string;
   description: string;
-  inputs: QuestionFormValue[];
+  inputs: InputFormValue[];
 };
 
-export type FormQuestionPayload = {
+export type FormInputPayload = {
   title: string;
-  type: QuestionTypeValue;
+  type: InputTypeValue;
   is_required: boolean;
   id?: number;
   placeholder?: string;
-  multiple_choice_options?: string[];
-  checkboxes_options?: string[];
-  dropdown_list_options?: string[];
-  file_upload_options?: {
+  radio_options?: string[];
+  checkbox_options?: string[];
+  select_options?: string[];
+  file_options?: {
     is_allow_types: boolean;
     types: string[];
     max_files: number;
     max_file_size: number;
-  };
-  linear_scale_options?: {
-    from: string;
-    to: string;
   };
 };
 
 export type CreateFormPayload = {
   title: string;
   description: string;
-  inputs: FormQuestionPayload[];
-  deleted_question_ids?: number[] | null;
+  inputs: FormInputPayload[];
+  deleted_input_ids?: number[] | null;
 };
 
 export type FormLinearScaleOptionsResponse = {
@@ -95,23 +90,23 @@ export type FormFileUploadOptionsResponse = {
 };
 
 export type FormTypeResponse = {
-  value: QuestionTypeValue;
+  value: InputTypeValue;
   label: string;
 };
 
-export type FormQuestionResponse = {
+export type FormInputResponse = {
   id: number;
   title: string;
   type: FormTypeResponse;
   description?: string | null;
   placeholder?: string | null;
   is_required: boolean;
-  multiple_choice_options?: string[];
-  checkboxes_options?: string[];
-  dropdown_list_options?: string[];
-  paragraph_options?: string | null;
-  file_upload_options?: FormFileUploadOptionsResponse;
-  linear_scale_options?: FormLinearScaleOptionsResponse;
+  radio_options?: string[];
+  checkbox_options?: string[];
+  select_options?: string[];
+  text_options?: string | null;
+  textarea_options?: string | null;
+  file_options?: FormFileUploadOptionsResponse;
 };
 
 export type FormDetailsResponse = {
@@ -126,7 +121,7 @@ export type FormDetailsResponse = {
     date: string;
     time: string;
   };
-  inputs: FormQuestionResponse[];
+  inputs: FormInputResponse[];
 };
 
 export type FormDetailsApiResponse = {

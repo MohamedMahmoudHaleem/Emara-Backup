@@ -1,38 +1,38 @@
 import { Stack } from "@mui/material";
 import { Control, FieldArrayWithId } from "react-hook-form";
 
-import { QuestionItem } from "./InputItem";
+import { InputItem } from "./InputItem";
 
 type InputsBuilderProps = {
   control: Control<any>;
   inputs: FieldArrayWithId<any, "inputs", "id">[];
-  selectedQuestionIndex: number;
-  onSelectQuestion: (index: number) => void;
-  onDuplicateQuestion: (index: number) => void;
-  onRemoveQuestion: (index: number) => void;
+  selectedInputIndex: number;
+  onSelectInput: (index: number) => void;
+  onDuplicateInput: (index: number) => void;
+  onRemoveInput: (index: number) => void;
   readOnly?: boolean;
 };
 
 export function InputsBuilder({
   control,
   inputs,
-  selectedQuestionIndex,
-  onSelectQuestion,
-  onDuplicateQuestion,
-  onRemoveQuestion,
+  selectedInputIndex,
+  onSelectInput,
+  onDuplicateInput,
+  onRemoveInput,
   readOnly = false,
 }: InputsBuilderProps) {
   return (
     <Stack gap="20px">
-      {inputs.map((question, index) => (
-        <QuestionItem
-          key={question.id}
+      {inputs.map((input, index) => (
+        <InputItem
+          key={input.id}
           control={control}
           index={index}
-          selected={!readOnly && index === selectedQuestionIndex}
-          onSelect={() => onSelectQuestion(index)}
-          onDuplicate={() => onDuplicateQuestion(index)}
-          onRemove={() => onRemoveQuestion(index)}
+          selected={!readOnly && index === selectedInputIndex}
+          onSelect={() => onSelectInput(index)}
+          onDuplicate={() => onDuplicateInput(index)}
+          onRemove={() => onRemoveInput(index)}
           disableRemove={inputs.length === 1}
           readOnly={readOnly}
         />

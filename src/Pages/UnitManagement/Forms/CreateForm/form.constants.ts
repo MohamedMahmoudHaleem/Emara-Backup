@@ -1,11 +1,11 @@
 import {
   type CreateFormFormValues,
   type FormDetailsResponse,
-  type FormQuestionPayload,
-  type FormQuestionResponse,
-  type QuestionFormValue,
-  type QuestionOptionFormValue,
-  type QuestionTypeValue,
+  type FormInputPayload,
+  type FormInputResponse,
+  type InputFormValue,
+  type InputOptionFormValue,
+  type InputTypeValue,
 } from "../types/forms.type";
 
 export const DEFAULT_DESCRIPTION = "";
@@ -44,40 +44,40 @@ const uiToApiFileTypeMap: Record<string, string> = Object.fromEntries(
   ]),
 );
 
-const QUESTION_ICONS_PATH = "/assets/images/icons/form";
+const INPUT_ICONS_PATH = "/assets/images/icons/form";
 
-export type QuestionTypeGroup = {
+export type InputTypeGroup = {
   title: string;
   items: Array<{
-    value: QuestionTypeValue;
+    value: InputTypeValue;
     label: string;
     icon: string;
   }>;
 };
 
-export const QUESTION_TYPE_GROUPS: QuestionTypeGroup[] = [
+export const INPUT_TYPE_GROUPS: InputTypeGroup[] = [
   {
     title: "النص والإدخال",
     items: [
       {
-        value: "paragraph",
+        value: "textarea",
         label: "فقرة",
-        icon: `${QUESTION_ICONS_PATH}/paragraph.svg`,
+        icon: `${INPUT_ICONS_PATH}/paragraph.svg`,
       },
       {
         value: "date",
         label: "التاريخ",
-        icon: `${QUESTION_ICONS_PATH}/date.svg`,
+        icon: `${INPUT_ICONS_PATH}/date.svg`,
       },
       {
         value: "time",
         label: "الوقت",
-        icon: `${QUESTION_ICONS_PATH}/time.svg`,
+        icon: `${INPUT_ICONS_PATH}/time.svg`,
       },
       {
-        value: "file_upload",
+        value: "file",
         label: "مرفقات",
-        icon: `${QUESTION_ICONS_PATH}/file-upload.svg`,
+        icon: `${INPUT_ICONS_PATH}/file-upload.svg`,
       },
     ],
   },
@@ -85,43 +85,38 @@ export const QUESTION_TYPE_GROUPS: QuestionTypeGroup[] = [
     title: "الاختيار والخيارات",
     items: [
       {
-        value: "dropdown_list",
+        value: "select",
         label: "قائمة منسدلة",
-        icon: `${QUESTION_ICONS_PATH}/dropdown-list.svg`,
+        icon: `${INPUT_ICONS_PATH}/dropdown-list.svg`,
       },
       {
-        value: "multiple_choice",
+        value: "radio",
         label: "اختيار متعدد",
-        icon: `${QUESTION_ICONS_PATH}/multiple-choice.svg`,
+        icon: `${INPUT_ICONS_PATH}/multiple-choice.svg`,
       },
       {
-        value: "checkboxes",
+        value: "checkbox",
         label: "مجموعة مربع الاختيار",
-        icon: `${QUESTION_ICONS_PATH}/checkboxes.svg`,
-      },
-      {
-        value: "linear_scale",
-        label: "مقياس خطي",
-        icon: `${QUESTION_ICONS_PATH}/linear-scale.svg`,
+        icon: `${INPUT_ICONS_PATH}/checkboxes.svg`,
       },
     ],
   },
 ];
 
-export const OPTION_BASED_QUESTION_TYPES: QuestionTypeValue[] = [
-  "multiple_choice",
-  "checkboxes",
-  "dropdown_list",
+export const OPTION_BASED_INPUT_TYPES: InputTypeValue[] = [
+  "radio",
+  "checkbox",
+  "select",
 ];
 
-const questionTypeMetaByValue = new Map(
-  QUESTION_TYPE_GROUPS.flatMap((group) =>
+const inputTypeMetaByValue = new Map(
+  INPUT_TYPE_GROUPS.flatMap((group) =>
     group.items.map((item) => [item.value, item] as const),
   ),
 );
 
-export const getQuestionTypeMeta = (value?: QuestionTypeValue) =>
-  value ? questionTypeMetaByValue.get(value) : undefined;
+export const getInputTypeMeta = (value?: InputTypeValue) =>
+  value ? inputTypeMetaByValue.get(value) : undefined;
 
 export const convertApiFileTypeToUi = (value: string) =>
   apiToUiFileTypeMap[value] ?? value;
@@ -151,147 +146,124 @@ export const getDefaultScaleSettings = () => ({
   to: 5,
 });
 
-export const createDefaultQuestion = (
-  type: QuestionTypeValue = "paragraph",
-): QuestionFormValue => ({
+export const createDefaultInput = (
+  type: InputTypeValue = "text",
+): InputFormValue => ({
   id: undefined,
   type,
-  question_name: "",
+  input_name: "",
   placeholder: "",
   is_required: false,
-  options: OPTION_BASED_QUESTION_TYPES.includes(type)
+  options: OPTION_BASED_INPUT_TYPES.includes(type)
     ? [{ value: "" }, { value: "" }]
     : [],
   file_settings: getDefaultFileSettings(),
-  scale_settings: getDefaultScaleSettings(),
 });
 
 export const getFormDefaultValues = (): CreateFormFormValues => ({
   form_name: "",
   description: "",
-  inputs: [createDefaultQuestion()],
+  inputs: [createDefaultInput()],
 });
 
-const sanitizeOptions = (options: QuestionOptionFormValue[]) =>
+const sanitizeOptions = (options: InputOptionFormValue[]) =>
   options
     .map((option) => option.value?.trim())
     .filter((value): value is string => Boolean(value));
 
 export const mapInputsToPayload = (
-  inputs: QuestionFormValue[],
-): FormQuestionPayload[] =>
-  inputs.map((question) => {
-    const base: FormQuestionPayload = {
-      title: question.question_name.trim(),
-      type: question.type,
-      is_required: Boolean(question.is_required),
+  inputs: InputFormValue[],
+): FormInputPayload[] =>
+  inputs.map((input) => {
+    const base: FormInputPayload = {
+      title: input.input_name.trim(),
+      type: input.type,
+      is_required: Boolean(input.is_required),
     };
 
-    if (typeof question.id === "number") {
-      base.id = question.id;
+    if (typeof input.id === "number") {
+      base.id = input.id;
     }
 
     // The paragraph body and the dropdown hint are both sent as `placeholder`.
     if (
-      (question.type === "paragraph" || question.type === "dropdown_list") &&
-      question.placeholder?.trim()
+      (input.type === "text" ||
+        input.type === "textarea" ||
+        input.type === "select") &&
+      input.placeholder?.trim()
     ) {
-      base.placeholder = question.placeholder.trim();
+      base.placeholder = input.placeholder.trim();
     }
 
-    const optionValues = sanitizeOptions(question.options);
+    const optionValues = sanitizeOptions(input.options);
 
-    if (question.type === "multiple_choice") {
-      base.multiple_choice_options = optionValues;
+    if (input.type === "radio") {
+      base.radio_options = optionValues;
     }
 
-    if (question.type === "checkboxes") {
-      base.checkboxes_options = optionValues;
+    if (input.type === "checkbox") {
+      base.checkbox_options = optionValues;
     }
 
-    if (question.type === "dropdown_list") {
-      base.dropdown_list_options = optionValues;
+    if (input.type === "select") {
+      base.select_options = optionValues;
     }
 
-    if (question.type === "file_upload") {
-      const allowedFileTypes = question.file_settings.allowSpecificTypes
-        ? mapUiFileTypesToApi(question.file_settings.allowedTypes)
+    if (input.type === "file") {
+      const allowedFileTypes = input.file_settings.allowSpecificTypes
+        ? mapUiFileTypesToApi(input.file_settings.allowedTypes)
         : [];
 
-      base.file_upload_options = {
-        is_allow_types: Boolean(question.file_settings.allowSpecificTypes),
+      base.file_options = {
+        is_allow_types: Boolean(input.file_settings.allowSpecificTypes),
         types: allowedFileTypes,
-        max_files: Number(question.file_settings.maxFiles),
-        max_file_size: Number(question.file_settings.maxFileSize),
-      };
-    }
-
-    if (question.type === "linear_scale") {
-      base.linear_scale_options = {
-        from: question.scale_settings.from.toString(),
-        to: question.scale_settings.to.toString(),
+        max_files: Number(input.file_settings.maxFiles),
+        max_file_size: Number(input.file_settings.maxFileSize),
       };
     }
 
     return base;
   });
 
-export const mapQuestionResponseToFormValue = (
-  question: FormQuestionResponse,
-): QuestionFormValue => {
-  const questionType = (question.type?.value ??
-    "paragraph") as QuestionTypeValue;
+export const mapInputResponseToFormValue = (
+  input: FormInputResponse,
+): InputFormValue => {
+  const inputType = (input.type?.value ?? "text") as InputTypeValue;
 
   const optionsSource =
-    question.multiple_choice_options ??
-    question.checkboxes_options ??
-    question.dropdown_list_options ??
-    [];
+    input.radio_options ?? input.checkbox_options ?? input.select_options ?? [];
 
-  const options = OPTION_BASED_QUESTION_TYPES.includes(questionType)
+  const options = OPTION_BASED_INPUT_TYPES.includes(inputType)
     ? optionsSource.map((value) => ({ value: value ?? "" }))
     : [];
 
   const defaultFileSettings = getDefaultFileSettings();
   const fileSettings =
-    questionType === "file_upload"
+    inputType === "file"
       ? {
-          allowSpecificTypes: Boolean(
-            question.file_upload_options?.is_allow_types,
-          ),
-          allowedTypes: question.file_upload_options?.is_allow_types
-            ? mapApiFileTypesToUi(question.file_upload_options?.types)
+          allowSpecificTypes: Boolean(input.file_options?.is_allow_types),
+          allowedTypes: input.file_options?.is_allow_types
+            ? mapApiFileTypesToUi(input.file_options?.types)
             : [],
-          maxFiles: Number(question.file_upload_options?.max_files ?? 1),
+          maxFiles: Number(input.file_options?.max_files ?? 1),
           maxFileSize: Number(
-            question.file_upload_options?.max_file_size ??
-              MAX_FILE_SIZE_DEFAULT,
+            input.file_options?.max_file_size ?? MAX_FILE_SIZE_DEFAULT,
           ),
         }
       : defaultFileSettings;
 
-  const defaultScaleSettings = getDefaultScaleSettings();
-  const scaleSettings =
-    questionType === "linear_scale"
-      ? {
-          from: Number(question.linear_scale_options?.from ?? 1),
-          to: Number(question.linear_scale_options?.to ?? 5),
-        }
-      : defaultScaleSettings;
-
   return {
-    id: question.id,
-    type: questionType,
-    question_name: question.title ?? "",
+    id: input.id,
+    type: inputType,
+    input_name: input.title ?? "",
     // Paragraph bodies used to be saved as `description`, so fall back to it
     // for records created before the switch to `placeholder`.
     placeholder:
-      question.placeholder ??
-      (questionType === "paragraph" ? stripHtml(question.description) : ""),
-    is_required: Boolean(question.is_required),
+      input.placeholder ??
+      (inputType === "text" ? stripHtml(input.description) : ""),
+    is_required: Boolean(input.is_required),
     options,
     file_settings: fileSettings,
-    scale_settings: scaleSettings,
   };
 };
 
@@ -299,8 +271,8 @@ export const mapFormDetailsToFormValues = (
   form: FormDetailsResponse,
 ): CreateFormFormValues => {
   const inputs = form.inputs?.length
-    ? form.inputs.map(mapQuestionResponseToFormValue)
-    : [createDefaultQuestion()];
+    ? form.inputs.map(mapInputResponseToFormValue)
+    : [createDefaultInput()];
 
   return {
     form_name: form.title ?? "",

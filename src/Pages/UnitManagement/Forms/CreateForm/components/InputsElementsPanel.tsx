@@ -10,26 +10,24 @@ import { useMemo, useState } from "react";
 
 import { SvgColor } from "@/Components/SvgColor";
 
-import { type QuestionTypeValue } from "../../types/forms.type";
-import { QUESTION_TYPE_GROUPS } from "../form.constants";
+import { type InputTypeValue } from "../../types/forms.type";
+import { INPUT_TYPE_GROUPS } from "../form.constants";
 
-type QuestionElementsPanelProps = {
-  onSelectType: (type: QuestionTypeValue) => void;
+type InputElementsPanelProps = {
+  onSelectType: (type: InputTypeValue) => void;
 };
 
-export function QuestionElementsPanel({
-  onSelectType,
-}: QuestionElementsPanelProps) {
+export function InputElementsPanel({ onSelectType }: InputElementsPanelProps) {
   const [search, setSearch] = useState("");
 
   const groups = useMemo(() => {
     const term = search.trim();
 
     if (!term) {
-      return QUESTION_TYPE_GROUPS;
+      return INPUT_TYPE_GROUPS;
     }
 
-    return QUESTION_TYPE_GROUPS.map((group) => ({
+    return INPUT_TYPE_GROUPS.map((group) => ({
       ...group,
       items: group.items.filter((item) => item.label.includes(term)),
     })).filter((group) => group.items.length > 0);

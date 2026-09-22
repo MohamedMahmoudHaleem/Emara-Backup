@@ -11,10 +11,10 @@ import { Controller } from "react-hook-form";
 
 import CustomCheckbox from "@/Components/CustomCheckbox";
 
-import { type QuestionFileSettingsProps } from "./input-item.types";
+import { type InputFileSettingsProps } from "./input-item.types";
 import { SettingsField, SettingsSwitchRow } from "./settings-panel-fields";
 
-export function QuestionFileSettings({
+export function InputFileSettings({
   control,
   index,
   allowSpecificTypesValue,
@@ -23,7 +23,7 @@ export function QuestionFileSettings({
   maxFileCountOptions,
   maxFileSizeOptions,
   readOnly = false,
-}: QuestionFileSettingsProps) {
+}: InputFileSettingsProps) {
   return (
     <Stack gap="20px">
       <Stack gap="12px">

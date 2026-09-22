@@ -4,7 +4,7 @@ import {
   type UseFormSetValue,
 } from "react-hook-form";
 
-export type QuestionItemProps = {
+export type InputItemProps = {
   control: Control<any>;
   index: number;
   selected?: boolean;
@@ -15,34 +15,34 @@ export type QuestionItemProps = {
   readOnly?: boolean;
 };
 
-export type UseQuestionItemArgs = {
+export type UseInputItemArgs = {
   control: Control<any>;
   index: number;
   setValue: UseFormSetValue<any>;
   readOnly?: boolean;
 };
 
-export type QuestionFileDefaults = {
+export type InputFileDefaults = {
   allowSpecificTypes: boolean;
   allowedTypes: string[];
   maxFiles: number;
   maxFileSize: number;
 };
 
-export type QuestionScaleDefaults = {
+export type InputScaleDefaults = {
   from: number;
   to: number;
 };
 
-export type UseQuestionItemResult = {
-  questionType: string;
+export type UseInputItemResult = {
+  inputType: string;
   options: FieldArrayWithId<any, "inputs", "id">[];
   addOption: () => void;
   removeOption: (optionIndex: number) => void;
   shouldRenderOptions: boolean;
   allowSpecificTypesValue: boolean;
-  fileDefaults: QuestionFileDefaults;
-  scaleDefaults: QuestionScaleDefaults;
+  fileDefaults: InputFileDefaults;
+  scaleDefaults: InputScaleDefaults;
   currentScaleSettings?: { from?: number; to?: number };
   fileTypeOptions: Array<{ value: string; label: string }>;
   maxFileCountOptions: number[];
@@ -51,31 +51,31 @@ export type UseQuestionItemResult = {
   scaleToOptions: number[];
 };
 
-export type QuestionOptionsListProps = {
+export type InputOptionsListProps = {
   control: Control<any>;
   index: number;
-  questionType: string;
+  inputType: string;
   options: FieldArrayWithId<any, "inputs", "id">[];
   onAddOption: () => void;
   onRemoveOption: (optionIndex: number) => void;
   readOnly?: boolean;
 };
 
-export type QuestionFileSettingsProps = {
+export type InputFileSettingsProps = {
   control: Control<any>;
   index: number;
   allowSpecificTypesValue: boolean;
-  fileDefaults: QuestionFileDefaults;
+  fileDefaults: InputFileDefaults;
   fileTypeOptions: Array<{ value: string; label: string }>;
   maxFileCountOptions: number[];
   maxFileSizeOptions: Array<{ label: string; value: number }>;
   readOnly?: boolean;
 };
 
-export type QuestionScaleSettingsProps = {
+export type InputScaleSettingsProps = {
   control: Control<any>;
   index: number;
-  scaleDefaults: QuestionScaleDefaults;
+  scaleDefaults: InputScaleDefaults;
   scaleFromOptions: number[];
   scaleToOptions: number[];
   currentScaleSettings?: { from?: number; to?: number };

@@ -3,19 +3,19 @@ import { Controller, type FieldArrayWithId } from "react-hook-form";
 
 import { SvgColor } from "@/Components/SvgColor";
 
-import { type QuestionOptionsListProps } from "./input-item.types";
+import { type InputOptionsListProps } from "./input-item.types";
 import { SettingsFieldLabel } from "./settings-panel-fields";
 
 const MIN_OPTIONS = 2;
 
-export function QuestionOptionsList({
+export function InputOptionsList({
   control,
   index,
   options,
   onAddOption,
   onRemoveOption,
   readOnly = false,
-}: QuestionOptionsListProps) {
+}: InputOptionsListProps) {
   const canRemoveOption = options.length > MIN_OPTIONS;
 
   const handleRemoveOption = (optionIndex: number) => {

@@ -3,21 +3,21 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFieldArray, useWatch } from "react-hook-form";
 
 import {
-  type QuestionFileDefaults,
-  type QuestionScaleDefaults,
-  type UseQuestionItemArgs,
-  type UseQuestionItemResult,
+  type InputFileDefaults,
+  type InputScaleDefaults,
+  type UseInputItemArgs,
+  type UseInputItemResult,
 } from "./input-item.types";
 
-export function useQuestionItem({
+export function useInputItem({
   control,
   index,
   setValue,
   readOnly = false,
-}: UseQuestionItemArgs): UseQuestionItemResult {
+}: UseInputItemArgs): UseInputItemResult {
   const { enums } = useEnums();
 
-  const fileDefaults = useMemo<QuestionFileDefaults>(
+  const fileDefaults = useMemo<InputFileDefaults>(
     () => ({
       allowSpecificTypes: false,
       allowedTypes: [],
@@ -27,7 +27,7 @@ export function useQuestionItem({
     [],
   );
 
-  const scaleDefaults = useMemo<QuestionScaleDefaults>(
+  const scaleDefaults = useMemo<InputScaleDefaults>(
     () => ({
       from: 1,
       to: 5,
@@ -60,7 +60,7 @@ export function useQuestionItem({
     name: `inputs.${index}.options`,
   });
 
-  const questionType = useWatch({
+  const inputType = useWatch({
     control,
     name: `inputs.${index}.type`,
   }) as string;
@@ -89,11 +89,11 @@ export function useQuestionItem({
 
   const shouldRenderOptions = useMemo(
     () =>
-      ["multiple_choice", "dropdown_list", "checkboxes"].includes(questionType),
-    [questionType],
+      ["multiple_choice", "dropdown_list", "checkboxes"].includes(inputType),
+    [inputType],
   );
 
-  const previousTypeRef = useRef(questionType);
+  const previousTypeRef = useRef(inputType);
 
   const scaleFromOptions = useMemo(
     () => Array.from({ length: 10 }, (_, i) => i),
@@ -109,11 +109,11 @@ export function useQuestionItem({
       return;
     }
 
-    if (previousTypeRef.current === questionType) {
+    if (previousTypeRef.current === inputType) {
       return;
     }
 
-    previousTypeRef.current = questionType;
+    previousTypeRef.current = inputType;
 
     if (shouldRenderOptions) {
       replace([{ value: "" }, { value: "" }]);
@@ -121,7 +121,7 @@ export function useQuestionItem({
       replace([]);
     }
 
-    if (questionType === "file_upload") {
+    if (inputType === "file_upload") {
       const allowSpecificTypes =
         currentFileSettings?.allowSpecificTypes ??
         fileDefaults.allowSpecificTypes;
@@ -149,7 +149,7 @@ export function useQuestionItem({
       );
     }
 
-    if (questionType === "linear_scale") {
+    if (inputType === "linear_scale") {
       setValue(
         `inputs.${index}.scale_settings`,
         { ...scaleDefaults },
@@ -167,7 +167,7 @@ export function useQuestionItem({
     fileDefaults,
     scaleDefaults,
     currentFileSettings,
-    questionType,
+    inputType,
     setValue,
     index,
     replace,
@@ -198,7 +198,7 @@ export function useQuestionItem({
       return;
     }
 
-    if (questionType !== "file_upload") {
+    if (inputType !== "file_upload") {
       return;
     }
 
@@ -210,14 +210,14 @@ export function useQuestionItem({
       shouldDirty: false,
       shouldValidate: true,
     });
-  }, [allowSpecificTypesValue, index, questionType, readOnly, setValue]);
+  }, [allowSpecificTypesValue, index, inputType, readOnly, setValue]);
 
   useEffect(() => {
     if (readOnly) {
       return;
     }
 
-    if (questionType !== "linear_scale") {
+    if (inputType !== "linear_scale") {
       return;
     }
 
@@ -234,7 +234,7 @@ export function useQuestionItem({
   }, [
     readOnly,
     index,
-    questionType,
+    inputType,
     scaleDefaults.from,
     scaleDefaults.to,
     scaleSettings,
@@ -258,7 +258,7 @@ export function useQuestionItem({
   };
 
   return {
-    questionType,
+    inputType,
     options,
     addOption,
     removeOption,

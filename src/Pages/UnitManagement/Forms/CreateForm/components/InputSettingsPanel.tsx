@@ -9,22 +9,22 @@ import {
 
 import { SvgColor } from "@/Components/SvgColor";
 
-import { type QuestionTypeValue } from "../../types/forms.type";
-import { getQuestionTypeMeta } from "../form.constants";
-import { QuestionFileSettings } from "./InputFileSettings";
-import { QuestionOptionsList } from "./InputOptionsList";
-import { QuestionScaleSettings } from "./InputScaleSettings";
+import { type InputTypeValue } from "../../types/forms.type";
+import { getInputTypeMeta } from "../form.constants";
+import { InputFileSettings } from "./InputFileSettings";
+import { InputOptionsList } from "./InputOptionsList";
+import { InputScaleSettings } from "./InputScaleSettings";
 import { SettingsField, SettingsSwitchRow } from "./settings-panel-fields";
-import { useQuestionItem } from "./use-Input-item";
+import { useInputItem } from "./use-Input-item";
 
-type QuestionSettingsPanelProps = {
+type InputSettingsPanelProps = {
   control: Control<any>;
   index: number;
   setValue: UseFormSetValue<any>;
 };
 
-function QuestionTypeTag({ type }: { type?: QuestionTypeValue }) {
-  const meta = getQuestionTypeMeta(type);
+function InputTypeTag({ type }: { type?: InputTypeValue }) {
+  const meta = getInputTypeMeta(type);
 
   if (!meta) {
     return null;
@@ -60,13 +60,13 @@ function QuestionTypeTag({ type }: { type?: QuestionTypeValue }) {
   );
 }
 
-export function QuestionSettingsPanel({
+export function InputSettingsPanel({
   control,
   index,
   setValue,
-}: QuestionSettingsPanelProps) {
+}: InputSettingsPanelProps) {
   const {
-    questionType,
+    inputType,
     options,
     addOption,
     removeOption,
@@ -80,7 +80,7 @@ export function QuestionSettingsPanel({
     scaleFromOptions,
     scaleToOptions,
     currentScaleSettings,
-  } = useQuestionItem({ control, index, setValue });
+  } = useInputItem({ control, index, setValue });
 
   const paragraph = useWatch({
     control,
@@ -88,12 +88,12 @@ export function QuestionSettingsPanel({
   }) as string | undefined;
 
   // The field stays open once revealed, and starts open when editing a
-  // question that already has a paragraph.
+  // input that already has a paragraph.
   const [paragraphOpen, setParagraphOpen] = useState(() =>
     Boolean(paragraph?.trim()),
   );
 
-  const supportsParagraph = questionType === "paragraph";
+  const supportsParagraph = inputType === "paragraph";
 
   return (
     <Stack
@@ -126,12 +126,12 @@ export function QuestionSettingsPanel({
           نوع العنصر
         </Typography>
 
-        <QuestionTypeTag type={questionType as QuestionTypeValue} />
+        <InputTypeTag type={inputType as InputTypeValue} />
       </Stack>
 
       <Controller
         control={control}
-        name={`inputs.${index}.question_name`}
+        name={`inputs.${index}.input_name`}
         defaultValue=""
         render={({ field, fieldState }) => (
           <SettingsField label="عنوان العنصر">
@@ -147,7 +147,7 @@ export function QuestionSettingsPanel({
         )}
       />
 
-      {questionType === "dropdown_list" ? (
+      {inputType === "dropdown_list" ? (
         <Controller
           control={control}
           name={`inputs.${index}.placeholder`}
@@ -215,18 +215,18 @@ export function QuestionSettingsPanel({
       ) : null}
 
       {shouldRenderOptions ? (
-        <QuestionOptionsList
+        <InputOptionsList
           control={control}
           index={index}
-          questionType={questionType}
+          inputType={inputType}
           options={options}
           onAddOption={addOption}
           onRemoveOption={removeOption}
         />
       ) : null}
 
-      {questionType === "file_upload" ? (
-        <QuestionFileSettings
+      {inputType === "file_upload" ? (
+        <InputFileSettings
           control={control}
           index={index}
           allowSpecificTypesValue={allowSpecificTypesValue}
@@ -237,8 +237,8 @@ export function QuestionSettingsPanel({
         />
       ) : null}
 
-      {questionType === "linear_scale" ? (
-        <QuestionScaleSettings
+      {inputType === "linear_scale" ? (
+        <InputScaleSettings
           control={control}
           index={index}
           scaleDefaults={scaleDefaults}

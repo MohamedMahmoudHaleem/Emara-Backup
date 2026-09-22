@@ -1,10 +1,10 @@
 import { MenuItem, Stack, TextField } from "@mui/material";
 import { Controller } from "react-hook-form";
 
-import { type QuestionScaleSettingsProps } from "./input-item.types";
+import { type InputScaleSettingsProps } from "./input-item.types";
 import { SettingsField } from "./settings-panel-fields";
 
-export function QuestionScaleSettings({
+export function InputScaleSettings({
   control,
   index,
   scaleDefaults,
@@ -12,7 +12,7 @@ export function QuestionScaleSettings({
   scaleToOptions,
   currentScaleSettings,
   readOnly = false,
-}: QuestionScaleSettingsProps) {
+}: InputScaleSettingsProps) {
   return (
     <Stack gap="20px">
       <Controller

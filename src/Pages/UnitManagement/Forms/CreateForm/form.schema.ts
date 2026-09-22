@@ -2,7 +2,7 @@ import * as yup from "yup";
 
 import {
   type CreateFormFormValues,
-  type QuestionTypeValue,
+  type InputTypeValue,
 } from "../types/forms.type";
 
 import { MAX_FILE_SIZE_DEFAULT } from "./form.constants";
@@ -22,8 +22,8 @@ export const formFormSchema = yup.object({
     .array()
     .of(
       yup.object({
-        type: yup.mixed<QuestionTypeValue>().required("نوع السؤال مطلوب"),
-        question_name: yup
+        type: yup.mixed<InputTypeValue>().required("نوع السؤال مطلوب"),
+        input_name: yup
           .string()
           .trim()
           .max(255, "نص السؤال طويل للغاية")
@@ -32,7 +32,7 @@ export const formFormSchema = yup.object({
           .string()
           .trim()
           .when("type", {
-            is: (val: QuestionTypeValue) => val === "paragraph",
+            is: (val: InputTypeValue) => val === "paragraph",
             then: (placeholderSchema) =>
               placeholderSchema.max(1000, "الفقرة طويلة للغاية"),
             otherwise: (placeholderSchema) =>
@@ -52,7 +52,7 @@ export const formFormSchema = yup.object({
             }),
           )
           .when("type", {
-            is: (val: QuestionTypeValue) =>
+            is: (val: InputTypeValue) =>
               ["multiple_choice", "checkboxes", "dropdown_list"].includes(val),
             then: (optionsSchema) =>
               optionsSchema.min(2, "يجب إضافة خيارين على الأقل"),

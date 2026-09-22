@@ -19,14 +19,14 @@ import { SvgColor } from "@/Components/SvgColor";
 import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 
-import { type QuestionItemProps } from "./input-item.types";
+import { type InputItemProps } from "./input-item.types";
 
 const BYTES_IN_MB = 1048576;
 
 type OptionValue = { value?: string } | undefined;
 
 /**
- * Builds the drop-zone hint from the question's file settings so the preview
+ * Builds the drop-zone hint from the input's file settings so the preview
  * always states the limits configured in the settings panel.
  */
 function buildFileHint({
@@ -54,7 +54,7 @@ function buildFileHint({
 }
 
 /**
- * Editing happens in the settings panel, so a question's validation errors
+ * Editing happens in the settings panel, so a input's validation errors
  * would otherwise be invisible unless it happens to be selected. Surface the
  * first message on the preview card instead.
  */
@@ -84,7 +84,7 @@ function findFirstErrorMessage(node: unknown): string | undefined {
   return undefined;
 }
 
-export function QuestionItem({
+export function InputItem({
   control,
   index,
   selected = false,
@@ -93,7 +93,7 @@ export function QuestionItem({
   onDuplicate,
   onRemove,
   readOnly = false,
-}: QuestionItemProps) {
+}: InputItemProps) {
   const { enums } = useEnums();
 
   const { errors } = useFormState({ control, name: `inputs.${index}` });
@@ -101,10 +101,10 @@ export function QuestionItem({
     (errors as Record<string, any>)?.inputs?.[index],
   );
 
-  const question = useWatch({ control, name: `inputs.${index}` }) as
+  const input = useWatch({ control, name: `inputs.${index}` }) as
     | {
         type?: string;
-        question_name?: string;
+        input_name?: string;
         placeholder?: string;
         is_required?: boolean;
         options?: OptionValue[];
@@ -118,24 +118,24 @@ export function QuestionItem({
       }
     | undefined;
 
-  const questionType = question?.type;
-  const options = question?.options ?? [];
+  const inputType = input?.type;
+  const options = input?.options ?? [];
 
-  const placeholderText = question?.placeholder?.trim() ?? "";
+  const placeholderText = input?.placeholder?.trim() ?? "";
 
   const fileTypeOptions: Array<{ value: string; label: string }> =
     enums?.forms?.inputs?.option_file_type ?? [];
 
-  const allowedTypeLabels = question?.file_settings?.allowSpecificTypes
-    ? (question.file_settings.allowedTypes ?? []).map(
+  const allowedTypeLabels = input?.file_settings?.allowSpecificTypes
+    ? (input.file_settings.allowedTypes ?? []).map(
         (value) =>
           fileTypeOptions.find((option) => option.value === value)?.label ??
           value,
       )
     : [];
 
-  const scaleFrom = question?.scale_settings?.from ?? 1;
-  const scaleTo = question?.scale_settings?.to ?? 5;
+  const scaleFrom = input?.scale_settings?.from ?? 1;
+  const scaleTo = input?.scale_settings?.to ?? 5;
   const scalePoints =
     scaleTo > scaleFrom
       ? Array.from({ length: scaleTo - scaleFrom + 1 }, (_, i) => scaleFrom + i)
@@ -145,8 +145,8 @@ export function QuestionItem({
     option?.value?.trim() ? option.value : `الخيار ${optionIndex + 1}`;
 
   const fileHint = buildFileHint({
-    maxFiles: question?.file_settings?.maxFiles,
-    maxFileSize: question?.file_settings?.maxFileSize,
+    maxFiles: input?.file_settings?.maxFiles,
+    maxFileSize: input?.file_settings?.maxFileSize,
     allowedTypeLabels,
   });
 
@@ -202,26 +202,26 @@ export function QuestionItem({
             sx={{
               fontSize: 16,
               lineHeight: "24px",
-              color: question?.question_name
+              color: input?.input_name
                 ? "rgba(22, 22, 22, 1)"
                 : "rgba(108, 115, 127, 1)",
             }}
           >
-            {question?.question_name || "عنوان العنصر"}
-            {question?.is_required ? (
+            {input?.input_name || "عنوان العنصر"}
+            {input?.is_required ? (
               <Box component="span" sx={{ color: "error.main", ml: "4px" }}>
                 *
               </Box>
             ) : null}
           </Typography>
 
-          {questionType === "paragraph" ? (
+          {inputType === "paragraph" ? (
             <TextField
               disabled
               fullWidth
               multiline
               rows={3}
-              placeholder={question?.placeholder ?? ""}
+              placeholder={input?.placeholder ?? ""}
               sx={{
                 // The field is disabled for preview, but the paragraph
                 // inside it still has to be readable.
@@ -234,7 +234,7 @@ export function QuestionItem({
             />
           ) : null}
 
-          {questionType === "multiple_choice" ? (
+          {inputType === "multiple_choice" ? (
             <Stack gap="8px">
               {options.map((option, optionIndex) => (
                 <Stack
@@ -252,7 +252,7 @@ export function QuestionItem({
             </Stack>
           ) : null}
 
-          {questionType === "checkboxes" ? (
+          {inputType === "checkboxes" ? (
             <Stack>
               {options.map((option, optionIndex) => (
                 <Stack key={optionIndex} direction="row" alignItems="center">
@@ -265,7 +265,7 @@ export function QuestionItem({
             </Stack>
           ) : null}
 
-          {questionType === "dropdown_list" ? (
+          {inputType === "dropdown_list" ? (
             <TextField
               select
               disabled
@@ -293,7 +293,7 @@ export function QuestionItem({
             </TextField>
           ) : null}
 
-          {questionType === "linear_scale" ? (
+          {inputType === "linear_scale" ? (
             <Stack direction="row" gap="16px" flexWrap="wrap">
               {scalePoints.map((point) => (
                 <Stack key={point} alignItems="center">
@@ -304,7 +304,7 @@ export function QuestionItem({
             </Stack>
           ) : null}
 
-          {questionType === "file_upload" ? (
+          {inputType === "file_upload" ? (
             <FileInput
               id="attachments"
               multiple
@@ -316,9 +316,9 @@ export function QuestionItem({
             />
           ) : null}
 
-          {questionType === "date" ? <DateInput isDisabled /> : null}
+          {inputType === "date" ? <DateInput isDisabled /> : null}
 
-          {questionType === "time" ? (
+          {inputType === "time" ? (
             <LocalizationProvider
               dateAdapter={AdapterDateFns}
               adapterLocale={ar}
