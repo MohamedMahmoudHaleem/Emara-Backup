@@ -8,7 +8,7 @@ import {
 import { MAX_FILE_SIZE_DEFAULT } from "./form.constants";
 
 export const formFormSchema = yup.object({
-  form_name: yup
+  title: yup
     .string()
     .trim()
     .max(255, "اسم الاستبيان طويل للغاية")
@@ -23,7 +23,7 @@ export const formFormSchema = yup.object({
     .of(
       yup.object({
         type: yup.mixed<InputTypeValue>().required("نوع السؤال مطلوب"),
-        input_name: yup
+        label: yup
           .string()
           .trim()
           .max(255, "نص السؤال طويل للغاية")
@@ -32,7 +32,7 @@ export const formFormSchema = yup.object({
           .string()
           .trim()
           .when("type", {
-            is: (val: InputTypeValue) => val === "paragraph",
+            is: (val: InputTypeValue) => val === "text" || val === "textarea",
             then: (placeholderSchema) =>
               placeholderSchema.max(1000, "الفقرة طويلة للغاية"),
             otherwise: (placeholderSchema) =>
@@ -107,48 +107,6 @@ export const formFormSchema = yup.object({
               allowedTypes: [],
               maxFiles: null,
               maxFileSize: null,
-            });
-        }),
-        scale_settings: yup.lazy((_value, context) => {
-          if (context.parent?.type === "linear_scale") {
-            return yup
-              .object({
-                from: yup
-                  .number()
-                  .min(0, "القيمة الدنيا يجب أن تكون 0 أو أكبر")
-                  .max(9, "القيمة الدنيا يجب أن تكون أقل من القيمة العليا")
-                  .required("القيمة الدنيا مطلوبة"),
-                to: yup
-                  .number()
-                  .min(1, "القيمة العليا يجب أن تكون أكبر من القيمة الدنيا")
-                  .max(10, "القيمة العليا يجب أن تكون 10 أو أقل")
-                  .required("القيمة العليا مطلوبة"),
-              })
-              .test(
-                "scale-range",
-                "القيمة العليا يجب أن تكون أكبر من القيمة الدنيا",
-                (value) => {
-                  if (!value) {
-                    return false;
-                  }
-
-                  return value.to > value.from;
-                },
-              )
-              .default({
-                from: 1,
-                to: 5,
-              });
-          }
-
-          return yup
-            .object({
-              from: yup.number().nullable().default(null),
-              to: yup.number().nullable().default(null),
-            })
-            .default({
-              from: null,
-              to: null,
             });
         }),
       }),

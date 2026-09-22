@@ -40,7 +40,7 @@ export type InputScaleSettingsFormValue = {
 export type InputFormValue = {
   id?: number;
   type: InputTypeValue;
-  input_name: string;
+  label: string;
   placeholder?: string;
   is_required: boolean;
   options: InputOptionFormValue[];
@@ -48,9 +48,10 @@ export type InputFormValue = {
 };
 
 export type CreateFormFormValues = {
-  form_name: string;
+  title: string;
   description: string;
   inputs: InputFormValue[];
+  is_published: boolean;
 };
 
 export type FormInputPayload = {
@@ -75,6 +76,7 @@ export type CreateFormPayload = {
   description: string;
   inputs: FormInputPayload[];
   deleted_input_ids?: number[] | null;
+  is_published: boolean;
 };
 
 export type FormLinearScaleOptionsResponse = {
@@ -122,6 +124,7 @@ export type FormDetailsResponse = {
     time: string;
   };
   inputs: FormInputResponse[];
+  is_published: boolean;
 };
 
 export type FormDetailsApiResponse = {

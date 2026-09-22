@@ -104,7 +104,7 @@ export function InputItem({
   const input = useWatch({ control, name: `inputs.${index}` }) as
     | {
         type?: string;
-        input_name?: string;
+        label?: string;
         placeholder?: string;
         is_required?: boolean;
         options?: OptionValue[];
@@ -133,13 +133,6 @@ export function InputItem({
           value,
       )
     : [];
-
-  const scaleFrom = input?.scale_settings?.from ?? 1;
-  const scaleTo = input?.scale_settings?.to ?? 5;
-  const scalePoints =
-    scaleTo > scaleFrom
-      ? Array.from({ length: scaleTo - scaleFrom + 1 }, (_, i) => scaleFrom + i)
-      : [];
 
   const optionLabel = (option: OptionValue, optionIndex: number) =>
     option?.value?.trim() ? option.value : `الخيار ${optionIndex + 1}`;
@@ -202,12 +195,12 @@ export function InputItem({
             sx={{
               fontSize: 16,
               lineHeight: "24px",
-              color: input?.input_name
+              color: input?.label
                 ? "rgba(22, 22, 22, 1)"
                 : "rgba(108, 115, 127, 1)",
             }}
           >
-            {input?.input_name || "عنوان العنصر"}
+            {input?.label || "عنوان العنصر"}
             {input?.is_required ? (
               <Box component="span" sx={{ color: "error.main", ml: "4px" }}>
                 *
@@ -215,7 +208,7 @@ export function InputItem({
             ) : null}
           </Typography>
 
-          {inputType === "paragraph" ? (
+          {inputType === "text" || inputType === "textarea" ? (
             <TextField
               disabled
               fullWidth
@@ -234,7 +227,7 @@ export function InputItem({
             />
           ) : null}
 
-          {inputType === "multiple_choice" ? (
+          {inputType === "radio" ? (
             <Stack gap="8px">
               {options.map((option, optionIndex) => (
                 <Stack
@@ -252,7 +245,7 @@ export function InputItem({
             </Stack>
           ) : null}
 
-          {inputType === "checkboxes" ? (
+          {inputType === "checkbox" ? (
             <Stack>
               {options.map((option, optionIndex) => (
                 <Stack key={optionIndex} direction="row" alignItems="center">
@@ -265,7 +258,7 @@ export function InputItem({
             </Stack>
           ) : null}
 
-          {inputType === "dropdown_list" ? (
+          {inputType === "select" ? (
             <TextField
               select
               disabled
@@ -293,18 +286,7 @@ export function InputItem({
             </TextField>
           ) : null}
 
-          {inputType === "linear_scale" ? (
-            <Stack direction="row" gap="16px" flexWrap="wrap">
-              {scalePoints.map((point) => (
-                <Stack key={point} alignItems="center">
-                  <Typography sx={{ fontSize: 14 }}>{point}</Typography>
-                  <Radio disabled sx={{ p: 0 }} />
-                </Stack>
-              ))}
-            </Stack>
-          ) : null}
-
-          {inputType === "file_upload" ? (
+          {inputType === "file" ? (
             <FileInput
               id="attachments"
               multiple

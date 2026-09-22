@@ -44,7 +44,7 @@ const uiToApiFileTypeMap: Record<string, string> = Object.fromEntries(
   ]),
 );
 
-const INPUT_ICONS_PATH = "/assets/images/icons/form";
+const INPUT_ICONS_PATH = "/assets/images/icons/questionnaire";
 
 export type InputTypeGroup = {
   title: string;
@@ -59,6 +59,11 @@ export const INPUT_TYPE_GROUPS: InputTypeGroup[] = [
   {
     title: "النص والإدخال",
     items: [
+      {
+        value: "text",
+        label: "حقل إدخال",
+        icon: `${INPUT_ICONS_PATH}/paragraph.svg`,
+      },
       {
         value: "textarea",
         label: "فقرة",
@@ -146,12 +151,10 @@ export const getDefaultScaleSettings = () => ({
   to: 5,
 });
 
-export const createDefaultInput = (
-  type: InputTypeValue = "text",
-): InputFormValue => ({
+export const createDefaultInput = (type: InputTypeValue = "text"): InputFormValue => ({
   id: undefined,
   type,
-  input_name: "",
+  label: "",
   placeholder: "",
   is_required: false,
   options: OPTION_BASED_INPUT_TYPES.includes(type)
@@ -161,8 +164,9 @@ export const createDefaultInput = (
 });
 
 export const getFormDefaultValues = (): CreateFormFormValues => ({
-  form_name: "",
+  title: "",
   description: "",
+  is_published: true,
   inputs: [createDefaultInput()],
 });
 
@@ -176,7 +180,7 @@ export const mapInputsToPayload = (
 ): FormInputPayload[] =>
   inputs.map((input) => {
     const base: FormInputPayload = {
-      title: input.input_name.trim(),
+      title: input.label.trim(),
       type: input.type,
       is_required: Boolean(input.is_required),
     };
@@ -255,7 +259,7 @@ export const mapInputResponseToFormValue = (
   return {
     id: input.id,
     type: inputType,
-    input_name: input.title ?? "",
+    label: input.title ?? "",
     // Paragraph bodies used to be saved as `description`, so fall back to it
     // for records created before the switch to `placeholder`.
     placeholder:
@@ -275,8 +279,9 @@ export const mapFormDetailsToFormValues = (
     : [createDefaultInput()];
 
   return {
-    form_name: form.title ?? "",
+    title: form.title ?? "",
     description: stripHtml(form.description) || DEFAULT_DESCRIPTION,
     inputs,
+    is_published: Boolean(form.is_published),
   };
 };

@@ -131,7 +131,7 @@ export function InputSettingsPanel({
 
       <Controller
         control={control}
-        name={`inputs.${index}.input_name`}
+        name={`inputs.${index}.label`}
         defaultValue=""
         render={({ field, fieldState }) => (
           <SettingsField label="عنوان العنصر">

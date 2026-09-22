@@ -127,6 +127,15 @@ export default function CreateForm({
                 readOnly={isReadOnly}
                 onCancel={() => nav(-1)}
                 onEdit={() => nav("edit")}
+                onSubmit={() => setValue("is_published", true)}
+                saveAsDraft={
+                  isReadOnly
+                    ? undefined
+                    : () => {
+                        setValue("is_published", false);
+                        handleFormSubmit();
+                      }
+                }
               />
 
               <MainInformation control={control} readOnly={isReadOnly} />

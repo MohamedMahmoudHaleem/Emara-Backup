@@ -7,6 +7,8 @@ type FormFormHeaderProps = {
   readOnly?: boolean;
   onCancel: () => void;
   onEdit: () => void;
+  saveAsDraft?: () => void;
+  onSubmit?: () => void;
 };
 
 export function FormFormHeader({
@@ -16,6 +18,8 @@ export function FormFormHeader({
   readOnly = false,
   onCancel,
   onEdit,
+  saveAsDraft,
+  onSubmit,
 }: FormFormHeaderProps) {
   return (
     <Box
@@ -55,9 +59,20 @@ export function FormFormHeader({
               type="submit"
               disabled={isSubmitting}
               sx={{ px: "16px" }}
+              onClick={onSubmit}
             >
               {submitLabel}
             </Button>
+            {saveAsDraft && (
+              <Button
+                variant="text"
+                disabled={isSubmitting}
+                onClick={() => saveAsDraft?.()}
+                sx={{ backgroundColor: "#F3F4F6", color: "#161616" }}
+              >
+                حفظ كمسودة
+              </Button>
+            )}
             <Button
               variant="outlined"
               type="button"

@@ -263,9 +263,10 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
       : [];
 
     const payload: CreateFormPayload = {
-      title: formValues.form_name.trim(),
+      title: formValues.title.trim(),
       description: formValues.description,
       inputs: mapInputsToPayload(formValues.inputs),
+      is_published: formValues.is_published,
     };
 
     if (isEditMode) {

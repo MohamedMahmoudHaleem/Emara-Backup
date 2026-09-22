@@ -36,7 +36,7 @@ export default function MainInformation({
       }}
     >
       <Controller
-        name="form_name"
+        name="title"
         control={control}
         render={({ field, fieldState }) => (
           <>
