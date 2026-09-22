@@ -55,7 +55,7 @@ export type CreateFormFormValues = {
 };
 
 export type FormInputPayload = {
-  title: string;
+  label: string;
   type: InputTypeValue;
   is_required: boolean;
   id?: number;

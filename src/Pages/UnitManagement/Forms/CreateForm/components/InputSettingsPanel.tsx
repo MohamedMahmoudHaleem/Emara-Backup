@@ -13,7 +13,6 @@ import { type InputTypeValue } from "../../types/forms.type";
 import { getInputTypeMeta } from "../form.constants";
 import { InputFileSettings } from "./InputFileSettings";
 import { InputOptionsList } from "./InputOptionsList";
-import { InputScaleSettings } from "./InputScaleSettings";
 import { SettingsField, SettingsSwitchRow } from "./settings-panel-fields";
 import { useInputItem } from "./use-Input-item";
 
@@ -73,13 +72,9 @@ export function InputSettingsPanel({
     shouldRenderOptions,
     allowSpecificTypesValue,
     fileDefaults,
-    scaleDefaults,
     fileTypeOptions,
     maxFileCountOptions,
     maxFileSizeOptions,
-    scaleFromOptions,
-    scaleToOptions,
-    currentScaleSettings,
   } = useInputItem({ control, index, setValue });
 
   const paragraph = useWatch({
@@ -147,7 +142,7 @@ export function InputSettingsPanel({
         )}
       />
 
-      {inputType === "dropdown_list" ? (
+      {inputType === "select" ? (
         <Controller
           control={control}
           name={`inputs.${index}.placeholder`}
@@ -225,7 +220,7 @@ export function InputSettingsPanel({
         />
       ) : null}
 
-      {inputType === "file_upload" ? (
+      {inputType === "file" ? (
         <InputFileSettings
           control={control}
           index={index}
@@ -234,17 +229,6 @@ export function InputSettingsPanel({
           fileTypeOptions={fileTypeOptions}
           maxFileCountOptions={maxFileCountOptions}
           maxFileSizeOptions={maxFileSizeOptions}
-        />
-      ) : null}
-
-      {inputType === "linear_scale" ? (
-        <InputScaleSettings
-          control={control}
-          index={index}
-          scaleDefaults={scaleDefaults}
-          scaleFromOptions={scaleFromOptions}
-          scaleToOptions={scaleToOptions}
-          currentScaleSettings={currentScaleSettings}
         />
       ) : null}
 

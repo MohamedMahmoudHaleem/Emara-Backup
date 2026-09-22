@@ -180,7 +180,7 @@ export const mapInputsToPayload = (
 ): FormInputPayload[] =>
   inputs.map((input) => {
     const base: FormInputPayload = {
-      title: input.label.trim(),
+      label: input.label.trim(),
       type: input.type,
       is_required: Boolean(input.is_required),
     };
