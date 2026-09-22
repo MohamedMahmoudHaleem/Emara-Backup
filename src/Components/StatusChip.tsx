@@ -10,7 +10,8 @@ export type StatusType =
   | "presence"
   | "upcoming"
   | "pending"
-  | "approved";
+  | "approved"
+  | "custom";
 
 interface StatusData {
   backgroundColor: string;
@@ -28,6 +29,7 @@ const STATUS_DATA: Record<StatusType, StatusData> = {
   normal: { backgroundColor: "#E3F2FD", color: "#1976D2" },
   presence: { backgroundColor: "#EFF8FF", color: "#1849A9" },
   upcoming: { backgroundColor: "#FFFAEB", color: "#93370D" },
+  custom: { backgroundColor: "", color: "" },
 };
 const STATUS_LOCALIZATION = {
   urgent: "عاجلة",
@@ -40,6 +42,7 @@ const STATUS_LOCALIZATION = {
   normal: "عاديه",
   presence: "حضورى",
   upcoming: "قادم",
+  custom: "",
 };
 
 export default function StatusChip({

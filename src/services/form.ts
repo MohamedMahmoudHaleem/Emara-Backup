@@ -1,12 +1,13 @@
 import {
   delRequest,
   getRequest,
+  patchRequest,
   postRequest,
   putRequest,
   TBody,
 } from "@/utils/connection/network";
 
-const formsAPI = "forms";
+const formsAPI = "manager/forms";
 
 export const getFormsService = async ({
   page,
@@ -21,11 +22,7 @@ export const getFormsService = async ({
   });
 };
 
-export const createFormService = async ({
-  sendData,
-}: {
-  sendData: TBody;
-}) => {
+export const createFormService = async ({ sendData }: { sendData: TBody }) => {
   const data = await postRequest({
     endPoint: formsAPI,
     body: sendData,
@@ -60,6 +57,14 @@ export const deleteFormService = async ({ id }: { id: number }) => {
   const data = await delRequest({
     endPoint: formsAPI,
     params: id,
+  });
+  return data;
+};
+
+export const toggleFormStatusService = async ({ id }: { id: number }) => {
+  const data = await patchRequest({
+    endPoint: formsAPI,
+    params: id + "/toggle",
   });
   return data;
 };

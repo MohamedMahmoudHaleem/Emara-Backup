@@ -103,6 +103,35 @@ const putRequest = async ({
   return data;
 };
 
+const patchRequest = async ({
+  body,
+  query,
+  params,
+  endPoint,
+}: RequestOptions) => {
+  const token = localStorage.getItem("token");
+  const isFormData = body instanceof FormData;
+
+  if (body instanceof FormData) {
+    body?.append("_method", "PATCH");
+  } else {
+    body = { ...body, _method: "PATCH" };
+  }
+
+  const { data } = await axios.post(
+    `${baseURL}/${endPoint}${params ? `/${params}` : ""}`,
+    body,
+    {
+      params: query,
+      headers: {
+        "Content-Type": isFormData ? "multipart/form-data" : "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+  return data;
+};
+
 const delRequest = async ({ query, params, endPoint }: RequestOptions) => {
   const token = localStorage.getItem("token");
   return await axios.delete(
@@ -117,4 +146,4 @@ const delRequest = async ({ query, params, endPoint }: RequestOptions) => {
   );
 };
 
-export { delRequest, getRequest, postRequest, putRequest };
+export { delRequest, getRequest, postRequest, putRequest, patchRequest };
