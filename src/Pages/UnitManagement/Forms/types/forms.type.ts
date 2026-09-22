@@ -38,7 +38,8 @@ export type InputFormValue = {
   label: string;
   placeholder?: string;
   is_required: boolean;
-  options: InputOptionFormValue[];
+  /** Capability-owned data (option rows for now; re-typed later). */
+  metadata: InputOptionFormValue[];
   file_settings: InputFileSettingsFormValue;
 };
 

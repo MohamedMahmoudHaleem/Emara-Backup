@@ -4,10 +4,8 @@ import { Controller, useWatch, type Control } from "react-hook-form";
 import { SvgColor } from "@/Components/SvgColor";
 
 import type { CreateFormFormValues } from "../../types/forms.type";
-import { getInputType, type InputTypeDefinition } from "../input-types";
-import { InputFileSettings } from "./InputFileSettings";
-import { InputOptionsList } from "./InputOptionsList";
-import { InputPlaceholderSettings } from "./InputPlaceholderSettings";
+import { CAPABILITIES, capabilityEntries } from "../capabilities";
+import { getInputType, type InputTypeSpec } from "../input-types";
 import { SettingsField, SettingsSwitchRow } from "./settings-panel-fields";
 
 type InputSettingsPanelProps = {
@@ -15,8 +13,8 @@ type InputSettingsPanelProps = {
   index: number;
 };
 
-function InputTypeTag({ definition }: { definition?: InputTypeDefinition }) {
-  if (!definition) {
+function InputTypeTag({ spec }: { spec?: InputTypeSpec }) {
+  if (!spec) {
     return null;
   }
 
@@ -34,7 +32,7 @@ function InputTypeTag({ definition }: { definition?: InputTypeDefinition }) {
         border: "1px solid rgba(178, 221, 255, 1)",
       }}
     >
-      <SvgColor width={14} src={definition.icon} color="rgba(24, 73, 169, 1)" />
+      <SvgColor width={14} src={spec.icon} color="rgba(24, 73, 169, 1)" />
       <Typography
         sx={{
           fontSize: 12,
@@ -44,18 +42,20 @@ function InputTypeTag({ definition }: { definition?: InputTypeDefinition }) {
           whiteSpace: "nowrap",
         }}
       >
-        {definition.label}
+        {spec.label}
       </Typography>
     </Stack>
   );
 }
 
 /**
- * Settings for the selected input. Sections come from the type's definition
- * in `input-types.ts`, so a type only shows the settings it understands.
+ * Settings for the selected input. Sections come from the capabilities the
+ * type declares in `input-types.ts`, so a type only shows the settings it
+ * understands — and this component never changes when a new capability is
+ * added.
  */
 export function InputSettingsPanel({ control, index }: InputSettingsPanelProps) {
-  const definition = getInputType(
+  const spec = getInputType(
     useWatch({ control, name: `inputs.${index}.type` }),
   );
 
@@ -90,7 +90,7 @@ export function InputSettingsPanel({ control, index }: InputSettingsPanelProps) 
           نوع العنصر
         </Typography>
 
-        <InputTypeTag definition={definition} />
+        <InputTypeTag spec={spec} />
       </Stack>
 
       <Controller
@@ -111,19 +111,13 @@ export function InputSettingsPanel({ control, index }: InputSettingsPanelProps) 
         )}
       />
 
-      {definition?.placeholder ? (
-        <InputPlaceholderSettings
-          control={control}
-          index={index}
-          config={definition.placeholder}
-        />
-      ) : null}
+      {capabilityEntries(spec?.capabilities).map(([key, config]) => {
+        const Section = CAPABILITIES[key].SettingsSection;
 
-      {definition?.optionsKey ? (
-        <InputOptionsList control={control} index={index} />
-      ) : null}
-
-      {definition?.file ? <InputFileSettings control={control} index={index} /> : null}
+        return (
+          <Section key={key} control={control} index={index} config={config} />
+        );
+      })}
 
       <Controller
         control={control}

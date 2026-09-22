@@ -2,14 +2,62 @@ import * as yup from "yup";
 
 import { type CreateFormFormValues, type InputTypeValue } from "../types/forms.type";
 
-import { getDefaultFileSettings, getInputType, hasOptions } from "./input-types";
+import {
+  CAPABILITIES,
+  capabilityEntries,
+  getDefaultFileSettings,
+  MAX_FILE_SIZE_DEFAULT,
+} from "./capabilities";
+import { getInputType } from "./input-types";
 
 /**
- * Inputs that carry a paragraph body accept a longer placeholder; the rest are
- * short hints.
+ * Neutral shape every input carries; the capabilities a type declares are
+ * folded on top to tighten exactly the fields they own. The lenient base is
+ * deliberate: an input can switch type without tripping over leftovers (blank
+ * options on a text question, say).
  */
-const usesLongPlaceholder = (type: InputTypeValue) =>
-  Boolean(getInputType(type)?.placeholder?.fromDescription);
+const BASE_INPUT_SHAPE: Record<string, yup.AnySchema> = {
+  type: yup.mixed<InputTypeValue>().required("نوع السؤال مطلوب"),
+  label: yup
+    .string()
+    .trim()
+    .max(255, "نص السؤال طويل للغاية")
+    .required("نص السؤال مطلوب"),
+  placeholder: yup
+    .string()
+    .trim()
+    .max(255, "النص التوضيحي طويل للغاية")
+    .default(""),
+  is_required: yup.boolean().required(),
+  metadata: yup
+    .array()
+    .of(yup.object({ value: yup.string().trim().default("") }))
+    .default([]),
+  file_settings: yup
+    .object({
+      allowSpecificTypes: yup.boolean().default(false),
+      allowedTypes: yup.array().of(yup.string().trim()).default([]),
+      maxFiles: yup.number().default(1),
+      maxFileSize: yup.number().default(MAX_FILE_SIZE_DEFAULT),
+    })
+    .default(() => getDefaultFileSettings()),
+};
+
+/**
+ * Validation for one input row, built from the neutral shape plus whatever
+ * capabilities the stored type declares. Row-specific because message limits
+ * and requirements differ per type (a paragraph allows 1000 chars, a hint 255,
+ * a file input requires 1–10 files, etc).
+ */
+const buildInputSchema = (type: InputTypeValue) => {
+  const shape = { ...BASE_INPUT_SHAPE };
+
+  for (const [key, config] of capabilityEntries(getInputType(type)?.capabilities)) {
+    Object.assign(shape, CAPABILITIES[key].schemaFields(config));
+  }
+
+  return yup.object(shape);
+};
 
 export const formFormSchema = yup.object({
   title: yup
@@ -24,64 +72,7 @@ export const formFormSchema = yup.object({
     .required("الوصف مطلوب"),
   inputs: yup
     .array()
-    .of(
-      yup.object({
-        type: yup.mixed<InputTypeValue>().required("نوع السؤال مطلوب"),
-        label: yup
-          .string()
-          .trim()
-          .max(255, "نص السؤال طويل للغاية")
-          .required("نص السؤال مطلوب"),
-        placeholder: yup
-          .string()
-          .trim()
-          .when("type", {
-            is: usesLongPlaceholder,
-            then: (placeholderSchema) =>
-              placeholderSchema.max(1000, "الفقرة طويلة للغاية"),
-            otherwise: (placeholderSchema) =>
-              placeholderSchema.max(255, "النص التوضيحي طويل للغاية"),
-          })
-          .default(""),
-        is_required: yup.boolean().required(),
-        // Types without an option list simply ignore whatever is left in the
-        // array, so an input can switch type without losing (or tripping over)
-        // its options.
-        options: yup
-          .array()
-          .of(
-            yup.object({
-              value: yup
-                .string()
-                .trim()
-                .max(255, "نص الخيار طويل للغاية")
-                .required("نص الخيار مطلوب"),
-            }),
-          )
-          .when("type", {
-            is: (type: InputTypeValue) => hasOptions(type),
-            then: (optionsSchema) =>
-              optionsSchema.min(2, "يجب إضافة خيارين على الأقل"),
-            otherwise: (optionsSchema) => optionsSchema,
-          })
-          .default([])
-          .required(),
-        file_settings: yup
-          .object({
-            allowSpecificTypes: yup.boolean().default(false),
-            allowedTypes: yup.array().of(yup.string().trim().required()).default([]),
-            maxFiles: yup
-              .number()
-              .min(1, "يجب اختيار ملف واحد على الأقل")
-              .max(10, "يمكن رفع 10 ملفات كحد أقصى")
-              .required("عدد الملفات مطلوب"),
-            maxFileSize: yup
-              .number()
-              .required("الحد الأقصى لحجم الملف مطلوب"),
-          })
-          .default(() => getDefaultFileSettings()),
-      }),
-    )
+    .of(yup.lazy((value) => buildInputSchema(value?.type ?? "text")))
     .min(1, "يجب إضافة سؤال واحد على الأقل")
     .required("الأسئلة مطلوبة"),
 }) as yup.ObjectSchema<CreateFormFormValues>;

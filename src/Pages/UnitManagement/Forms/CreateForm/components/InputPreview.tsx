@@ -63,7 +63,7 @@ function OptionsPreview({
 }: InputPreviewProps & { controlType: "radio" | "checkbox" }) {
   return (
     <Stack gap="8px">
-      {(input.options ?? []).map((option, optionIndex) => (
+      {(input.metadata ?? []).map((option, optionIndex) => (
         <Stack
           key={optionIndex}
           direction="row"
@@ -113,7 +113,7 @@ function SelectPreview({ input }: InputPreviewProps) {
         },
       }}
     >
-      {(input.options ?? []).map((option, optionIndex) => (
+      {(input.metadata ?? []).map((option, optionIndex) => (
         <MenuItem key={optionIndex} value={option?.value ?? ""}>
           {optionLabel(option, optionIndex)}
         </MenuItem>

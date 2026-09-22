@@ -1,27 +1,31 @@
 import { Button, IconButton, Stack, TextField } from "@mui/material";
 import { useEffect } from "react";
-import { Controller, useFieldArray, type Control } from "react-hook-form";
+import { Controller, useFieldArray } from "react-hook-form";
+import * as yup from "yup";
 
 import { SvgColor } from "@/Components/SvgColor";
 
-import type { CreateFormFormValues } from "../../types/forms.type";
-import { SettingsFieldLabel } from "./settings-panel-fields";
+import { SettingsFieldLabel } from "../components/settings-panel-fields";
+import type {
+  InputCapability,
+  OptionsKey,
+  SettingsSectionProps,
+} from "./types";
 
 const MIN_OPTIONS = 2;
+const OPTION_MAX_LENGTH = 255;
 
-type InputOptionsListProps = {
-  control: Control<CreateFormFormValues>;
-  index: number;
-};
-
-export function InputOptionsList({ control, index }: InputOptionsListProps) {
+/**
+ * The option list behind the choice inputs. An input that just became
+ * option-based (a text question switched to multiple choice, say) starts with
+ * two rows to fill in.
+ */
+function OptionsSection({ control, index }: SettingsSectionProps) {
   const { fields, append, remove } = useFieldArray({
     control,
-    name: `inputs.${index}.options`,
+    name: `inputs.${index}.metadata`,
   });
 
-  // An input that just became option-based (a text question switched to
-  // multiple choice, say) starts with two rows to fill in.
   useEffect(() => {
     if (fields.length === 0) {
       append([{ value: "" }, { value: "" }]);
@@ -38,7 +42,7 @@ export function InputOptionsList({ control, index }: InputOptionsListProps) {
         <Stack key={option.id} direction="row" alignItems="center" gap="4px">
           <Controller
             control={control}
-            name={`inputs.${index}.options.${optionIndex}.value`}
+            name={`inputs.${index}.metadata.${optionIndex}.value`}
             defaultValue=""
             render={({ field, fieldState }) => (
               <TextField
@@ -76,3 +80,37 @@ export function InputOptionsList({ control, index }: InputOptionsListProps) {
     </Stack>
   );
 }
+
+export const optionsCapability: InputCapability = {
+  key: "options",
+  createDefaults: () => ({ metadata: [{ value: "" }, { value: "" }] }),
+  schemaFields: () => ({
+    metadata: yup
+      .array()
+      .of(
+        yup.object({
+          value: yup
+            .string()
+            .trim()
+            .max(OPTION_MAX_LENGTH, "نص الخيار طويل للغاية")
+            .required("نص الخيار مطلوب"),
+        }),
+      )
+      .min(MIN_OPTIONS, "يجب إضافة خيارين على الأقل")
+      .default([])
+      .required(),
+  }),
+  toPayload: (config, input, payload) => {
+    const settings = config as { payloadKey: OptionsKey };
+    payload[settings.payloadKey] = input.metadata
+      .map((option) => option.value?.trim())
+      .filter((value): value is string => Boolean(value));
+  },
+  fromResponse: (config, response, formValue) => {
+    const settings = config as { payloadKey: OptionsKey };
+    formValue.metadata = (response[settings.payloadKey] ?? []).map((value) => ({
+      value: value ?? "",
+    }));
+  },
+  SettingsSection: OptionsSection,
+};
