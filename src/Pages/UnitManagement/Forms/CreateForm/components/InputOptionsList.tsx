@@ -1,84 +1,78 @@
 import { Button, IconButton, Stack, TextField } from "@mui/material";
-import { Controller, type FieldArrayWithId } from "react-hook-form";
+import { useEffect } from "react";
+import { Controller, useFieldArray, type Control } from "react-hook-form";
 
 import { SvgColor } from "@/Components/SvgColor";
 
-import { type InputOptionsListProps } from "./input-item.types";
+import type { CreateFormFormValues } from "../../types/forms.type";
 import { SettingsFieldLabel } from "./settings-panel-fields";
 
 const MIN_OPTIONS = 2;
 
-export function InputOptionsList({
-  control,
-  index,
-  options,
-  onAddOption,
-  onRemoveOption,
-  readOnly = false,
-}: InputOptionsListProps) {
-  const canRemoveOption = options.length > MIN_OPTIONS;
+type InputOptionsListProps = {
+  control: Control<CreateFormFormValues>;
+  index: number;
+};
 
-  const handleRemoveOption = (optionIndex: number) => {
-    if (!canRemoveOption || readOnly) {
-      return;
+export function InputOptionsList({ control, index }: InputOptionsListProps) {
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: `inputs.${index}.options`,
+  });
+
+  // An input that just became option-based (a text question switched to
+  // multiple choice, say) starts with two rows to fill in.
+  useEffect(() => {
+    if (fields.length === 0) {
+      append([{ value: "" }, { value: "" }]);
     }
+  }, [append, fields.length]);
 
-    onRemoveOption(optionIndex);
-  };
+  const canRemoveOption = fields.length > MIN_OPTIONS;
 
   return (
     <Stack gap="8px">
       <SettingsFieldLabel>الخيارات</SettingsFieldLabel>
 
-      {options.map(
-        (
-          option: FieldArrayWithId<any, "inputs", "id">,
-          optionIndex: number,
-        ) => (
-          <Stack key={option.id} direction="row" alignItems="center" gap="4px">
-            <Controller
-              control={control}
-              name={`inputs.${index}.options.${optionIndex}.value`}
-              defaultValue=""
-              render={({ field, fieldState }) => (
-                <TextField
-                  {...field}
-                  value={field.value ?? ""}
-                  fullWidth
-                  placeholder={`الخيار ${optionIndex + 1}`}
-                  error={Boolean(fieldState.error)}
-                  helperText={fieldState.error?.message}
-                  disabled={readOnly}
-                />
-              )}
-            />
-
-            {readOnly ? null : (
-              <IconButton
-                type="button"
-                onClick={() => handleRemoveOption(optionIndex)}
-                disabled={!canRemoveOption}
-                sx={{ flexShrink: 0 }}
-              >
-                <SvgColor width={20} src="/assets/images/icons/delete.svg" />
-              </IconButton>
+      {fields.map((option, optionIndex) => (
+        <Stack key={option.id} direction="row" alignItems="center" gap="4px">
+          <Controller
+            control={control}
+            name={`inputs.${index}.options.${optionIndex}.value`}
+            defaultValue=""
+            render={({ field, fieldState }) => (
+              <TextField
+                {...field}
+                value={field.value ?? ""}
+                fullWidth
+                placeholder={`الخيار ${optionIndex + 1}`}
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+              />
             )}
-          </Stack>
-        ),
-      )}
+          />
 
-      {readOnly ? null : (
-        <Button
-          startIcon={
-            <SvgColor width={20} src="/assets/images/icons/plus-circle.svg" />
-          }
-          type="button"
-          onClick={() => onAddOption()}
-          sx={{ alignSelf: "flex-start" }}
-        >
-          إضافة خيار
-        </Button>
-      )}
+          <IconButton
+            type="button"
+            onClick={() => remove(optionIndex)}
+            disabled={!canRemoveOption}
+            sx={{ flexShrink: 0 }}
+          >
+            <SvgColor width={20} src="/assets/images/icons/delete.svg" />
+          </IconButton>
+        </Stack>
+      ))}
+
+      <Button
+        startIcon={
+          <SvgColor width={20} src="/assets/images/icons/plus-circle.svg" />
+        }
+        type="button"
+        onClick={() => append({ value: "" }, { shouldFocus: false })}
+        sx={{ alignSelf: "flex-start" }}
+      >
+        إضافة خيار
+      </Button>
     </Stack>
   );
 }

@@ -1,31 +1,22 @@
-import { Box, Button, Stack, TextField, Typography } from "@mui/material";
-import { useState } from "react";
-import {
-  Controller,
-  useWatch,
-  type Control,
-  type UseFormSetValue,
-} from "react-hook-form";
+import { Stack, TextField, Typography } from "@mui/material";
+import { Controller, useWatch, type Control } from "react-hook-form";
 
 import { SvgColor } from "@/Components/SvgColor";
 
-import { type InputTypeValue } from "../../types/forms.type";
-import { getInputTypeMeta } from "../form.constants";
+import type { CreateFormFormValues } from "../../types/forms.type";
+import { getInputType, type InputTypeDefinition } from "../input-types";
 import { InputFileSettings } from "./InputFileSettings";
 import { InputOptionsList } from "./InputOptionsList";
+import { InputPlaceholderSettings } from "./InputPlaceholderSettings";
 import { SettingsField, SettingsSwitchRow } from "./settings-panel-fields";
-import { useInputItem } from "./use-Input-item";
 
 type InputSettingsPanelProps = {
-  control: Control<any>;
+  control: Control<CreateFormFormValues>;
   index: number;
-  setValue: UseFormSetValue<any>;
 };
 
-function InputTypeTag({ type }: { type?: InputTypeValue }) {
-  const meta = getInputTypeMeta(type);
-
-  if (!meta) {
+function InputTypeTag({ definition }: { definition?: InputTypeDefinition }) {
+  if (!definition) {
     return null;
   }
 
@@ -43,7 +34,7 @@ function InputTypeTag({ type }: { type?: InputTypeValue }) {
         border: "1px solid rgba(178, 221, 255, 1)",
       }}
     >
-      <SvgColor width={14} src={meta.icon} color="rgba(24, 73, 169, 1)" />
+      <SvgColor width={14} src={definition.icon} color="rgba(24, 73, 169, 1)" />
       <Typography
         sx={{
           fontSize: 12,
@@ -53,42 +44,20 @@ function InputTypeTag({ type }: { type?: InputTypeValue }) {
           whiteSpace: "nowrap",
         }}
       >
-        {meta.label}
+        {definition.label}
       </Typography>
     </Stack>
   );
 }
 
-export function InputSettingsPanel({
-  control,
-  index,
-  setValue,
-}: InputSettingsPanelProps) {
-  const {
-    inputType,
-    options,
-    addOption,
-    removeOption,
-    shouldRenderOptions,
-    allowSpecificTypesValue,
-    fileDefaults,
-    fileTypeOptions,
-    maxFileCountOptions,
-    maxFileSizeOptions,
-  } = useInputItem({ control, index, setValue });
-
-  const paragraph = useWatch({
-    control,
-    name: `inputs.${index}.placeholder`,
-  }) as string | undefined;
-
-  // The field stays open once revealed, and starts open when editing a
-  // input that already has a paragraph.
-  const [paragraphOpen, setParagraphOpen] = useState(() =>
-    Boolean(paragraph?.trim()),
+/**
+ * Settings for the selected input. Sections come from the type's definition
+ * in `input-types.ts`, so a type only shows the settings it understands.
+ */
+export function InputSettingsPanel({ control, index }: InputSettingsPanelProps) {
+  const definition = getInputType(
+    useWatch({ control, name: `inputs.${index}.type` }),
   );
-
-  const supportsParagraph = inputType === "paragraph";
 
   return (
     <Stack
@@ -121,7 +90,7 @@ export function InputSettingsPanel({
           نوع العنصر
         </Typography>
 
-        <InputTypeTag type={inputType as InputTypeValue} />
+        <InputTypeTag definition={definition} />
       </Stack>
 
       <Controller
@@ -142,110 +111,32 @@ export function InputSettingsPanel({
         )}
       />
 
-      {inputType === "select" ? (
-        <Controller
+      {definition?.placeholder ? (
+        <InputPlaceholderSettings
           control={control}
-          name={`inputs.${index}.placeholder`}
-          defaultValue=""
-          render={({ field, fieldState }) => (
-            <SettingsField label="النص الإرشادي للعنصر (اختياري)">
-              <TextField
-                {...field}
-                value={field.value ?? ""}
-                fullWidth
-                placeholder="أدخل النص الإرشادي للعنصر"
-                error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message}
-              />
-            </SettingsField>
-          )}
+          index={index}
+          config={definition.placeholder}
         />
       ) : null}
 
-      {supportsParagraph ? (
-        paragraphOpen ? (
-          <Controller
-            control={control}
-            name={`inputs.${index}.placeholder`}
-            defaultValue=""
-            render={({ field, fieldState }) => (
-              <SettingsField label="الفقرة">
-                <TextField
-                  {...field}
-                  value={field.value ?? ""}
-                  fullWidth
-                  multiline
-                  rows={3}
-                  placeholder="أدخل الفقرة"
-                  error={Boolean(fieldState.error)}
-                  helperText={fieldState.error?.message}
-                />
-              </SettingsField>
-            )}
+      {definition?.optionsKey ? (
+        <InputOptionsList control={control} index={index} />
+      ) : null}
+
+      {definition?.file ? <InputFileSettings control={control} index={index} /> : null}
+
+      <Controller
+        control={control}
+        name={`inputs.${index}.is_required`}
+        defaultValue={false}
+        render={({ field }) => (
+          <SettingsSwitchRow
+            label="العنصر مطلوب"
+            checked={Boolean(field.value)}
+            onChange={field.onChange}
           />
-        ) : (
-          <Button
-            type="button"
-            onClick={() => setParagraphOpen(true)}
-            startIcon={
-              <SvgColor
-                width={20}
-                src="/assets/images/icons/form/add.svg"
-                color="rgba(22, 22, 22, 1)"
-              />
-            }
-            sx={{
-              alignSelf: "flex-start",
-              height: 32,
-              px: "12px",
-              fontSize: 14,
-              fontWeight: 500,
-              lineHeight: "20px",
-              color: "rgba(22, 22, 22, 1)",
-            }}
-          >
-            إضافة فقرة
-          </Button>
-        )
-      ) : null}
-
-      {shouldRenderOptions ? (
-        <InputOptionsList
-          control={control}
-          index={index}
-          inputType={inputType}
-          options={options}
-          onAddOption={addOption}
-          onRemoveOption={removeOption}
-        />
-      ) : null}
-
-      {inputType === "file" ? (
-        <InputFileSettings
-          control={control}
-          index={index}
-          allowSpecificTypesValue={allowSpecificTypesValue}
-          fileDefaults={fileDefaults}
-          fileTypeOptions={fileTypeOptions}
-          maxFileCountOptions={maxFileCountOptions}
-          maxFileSizeOptions={maxFileSizeOptions}
-        />
-      ) : null}
-
-      <Box>
-        <Controller
-          control={control}
-          name={`inputs.${index}.is_required`}
-          defaultValue={false}
-          render={({ field }) => (
-            <SettingsSwitchRow
-              label="العنصر مطلوب"
-              checked={Boolean(field.value)}
-              onChange={field.onChange}
-            />
-          )}
-        />
-      </Box>
+        )}
+      />
     </Stack>
   );
 }

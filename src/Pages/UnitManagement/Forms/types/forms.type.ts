@@ -32,11 +32,6 @@ export type InputFileSettingsFormValue = {
   maxFileSize: number;
 };
 
-export type InputScaleSettingsFormValue = {
-  from: number;
-  to: number;
-};
-
 export type InputFormValue = {
   id?: number;
   type: InputTypeValue;
@@ -77,11 +72,6 @@ export type CreateFormPayload = {
   inputs: FormInputPayload[];
   deleted_input_ids?: number[] | null;
   is_published: boolean;
-};
-
-export type FormLinearScaleOptionsResponse = {
-  from: string | number;
-  to: string | number;
 };
 
 export type FormFileUploadOptionsResponse = {

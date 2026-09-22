@@ -1,11 +1,12 @@
 import { Stack } from "@mui/material";
-import { Control, FieldArrayWithId } from "react-hook-form";
+import type { Control, FieldArrayWithId } from "react-hook-form";
 
+import type { CreateFormFormValues } from "../../types/forms.type";
 import { InputItem } from "./InputItem";
 
 type InputsBuilderProps = {
-  control: Control<any>;
-  inputs: FieldArrayWithId<any, "inputs", "id">[];
+  control: Control<CreateFormFormValues>;
+  inputs: FieldArrayWithId<CreateFormFormValues, "inputs", "id">[];
   selectedInputIndex: number;
   onSelectInput: (index: number) => void;
   onDuplicateInput: (index: number) => void;

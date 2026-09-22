@@ -21,12 +21,11 @@ import {
   type InputTypeValue,
 } from "../types/forms.type";
 import {
-  createDefaultInput,
   getFormDefaultValues,
   mapFormDetailsToFormValues,
   mapInputsToPayload,
-  MAX_FILE_SIZE_DEFAULT,
 } from "./form.constants";
+import { cloneInput, createDefaultInput } from "./input-types";
 import { formFormSchema } from "./form.schema";
 
 type UseFormFormArgs = {
@@ -182,37 +181,13 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
       return;
     }
 
-    const values = watch("inputs") ?? [];
-    const input = values[index];
+    const input = (watch("inputs") ?? [])[index];
 
     if (!input) {
       return;
     }
 
-    insert(index + 1, {
-      ...input,
-      id: undefined,
-      placeholder: input.placeholder ?? "",
-      options: input.options
-        ? input.options.map((option) => ({
-            value: option?.value ?? "",
-          }))
-        : [],
-      file_settings: {
-        allowSpecificTypes: Boolean(input.file_settings?.allowSpecificTypes),
-        allowedTypes: input.file_settings?.allowedTypes
-          ? [...input.file_settings.allowedTypes]
-          : [],
-        maxFiles:
-          input.file_settings?.maxFiles !== undefined
-            ? input.file_settings.maxFiles
-            : 1,
-        maxFileSize:
-          input.file_settings?.maxFileSize !== undefined
-            ? input.file_settings.maxFileSize
-            : MAX_FILE_SIZE_DEFAULT,
-      },
-    });
+    insert(index + 1, cloneInput(input));
 
     setSelectedInputIndex(index + 1);
   };

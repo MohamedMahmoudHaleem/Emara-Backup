@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import { SvgColor } from "@/Components/SvgColor";
 
 import { type InputTypeValue } from "../../types/forms.type";
-import { INPUT_TYPE_GROUPS } from "../form.constants";
+import { INPUT_TYPE_GROUPS } from "../input-types";
 
 type InputElementsPanelProps = {
   onSelectType: (type: InputTypeValue) => void;

@@ -164,7 +164,6 @@ export default function CreateForm({
                   key={inputs[selectedInputIndex]?.id}
                   control={control}
                   index={selectedInputIndex}
-                  setValue={setValue}
                 />
               </Box>
             )}

@@ -1,60 +1,24 @@
-import {
-  Box,
-  IconButton,
-  MenuItem,
-  Radio,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
-import { LocalizationProvider, TimePicker } from "@mui/x-date-pickers";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { ar } from "date-fns/locale";
-import { useFormState, useWatch } from "react-hook-form";
+import { Box, IconButton, Stack, Typography } from "@mui/material";
+import { useFormState, useWatch, type Control } from "react-hook-form";
 
-import CustomCheckbox from "@/Components/CustomCheckbox";
-import DateInput from "@/Components/DateInput";
-import FileInput from "@/Components/FileInput/FileInput";
 import { SvgColor } from "@/Components/SvgColor";
-import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
-import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 
-import { type InputItemProps } from "./input-item.types";
+import type { CreateFormFormValues } from "../../types/forms.type";
+import { InputPreview } from "./InputPreview";
 
-const BYTES_IN_MB = 1048576;
-
-type OptionValue = { value?: string } | undefined;
-
-/**
- * Builds the drop-zone hint from the input's file settings so the preview
- * always states the limits configured in the settings panel.
- */
-function buildFileHint({
-  maxFiles,
-  maxFileSize,
-  allowedTypeLabels,
-}: {
-  maxFiles?: number;
-  maxFileSize?: number;
-  allowedTypeLabels: string[];
-}) {
-  const sizeInMb = Math.round((maxFileSize ?? BYTES_IN_MB) / BYTES_IN_MB);
-
-  let hint = `الحد الأقصى لحجم الملف المسموح به هو ${sizeInMb} ميجابايت`;
-
-  if ((maxFiles ?? 1) > 1) {
-    hint += `، ويمكن رفع حتى ${maxFiles} ملفات`;
-  }
-
-  if (allowedTypeLabels.length) {
-    hint += `، وتشمل الصيغ المدعومة ${allowedTypeLabels.join(" و ")}`;
-  }
-
-  return `${hint}.`;
-}
+export type InputItemProps = {
+  control: Control<CreateFormFormValues>;
+  index: number;
+  selected?: boolean;
+  disableRemove: boolean;
+  onSelect: () => void;
+  onDuplicate: () => void;
+  onRemove: () => void;
+  readOnly?: boolean;
+};
 
 /**
- * Editing happens in the settings panel, so a input's validation errors
+ * Editing happens in the settings panel, so an input's validation errors
  * would otherwise be invisible unless it happens to be selected. Surface the
  * first message on the preview card instead.
  */
@@ -94,54 +58,10 @@ export function InputItem({
   onRemove,
   readOnly = false,
 }: InputItemProps) {
-  const { enums } = useEnums();
-
   const { errors } = useFormState({ control, name: `inputs.${index}` });
-  const errorMessage = findFirstErrorMessage(
-    (errors as Record<string, any>)?.inputs?.[index],
-  );
+  const errorMessage = findFirstErrorMessage(errors.inputs?.[index]);
 
-  const input = useWatch({ control, name: `inputs.${index}` }) as
-    | {
-        type?: string;
-        label?: string;
-        placeholder?: string;
-        is_required?: boolean;
-        options?: OptionValue[];
-        file_settings?: {
-          allowSpecificTypes?: boolean;
-          allowedTypes?: string[];
-          maxFiles?: number;
-          maxFileSize?: number;
-        };
-        scale_settings?: { from?: number; to?: number };
-      }
-    | undefined;
-
-  const inputType = input?.type;
-  const options = input?.options ?? [];
-
-  const placeholderText = input?.placeholder?.trim() ?? "";
-
-  const fileTypeOptions: Array<{ value: string; label: string }> =
-    enums?.forms?.inputs?.option_file_type ?? [];
-
-  const allowedTypeLabels = input?.file_settings?.allowSpecificTypes
-    ? (input.file_settings.allowedTypes ?? []).map(
-        (value) =>
-          fileTypeOptions.find((option) => option.value === value)?.label ??
-          value,
-      )
-    : [];
-
-  const optionLabel = (option: OptionValue, optionIndex: number) =>
-    option?.value?.trim() ? option.value : `الخيار ${optionIndex + 1}`;
-
-  const fileHint = buildFileHint({
-    maxFiles: input?.file_settings?.maxFiles,
-    maxFileSize: input?.file_settings?.maxFileSize,
-    allowedTypeLabels,
-  });
+  const input = useWatch({ control, name: `inputs.${index}` });
 
   return (
     <Box
@@ -208,130 +128,7 @@ export function InputItem({
             ) : null}
           </Typography>
 
-          {inputType === "text" || inputType === "textarea" ? (
-            <TextField
-              disabled
-              fullWidth
-              multiline
-              rows={3}
-              placeholder={input?.placeholder ?? ""}
-              sx={{
-                // The field is disabled for preview, but the paragraph
-                // inside it still has to be readable.
-                "& textarea::placeholder": {
-                  color: "rgba(56, 66, 80, 1)",
-                  WebkitTextFillColor: "rgba(56, 66, 80, 1)",
-                  opacity: 1,
-                },
-              }}
-            />
-          ) : null}
-
-          {inputType === "radio" ? (
-            <Stack gap="8px">
-              {options.map((option, optionIndex) => (
-                <Stack
-                  key={optionIndex}
-                  direction="row"
-                  alignItems="center"
-                  gap="8px"
-                >
-                  <Radio disabled sx={{ p: 0 }} />
-                  <Typography sx={{ fontSize: 16 }}>
-                    {optionLabel(option, optionIndex)}
-                  </Typography>
-                </Stack>
-              ))}
-            </Stack>
-          ) : null}
-
-          {inputType === "checkbox" ? (
-            <Stack>
-              {options.map((option, optionIndex) => (
-                <Stack key={optionIndex} direction="row" alignItems="center">
-                  <CustomCheckbox isDisabled sx={{ p: 0 }} />
-                  <Typography sx={{ fontSize: 16 }}>
-                    {optionLabel(option, optionIndex)}
-                  </Typography>
-                </Stack>
-              ))}
-            </Stack>
-          ) : null}
-
-          {inputType === "select" ? (
-            <TextField
-              select
-              disabled
-              fullWidth
-              value=""
-              slotProps={{
-                select: {
-                  displayEmpty: true,
-                  renderValue: () => (
-                    <Box
-                      component="span"
-                      sx={{ color: "rgba(108, 115, 127, 1)" }}
-                    >
-                      {placeholderText}
-                    </Box>
-                  ),
-                },
-              }}
-            >
-              {options.map((option, optionIndex) => (
-                <MenuItem key={optionIndex} value={option?.value ?? ""}>
-                  {optionLabel(option, optionIndex)}
-                </MenuItem>
-              ))}
-            </TextField>
-          ) : null}
-
-          {inputType === "file" ? (
-            <FileInput
-              id="attachments"
-              multiple
-              control={control}
-              errorMessage={""}
-              accept={ACCEPTED_FILE_TYPES}
-              disabled
-              hint={fileHint}
-            />
-          ) : null}
-
-          {inputType === "date" ? <DateInput isDisabled /> : null}
-
-          {inputType === "time" ? (
-            <LocalizationProvider
-              dateAdapter={AdapterDateFns}
-              adapterLocale={ar}
-            >
-              <TimePicker
-                disabled
-                value={null}
-                slots={{
-                  openPickerIcon: () => (
-                    <SvgColor
-                      width={20}
-                      src="/assets/images/icons/timing.svg"
-                      color="rgba(22, 22, 22, 1)"
-                    />
-                  ),
-                }}
-                slotProps={{
-                  inputAdornment: { sx: { ml: 0, mr: 1 } },
-                  openPickerButton: {
-                    sx: { p: 0, width: "20px", height: "20px" },
-                  },
-                  textField: {
-                    size: "small",
-                    fullWidth: true,
-                    variant: "outlined",
-                    sx: { minHeight: "40px" },
-                  },
-                }}
-              />
-            </LocalizationProvider>
-          ) : null}
+          {input ? <InputPreview control={control} input={input} /> : null}
 
           {errorMessage ? (
             <Typography sx={{ fontSize: 14, color: "error.main" }}>

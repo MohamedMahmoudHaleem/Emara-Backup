@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 
-import CreateForm from "../../CreateForm/CreateForm";
+import CreateForm from "../CreateForm/CreateForm";
 
 export default function ViewForm() {
   const { id } = useParams<{ id: string }>();

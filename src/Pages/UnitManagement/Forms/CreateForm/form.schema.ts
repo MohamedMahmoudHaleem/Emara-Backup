@@ -1,11 +1,15 @@
 import * as yup from "yup";
 
-import {
-  type CreateFormFormValues,
-  type InputTypeValue,
-} from "../types/forms.type";
+import { type CreateFormFormValues, type InputTypeValue } from "../types/forms.type";
 
-import { MAX_FILE_SIZE_DEFAULT } from "./form.constants";
+import { getDefaultFileSettings, getInputType, hasOptions } from "./input-types";
+
+/**
+ * Inputs that carry a paragraph body accept a longer placeholder; the rest are
+ * short hints.
+ */
+const usesLongPlaceholder = (type: InputTypeValue) =>
+  Boolean(getInputType(type)?.placeholder?.fromDescription);
 
 export const formFormSchema = yup.object({
   title: yup
@@ -32,7 +36,7 @@ export const formFormSchema = yup.object({
           .string()
           .trim()
           .when("type", {
-            is: (val: InputTypeValue) => val === "text" || val === "textarea",
+            is: usesLongPlaceholder,
             then: (placeholderSchema) =>
               placeholderSchema.max(1000, "الفقرة طويلة للغاية"),
             otherwise: (placeholderSchema) =>
@@ -40,6 +44,9 @@ export const formFormSchema = yup.object({
           })
           .default(""),
         is_required: yup.boolean().required(),
+        // Types without an option list simply ignore whatever is left in the
+        // array, so an input can switch type without losing (or tripping over)
+        // its options.
         options: yup
           .array()
           .of(
@@ -52,63 +59,27 @@ export const formFormSchema = yup.object({
             }),
           )
           .when("type", {
-            is: (val: InputTypeValue) =>
-              ["multiple_choice", "checkboxes", "dropdown_list"].includes(val),
+            is: (type: InputTypeValue) => hasOptions(type),
             then: (optionsSchema) =>
               optionsSchema.min(2, "يجب إضافة خيارين على الأقل"),
-            otherwise: (optionsSchema) => optionsSchema.max(0),
+            otherwise: (optionsSchema) => optionsSchema,
           })
           .default([])
           .required(),
-        file_settings: yup.lazy((_value, context) => {
-          if (context.parent?.type === "file_upload") {
-            return yup
-              .object({
-                allowSpecificTypes: yup.boolean().default(false),
-                allowedTypes: yup
-                  .array()
-                  .of(yup.string().trim().required())
-                  .when("allowSpecificTypes", {
-                    is: true,
-                    then: (arraySchema) =>
-                      arraySchema.min(1, "حدد نوع ملف واحد على الأقل"),
-                    otherwise: (arraySchema) => arraySchema.max(0),
-                  }),
-                maxFiles: yup
-                  .number()
-                  .min(1, "يجب اختيار ملف واحد على الأقل")
-                  .max(10, "يمكن رفع 10 ملفات كحد أقصى")
-                  .required("عدد الملفات مطلوب"),
-                maxFileSize: yup
-                  .number()
-                  .required("الحد الأقصى لحجم الملف مطلوب"),
-              })
-              .default({
-                allowSpecificTypes: false,
-                allowedTypes: [],
-                maxFiles: 1,
-                maxFileSize: MAX_FILE_SIZE_DEFAULT,
-              });
-          }
-
-          return yup
-            .object({
-              allowSpecificTypes: yup.boolean().default(false),
-              allowedTypes: yup
-                .array()
-                .of(yup.string().trim().required())
-                .max(0)
-                .default([]),
-              maxFiles: yup.number().nullable().default(null),
-              maxFileSize: yup.number().nullable().default(null),
-            })
-            .default({
-              allowSpecificTypes: false,
-              allowedTypes: [],
-              maxFiles: null,
-              maxFileSize: null,
-            });
-        }),
+        file_settings: yup
+          .object({
+            allowSpecificTypes: yup.boolean().default(false),
+            allowedTypes: yup.array().of(yup.string().trim().required()).default([]),
+            maxFiles: yup
+              .number()
+              .min(1, "يجب اختيار ملف واحد على الأقل")
+              .max(10, "يمكن رفع 10 ملفات كحد أقصى")
+              .required("عدد الملفات مطلوب"),
+            maxFileSize: yup
+              .number()
+              .required("الحد الأقصى لحجم الملف مطلوب"),
+          })
+          .default(() => getDefaultFileSettings()),
       }),
     )
     .min(1, "يجب إضافة سؤال واحد على الأقل")
