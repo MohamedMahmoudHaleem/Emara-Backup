@@ -105,7 +105,9 @@ export default function FormsList() {
             renderValue: (row) => (
               <CustomSwitch
                 checked={row?.is_published}
-                disabled={toggleStatus?.isPending}
+                disabled={
+                  toggleStatus?.isPending && toggleStatus.variables === row?.id
+                }
                 onClick={() => toggleStatus?.mutate(row?.id)}
               />
             ),
