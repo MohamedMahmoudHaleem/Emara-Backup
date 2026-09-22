@@ -1,0 +1,353 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
+import { useFieldArray, useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
+
+import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
+import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
+import useToaster from "@utils/hooks/useSnackbar";
+
+import {
+  createFormService,
+  editFormService,
+  showFormService,
+} from "@/services/form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import {
+  QuestionFormValue,
+  type CreateFormFormValues,
+  type CreateFormPayload,
+  type FormDetailsApiResponse,
+  type QuestionTypeValue,
+} from "../types/forms.type";
+import {
+  createDefaultQuestion,
+  getFormDefaultValues,
+  mapFormDetailsToFormValues,
+  mapInputsToPayload,
+  MAX_FILE_SIZE_DEFAULT,
+} from "./form.constants";
+import { formFormSchema } from "./form.schema";
+
+type UseFormFormArgs = {
+  mode?: "create" | "edit" | "view";
+  formId?: number;
+};
+
+export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
+  const isEditMode = mode === "edit";
+  const isViewMode = mode === "view";
+  const isReadOnly = mode === "view";
+
+  const navigate = useNavigate();
+  const toast = useToaster();
+  const queryClient = useQueryClient();
+
+  const {
+    data: formDetailsResponse,
+    isLoading: isLoadingDetails,
+    isFetching: isFetchingDetails,
+    isError: isDetailsError,
+  } = useQuery<FormDetailsApiResponse>({
+    queryKey: ["form-details", formId],
+    queryFn: () => showFormService({ id: formId as number }),
+    enabled: (isEditMode || isViewMode) && Boolean(formId),
+  });
+
+  const formDetails = formDetailsResponse?.data;
+
+  useEffect(() => {
+    if (!isDetailsError) {
+      return;
+    }
+
+    toast.error({
+      title: "حدث خطأ غير متوقع",
+      msg: "تعذر تحميل بيانات الإستبيان.",
+    });
+  }, [isDetailsError, toast]);
+
+  const editInitialValues = useMemo(() => {
+    if ((!isEditMode && !isViewMode) || !formDetails) {
+      return undefined;
+    }
+
+    return mapFormDetailsToFormValues(formDetails);
+  }, [isEditMode, isViewMode, formDetails]);
+
+  const createModeDefaults = useMemo(getFormDefaultValues, []);
+  const formDefaultValues = useMemo(
+    () =>
+      (isEditMode || isViewMode) && editInitialValues
+        ? editInitialValues
+        : createModeDefaults,
+    [createModeDefaults, editInitialValues, isEditMode, isViewMode],
+  );
+
+  const { control, handleSubmit, reset, watch, setValue, setError } =
+    useForm<CreateFormFormValues>({
+      resolver: yupResolver(formFormSchema),
+      defaultValues: formDefaultValues,
+    });
+
+  useEffect(() => {
+    if ((isEditMode || isViewMode) && editInitialValues) {
+      reset(editInitialValues);
+    }
+  }, [editInitialValues, isEditMode, isViewMode, reset]);
+
+  const {
+    fields: inputs,
+    append,
+    remove,
+    insert,
+  } = useFieldArray<CreateFormFormValues, "inputs">({
+    control,
+    name: "inputs",
+  });
+
+  const formMutation = useMutation({
+    mutationFn: (payload: CreateFormPayload) => {
+      if (isEditMode && formId) {
+        return editFormService({ id: formId, sendData: payload });
+      }
+
+      return createFormService({ sendData: payload });
+    },
+    onSuccess: () => {
+      toast.success({
+        title: isEditMode ? "تم تحديث الإستبيان" : "تم إنشاء الإستبيان",
+        msg: isEditMode
+          ? "تم تحديث الإستبيان بنجاح."
+          : "تم إرسال الإستبيان بنجاح.",
+      });
+      queryClient.invalidateQueries({ queryKey: ["get-forms"] });
+      invalidateChartQueries(queryClient, "forms");
+
+      if (isEditMode && formId) {
+        queryClient.invalidateQueries({
+          queryKey: ["form-details", formId],
+        });
+      }
+
+      if (!isEditMode) {
+        reset(getFormDefaultValues());
+      }
+
+      navigate("/services/other-services/forms");
+    },
+    onError: (err: any) => {
+      handleFormErrors(err, setError);
+      toast.error({
+        title: "حدث خطأ غير متوقع",
+        msg: isEditMode
+          ? "تعذر تحديث الإستبيان. حاول مرة أخرى."
+          : "تعذر إنشاء الإستبيان. حاول مرة أخرى.",
+      });
+    },
+  });
+
+  const [selectedQuestionIndex, setSelectedQuestionIndex] = useState(0);
+
+  // Keep the selection inside the array as inputs are added or removed.
+  useEffect(() => {
+    if (inputs.length === 0) {
+      return;
+    }
+
+    if (selectedQuestionIndex > inputs.length - 1) {
+      setSelectedQuestionIndex(inputs.length - 1);
+    }
+  }, [inputs.length, selectedQuestionIndex]);
+
+  const handleSelectQuestion = (index: number) => {
+    if (isReadOnly) {
+      return;
+    }
+
+    setSelectedQuestionIndex(index);
+  };
+
+  const handleAddQuestion = (type: QuestionTypeValue = "paragraph") => {
+    if (isReadOnly || !append) {
+      return;
+    }
+
+    append(createDefaultQuestion(type));
+    setSelectedQuestionIndex(inputs.length);
+  };
+
+  const handleDuplicateQuestion = (index: number) => {
+    if (isReadOnly) {
+      return;
+    }
+
+    const values = watch("inputs") ?? [];
+    const question = values[index];
+
+    if (!question) {
+      return;
+    }
+
+    insert(index + 1, {
+      ...question,
+      id: undefined,
+      placeholder: question.placeholder ?? "",
+      options: question.options
+        ? question.options.map((option) => ({
+            value: option?.value ?? "",
+          }))
+        : [],
+      file_settings: {
+        allowSpecificTypes: Boolean(question.file_settings?.allowSpecificTypes),
+        allowedTypes: question.file_settings?.allowedTypes
+          ? [...question.file_settings.allowedTypes]
+          : [],
+        maxFiles:
+          question.file_settings?.maxFiles !== undefined
+            ? question.file_settings.maxFiles
+            : 1,
+        maxFileSize:
+          question.file_settings?.maxFileSize !== undefined
+            ? question.file_settings.maxFileSize
+            : MAX_FILE_SIZE_DEFAULT,
+      },
+      scale_settings: {
+        from:
+          question.scale_settings?.from !== undefined
+            ? question.scale_settings.from
+            : 1,
+        to:
+          question.scale_settings?.to !== undefined
+            ? question.scale_settings.to
+            : 5,
+      },
+    });
+
+    setSelectedQuestionIndex(index + 1);
+  };
+
+  const handleRemoveQuestion = (index: number) => {
+    if (isReadOnly) {
+      return;
+    }
+
+    if (inputs.length === 1) {
+      return;
+    }
+
+    remove(index);
+
+    setSelectedQuestionIndex((current) => {
+      if (index < current) {
+        return current - 1;
+      }
+
+      // The removed question was selected: fall back to the previous one.
+      if (index === current) {
+        return Math.max(0, current - 1);
+      }
+
+      return current;
+    });
+  };
+
+  const handleFormSubmit = handleSubmit((formValues) => {
+    if (isReadOnly) {
+      return;
+    }
+
+    const originalQuestionIds =
+      formDetails?.inputs
+        ?.map((item) => item.id)
+        .filter((id): id is number => typeof id === "number") ?? [];
+
+    const currentQuestionIds = formValues.inputs
+      .map((question: QuestionFormValue) => question.id)
+      .filter((id): id is number => typeof id === "number");
+
+    const removedQuestionIds = isEditMode
+      ? originalQuestionIds.filter(
+          (originalId) => !currentQuestionIds.includes(originalId),
+        )
+      : [];
+
+    const payload: CreateFormPayload = {
+      title: formValues.form_name.trim(),
+      description: formValues.description,
+      inputs: mapInputsToPayload(formValues.inputs),
+    };
+
+    if (isEditMode) {
+      payload.deleted_question_ids =
+        removedQuestionIds.length > 0 ? removedQuestionIds : null;
+    }
+
+    formMutation.mutate(payload);
+  });
+
+  const handleReset = () => {
+    if (isReadOnly) {
+      return;
+    }
+
+    if (isEditMode) {
+      if (editInitialValues) {
+        reset(editInitialValues);
+      }
+    } else {
+      reset(getFormDefaultValues());
+    }
+
+    formMutation.reset();
+  };
+
+  const pageTitle = isViewMode
+    ? "عرض طلب الإستبيان"
+    : isEditMode
+      ? " تعديل طلب الاستبيان"
+      : "إضافة طلب جديد";
+  const pageDescription = isViewMode
+    ? "عرض تفاصيل الإستبيان الخاصة بك"
+    : isEditMode
+      ? "قم بتعديل تفاصيل الإستبيان الخاصة بك"
+      : "أنشىء الإستبيان الخاصة بك";
+  const workspaceTitle = isViewMode
+    ? "معاينة طلب الاستبيان الخاص بك"
+    : isEditMode
+      ? "تعديل طلب الاستبيان الخاص بك"
+      : "مساحة إنشاء الاستبيان الخاص بك";
+  const submitLabel = isEditMode ? "حفظ التغييرات" : "إرسال";
+
+  const isDetailsLoading =
+    (isEditMode || isViewMode) && (isLoadingDetails || isFetchingDetails);
+  const isDetailsMissing =
+    (isEditMode || isViewMode) &&
+    !isDetailsLoading &&
+    !isDetailsError &&
+    (!formId || !formDetails);
+
+  return {
+    isEditMode,
+    isViewMode,
+    isReadOnly,
+    control,
+    inputs,
+    setValue,
+    selectedQuestionIndex,
+    handleSelectQuestion,
+    handleAddQuestion,
+    handleDuplicateQuestion,
+    handleRemoveQuestion,
+    handleFormSubmit,
+    handleReset,
+    pageTitle,
+    pageDescription,
+    workspaceTitle,
+    submitLabel,
+    isDetailsLoading,
+    isDetailsMissing,
+    isSubmitting: isReadOnly ? false : formMutation.isPending,
+    data: formDetailsResponse,
+  };
+}

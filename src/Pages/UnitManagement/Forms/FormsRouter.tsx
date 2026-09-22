@@ -2,7 +2,8 @@ import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
 const FormsList = lazy(() => import("./FormsList/FormsList"));
-// const ShowForm = lazy(() => import("./ShowForm/ShowForm"));
+const ViewForm = lazy(() => import("./ViewForm/ViewForm"));
+const CreateForm = lazy(() => import("./CreateForm/CreateForm"));
 
 const FormsRouter = () => {
   return useRoutes([
@@ -10,10 +11,14 @@ const FormsRouter = () => {
       index: true,
       element: <FormsList />,
     },
-    // {
-    //   path: ":id",
-    //   element: <ShowForm />,
-    // },
+    {
+      path: ":id",
+      element: <ViewForm />,
+    },
+    {
+      path: "create",
+      element: <CreateForm />,
+    },
     {
       path: "*",
       element: <Navigate to="/404" replace />,
