@@ -94,10 +94,6 @@ export default function FormsList() {
     queryKey: ["get-forms", currentPage, filters],
   });
 
-  console.log("====================================");
-  console.log(data?.counts);
-  console.log("====================================");
-
   return (
     <Box>
       <SectionTitle title="إدارة ومتابعة النماذج" />
