@@ -49,11 +49,14 @@ export const mapInputResponseToFormValue = (
   const formValue: InputFormValue = {
     id: input.id,
     type: inputType,
-    label: input.title ?? "",
+    label: input.label ?? "",
     placeholder: "",
     is_required: Boolean(input.is_required),
-    metadata: [],
+    options: [],
+    limits: { min: 1, max: 255 },
     file_settings: getDefaultFileSettings(),
+    date_settings: { min: "", max: "", calendarType: "" },
+    time_settings: { time: "" },
   };
 
   for (const [key, config] of capabilityEntries(

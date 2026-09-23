@@ -32,15 +32,34 @@ export type InputFileSettingsFormValue = {
   maxFileSize: number;
 };
 
+export type InputLimitsFormValue = {
+  min: number;
+  max: number;
+};
+
+export type InputDateSettingsFormValue = {
+  /** `Y-m-d` string, as the API expects. */
+  min: string;
+  max: string;
+  calendarType: string;
+};
+
+export type InputTimeSettingsFormValue = {
+  time: string;
+};
+
 export type InputFormValue = {
   id?: number;
   type: InputTypeValue;
   label: string;
   placeholder?: string;
   is_required: boolean;
-  /** Capability-owned data (option rows for now; re-typed later). */
-  metadata: InputOptionFormValue[];
+  /** Capability-owned data. */
+  options: InputOptionFormValue[];
+  limits: InputLimitsFormValue;
   file_settings: InputFileSettingsFormValue;
+  date_settings: InputDateSettingsFormValue;
+  time_settings: InputTimeSettingsFormValue;
 };
 
 export type CreateFormFormValues = {
@@ -50,36 +69,37 @@ export type CreateFormFormValues = {
   is_published: boolean;
 };
 
+/**
+ * The API `metadata` object. Fields are type-specific: `min`/`max` are lengths
+ * for text/textarea and dates (`Y-m-d`) for date; the rest map to their types.
+ */
+export type FormInputMetadata = {
+  min?: number | string;
+  max?: number | string;
+  allow_types?: boolean;
+  types?: string[];
+  max_files?: number;
+  max_file_size?: number;
+  options?: string[];
+  calendar_type?: string;
+  time?: string;
+};
+
 export type FormInputPayload = {
-  label: string;
   type: InputTypeValue;
-  is_required: boolean;
-  id?: number;
+  label: string;
   placeholder?: string;
-  radio_options?: string[];
-  checkbox_options?: string[];
-  select_options?: string[];
-  file_options?: {
-    is_allow_types: boolean;
-    types: string[];
-    max_files: number;
-    max_file_size: number;
-  };
+  is_required: boolean;
+  /** Provide only to update an existing input (edit mode). */
+  id?: number;
+  metadata?: FormInputMetadata;
 };
 
 export type CreateFormPayload = {
   title: string;
   description: string;
   inputs: FormInputPayload[];
-  deleted_input_ids?: number[] | null;
   is_published: boolean;
-};
-
-export type FormFileUploadOptionsResponse = {
-  is_allow_types: boolean;
-  types: string[];
-  max_files: number;
-  max_file_size: number;
 };
 
 export type FormTypeResponse = {
@@ -89,33 +109,31 @@ export type FormTypeResponse = {
 
 export type FormInputResponse = {
   id: number;
-  title: string;
   type: FormTypeResponse;
-  description?: string | null;
+  label: string;
   placeholder?: string | null;
   is_required: boolean;
-  radio_options?: string[];
-  checkbox_options?: string[];
-  select_options?: string[];
-  text_options?: string | null;
-  textarea_options?: string | null;
-  file_options?: FormFileUploadOptionsResponse;
+  metadata?: FormInputMetadata | null;
 };
 
 export type FormDetailsResponse = {
   id: number;
   title: string;
   description: string;
-  status: { label: string; value: string };
-  created_at?: {
+  is_published: boolean;
+  published_at?: {
     timestamp: number;
     string: string;
     human: string;
     date: string;
     time: string;
   };
+  abilities?: {
+    view: boolean;
+    update: boolean;
+    delete: boolean;
+  };
   inputs: FormInputResponse[];
-  is_published: boolean;
 };
 
 export type FormDetailsApiResponse = {

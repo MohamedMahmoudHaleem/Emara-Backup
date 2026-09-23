@@ -1,6 +1,9 @@
+import { dateCapability } from "./date";
 import { fileCapability, getDefaultFileSettings, MAX_FILE_SIZE_DEFAULT } from "./file";
+import { limitsCapability } from "./limits";
 import { optionsCapability } from "./options";
 import { placeholderCapability } from "./placeholder";
+import { timeCapability } from "./time";
 
 import type { CapabilityKey, InputCapability } from "./types";
 
@@ -15,4 +18,7 @@ export const CAPABILITIES = {
   placeholder: placeholderCapability,
   options: optionsCapability,
   file: fileCapability,
+  limits: limitsCapability,
+  date: dateCapability,
+  time: timeCapability,
 } satisfies Record<CapabilityKey, InputCapability>;

@@ -26,39 +26,6 @@ export const getDefaultFileSettings = (): InputFileSettingsFormValue => ({
   maxFileSize: MAX_FILE_SIZE_DEFAULT,
 });
 
-const apiToUiFileTypeMap: Record<string, string> = {
-  word: "word",
-  excel: "excel",
-  pdf: "pdf",
-  powerpoint: "powerpoint",
-  video: "video",
-  audio: "audio",
-  image: "image",
-};
-
-const uiToApiFileTypeMap: Record<string, string> = Object.fromEntries(
-  Object.entries(apiToUiFileTypeMap).map(([apiValue, uiValue]) => [
-    uiValue,
-    apiValue,
-  ]),
-);
-
-const convertApiFileTypeToUi = (value: string) =>
-  apiToUiFileTypeMap[value] ?? value;
-
-const convertUiFileTypeToApi = (value: string) =>
-  uiToApiFileTypeMap[value] ?? value;
-
-const mapApiFileTypesToUi = (types?: string[] | null) =>
-  (types ?? [])
-    .map((value) => convertApiFileTypeToUi(value))
-    .filter((value): value is string => Boolean(value));
-
-const mapUiFileTypesToApi = (types: string[]) =>
-  (types ?? [])
-    .map((value) => convertUiFileTypeToApi(value))
-    .filter((value): value is string => Boolean(value));
-
 const MAX_FILE_COUNT_OPTIONS = [1, 2, 3, 5, 10];
 
 const MAX_FILE_SIZE_OPTIONS = [
@@ -78,7 +45,7 @@ const FILE_SETTINGS_DEFAULTS = getDefaultFileSettings();
  */
 function FileSection({ control, index }: SettingsSectionProps) {
   const { enums } = useEnums();
-  const fileTypeOptions = enums?.forms?.inputs?.option_file_type ?? [];
+  const fileTypeOptions = enums?.inputs?.metadata?.file?.type ?? [];
 
   const allowSpecificTypesValue = Boolean(
     useWatch({
@@ -241,11 +208,12 @@ export const fileCapability: InputCapability = {
   }),
   toPayload: (_config, input, payload) => {
     const allowedFileTypes = input.file_settings.allowSpecificTypes
-      ? mapUiFileTypesToApi(input.file_settings.allowedTypes)
+      ? input.file_settings.allowedTypes
       : [];
 
-    payload.file_options = {
-      is_allow_types: Boolean(input.file_settings.allowSpecificTypes),
+    payload.metadata = {
+      ...(payload.metadata ?? {}),
+      allow_types: Boolean(input.file_settings.allowSpecificTypes),
       types: allowedFileTypes,
       max_files: Number(input.file_settings.maxFiles),
       max_file_size: Number(input.file_settings.maxFileSize),
@@ -253,13 +221,13 @@ export const fileCapability: InputCapability = {
   },
   fromResponse: (_config, response, formValue) => {
     formValue.file_settings = {
-      allowSpecificTypes: Boolean(response.file_options?.is_allow_types),
-      allowedTypes: response.file_options?.is_allow_types
-        ? mapApiFileTypesToUi(response.file_options?.types)
+      allowSpecificTypes: Boolean(response.metadata?.allow_types),
+      allowedTypes: response.metadata?.allow_types
+        ? response.metadata?.types ?? []
         : [],
-      maxFiles: Number(response.file_options?.max_files ?? 1),
+      maxFiles: Number(response.metadata?.max_files ?? 1),
       maxFileSize: Number(
-        response.file_options?.max_file_size ?? MAX_FILE_SIZE_DEFAULT,
+        response.metadata?.max_file_size ?? MAX_FILE_SIZE_DEFAULT,
       ),
     };
   },

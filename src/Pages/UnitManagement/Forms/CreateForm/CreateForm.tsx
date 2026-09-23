@@ -2,7 +2,7 @@ import Loader from "@/Components/Loader";
 import { Box, Stack, Typography } from "@mui/material";
 
 import SectionTitle from "@/Components/SectionTitle";
-import StatusChip, { StatusType } from "@/Components/StatusChip";
+import StatusChip from "@/Components/StatusChip";
 import { useNavigate } from "react-router-dom";
 import { FormFormHeader } from "./components/FormHeader";
 import { InputsBuilder } from "./components/InputsBuilder";
@@ -60,8 +60,15 @@ export default function CreateForm({
               : undefined
           }
         >
-          {data?.data?.status?.value ? (
-            <StatusChip status={data?.data?.status?.value as StatusType} />
+          {data?.data ? (
+            <StatusChip
+              status={"custom"}
+              text={data?.data?.is_published ? "تم النشر" : "مسودة"}
+              color={data?.data?.is_published ? "#085D3A" : "#4D5761"}
+              backgroundColor={
+                data?.data?.is_published ? "#ECFDF3" : "#F9FAFB"
+              }
+            />
           ) : null}
 
           <Typography
@@ -76,7 +83,7 @@ export default function CreateForm({
             component="span"
             color="text.secondary"
           >
-            تاريخ الطلب: {data?.data?.created_at?.human ?? "--"}
+            تاريخ الطلب: {data?.data?.published_at?.human ?? "--"}
           </Typography>
         </Stack>
       ) : null}

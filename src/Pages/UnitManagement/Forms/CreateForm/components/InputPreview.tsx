@@ -63,7 +63,7 @@ function OptionsPreview({
 }: InputPreviewProps & { controlType: "radio" | "checkbox" }) {
   return (
     <Stack gap="8px">
-      {(input.metadata ?? []).map((option, optionIndex) => (
+      {(input.options ?? []).map((option, optionIndex) => (
         <Stack
           key={optionIndex}
           direction="row"
@@ -113,7 +113,7 @@ function SelectPreview({ input }: InputPreviewProps) {
         },
       }}
     >
-      {(input.metadata ?? []).map((option, optionIndex) => (
+      {(input.options ?? []).map((option, optionIndex) => (
         <MenuItem key={optionIndex} value={option?.value ?? ""}>
           {optionLabel(option, optionIndex)}
         </MenuItem>
@@ -154,7 +154,7 @@ function FilePreview({ control, input }: InputPreviewProps) {
   const { enums } = useEnums();
 
   const fileTypeOptions: Array<{ value: string; label: string }> =
-    enums?.forms?.inputs?.option_file_type ?? [];
+    enums?.inputs?.metadata?.file?.type ?? [];
   const settings = input.file_settings;
 
   const allowedTypeLabels = settings?.allowSpecificTypes

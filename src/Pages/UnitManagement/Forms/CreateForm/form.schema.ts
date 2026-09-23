@@ -29,10 +29,16 @@ const BASE_INPUT_SHAPE: Record<string, yup.AnySchema> = {
     .max(255, "النص التوضيحي طويل للغاية")
     .default(""),
   is_required: yup.boolean().required(),
-  metadata: yup
+  options: yup
     .array()
     .of(yup.object({ value: yup.string().trim().default("") }))
     .default([]),
+  limits: yup
+    .object({
+      min: yup.number().default(1),
+      max: yup.number().default(255),
+    })
+    .default(() => ({ min: 1, max: 255 })),
   file_settings: yup
     .object({
       allowSpecificTypes: yup.boolean().default(false),
@@ -41,6 +47,18 @@ const BASE_INPUT_SHAPE: Record<string, yup.AnySchema> = {
       maxFileSize: yup.number().default(MAX_FILE_SIZE_DEFAULT),
     })
     .default(() => getDefaultFileSettings()),
+  date_settings: yup
+    .object({
+      min: yup.string().default(""),
+      max: yup.string().default(""),
+      calendarType: yup.string().default(""),
+    })
+    .default(() => ({ min: "", max: "", calendarType: "" })),
+  time_settings: yup
+    .object({
+      time: yup.string().default(""),
+    })
+    .default(() => ({ time: "" })),
 };
 
 /**
@@ -68,7 +86,7 @@ export const formFormSchema = yup.object({
   description: yup
     .string()
     .trim()
-    .max(1000, "الوصف طويل للغاية")
+    .max(5000, "الوصف طويل للغاية")
     .required("الوصف مطلوب"),
   inputs: yup
     .array()

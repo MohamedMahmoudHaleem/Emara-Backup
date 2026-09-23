@@ -6,7 +6,6 @@ import * as yup from "yup";
 import { SvgColor } from "@/Components/SvgColor";
 
 import { SettingsField } from "../components/settings-panel-fields";
-import { stripHtml } from "../form.utils";
 import type {
   InputCapability,
   PlaceholderSettings,
@@ -108,13 +107,10 @@ export const placeholderCapability: InputCapability = {
       payload.placeholder = input.placeholder.trim();
     }
   },
-  fromResponse: (config, response, formValue) => {
-    const settings = config as PlaceholderSettings;
-    // Paragraph bodies used to be saved as `description`, so fall back to it
-    // for records created before the switch to `placeholder`.
-    formValue.placeholder =
-      response.placeholder ??
-      (settings.fromDescription ? stripHtml(response.description) : "");
+  fromResponse: (_config, response, formValue) => {
+    // Paragraph bodies used to be saved under a different field; `placeholder`
+    // is the single source now.
+    formValue.placeholder = response.placeholder ?? "";
   },
   SettingsSection: PlaceholderSection,
 };

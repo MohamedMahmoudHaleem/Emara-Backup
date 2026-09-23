@@ -14,7 +14,6 @@ import {
 } from "@/services/form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
-  InputFormValue,
   type CreateFormFormValues,
   type CreateFormPayload,
   type FormDetailsApiResponse,
@@ -222,32 +221,12 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
       return;
     }
 
-    const originalInputIds =
-      formDetails?.inputs
-        ?.map((item) => item.id)
-        .filter((id): id is number => typeof id === "number") ?? [];
-
-    const currentInputIds = formValues.inputs
-      .map((input: InputFormValue) => input.id)
-      .filter((id): id is number => typeof id === "number");
-
-    const removedInputIds = isEditMode
-      ? originalInputIds.filter(
-          (originalId) => !currentInputIds.includes(originalId),
-        )
-      : [];
-
     const payload: CreateFormPayload = {
       title: formValues.title.trim(),
       description: formValues.description,
       inputs: mapInputsToPayload(formValues.inputs),
       is_published: formValues.is_published,
     };
-
-    if (isEditMode) {
-      payload.deleted_input_ids =
-        removedInputIds.length > 0 ? removedInputIds : null;
-    }
 
     formMutation.mutate(payload);
   });

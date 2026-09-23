@@ -9,16 +9,6 @@ import type {
   InputFormValue,
 } from "../../types/forms.type";
 
-/** Option lists are written to one of the `*_options` payload fields. */
-export type OptionsKey = Exclude<
-  {
-    [K in keyof FormInputPayload]: NonNullable<FormInputPayload[K]> extends string[]
-      ? K
-      : never;
-  }[keyof FormInputPayload],
-  undefined
->;
-
 /** How a type exposes the `placeholder` value (hint / paragraph body). */
 export type PlaceholderSettings = {
   /** Label above the field in the settings panel. */
@@ -34,16 +24,27 @@ export type PlaceholderSettings = {
   fromDescription?: boolean;
 };
 
-export type CapabilityKey = "placeholder" | "options" | "file";
+export type CapabilityKey =
+  | "placeholder"
+  | "options"
+  | "file"
+  | "limits"
+  | "date"
+  | "time";
 
 /**
- * The config a type can attach to each capability. `file: true` means "no
- * config"; the other two carry the settings their sections need.
+ * The config a type can attach to each capability. `true` means "no config";
+ * the others carry the settings their sections need.
  */
 export type CapabilityConfigs = {
   placeholder: PlaceholderSettings;
-  options: { payloadKey: OptionsKey };
+  /** Choice inputs; all map to `metadata.options` now. */
+  options: true;
   file: true;
+  /** Answer-length limits; `maxLimit` is the type's ceiling (255 text / 5000 textarea). */
+  limits: { maxLimit: number };
+  date: true;
+  time: true;
 };
 
 export type CapabilityConfig = CapabilityConfigs[CapabilityKey];

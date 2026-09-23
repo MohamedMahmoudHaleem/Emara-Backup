@@ -53,6 +53,7 @@ export const INPUT_TYPES = {
         label: "النص الإرشادي للعنصر (اختياري)",
         fromDescription: true,
       },
+      limits: { maxLimit: 255 },
     },
   },
   textarea: {
@@ -66,19 +67,20 @@ export const INPUT_TYPES = {
         addable: true,
         fromDescription: true,
       },
+      limits: { maxLimit: 5000 },
     },
   },
   date: {
     label: "التاريخ",
     icon: `${INPUT_ICONS_PATH}/date.svg`,
     group: "text",
-    capabilities: {},
+    capabilities: { date: true },
   },
   time: {
     label: "الوقت",
     icon: `${INPUT_ICONS_PATH}/time.svg`,
     group: "text",
-    capabilities: {},
+    capabilities: { time: true },
   },
   file: {
     label: "مرفقات",
@@ -92,20 +94,20 @@ export const INPUT_TYPES = {
     group: "choice",
     capabilities: {
       placeholder: { label: "النص الإرشادي للعنصر (اختياري)" },
-      options: { payloadKey: "select_options" },
+      options: true,
     },
   },
   radio: {
     label: "اختيار متعدد",
     icon: `${INPUT_ICONS_PATH}/multiple-choice.svg`,
     group: "choice",
-    capabilities: { options: { payloadKey: "radio_options" } },
+    capabilities: { options: true },
   },
   checkbox: {
     label: "مجموعة مربع الاختيار",
     icon: `${INPUT_ICONS_PATH}/checkboxes.svg`,
     group: "choice",
-    capabilities: { options: { payloadKey: "checkbox_options" } },
+    capabilities: { options: true },
   },
 } satisfies Record<InputTypeValue, InputTypeSpec>;
 
@@ -150,8 +152,11 @@ export const createDefaultInput = (
     label: "",
     placeholder: "",
     is_required: false,
-    metadata: [],
+    options: [],
+    limits: { min: 1, max: 255 },
     file_settings: getDefaultFileSettings(),
+    date_settings: { min: "", max: "", calendarType: "" },
+    time_settings: { time: "" },
   };
 
   for (const [key, config] of capabilityEntries(
@@ -171,9 +176,12 @@ export const createDefaultInput = (
 export const cloneInput = (input: InputFormValue): InputFormValue => ({
   ...input,
   id: undefined,
-  metadata: input.metadata.map((option) => ({ ...option })),
+  options: input.options.map((option) => ({ ...option })),
+  limits: { ...input.limits },
   file_settings: {
     ...input.file_settings,
     allowedTypes: [...input.file_settings.allowedTypes],
   },
+  date_settings: { ...input.date_settings },
+  time_settings: { ...input.time_settings },
 });

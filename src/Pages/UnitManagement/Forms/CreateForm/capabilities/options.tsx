@@ -6,11 +6,7 @@ import * as yup from "yup";
 import { SvgColor } from "@/Components/SvgColor";
 
 import { SettingsFieldLabel } from "../components/settings-panel-fields";
-import type {
-  InputCapability,
-  OptionsKey,
-  SettingsSectionProps,
-} from "./types";
+import type { InputCapability, SettingsSectionProps } from "./types";
 
 const MIN_OPTIONS = 2;
 const OPTION_MAX_LENGTH = 255;
@@ -23,7 +19,7 @@ const OPTION_MAX_LENGTH = 255;
 function OptionsSection({ control, index }: SettingsSectionProps) {
   const { fields, append, remove } = useFieldArray({
     control,
-    name: `inputs.${index}.metadata`,
+    name: `inputs.${index}.options`,
   });
 
   useEffect(() => {
@@ -42,7 +38,7 @@ function OptionsSection({ control, index }: SettingsSectionProps) {
         <Stack key={option.id} direction="row" alignItems="center" gap="4px">
           <Controller
             control={control}
-            name={`inputs.${index}.metadata.${optionIndex}.value`}
+            name={`inputs.${index}.options.${optionIndex}.value`}
             defaultValue=""
             render={({ field, fieldState }) => (
               <TextField
@@ -83,9 +79,9 @@ function OptionsSection({ control, index }: SettingsSectionProps) {
 
 export const optionsCapability: InputCapability = {
   key: "options",
-  createDefaults: () => ({ metadata: [{ value: "" }, { value: "" }] }),
+  createDefaults: () => ({ options: [{ value: "" }, { value: "" }] }),
   schemaFields: () => ({
-    metadata: yup
+    options: yup
       .array()
       .of(
         yup.object({
@@ -96,19 +92,20 @@ export const optionsCapability: InputCapability = {
             .required("نص الخيار مطلوب"),
         }),
       )
-      .min(MIN_OPTIONS, "يجب إضافة خيارين على الأقل")
+      .min(1, "يجب إضافة خيار واحد على الأقل")
       .default([])
       .required(),
   }),
-  toPayload: (config, input, payload) => {
-    const settings = config as { payloadKey: OptionsKey };
-    payload[settings.payloadKey] = input.metadata
-      .map((option) => option.value?.trim())
-      .filter((value): value is string => Boolean(value));
+  toPayload: (_config, input, payload) => {
+    payload.metadata = {
+      ...(payload.metadata ?? {}),
+      options: input.options
+        .map((option) => option.value?.trim())
+        .filter((value): value is string => Boolean(value)),
+    };
   },
-  fromResponse: (config, response, formValue) => {
-    const settings = config as { payloadKey: OptionsKey };
-    formValue.metadata = (response[settings.payloadKey] ?? []).map((value) => ({
+  fromResponse: (_config, response, formValue) => {
+    formValue.options = (response.metadata?.options ?? []).map((value) => ({
       value: value ?? "",
     }));
   },
