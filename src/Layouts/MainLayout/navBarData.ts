@@ -367,9 +367,21 @@ const hasSubPages: string[] = [
   "organizational-structure",
   "questionnaires",
   "forms",
+  "workflow",
 ];
 
 const subPagesData: Record<string, Record<string, NavBarItem>> = {
+  workflow: {
+    create: {
+      label: "مسارات العمل",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "إدارة الوحدات" },
+        { name: "مسارات العمل" },
+        { name: "إضافة مسار جديد" },
+      ],
+    },
+  },
   forms: {
     create: {
       label: "إضافة نموذج جديد",
