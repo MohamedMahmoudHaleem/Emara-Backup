@@ -1,3 +1,4 @@
+import CustomCard from "@/Components/CustomCard";
 import { CustomSwitch } from "@/Components/CustomSwitch";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
@@ -12,10 +13,34 @@ import {
 } from "@/services/form";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useToaster from "@/utils/hooks/useSnackbar";
-import { Box, Button, IconButton, Stack } from "@mui/material";
+import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+const formsCounts = [
+  {
+    key: "total",
+    title: "إجمالي النماذج",
+    icon: "/assets/images/icons/files.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
+  },
+  {
+    key: "draft",
+    title: "النماذج قيد الإعداد",
+    icon: "/assets/images/icons/form-draft.svg",
+    iconBgColor: "#F9FAFB",
+    iconColor: "#161616",
+  },
+  {
+    key: "published",
+    title: "النماذج المنشورة",
+    icon: "/assets/images/icons/correct-circle.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
+  },
+];
 
 export default function FormsList() {
   const navigate = useNavigate();
@@ -69,9 +94,28 @@ export default function FormsList() {
     queryKey: ["get-forms", currentPage, filters],
   });
 
+  console.log("====================================");
+  console.log(data?.counts);
+  console.log("====================================");
+
   return (
     <Box>
       <SectionTitle title="إدارة ومتابعة النماذج" />
+
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
+        {formsCounts.map((item) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
+            <CustomCard
+              count={data?.counts?.[item?.key] || 0}
+              title={item.title}
+              icon={item.icon}
+              isLoading={isLoading}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
+            />
+          </Grid>
+        ))}
+      </Grid>
 
       <DeleteDialogue
         open={!!openDeleteModal}
