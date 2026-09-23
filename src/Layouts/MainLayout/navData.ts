@@ -229,6 +229,11 @@ export const navData = (abilities: TAbilities): NavItem[] => [
         canView: abilities?.departments?.view_any,
       },
       {
+        label: "مسارات العمل",
+        path: "/workflow",
+        canView: abilities?.workflow?.view_any,
+      },
+      {
         label: "النماذج",
         path: "/forms",
         canView: abilities?.forms?.view_any,

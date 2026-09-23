@@ -339,6 +339,15 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  workflow: {
+    label: "مسارات العمل",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "مسارات العمل" },
+    ],
+  },
+
   notifications: {
     label: "الإشعارات",
     crumbs: [{ name: "الرئيسية", path: "/" }, { name: "الإشعارات" }],

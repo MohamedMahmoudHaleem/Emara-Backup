@@ -4,6 +4,7 @@ import { Navigate, useRoutes } from "react-router-dom";
 
 const DepartmentsRouter = lazy(() => import("./Departments/DepartmentsRouter"));
 const FormsRouter = lazy(() => import("./Forms/FormsRouter"));
+const WorkflowRouter = lazy(() => import("./Workflow/WorkflowRouter"));
 
 const UnitManagementRouter = () => {
   return useRoutes([
@@ -20,6 +21,14 @@ const UnitManagementRouter = () => {
       element: (
         <AuthorizationBoundary permissions={"forms.view_any"}>
           <FormsRouter />
+        </AuthorizationBoundary>
+      ),
+    },
+    {
+      path: "workflow/*",
+      element: (
+        <AuthorizationBoundary permissions={"forms.view_any"}>
+          <WorkflowRouter />
         </AuthorizationBoundary>
       ),
     },
