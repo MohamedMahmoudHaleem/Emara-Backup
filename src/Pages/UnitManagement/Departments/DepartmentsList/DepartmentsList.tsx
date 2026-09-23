@@ -10,13 +10,45 @@ import {
 } from "@/services/department";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useToaster from "@/utils/hooks/useSnackbar";
-import { Box, Button, IconButton, Stack, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Grid,
+  IconButton,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { IDepartment } from "../department.type";
 import DepartmentCreateModal from "../DepartmentForms/DepartmentCreateModal";
 import DepartmentEditModal from "../DepartmentForms/DepartmentsUpdate/DepartmentEditModal";
+import CustomCard from "@/Components/CustomCard";
+
+const departmentsCounts = [
+  {
+    key: "total_departments",
+    title: "إجمالى الإدارات",
+    icon: "/assets/images/icons/manage/department.svg",
+    iconBgColor: "#F9FAFB",
+    iconColor: "#161616",
+  },
+  {
+    key: "total_users",
+    title: "إجمالى الموظفين",
+    icon: "/assets/images/icons/users.svg",
+    iconBgColor: "#EFF8FF",
+    iconColor: "#175cd3 ",
+  },
+  {
+    key: "recently_added_users",
+    title: "الموظفون المُضافون حديثًا",
+    icon: "/assets/images/icons/addUser.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
+  },
+];
 
 export default function DepartmentsList() {
   const navigate = useNavigate();
@@ -93,6 +125,21 @@ export default function DepartmentsList() {
   return (
     <Box>
       <SectionTitle title="إدارة ومتابعة الهيكل والتنظيم الإداري" />
+
+      <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
+        {departmentsCounts.map((item) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
+            <CustomCard
+              count={data?.counts?.[item?.key] || 0}
+              title={item.title}
+              icon={item.icon}
+              isLoading={isLoading}
+              iconColor={item?.iconColor}
+              iconBgColor={item?.iconBgColor}
+            />
+          </Grid>
+        ))}
+      </Grid>
 
       <DepartmentCreateModal
         open={openCreateModal?.open}
