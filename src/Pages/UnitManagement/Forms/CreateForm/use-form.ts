@@ -61,7 +61,7 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
 
     toast.error({
       title: "حدث خطأ غير متوقع",
-      msg: "تعذر تحميل بيانات الإستبيان.",
+      msg: "تعذر تحميل بيانات النموذج.",
     });
   }, [isDetailsError, toast]);
 
@@ -114,10 +114,8 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
     },
     onSuccess: () => {
       toast.success({
-        title: isEditMode ? "تم تحديث الإستبيان" : "تم إنشاء الإستبيان",
-        msg: isEditMode
-          ? "تم تحديث الإستبيان بنجاح."
-          : "تم إرسال الإستبيان بنجاح.",
+        title: isEditMode ? "تم تحديث النموذج" : "تم إنشاء النموذج",
+        msg: isEditMode ? "تم تحديث النموذج بنجاح." : "تم إرسال النموذج بنجاح.",
       });
       queryClient.invalidateQueries({ queryKey: ["get-forms"] });
       invalidateChartQueries(queryClient, "forms");
@@ -139,8 +137,8 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
       toast.error({
         title: "حدث خطأ غير متوقع",
         msg: isEditMode
-          ? "تعذر تحديث الإستبيان. حاول مرة أخرى."
-          : "تعذر إنشاء الإستبيان. حاول مرة أخرى.",
+          ? "تعذر تحديث النموذج. حاول مرة أخرى."
+          : "تعذر إنشاء النموذج. حاول مرة أخرى.",
       });
     },
   });
@@ -248,20 +246,23 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
   };
 
   const pageTitle = isViewMode
-    ? "عرض طلب الإستبيان"
+    ? "عرض النموذج"
     : isEditMode
-      ? " تعديل طلب الاستبيان"
-      : "إضافة طلب جديد";
+      ? " تعديل النموذج"
+      : "إضافة نموذج جديد";
+
   const pageDescription = isViewMode
-    ? "عرض تفاصيل الإستبيان الخاصة بك"
+    ? "عرض تفاصيل النموذج الخاصة بك"
     : isEditMode
-      ? "قم بتعديل تفاصيل الإستبيان الخاصة بك"
-      : "أنشىء الإستبيان الخاصة بك";
+      ? "قم بتعديل تفاصيل النموذج الخاصة بك"
+      : "أنشىء النموذج الخاصة بك";
+
   const workspaceTitle = isViewMode
-    ? "معاينة طلب الاستبيان الخاص بك"
+    ? "معاينة النموذج الخاص بك"
     : isEditMode
-      ? "تعديل طلب الاستبيان الخاص بك"
-      : "مساحة إنشاء الاستبيان الخاص بك";
+      ? "تعديل النموذج الخاص بك"
+      : "مساحة إنشاء النموذج الخاص بك";
+      
   const submitLabel = isEditMode ? "حفظ التغييرات" : "إرسال";
 
   const isDetailsLoading =
