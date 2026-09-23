@@ -4,6 +4,7 @@ import { Navigate, useRoutes } from "react-router-dom";
 const FormsList = lazy(() => import("./FormsList/FormsList"));
 const ViewForm = lazy(() => import("./ViewForm/ViewForm"));
 const CreateForm = lazy(() => import("./CreateForm/CreateForm"));
+const EditForm = lazy(() => import("./EditForm/EditForm"));
 
 const FormsRouter = () => {
   return useRoutes([
@@ -14,6 +15,10 @@ const FormsRouter = () => {
     {
       path: ":id",
       element: <ViewForm />,
+    },
+    {
+      path: ":id/edit",
+      element: <EditForm />,
     },
     {
       path: "create",

@@ -31,7 +31,7 @@ export const createFormService = async ({ sendData }: { sendData: TBody }) => {
 };
 
 export const showFormService = async ({ id }: { id: number | string }) => {
-  const { data } = await getRequest({
+  const data = await getRequest({
     endPoint: formsAPI,
     params: id,
   });

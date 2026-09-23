@@ -65,9 +65,7 @@ export default function CreateForm({
               status={"custom"}
               text={data?.data?.is_published ? "تم النشر" : "مسودة"}
               color={data?.data?.is_published ? "#085D3A" : "#4D5761"}
-              backgroundColor={
-                data?.data?.is_published ? "#ECFDF3" : "#F9FAFB"
-              }
+              backgroundColor={data?.data?.is_published ? "#ECFDF3" : "#F9FAFB"}
             />
           ) : null}
 
@@ -92,7 +90,7 @@ export default function CreateForm({
         <Loader sx={{ mt: 6 }} />
       ) : isDetailsMissing ? (
         <Typography sx={{ mt: 4, textAlign: "center" }}>
-          لم يتم العثور على بيانات الإستبيان.
+          لم يتم العثور على بيانات النموذج.
         </Typography>
       ) : (
         <form onSubmit={isReadOnly ? undefined : handleFormSubmit}>

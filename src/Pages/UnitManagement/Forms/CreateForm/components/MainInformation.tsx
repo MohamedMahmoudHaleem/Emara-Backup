@@ -43,7 +43,7 @@ export default function MainInformation({
             <Input
               {...field}
               value={field.value ?? ""}
-              placeholder="اسم الإستبيان"
+              placeholder="اسم النموذج"
               fullWidth
               multiline
               disableUnderline

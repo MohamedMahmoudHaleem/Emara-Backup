@@ -262,7 +262,7 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
     : isEditMode
       ? "تعديل النموذج الخاص بك"
       : "مساحة إنشاء النموذج الخاص بك";
-      
+
   const submitLabel = isEditMode ? "حفظ التغييرات" : "إرسال";
 
   const isDetailsLoading =
@@ -272,6 +272,10 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
     !isDetailsLoading &&
     !isDetailsError &&
     (!formId || !formDetails);
+
+    console.log("====================================");
+    console.log(formId, formDetails);
+    console.log("====================================");
 
   return {
     isEditMode,

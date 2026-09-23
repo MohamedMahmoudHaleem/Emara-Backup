@@ -357,9 +357,39 @@ const hasSubPages: string[] = [
   "roles",
   "organizational-structure",
   "questionnaires",
+  "forms",
 ];
 
 const subPagesData: Record<string, Record<string, NavBarItem>> = {
+  forms: {
+    create: {
+      label: "إضافة نموذج جديد",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "إدارة الوحدات" },
+        { name: "النماذج" },
+        { name: "إضافة نموذج جديد" },
+      ],
+    },
+    show: {
+      label: "عرض النموذج",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "إدارة الوحدات" },
+        { name: "النماذج" },
+        { name: "عرض النموذج" },
+      ],
+    },
+    edit: {
+      label: "تعديل النموذج",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "إدارة الوحدات" },
+        { name: "النماذج" },
+        { name: "تعديل النموذج" },
+      ],
+    },
+  },
   questionnaires: {
     create: {
       label: "إنشاء استبيان",
