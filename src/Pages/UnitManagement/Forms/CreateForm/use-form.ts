@@ -272,11 +272,7 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
     !isDetailsLoading &&
     !isDetailsError &&
     (!formId || !formDetails);
-
-    console.log("====================================");
-    console.log(formId, formDetails);
-    console.log("====================================");
-
+  
   return {
     isEditMode,
     isViewMode,
