@@ -27,7 +27,7 @@ const UnitManagementRouter = () => {
     {
       path: "workflow/*",
       element: (
-        <AuthorizationBoundary permissions={"forms.view_any"}>
+        <AuthorizationBoundary permissions={"workflows.view_any"}>
           <WorkflowRouter />
         </AuthorizationBoundary>
       ),

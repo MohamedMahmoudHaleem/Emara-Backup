@@ -198,7 +198,7 @@ export default function WorkflowList() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <AuthorizationBoundary isElement permissions={"workflow.create"}>
+          <AuthorizationBoundary isElement permissions={"workflows.create"}>
             <Button
               variant="contained"
               startIcon={
