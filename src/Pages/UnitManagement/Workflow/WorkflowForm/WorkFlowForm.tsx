@@ -1,4 +1,7 @@
-import { createWorkflowService } from "@/services/workflow";
+import {
+  createWorkflowService,
+  editWorkflowService,
+} from "@/services/workflow";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
@@ -7,8 +10,9 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Button, Grid, Stack, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import * as yup from "yup";
+import { IWorkflow } from "../workflow.type";
 import WorkflowGraph from "./WorkFlowGraph/WorkflowGraph";
 import WorkFlowInputPanel from "./WorkFlowInputPanel";
 
@@ -48,17 +52,38 @@ const schema = yup.object({
     .required("الخطوات مطلوبة"),
 });
 
-export default function WorkFlowForm() {
+type Props = {
+  workflow?: IWorkflow;
+  isEdit?: boolean;
+  isShow?: boolean;
+};
+
+export default function WorkFlowForm({ workflow, isEdit, isShow }: Props) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const toast = useToaster();
+  const [, setSearchParams] = useSearchParams();
 
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      steps: [{ title: "" }],
-      is_active: false,
+      title: workflow?.title,
+      description: workflow?.description,
+      is_active: !!workflow?.is_active,
+      steps: workflow?.steps?.length
+        ? workflow.steps.map((step) => ({
+            id: step.id,
+            title: step.title,
+            status: {
+              name: step.status?.name,
+              color: step.status?.color?.value,
+            },
+            assigned_to: step.assigned_to?.map((option) => option.value),
+            assigned_employee_id: step.assigned_employee?.id,
+          }))
+        : [{ title: "" }],
     },
+    disabled: isShow,
   });
   const { handleSubmit, setError } = methods;
 
@@ -89,15 +114,20 @@ export default function WorkFlowForm() {
         appendFormData(formData, key, value);
       });
 
-      return createWorkflowService({ sendData: formData });
+      return isEdit && workflow?.id
+        ? editWorkflowService({ sendData: formData, id: workflow.id })
+        : createWorkflowService({ sendData: formData });
     },
     onSuccess: (data: any) => {
       if (data?.code === 200) {
         queryClient.invalidateQueries({ queryKey: ["get-workflows"] });
+        queryClient.invalidateQueries({
+          queryKey: ["show-workflow", workflow?.id],
+        });
 
         toast.success({
-          title: "تمت الإضافة بنجاح!",
-          msg: "تم إضافة المسار الخاص بك",
+          title: isEdit ? "تم التعديل بنجاح!" : "تمت الإضافة بنجاح!",
+          msg: isEdit ? "تم تعديل المسار الخاص بك" : "تم إضافة المسار الخاص بك",
         });
         navigate(-1);
       } else {
@@ -114,11 +144,13 @@ export default function WorkFlowForm() {
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <Grid container spacing={2.5}>
-          <Grid size={{ xs: 12, lg: 3 }}>
-            <WorkFlowInputPanel />
-          </Grid>
+          {!isShow && (
+            <Grid size={{ xs: 12, lg: 3 }}>
+              <WorkFlowInputPanel />
+            </Grid>
+          )}
 
-          <Grid size={{ xs: 12, lg: 9 }}>
+          <Grid size={{ xs: 12, lg: isShow ? 12 : 9 }}>
             <Box
               sx={{
                 backgroundColor: "#fff",
@@ -130,13 +162,30 @@ export default function WorkFlowForm() {
               }}
             >
               <Typography fontWeight={700} fontSize={"20px"}>
-                إضافة مسار جديد
+                {isEdit
+                  ? isShow
+                    ? "عرض المسار"
+                    : "تعديل المسار"
+                  : "إضافة مسار جديد"}
               </Typography>
 
               <Stack direction="row" alignItems="center" gap={3}>
-                <Button type="submit" disabled={isPending} variant="contained">
-                  إضافة
-                </Button>
+                {isShow ? (
+                  <Button
+                    variant="contained"
+                    onClick={() => setSearchParams({ edit: "true" })}
+                  >
+                    تعديل
+                  </Button>
+                ) : (
+                  <Button
+                    type="submit"
+                    disabled={isPending}
+                    variant="contained"
+                  >
+                    {isEdit ? "حفظ التعديلات" : "إضافة"}
+                  </Button>
+                )}
 
                 <Button
                   disabled={isPending}

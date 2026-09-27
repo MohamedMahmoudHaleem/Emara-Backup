@@ -3,6 +3,7 @@ import { Navigate, useRoutes } from "react-router-dom";
 import CreateWorkflow from "./CreateWorkFlow/CreateWorkflow";
 
 const WorkflowList = lazy(() => import("./WorkflowList/WorkflowList"));
+const EditWorkFlow = lazy(() => import("./EditWorkFlow/EditWorkFlow"));
 
 const WorkflowRouter = () => {
   return useRoutes([
@@ -10,11 +11,8 @@ const WorkflowRouter = () => {
       index: true,
       element: <WorkflowList />,
     },
-    // {
-    //   path: ":id",
-    //   element: <ShowWorkflow />,
-    // },
     { path: "create", element: <CreateWorkflow /> },
+    { path: ":id", element: <EditWorkFlow /> },
     {
       path: "*",
       element: <Navigate to="/404" replace />,
