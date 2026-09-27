@@ -1,14 +1,15 @@
-import { FormControl, Grid } from "@mui/material";
+import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
+import { getUsersService } from "@/services/users";
+import { FormControl, Grid, Stack, Typography } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
+import { AsyncAutoComplete } from "../AsyncAutoComplete";
+import { AsyncSelect } from "../AsyncSelect";
 import CustomInput from "../CustomInput";
 import CustomSelect from "../CustomSelect";
-import { AsyncAutoComplete } from "../AsyncAutoComplete";
+import { CustomSwitch } from "../CustomSwitch";
 import DateInput from "../DateInput";
-import { IFormInput } from "./formInput.type";
-import { getUsersService } from "@/services/users";
-import { AsyncSelect } from "../AsyncSelect";
 import FileInput from "../FileInput/FileInput";
-import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
+import { IFormInput } from "./formInput.type";
 
 type Props = { inputs: IFormInput[] };
 
@@ -21,7 +22,7 @@ export default function DynamicForm({ inputs }: Props) {
   return (
     <Grid container spacing={2}>
       {inputs?.map((input) => (
-        <Grid size={input?.size ?? 12}>
+        <Grid size={input?.size ?? 12} key={input?.name}>
           {input?.customInput ??
             {
               text: (
@@ -36,6 +37,7 @@ export default function DynamicForm({ inputs }: Props) {
                       multiline={!!input?.rows}
                       rows={input?.rows}
                       placeholder={input?.placeholder}
+                      style={{ backgroundColor: "#fff" }}
                       {...field}
                     />
                   )}
@@ -55,6 +57,7 @@ export default function DynamicForm({ inputs }: Props) {
                       rows={input?.rows}
                       placeholder={input?.placeholder}
                       slotProps={{ htmlInput: { min: input?.min } }}
+                      style={{ backgroundColor: "#fff" }}
                       {...field}
                     />
                   )}
@@ -68,13 +71,18 @@ export default function DynamicForm({ inputs }: Props) {
                     <FormControl fullWidth>
                       <CustomSelect
                         {...field}
+                        value={
+                          field.value ?? (input?.multiple ? [] : undefined)
+                        }
                         required={input?.required}
+                        multiple={input?.multiple}
                         label={input?.label}
                         displayEmpty
                         options={input?.options ?? []}
                         placeholder={input?.placeholder}
                         error={!!errors?.[input?.name]}
                         helperText={errors?.[input?.name]?.message as string}
+                        style={{ backgroundColor: "#fff" }}
                       />
                     </FormControl>
                   )}
@@ -139,6 +147,7 @@ export default function DynamicForm({ inputs }: Props) {
                       required={input?.required}
                       error={!!errors?.[input?.name]}
                       helperText={errors?.[input?.name]?.message as string}
+                      style={{ backgroundColor: "#fff" }}
                     />
                   )}
                 />
@@ -156,6 +165,31 @@ export default function DynamicForm({ inputs }: Props) {
                   multiple={input?.multiple}
                   accept={ACCEPTED_FILE_TYPES}
                   setDeletedFiles={input?.setDeletedFiles}
+                />
+              ),
+
+              switch: (
+                <Controller
+                  name={input?.name}
+                  control={control}
+                  render={({ field }) => (
+                    <Stack
+                      direction="row"
+                      alignItems="center"
+                      justifyContent="space-between"
+                    >
+                      <Typography
+                        sx={{
+                          fontSize: 16,
+                          lineHeight: "24px",
+                          color: "rgba(22, 22, 22, 1)",
+                        }}
+                      >
+                        {input?.label}
+                      </Typography>
+                      <CustomSwitch {...field} />
+                    </Stack>
+                  )}
                 />
               ),
             }[input?.type]}

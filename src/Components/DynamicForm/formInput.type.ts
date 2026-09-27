@@ -17,7 +17,7 @@ interface BaseInput {
 
 export type IFormInput = (
   | {
-      type: "text" | "date";
+      type: "text";
       rows?: number;
       options?: never;
       me?: never;
@@ -32,7 +32,7 @@ export type IFormInput = (
       options: { label: string; value: string }[];
       me?: never;
       rows?: never;
-      multiple?: never;
+      multiple?: boolean;
       renderLabel?: never;
       service?: never;
       min?: never;
@@ -75,6 +75,28 @@ export type IFormInput = (
       type: "file";
       multiple?: boolean;
       setDeletedFiles?: () => void;
+      rows?: never;
+      options?: never;
+      me?: never;
+      renderLabel?: never;
+      service?: never;
+      min?: never;
+    }
+  | {
+      type: "date";
+      multiple?: never;
+      setDeletedFiles?: never;
+      rows?: never;
+      options?: never;
+      me?: never;
+      renderLabel?: never;
+      service?: never;
+      min?: never;
+    }
+  | {
+      type: "switch";
+      multiple?: never;
+      setDeletedFiles?: never;
       rows?: never;
       options?: never;
       me?: never;

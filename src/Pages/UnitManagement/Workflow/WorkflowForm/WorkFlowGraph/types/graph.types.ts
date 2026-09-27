@@ -1,4 +1,4 @@
-import { IWorkflow } from "../../workflow.type";
+import { IWorkflow } from "../../../workflow.type";
 
 export type TGraphNode = {
   id: string;
