@@ -12,7 +12,7 @@ export function buildWorkflowGraph(steps: IStep[] = []): {
     type: "workflow",
     position: { x: 0, y: 0 },
     width: 250,
-    height: 250,
+    height: 150,
     data: { step, index },
   }));
 

@@ -1,6 +1,6 @@
 export interface IStep {
   title?: string;
-  color?: string;
+  status: { color?: string; name?: string };
   assigned_to?: string[];
 }
 

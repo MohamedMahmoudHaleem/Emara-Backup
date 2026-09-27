@@ -110,10 +110,17 @@ export default function WorkFlowInputPanel() {
                     required: true,
                   },
                   {
+                    type: "text",
+                    label: "عنوان حالة المرحلة",
+                    name: `steps.${i}.status.name`,
+                    placeholder: "عنوان حالة المرحلة",
+                    required: true,
+                  },
+                  {
                     type: "select",
                     label: "تحديد لون نوع المرحلة",
-                    name: `steps.${i}.color`,
-                    options: enums?.workflows?.steps?.color,
+                    name: `steps.${i}.status.color`,
+                    options: enums?.workflows?.steps?.status?.color,
                     required: true,
                   },
                   {

@@ -21,7 +21,7 @@ export async function getCircularLayout(
     children: nodes.map((node) => ({
       id: node.id,
       width: 250,
-      height: 250,
+      height: 150,
     })),
     edges: edges.map((e) => ({
       id: e.id,

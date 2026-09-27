@@ -29,11 +29,13 @@ const schema = yup.object({
           .typeError("معرّف الموظف يجب أن يكون رقمًا"),
 
         title: yup.string().required("عنوان الخطوة مطلوب"),
-
-        color: yup
-          .string()
-          .oneOf(["info", "warning"], "لون الخطوة غير صالح")
-          .required("لون الخطوة مطلوب"),
+        status: yup.object({
+          color: yup
+            .string()
+            .oneOf(["info", "warning"], "لون حالة الخطوة غير صالح")
+            .required("لون حالة الخطوة مطلوب"),
+          name: yup.string().required("اسم حالة الخطوة مطلوب"),
+        }),
 
         assigned_to: yup
           .array()
