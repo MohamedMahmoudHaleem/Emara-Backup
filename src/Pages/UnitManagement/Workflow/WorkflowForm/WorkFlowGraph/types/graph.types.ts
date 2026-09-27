@@ -1,16 +1,15 @@
-import { IWorkflow } from "../../../workflow.type";
+export interface IStep {
+  title?: string;
+  color?: string;
+  assigned_to?: string[];
+}
 
 export type TGraphNode = {
-  id: string;
-  label: string;
-  size: number;
-  color: string;
-  level: string;
-  workflow: IWorkflow;
+  step: IStep;
+  index: number;
 };
 
 export type TGraphEdge = {
-  source: string;
-  target: string;
-  type: string;
+  fromIndex: number;
+  toIndex: number;
 };

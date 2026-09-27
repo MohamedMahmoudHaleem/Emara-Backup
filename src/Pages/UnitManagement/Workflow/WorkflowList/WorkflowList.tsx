@@ -122,7 +122,7 @@ export default function WorkflowList() {
               <Typography>{row?.steps?.length ?? 0}</Typography>
             ),
           },
-           {
+          {
             key: "is_active",
             label: "حالة المسار",
             renderValue: (row) => (
@@ -198,7 +198,7 @@ export default function WorkflowList() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <AuthorizationBoundary isElement permissions={"workflows.create"}>
+          <AuthorizationBoundary isElement permissions={"workflow.create"}>
             <Button
               variant="contained"
               startIcon={

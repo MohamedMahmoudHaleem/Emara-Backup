@@ -20,15 +20,8 @@ export async function getCircularLayout(
     },
     children: nodes.map((node) => ({
       id: node.id,
-      width: 368,
+      width: 250,
       height: 250,
-      layoutOptions: {
-        ...(node.data?.level
-          ? {
-              "partitioning.partition": String(node.data.level),
-            }
-          : {}),
-      },
     })),
     edges: edges.map((e) => ({
       id: e.id,

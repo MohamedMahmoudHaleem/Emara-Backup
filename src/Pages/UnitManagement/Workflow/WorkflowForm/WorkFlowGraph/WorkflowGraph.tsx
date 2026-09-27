@@ -7,33 +7,40 @@ import {
   Node,
   NodeTypes,
   ReactFlow,
+  useNodesInitialized,
+  useReactFlow,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { useEffect, useState } from "react";
-import WorkflowNode from "./components/WorkflowNode";
+import { useEffect, useRef, useState } from "react";
+import WorkflowNode from "./components/StepNode";
+import { IStep, TGraphEdge, TGraphNode } from "./types/graph.types";
 import { getCircularLayout } from "./utils/elkLayout";
 import { buildWorkflowGraph } from "./utils/mapGraph";
-import { TGraphEdge, TGraphNode } from "./types/graph.types";
-import { IWorkflow } from "../../workflow.type";
 
 const nodeTypes: NodeTypes = { workflow: WorkflowNode };
 
-type Props = { workflow?: IWorkflow };
+type Props = { steps?: IStep[] };
 
-export default function WorkflowGraph({ workflow }: Props) {
+export default function StepsGraph({ steps }: Props) {
   const [nodes, setNodes] = useState<Node<TGraphNode>[]>([]);
   const [edges, setEdges] = useState<Edge<TGraphEdge>[]>([]);
 
   useEffect(() => {
-    if (!workflow) return;
+    let isActive = true;
 
-    const { nodes, edges } = buildWorkflowGraph(workflow);
+    const { nodes, edges } = buildWorkflowGraph(steps);
 
     getCircularLayout(nodes, edges).then((layouted) => {
+      if (!isActive) return;
+
       setNodes(layouted.nodes);
       setEdges(layouted.edges);
     });
-  }, [workflow]);
+
+    return () => {
+      isActive = false;
+    };
+  }, [steps]);
 
   return (
     <Box sx={{ height: "calc(100dvh - 210px)", flexGrow: 1, display: "flex" }}>
@@ -47,6 +54,7 @@ export default function WorkflowGraph({ workflow }: Props) {
         nodesConnectable={false}
         maxZoom={1}
       >
+        <FitStepsView stepsCount={nodes.length} />
         <Box sx={{ color: "#000" }}>
           <Controls
             orientation="vertical"
@@ -65,4 +73,21 @@ export default function WorkflowGraph({ workflow }: Props) {
       </ReactFlow>
     </Box>
   );
+}
+
+/** Keeps the whole steps chain in view whenever a step is added or removed */
+function FitStepsView({ stepsCount }: { stepsCount: number }) {
+  const { fitView } = useReactFlow();
+  const nodesInitialized = useNodesInitialized();
+  const fittedStepsCount = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    if (!stepsCount || !nodesInitialized) return;
+    if (fittedStepsCount.current === stepsCount) return;
+
+    fittedStepsCount.current = stepsCount;
+    fitView({ duration: 300, padding: 0.2, maxZoom: 1 });
+  }, [fitView, nodesInitialized, stepsCount]);
+
+  return null;
 }

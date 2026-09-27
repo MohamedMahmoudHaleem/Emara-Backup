@@ -68,9 +68,15 @@ export default function WorkFlowForm() {
     control: methods.control,
     name: "title",
   });
+
   const description = useWatch({
     control: methods.control,
     name: "description",
+  });
+
+  const steps = useWatch({
+    control: methods.control,
+    name: "steps",
   });
 
   const { mutate, isPending } = useMutation({
@@ -154,7 +160,7 @@ export default function WorkFlowForm() {
 
               <Typography>{description ?? "وصف المسار"}</Typography>
             </Box>
-            <WorkflowGraph />
+            <WorkflowGraph steps={steps} />
           </Grid>
         </Grid>
       </form>
