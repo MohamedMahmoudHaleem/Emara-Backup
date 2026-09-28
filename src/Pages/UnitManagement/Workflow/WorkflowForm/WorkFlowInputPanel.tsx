@@ -3,6 +3,22 @@ import { SvgColor } from "@/Components/SvgColor";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getUsersService } from "@/services/users";
 import {
+  closestCenter,
+  DndContext,
+  DragEndEvent,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
@@ -13,14 +29,79 @@ import {
 } from "@mui/material";
 import { useFieldArray, useFormContext } from "react-hook-form";
 
-export default function WorkFlowInputPanel() {
+type SortableStepProps = {
+  id: string;
+  disabled?: boolean;
+  children: (
+    dragHandle: React.ComponentProps<typeof IconButton>,
+  ) => React.ReactNode;
+};
+
+function SortableStep({ id, disabled, children }: SortableStepProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id, disabled });
+
+  return (
+    <Box
+      ref={setNodeRef}
+      sx={{
+        transform: CSS.Translate.toString(transform),
+        transition,
+        position: "relative",
+        zIndex: isDragging ? 1 : "auto",
+        opacity: isDragging ? 0.8 : 1,
+      }}
+    >
+      {children({
+        ref: setActivatorNodeRef,
+        ...attributes,
+        ...listeners,
+        onClick: (e) => e.stopPropagation(),
+        sx: {
+          width: "32px",
+          height: "32px",
+          ml: 1,
+          cursor: isDragging ? "grabbing" : "grab",
+          touchAction: "none",
+        },
+      })}
+    </Box>
+  );
+}
+
+type Props = {
+  isEdit?: boolean;
+};
+
+export default function WorkFlowInputPanel({ isEdit }: Props) {
   const { enums } = useEnums();
   const { control, watch } = useFormContext();
-  const { fields, append, remove } = useFieldArray({
+  const { fields, append, remove, move } = useFieldArray({
     control,
     name: "steps",
     keyName: "key",
   });
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
+
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    const from = fields.findIndex((field) => field.key === active.id);
+    const to = fields.findIndex((field) => field.key === over.id);
+    if (from !== -1 && to !== -1) move(from, to);
+  };
 
   return (
     <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
@@ -55,95 +136,122 @@ export default function WorkFlowInputPanel() {
         مراحل المسار
       </Typography>
 
-      {fields?.map((field: any, i) => {
-        return (
-          <Accordion
-            key={field?.key}
-            sx={{
-              backgroundColor: "#F3F4F6",
-              boxShadow: "none",
-              borderRadius: "16px !important",
-              "&:before": { display: "none", backgroundColor: "red" },
-              mb: 1.5,
-            }}
-          >
-            <AccordionSummary
-              expandIcon={<img src="/assets/images/icons/arrow-down.svg" />}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  width: "100%",
-                }}
-              >
-                <Typography>
-                  {watch(`steps.${i}.title`) || "عنوان المرحلة"}
-                </Typography>
-                {fields?.length > 1 && (
-                  <IconButton
-                    sx={{ width: "32px", height: "32px", mr: 1 }}
-                    onClick={(e) => {
-                      e?.stopPropagation();
-                      remove(i);
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext
+          items={fields.map((field) => field.key)}
+          strategy={verticalListSortingStrategy}
+        >
+          {fields?.map((field: any, i) => {
+            return (
+              <SortableStep key={field?.key} id={field?.key} disabled={!isEdit}>
+                {(dragHandle) => (
+                  <Accordion
+                    sx={{
+                      backgroundColor: "#F3F4F6",
+                      boxShadow: "none",
+                      borderRadius: "16px !important",
+                      "&:before": { display: "none", backgroundColor: "red" },
+                      mb: 1.5,
                     }}
                   >
-                    <SvgColor
-                      src="/assets/images/icons/delete.svg"
-                      width={20}
-                      color="#161616"
-                    />
-                  </IconButton>
-                )}
-              </Box>
-            </AccordionSummary>
+                    <AccordionSummary
+                      expandIcon={
+                        <img src="/assets/images/icons/arrow-down.svg" />
+                      }
+                    >
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          width: "100%",
+                        }}
+                      >
+                        <Box sx={{ display: "flex", alignItems: "center" }}>
+                          {isEdit && (
+                            <IconButton {...dragHandle}>
+                              <SvgColor
+                                src="/assets/images/icons/task/drag-drop.svg"
+                                width={20}
+                                color="#161616"
+                              />
+                            </IconButton>
+                          )}
+                          <Typography>
+                            {watch(`steps.${i}.title`) || "عنوان المرحلة"}
+                          </Typography>
+                        </Box>
+                        {fields?.length > 1 && (
+                          <IconButton
+                            sx={{ width: "32px", height: "32px", mr: 1 }}
+                            onClick={(e) => {
+                              e?.stopPropagation();
+                              remove(i);
+                            }}
+                          >
+                            <SvgColor
+                              src="/assets/images/icons/delete.svg"
+                              width={20}
+                              color="#161616"
+                            />
+                          </IconButton>
+                        )}
+                      </Box>
+                    </AccordionSummary>
 
-            <AccordionDetails>
-              <DynamicForm
-                inputs={[
-                  {
-                    type: "text",
-                    label: "عنوان المرحلة",
-                    name: `steps.${i}.title`,
-                    placeholder: "عنوان المرحلة",
-                    required: true,
-                  },
-                  {
-                    type: "text",
-                    label: "عنوان حالة المرحلة",
-                    name: `steps.${i}.status.name`,
-                    placeholder: "عنوان حالة المرحلة",
-                    required: true,
-                  },
-                  {
-                    type: "select",
-                    label: "تحديد لون نوع المرحلة",
-                    name: `steps.${i}.status.color`,
-                    options: enums?.workflows?.steps?.status?.color,
-                    required: true,
-                  },
-                  {
-                    type: "select",
-                    label: "إسناد إلى",
-                    name: `steps.${i}.assigned_to`,
-                    options: enums?.workflows?.steps?.assigned_to,
-                    multiple: true,
-                  },
-                  {
-                    type: "asyncSelect",
-                    name: `steps.${i}.assigned_employee_id`,
-                    label: "الموظف المسؤول",
-                    placeholder: "الموظف المسؤول",
-                    service: getUsersService,
-                    renderLabel: (option) => option.name,
-                  },
-                ]}
-              />
-            </AccordionDetails>
-          </Accordion>
-        );
-      })}
+                    <AccordionDetails>
+                      <DynamicForm
+                        inputs={[
+                          {
+                            type: "text",
+                            label: "عنوان المرحلة",
+                            name: `steps.${i}.title`,
+                            placeholder: "عنوان المرحلة",
+                            required: true,
+                          },
+                          {
+                            type: "text",
+                            label: "عنوان حالة المرحلة",
+                            name: `steps.${i}.status.name`,
+                            placeholder: "عنوان حالة المرحلة",
+                            required: true,
+                          },
+                          {
+                            type: "select",
+                            label: "تحديد لون نوع المرحلة",
+                            name: `steps.${i}.status.color`,
+                            options: enums?.workflows?.steps?.status?.color,
+                            required: true,
+                          },
+                          {
+                            type: "select",
+                            label: "إسناد إلى",
+                            name: `steps.${i}.assigned_to`,
+                            options: enums?.workflows?.steps?.assigned_to,
+                            multiple: true,
+                          },
+                          {
+                            type: "asyncSelect",
+                            name: `steps.${i}.assigned_employee_id`,
+                            label: "الموظف المسؤول",
+                            placeholder: "الموظف المسؤول",
+                            service: getUsersService,
+                            renderLabel: (option) => option.name,
+                          },
+                        ]}
+                      />
+                    </AccordionDetails>
+                  </Accordion>
+                )}
+              </SortableStep>
+            );
+          })}
+        </SortableContext>
+      </DndContext>
 
       <Button
         sx={{ color: "#161616" }}
@@ -153,7 +261,7 @@ export default function WorkFlowInputPanel() {
             src="/assets/images/icons/questionnaire/add.svg"
           />
         }
-        onClick={append}
+        onClick={() => append({ title: "" })}
       >
         إضافة مرحلة جديدة
       </Button>

@@ -88,7 +88,14 @@ export default function WorkFlowForm({ workflow, isEdit, isShow }: Props) {
   const { handleSubmit, setError } = methods;
 
   const onSubmit = handleSubmit((data) => {
-    mutate(data);
+    mutate({
+      ...data,
+      steps: data.steps.map(({ id, ...step }: TObject, index) => ({
+        ...(id ? { id } : {}),
+        ...step,
+        order: index + 1,
+      })),
+    });
   });
 
   const title = useWatch({
@@ -146,7 +153,7 @@ export default function WorkFlowForm({ workflow, isEdit, isShow }: Props) {
         <Grid container spacing={2.5}>
           {!isShow && (
             <Grid size={{ xs: 12, lg: 3 }}>
-              <WorkFlowInputPanel />
+              <WorkFlowInputPanel isEdit={isEdit} />
             </Grid>
           )}
 

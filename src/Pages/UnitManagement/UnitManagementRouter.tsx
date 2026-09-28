@@ -1,6 +1,7 @@
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
+import TicketsRouter from "./Tickets/TicketsRouter";
 
 const DepartmentsRouter = lazy(() => import("./Departments/DepartmentsRouter"));
 const FormsRouter = lazy(() => import("./Forms/FormsRouter"));
@@ -29,6 +30,14 @@ const UnitManagementRouter = () => {
       element: (
         <AuthorizationBoundary permissions={"workflows.view_any"}>
           <WorkflowRouter />
+        </AuthorizationBoundary>
+      ),
+    },
+    {
+      path: "tickets/*",
+      element: (
+        <AuthorizationBoundary permissions={"tickets.view_any"}>
+          <TicketsRouter />
         </AuthorizationBoundary>
       ),
     },
