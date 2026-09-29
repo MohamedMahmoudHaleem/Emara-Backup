@@ -63,3 +63,16 @@ export const deleteWorkflowService = async ({ id }: { id: number }) => {
   });
   return data;
 };
+
+export const getWorkflowsOptionsService = async ({
+  filters,
+}: {
+  filters?: Record<string, any>;
+} = {}) => {
+  const { data } = await getRequest({
+    endPoint: workflowsAPI,
+    params: "select-options",
+    query: filters,
+  });
+  return data;
+};

@@ -63,3 +63,16 @@ export const deleteDepartmentService = async ({ id }: { id: number }) => {
   });
   return data;
 };
+
+export const getDepartmentsOptionsService = async ({
+  filters,
+}: {
+  filters?: Record<string, any>;
+} = {}) => {
+  const { data } = await getRequest({
+    endPoint: "manager/departments",
+    params: "select-options",
+    query: filters,
+  });
+  return data;
+};

@@ -68,3 +68,16 @@ export const toggleFormStatusService = async ({ id }: { id: number }) => {
   });
   return data;
 };
+
+export const getFormsOptionsService = async ({
+  filters,
+}: {
+  filters?: Record<string, any>;
+} = {}) => {
+  const { data } = await getRequest({
+    endPoint: formsAPI,
+    params: "select-options",
+    query: filters,
+  });
+  return data;
+};

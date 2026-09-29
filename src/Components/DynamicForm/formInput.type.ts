@@ -29,7 +29,7 @@ export type IFormInput = (
     }
   | {
       type: "select";
-      options: { label: string; value: string }[];
+      options: { label: string; value: string | number }[];
       me?: never;
       rows?: never;
       multiple?: boolean;

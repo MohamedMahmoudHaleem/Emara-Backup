@@ -3,14 +3,14 @@ import CustomModal from "@/Components/CustomModal";
 import DynamicForm from "@/Components/DynamicForm/DynamicForm";
 import { SvgColor } from "@/Components/SvgColor";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
-import { getDepartmentsService } from "@/services/department";
-import { getFormsService } from "@/services/form";
+import { getDepartmentsOptionsService } from "@/services/department";
+import { getFormsOptionsService } from "@/services/form";
 import {
   createTicketService,
   editTicketService,
   showTicketService,
 } from "@/services/tickets";
-import { getWorkflowsService } from "@/services/workflow";
+import { getWorkflowsOptionsService } from "@/services/workflow";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
@@ -64,6 +64,14 @@ const defaultValues: Partial<TicketFormValues> = {
   allowed_department_ids: [],
 };
 
+type TSelectOption = { label: string; value: number };
+
+// shared by the department select and the allowed departments autocomplete
+const departmentsOptionsQuery = {
+  queryKey: ["get-departments-select-options"],
+  queryFn: (): Promise<TSelectOption[]> => getDepartmentsOptionsService(),
+};
+
 type Props = {
   open: boolean;
   onClose: () => void;
@@ -101,6 +109,23 @@ export default function TicketFormModal({
     queryFn: () => showTicketService({ id: ticketId as number }),
     queryKey: ["show-ticket", ticketId],
     enabled: open && isEdit,
+  });
+
+  const { data: workflowsOptions } = useQuery<TSelectOption[]>({
+    queryFn: () => getWorkflowsOptionsService({ filters: { is_active: 1 } }),
+    queryKey: ["get-workflows-select-options"],
+    enabled: open,
+  });
+
+  const { data: formsOptions } = useQuery<TSelectOption[]>({
+    queryFn: () => getFormsOptionsService({ filters: { is_published: 1 } }),
+    queryKey: ["get-forms-select-options"],
+    enabled: open,
+  });
+
+  const { data: departmentsOptions } = useQuery({
+    ...departmentsOptionsQuery,
+    enabled: open,
   });
 
   // fill the form with the ticket in show/edit mode, and clear it in create mode
@@ -195,32 +220,27 @@ export default function TicketFormModal({
                 required: true,
               },
               {
-                type: "asyncSelect",
+                type: "select",
                 name: "workflow_id",
                 label: "مسار العمل",
                 placeholder: "مسار العمل",
-                service: ({ page }) =>
-                  getWorkflowsService({ page, filters: { is_active: 1 } }),
-                renderLabel: (option) => option.title,
+                options: workflowsOptions ?? [],
                 required: true,
               },
               {
-                type: "asyncSelect",
+                type: "select",
                 name: "form_id",
                 label: "نموذج الطلب",
                 placeholder: "نموذج الطلب",
-                service: ({ page }) =>
-                  getFormsService({ page, filters: { is_published: 1 } }),
-                renderLabel: (option) => option.title,
+                options: formsOptions ?? [],
                 required: true,
               },
               {
-                type: "asyncSelect",
+                type: "select",
                 name: "department_id",
                 label: "الإدارة المسؤولة",
                 placeholder: "حدد الإدارة المسؤولة",
-                service: getDepartmentsService,
-                renderLabel: (option) => option.name,
+                options: departmentsOptions ?? [],
                 required: true,
               },
               {
@@ -236,10 +256,20 @@ export default function TicketFormModal({
                         {...field}
                         multiple
                         required
-                        fetchItems={getDepartmentsService}
+                        fetchItems={async () => {
+                          const options = await queryClient.ensureQueryData(
+                            departmentsOptionsQuery,
+                          );
+                          return {
+                            data: options.map(({ value, label }) => ({
+                              id: value,
+                              label,
+                            })),
+                            meta: { current_page: 1, next_page: null },
+                          };
+                        }}
                         label="الإدارات المسموح لها الاطلاع على الطلب"
                         placeholder="الإدارات المسموح لها الاطلاع على الطلب"
-                        getOptionLabel={(option) => option?.name}
                         getOptionKey={(option) => option?.id}
                         error={!!errors?.allowed_department_ids}
                         helperText={errors?.allowed_department_ids?.message}
