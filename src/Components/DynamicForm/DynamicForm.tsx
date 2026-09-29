@@ -187,7 +187,7 @@ export default function DynamicForm({ inputs }: Props) {
                       >
                         {input?.label}
                       </Typography>
-                      <CustomSwitch {...field} />
+                      <CustomSwitch {...field} checked={!!field.value} />
                     </Stack>
                   )}
                 />

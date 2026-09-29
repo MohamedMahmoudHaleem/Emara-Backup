@@ -16,7 +16,7 @@ export interface IWorkflow {
   id: number;
   title: string;
   description: string;
-  is_active: number;
+  is_active: boolean;
   steps: IWorkflowStep[];
   abilities: {
     view: boolean;

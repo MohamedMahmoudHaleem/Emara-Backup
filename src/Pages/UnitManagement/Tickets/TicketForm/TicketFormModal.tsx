@@ -199,7 +199,8 @@ export default function TicketFormModal({
                 name: "workflow_id",
                 label: "مسار العمل",
                 placeholder: "مسار العمل",
-                service: getWorkflowsService,
+                service: ({ page }) =>
+                  getWorkflowsService({ page, filters: { is_active: 1 } }),
                 renderLabel: (option) => option.title,
                 required: true,
               },
@@ -208,7 +209,8 @@ export default function TicketFormModal({
                 name: "form_id",
                 label: "نموذج الطلب",
                 placeholder: "نموذج الطلب",
-                service: getFormsService,
+                service: ({ page }) =>
+                  getFormsService({ page, filters: { is_published: 1 } }),
                 renderLabel: (option) => option.title,
                 required: true,
               },

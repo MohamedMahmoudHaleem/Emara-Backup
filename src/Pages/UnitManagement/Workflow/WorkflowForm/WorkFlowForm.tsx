@@ -69,7 +69,7 @@ export default function WorkFlowForm({ workflow, isEdit, isShow }: Props) {
     defaultValues: {
       title: workflow?.title,
       description: workflow?.description,
-      is_active: !!workflow?.is_active,
+      is_active: workflow?.is_active,
       steps: workflow?.steps?.length
         ? workflow.steps.map((step) => ({
             id: step.id,
