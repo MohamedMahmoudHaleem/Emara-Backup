@@ -195,6 +195,8 @@ export default function WebExApp() {
         rows={webex_meetings || []}
         hasPagination
         totalPagesCount={meta?.last_page}
+        totalItems={meta?.total}
+        perPage={meta?.per_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
         filters={[

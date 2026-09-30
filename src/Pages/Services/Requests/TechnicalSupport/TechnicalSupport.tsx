@@ -188,6 +188,8 @@ export default function TechnicalSupport() {
         isLoading={isLoading}
         hasPagination
         totalPagesCount={meta?.last_page}
+        totalItems={meta?.total}
+        perPage={meta?.per_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
         filters={[

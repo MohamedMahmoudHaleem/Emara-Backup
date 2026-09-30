@@ -248,10 +248,10 @@ export default function CustomTable({
           </Table>
         </TableContainer>
       )}
-      {hasPagination && totalPagesCount > 1 && (
+      {hasPagination && !!rows?.length && (
         <CustomPagination
           page={page || 1}
-          totalPages={totalPagesCount}
+          totalPages={Math.max(totalPagesCount, 1)}
           totalItems={totalItems || rows.length}
           itemsPerPage={perPage || 10}
           onPageChange={(newPage) => {

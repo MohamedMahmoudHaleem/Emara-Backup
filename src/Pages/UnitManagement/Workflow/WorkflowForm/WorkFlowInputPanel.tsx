@@ -153,9 +153,9 @@ export default function WorkFlowInputPanel({ isEdit }: Props) {
                     sx={{
                       backgroundColor: "#F3F4F6",
                       boxShadow: "none",
-                      borderRadius: "16px !important",
+                      borderRadius: "16px !important ",
                       "&:before": { display: "none", backgroundColor: "red" },
-                      mb: 1.5,
+                      mb: "1rem !important",
                     }}
                   >
                     <AccordionSummary
@@ -203,7 +203,7 @@ export default function WorkFlowInputPanel({ isEdit }: Props) {
                       </Box>
                     </AccordionSummary>
 
-                    <AccordionDetails>
+                    <AccordionDetails sx={{ mb: 1.5 }}>
                       <DynamicForm
                         inputs={[
                           {

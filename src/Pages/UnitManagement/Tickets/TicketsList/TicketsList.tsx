@@ -234,6 +234,8 @@ export default function TicketsList() {
         isLoading={isLoading}
         hasPagination
         totalPagesCount={data?.meta?.last_page}
+        totalItems={data?.meta?.total}
+        perPage={data?.meta?.per_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
         filters={[

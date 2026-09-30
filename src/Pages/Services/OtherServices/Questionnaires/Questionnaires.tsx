@@ -207,6 +207,8 @@ export default function Questionnaires() {
           page={1}
           handlePageChange={setCurrentPage}
           totalPagesCount={data?.meta?.last_page}
+          totalItems={data?.meta?.total}
+          perPage={data?.meta?.per_page}
           hasSearch
           searchText={search}
           setSearchText={setSearch}
