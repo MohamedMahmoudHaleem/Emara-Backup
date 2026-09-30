@@ -8,6 +8,7 @@ import {
 } from "@/utils/connection/network";
 
 const ticketsAPI = "manager/tickets";
+const employeeTicketsAPI = "employee/tickets";  
 
 export const getTicketsService = async ({
   page,
@@ -71,4 +72,10 @@ export const toggleTicketStatusService = async ({ id }: { id: number }) => {
     params: id + "/toggle",
   });
   return data;
+};
+
+export const getTicketsSidebarService = async () => {
+  return await getRequest({
+    endPoint: employeeTicketsAPI + "/sidebar",
+  });
 };

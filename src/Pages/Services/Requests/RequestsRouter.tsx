@@ -1,6 +1,7 @@
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
+import EmployeeTickets from "./EmployeeTickets/EmployeeTickets";
 
 const WorkCard = lazy(() => import("./WorkCard/WorkCard"));
 const Maintenance = lazy(() => import("./Maintenance/Maintenance"));
@@ -34,6 +35,16 @@ const RequestsRouter = () => {
         >
           <TechnicalSupport />
         </AuthorizationBoundary>
+      ),
+    },
+    {
+      path: "tickets/:id",
+      element: (
+        // <AuthorizationBoundary
+        //   permissions={"technical_support_requests.view_any"}
+        // >
+        <EmployeeTickets />
+        // </AuthorizationBoundary>
       ),
     },
     {

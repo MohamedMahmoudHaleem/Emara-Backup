@@ -1,5 +1,7 @@
 import { useAbilities } from "@/Contexts/AbilitiesContext";
+import { getTicketsSidebarService } from "@/services/tickets";
 import { Box, List, ListItem, styled, Toolbar } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 import { navActions, navData } from "./navData";
 import NavItem from "./NavItem";
 import NavParentItem from "./NavParentItem";
@@ -14,6 +16,11 @@ const DrawerContainer = styled("div")(({ theme }) => ({
 
 const DrawerContent = () => {
   const { abilities } = useAbilities();
+
+  const { data } = useQuery({
+    queryFn: getTicketsSidebarService,
+    queryKey: ["get-tickets-sidebar"],
+  });
 
   return (
     <div style={{ height: "100dvh" }}>
@@ -38,7 +45,7 @@ const DrawerContent = () => {
             },
           }}
         >
-          {navData(abilities).map((item) =>
+          {navData(abilities, data?.data).map((item) =>
             !item?.canView &&
             typeof item?.canView === "boolean" ? null : item?.children ? (
               <NavParentItem key={item.label} {...item} />

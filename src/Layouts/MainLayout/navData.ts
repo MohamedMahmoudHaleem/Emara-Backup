@@ -20,7 +20,10 @@ export type NavItem =
     canView?: boolean;
   };
 
-export const navData = (abilities: TAbilities): NavItem[] => [
+export const navData = (
+  abilities: TAbilities,
+  tickets: { id: number; title: string }[] = [],
+): NavItem[] => [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
   {
     label: "يومية الإمارة",
@@ -69,6 +72,10 @@ export const navData = (abilities: TAbilities): NavItem[] => [
             path: "/technical-support",
             canView: abilities?.technical_support_requests?.view_any,
           },
+          ...tickets.map((ticket) => ({
+            label: ticket?.title,
+            path: `/tickets/${ticket?.id}`,
+          })),
         ],
       },
       {
