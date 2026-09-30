@@ -210,6 +210,8 @@ export default function ClinicAppointments() {
         rows={clinic_requests || []}
         hasPagination
         totalPagesCount={meta?.last_page}
+        totalItems={meta?.total}
+        perPage={meta?.per_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
         filters={[

@@ -97,6 +97,8 @@ export default function Governorate() {
         rows={data?.data || []}
         hasPagination
         totalPagesCount={data?.meta?.last_page}
+        totalItems={data?.meta?.total}
+        perPage={data?.meta?.per_page}
         handlePageChange={setCurrentPage}
         page={currentPage}
         hasSearch

@@ -149,6 +149,8 @@ export default function Notifications() {
         isLoading={isLoading}
         hasPagination={true}
         totalPagesCount={notificationsData?.meta?.last_page}
+        totalItems={notificationsData?.meta?.total}
+        perPage={notificationsData?.meta?.per_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
         setFiltersValue={setFilters}
