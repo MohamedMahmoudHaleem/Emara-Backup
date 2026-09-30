@@ -204,6 +204,8 @@ export default function MediaCoverage() {
             rows={media_coverages}
             hasPagination
             totalPagesCount={meta?.last_page}
+            totalItems={meta?.total}
+            perPage={meta?.per_page}
             page={currentPage}
             handlePageChange={setCurrentPage}
             buttons={

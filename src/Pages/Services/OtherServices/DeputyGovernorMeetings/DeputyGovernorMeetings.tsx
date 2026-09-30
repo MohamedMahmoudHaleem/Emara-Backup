@@ -266,6 +266,8 @@ export default function DeputyGovernorMeetings() {
         isLoading={isLoading}
         hasPagination
         totalPagesCount={data?.meta?.last_page}
+        totalItems={data?.meta?.total}
+        perPage={data?.meta?.per_page}
         page={currentPage}
         handlePageChange={setCurrentPage}
         hasSearch

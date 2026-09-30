@@ -31,6 +31,8 @@ interface Counts {
 interface Meta {
   current_page: number;
   last_page: number;
+  total?: number;
+  per_page?: number;
 }
 
 interface TelephoneDirectoryResponse {
@@ -172,6 +174,8 @@ export default function TelephoneDirectory() {
         ]}
         hasPagination
         totalPagesCount={meta?.last_page ?? 1}
+        totalItems={meta?.total}
+        perPage={meta?.per_page}
         page={meta?.current_page ?? 1}
       />
     </Box>
