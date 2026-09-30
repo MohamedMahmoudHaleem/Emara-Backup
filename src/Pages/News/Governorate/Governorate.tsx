@@ -49,6 +49,10 @@ export default function Governorate() {
       <SectionTitle title="الإطلاع على أالأخبار و اليوميات الخاصة بالمحافظات" />
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد أخبار حتى الآن",
+          subtitle: "لم تقم بإضافة أي خبر بعد. يُمكنك إضافة خبر جديد من هنا",
+        }}
         isLoading={isLoading}
         title="يومية الإمارة و المحافظات"
         columns={[

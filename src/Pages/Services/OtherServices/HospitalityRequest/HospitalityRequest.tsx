@@ -126,6 +126,10 @@ export default function HospitalityRequest() {
 
       <HospitalityRequestCharts />
       <CustomTable
+        emptyState={{
+          title: "لا توجد طلبات ضيافة حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب ضيافة بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },

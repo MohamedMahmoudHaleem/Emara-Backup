@@ -144,6 +144,10 @@ export default function MediaCoverage() {
         <MediaCoverageCharts />
         <Box>
           <CustomTable
+            emptyState={{
+              title: "لا توجد طلبات تغطية إعلامية حتى الآن",
+              subtitle: "لم تقم بإضافة أي طلب تغطية إعلامية بعد. يُمكنك إضافة طلب جديد من هنا",
+            }}
             isLoading={isLoading}
             title="الطلبات"
             columns={[

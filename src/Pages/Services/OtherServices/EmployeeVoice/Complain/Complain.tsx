@@ -270,6 +270,10 @@ export default function Complain() {
       </Grid>
       <ComplainCharts />
       <CustomTable
+        emptyState={{
+          title: "لا توجد شكاوى حتى الآن",
+          subtitle: "لم تقم بإضافة أي شكوى بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         title="الطلبات"
         columns={columns}
         rows={complaints ?? []}

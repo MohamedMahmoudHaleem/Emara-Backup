@@ -255,6 +255,10 @@ export default function Suggestions() {
       </Grid>
       <SuggestionsCharts />
       <CustomTable
+        emptyState={{
+          title: "لا توجد اقتراحات أو مبادرات حتى الآن",
+          subtitle: "لم تقم بإضافة أي اقتراح أو مبادرة بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         title="الطلبات"
         columns={columns}
         rows={suggestions}

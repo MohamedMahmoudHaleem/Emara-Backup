@@ -138,6 +138,10 @@ export default function Maintenance() {
       </Box>
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد طلبات صيانة حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب صيانة بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },

@@ -79,6 +79,10 @@ export default function TextMessages() {
       </Grid>
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد رسائل نصية حتى الآن",
+          subtitle: "لم تتم إضافة أي رسالة نصية بعد",
+        }}
         filters={[
           {
             type: "date-range",

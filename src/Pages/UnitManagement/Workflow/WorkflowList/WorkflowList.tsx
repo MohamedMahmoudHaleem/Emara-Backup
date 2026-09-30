@@ -112,7 +112,7 @@ export default function WorkflowList() {
       />
 
       <CustomTable
-        title="الإدارات"
+        title="المسارات"
         columns={[
           { key: "title", label: "عنوان المسار" },
           {
@@ -197,6 +197,10 @@ export default function WorkflowList() {
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
+        emptyState={{
+          title: "لا توجد مسارات حتى الآن",
+          subtitle: "لم تقم بإضافة أي مسار بعد. يُمكنك إضافة مسار جديد من هنا",
+        }}
         buttons={
           <AuthorizationBoundary isElement permissions={"workflows.create"}>
             <Button

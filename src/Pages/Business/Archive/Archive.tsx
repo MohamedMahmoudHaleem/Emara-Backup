@@ -129,6 +129,10 @@ export default function Archive() {
       </Grid>
       <ArchiveCharts />
       <CustomTable
+        emptyState={{
+          title: "لا توجد ملفات مؤرشفة حتى الآن",
+          subtitle: "لم تقم بأرشفة أي ملف بعد. يُمكنك أرشفة ملف جديد من هنا",
+        }}
         searchText={search}
         setSearchText={setSearch}
         title="الملفات"
