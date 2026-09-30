@@ -129,6 +129,10 @@ export default function WebExApp() {
       </Grid>
       <WebExAppCharts />
       <CustomTable
+        emptyState={{
+          title: "لا توجد طلبات اجتماعات WebEx حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب اجتماع بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },

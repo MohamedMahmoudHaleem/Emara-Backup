@@ -126,6 +126,10 @@ export default function TechnicalSupport() {
       </Grid>
       <TechnicalSupportCharts />
       <CustomTable
+        emptyState={{
+          title: "لا توجد طلبات دعم فني حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب دعم فني بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },

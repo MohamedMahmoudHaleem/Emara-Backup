@@ -149,6 +149,10 @@ export default function ClinicAppointments() {
 
       <ClinicAppointmentsCharts />
       <CustomTable
+        emptyState={{
+          title: "لا توجد طلبات مواعيد حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب موعد في عيادة الإمارة بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         isLoading={isLoading}
         title="الطلبات"
         columns={[

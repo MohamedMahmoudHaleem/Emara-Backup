@@ -257,6 +257,10 @@ export default function TicketsList() {
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
+        emptyState={{
+          title: "لا توجد طلبات حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         buttons={
           <AuthorizationBoundary isElement permissions={"tickets.create"}>
             <Button

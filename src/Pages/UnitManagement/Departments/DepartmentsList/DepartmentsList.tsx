@@ -162,6 +162,10 @@ export default function DepartmentsList() {
       />
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد إدارات حتى الآن",
+          subtitle: "لم تقم بإضافة أي إدارة بعد. يُمكنك إضافة إدارة جديدة من هنا",
+        }}
         title="الإدارات"
         columns={[
           { key: "name", label: "اسم الإدارة" },

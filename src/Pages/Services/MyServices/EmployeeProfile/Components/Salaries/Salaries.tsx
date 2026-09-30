@@ -15,6 +15,10 @@ export default function Salaries() {
   return (
     <Box>
       <CustomTable
+        emptyState={{
+          title: "لا توجد رواتب حتى الآن",
+          subtitle: "لم تتم إضافة أي بيانات رواتب بعد",
+        }}
         isLoading={isLoading}
         rows={data}
         title="كشف الراتب"

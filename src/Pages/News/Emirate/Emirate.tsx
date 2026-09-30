@@ -51,6 +51,10 @@ export default function News() {
       </Typography>
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد أخبار حتى الآن",
+          subtitle: "لم تقم بإضافة أي خبر بعد. يُمكنك إضافة خبر جديد من هنا",
+        }}
         buttons={
           <AuthorizationBoundary
             isElement

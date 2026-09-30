@@ -170,6 +170,10 @@ export default function DeputyGovernorMeetings() {
       <DeputyGovernorMeetingsCharts />
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد طلبات لقاء حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب لقاء مع وكيل الإمارة بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         title="الطلبات"
         filters={[
           {

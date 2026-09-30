@@ -137,6 +137,10 @@ export default function WorkCard() {
       </Box>
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد طلبات بطاقة عمل حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب بطاقة عمل بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },

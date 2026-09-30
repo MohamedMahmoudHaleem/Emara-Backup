@@ -130,6 +130,10 @@ export default function Questionnaires() {
       <QuestionnairesCharts />
       <Box>
         <CustomTable
+          emptyState={{
+            title: "لا توجد استبيانات حتى الآن",
+            subtitle: "لم تقم بإضافة أي استبيان بعد. يُمكنك إضافة طلب جديد من هنا",
+          }}
           isLoading={isLoading}
           title="الطلبات"
           columns={[

@@ -251,6 +251,10 @@ export default function Inquiries() {
       </Grid>
       <InquiriesCharts />
       <CustomTable
+        emptyState={{
+          title: "لا توجد استفسارات حتى الآن",
+          subtitle: "لم تقم بإضافة أي استفسار بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         title="الطلبات"
         columns={columns}
         rows={inquiries}

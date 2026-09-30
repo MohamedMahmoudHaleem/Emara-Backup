@@ -37,6 +37,10 @@ export default function Employees() {
       <SectionTitle title="الاطلاع على بيانات الموظفون" />
 
       <CustomTable
+        emptyState={{
+          title: "لا يوجد موظفون حتى الآن",
+          subtitle: "لم تتم إضافة أي موظف بعد",
+        }}
         isLoading={isLoading}
         rows={data?.data || []}
         columns={[

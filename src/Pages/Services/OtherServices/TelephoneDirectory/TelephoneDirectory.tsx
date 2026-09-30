@@ -110,6 +110,10 @@ export default function TelephoneDirectory() {
       </Grid>
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد جهات اتصال حتى الآن",
+          subtitle: "لم تتم إضافة أي جهة اتصال إلى دليل الهاتف بعد",
+        }}
         setFiltersValue={setFilters}
         filtersValue={filters}
         searchText={search}

@@ -88,6 +88,10 @@ export default function Notifications() {
       </Grid>
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد إشعارات حتى الآن",
+          subtitle: "ستظهر إشعاراتك هنا فور وصولها",
+        }}
         title="الإشعارات"
         columns={[
           {

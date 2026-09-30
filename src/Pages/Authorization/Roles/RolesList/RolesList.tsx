@@ -53,6 +53,10 @@ export default function RolesList() {
       <SectionTitle title="إدارة ومتابعة الأدوار" />
 
       <CustomTable
+        emptyState={{
+          title: "لا توجد أدوار حتى الآن",
+          subtitle: "لم تقم بإضافة أي دور بعد. يُمكنك إضافة دور جديد من هنا",
+        }}
         isLoading={isLoading}
         columns={[
           { key: "id", label: "الرقم" },

@@ -153,6 +153,10 @@ export default function HallReservation() {
       </Grid>
       <HallReservationCharts />
       <CustomTable
+        emptyState={{
+          title: "لا توجد طلبات حجز قاعات حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب حجز قاعة بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
         isLoading={isLoading}
         title="الطلبات"
         columns={[
