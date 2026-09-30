@@ -76,6 +76,6 @@ export const toggleTicketStatusService = async ({ id }: { id: number }) => {
 
 export const getTicketsSidebarService = async () => {
   return await getRequest({
-    endPoint: employeeTicketsAPI + "/sidebar",
+    endPoint: employeeTicketsAPI,
   });
 };
