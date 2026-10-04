@@ -26,6 +26,7 @@ export type IFormInput = (
       service?: never;
       min?: never;
       setDeletedFiles?: never;
+      component?: never;
     }
   | {
       type: "select";
@@ -37,6 +38,7 @@ export type IFormInput = (
       service?: never;
       min?: never;
       setDeletedFiles?: never;
+      component?: never;
     }
   | {
       type: "users";
@@ -48,6 +50,7 @@ export type IFormInput = (
       service?: never;
       min?: never;
       setDeletedFiles?: never;
+      component?: never;
     }
   | {
       type: "asyncSelect";
@@ -59,6 +62,7 @@ export type IFormInput = (
       renderLabel?: (option: any) => string;
       min?: never;
       setDeletedFiles?: never;
+      component?: never;
     }
   | {
       type: "number";
@@ -70,6 +74,7 @@ export type IFormInput = (
       renderLabel?: never;
       setDeletedFiles?: never;
       min?: number;
+      component?: never;
     }
   | {
       type: "file";
@@ -81,6 +86,7 @@ export type IFormInput = (
       renderLabel?: never;
       service?: never;
       min?: never;
+      component?: never;
     }
   | {
       type: "date";
@@ -92,6 +98,43 @@ export type IFormInput = (
       renderLabel?: never;
       service?: never;
       min?: never;
+      component?: never;
+    }
+  | {
+      type: "radio";
+      options: { label: string; value: string | number }[];
+      rows?: never;
+      me?: never;
+      multiple?: never;
+      renderLabel?: never;
+      service?: never;
+      min?: never;
+      setDeletedFiles?: never;
+      component?: never;
+    }
+  | {
+      type: "checkbox";
+      options: { label: string; value: string | number }[];
+      rows?: never;
+      me?: never;
+      multiple?: never;
+      renderLabel?: never;
+      service?: never;
+      min?: never;
+      setDeletedFiles?: never;
+      component?: never;
+    }
+  | {
+      type: "time";
+      multiple?: never;
+      setDeletedFiles?: never;
+      rows?: never;
+      options?: never;
+      me?: never;
+      renderLabel?: never;
+      service?: never;
+      min?: never;
+      component?: never;
     }
   | {
       type: "switch";
@@ -103,6 +146,19 @@ export type IFormInput = (
       renderLabel?: never;
       service?: never;
       min?: never;
+      component?: never;
+    }
+  | {
+      type: "custom";
+      multiple?: never;
+      setDeletedFiles?: never;
+      rows?: never;
+      options?: never;
+      me?: never;
+      renderLabel?: never;
+      service?: never;
+      min?: never;
+      component: React.ReactNode;
     }
 ) &
   BaseInput;

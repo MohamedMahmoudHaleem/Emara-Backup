@@ -1,14 +1,25 @@
 import { ACCEPTED_FILE_TYPES } from "@/constants/fileFormats";
 import { getUsersService } from "@/services/users";
-import { FormControl, Grid, Stack, Typography } from "@mui/material";
+import {
+  FormControl,
+  FormControlLabel,
+  FormHelperText,
+  Grid,
+  Radio,
+  RadioGroup,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { AsyncAutoComplete } from "../AsyncAutoComplete";
 import { AsyncSelect } from "../AsyncSelect";
+import CustomCheckbox from "../CustomCheckbox";
 import CustomInput from "../CustomInput";
 import CustomSelect from "../CustomSelect";
 import { CustomSwitch } from "../CustomSwitch";
 import DateInput from "../DateInput";
 import FileInput from "../FileInput/FileInput";
+import TimeInput from "../TimeInput";
 import { IFormInput } from "./formInput.type";
 
 type Props = { inputs: IFormInput[] };
@@ -168,6 +179,130 @@ export default function DynamicForm({ inputs }: Props) {
                 />
               ),
 
+              radio: (
+                <Controller
+                  name={input?.name}
+                  control={control}
+                  render={({ field }) => (
+                    <FormControl
+                      fullWidth
+                      error={!!errors?.[input?.name]}
+                      component="fieldset"
+                    >
+                      <Typography
+                        sx={{ mb: 1 }}
+                        variant="body2"
+                        color="text.primary"
+                      >
+                        {input?.required && (
+                          <Typography component="span" color="error" mr={0.5}>
+                            *
+                          </Typography>
+                        )}
+                        {input?.label}
+                      </Typography>
+                      <RadioGroup
+                        {...field}
+                        value={field.value ?? ""}
+                        name={input?.name}
+                      >
+                        {(input?.options ?? []).map((option) => (
+                          <FormControlLabel
+                            key={option.value}
+                            value={option.value}
+                            control={<Radio sx={{ p: 0, ml: 0.5 }} />}
+                            label={option.label}
+                          />
+                        ))}
+                      </RadioGroup>
+                      <FormHelperText>
+                        {errors?.[input?.name]?.message as string}
+                      </FormHelperText>
+                    </FormControl>
+                  )}
+                />
+              ),
+
+              checkbox: (
+                <Controller
+                  name={input?.name}
+                  control={control}
+                  render={({ field }) => {
+                    const selectedValues: (string | number)[] =
+                      field.value ?? [];
+
+                    return (
+                      <FormControl
+                        fullWidth
+                        error={!!errors?.[input?.name]}
+                        component="fieldset"
+                      >
+                        <Typography
+                          sx={{ mb: 1 }}
+                          variant="body2"
+                          color="text.primary"
+                        >
+                          {input?.required && (
+                            <Typography component="span" color="error" mr={0.5}>
+                              *
+                            </Typography>
+                          )}
+                          {input?.label}
+                        </Typography>
+                        <Stack gap="8px">
+                          {(input?.options ?? []).map((option) => (
+                            <FormControlLabel
+                              key={option.value}
+                              sx={{ mr: 0 }}
+                              label={option.label}
+                              control={
+                                <CustomCheckbox
+                                  sx={{ p: 0, mr: 1 }}
+                                  checked={selectedValues.includes(
+                                    option.value,
+                                  )}
+                                  onChange={(_, checked) =>
+                                    field.onChange(
+                                      checked
+                                        ? [...selectedValues, option.value]
+                                        : selectedValues.filter(
+                                            (value) =>
+                                              value !== option.value,
+                                          ),
+                                    )
+                                  }
+                                />
+                              }
+                            />
+                          ))}
+                        </Stack>
+                        <FormHelperText>
+                          {errors?.[input?.name]?.message as string}
+                        </FormHelperText>
+                      </FormControl>
+                    );
+                  }}
+                />
+              ),
+
+              time: (
+                <Controller
+                  name={input?.name}
+                  control={control}
+                  render={({ field }) => (
+                    <TimeInput
+                      {...field}
+                      value={field.value ?? null}
+                      label={input?.label}
+                      placeholder={input?.placeholder}
+                      required={input?.required}
+                      error={!!errors?.[input?.name]}
+                      helperText={errors?.[input?.name]?.message as string}
+                    />
+                  )}
+                />
+              ),
+
               switch: (
                 <Controller
                   name={input?.name}
@@ -192,6 +327,7 @@ export default function DynamicForm({ inputs }: Props) {
                   )}
                 />
               ),
+              custom: input?.component,
             }[input?.type]}
         </Grid>
       ))}

@@ -1,6 +1,163 @@
+import CustomTable from "@/Components/CustomTable/CustomTable";
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import StatusChip from "@/Components/StatusChip";
+import { SvgColor } from "@/Components/SvgColor";
+import {
+  deleteCaseService,
+  getCasesService,
+  showEmployeeTicketService,
+} from "@/services/tickets/employeeTickets";
+import useToaster from "@/utils/hooks/useSnackbar";
+import { Box, Button, IconButton, Stack } from "@mui/material";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { useParams } from "react-router-dom";
 
 export default function EmployeeTickets() {
-  const { id } = useParams();
-  return <div>EmployeeTickets {id}</div>;
+  const queryClient = useQueryClient();
+  const toast = useToaster();
+  const { ticketId } = useParams();
+
+  const { data: ticket } = useQuery({
+    queryFn: async () => ticketId && showEmployeeTicketService({ ticketId }),
+    queryKey: ["show-employee-ticket"],
+    enabled: !!ticketId,
+  });
+
+  const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
+  const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
+  const handleCloseDeleteModal = () => setOpenDeleteModal(null);
+
+  const deleteMaintenanceRequest = useMutation({
+    mutationFn: async () => {
+      if (openDeleteModal && ticketId)
+        return await deleteCaseService({
+          ticketId,
+          id: openDeleteModal,
+        });
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
+      toast.success({
+        title: "تم الحذف!",
+        msg: "تم حذف الطلب الخاص بك",
+      });
+
+      handleCloseDeleteModal();
+    },
+    onError: () => {
+      toast.error({ msg: "حدث خطأ غير متوقع" });
+    },
+  });
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data: cases, isLoading } = useQuery({
+    queryFn: async () =>
+      ticketId &&
+      getCasesService({
+        page: currentPage,
+        ticketId,
+      }),
+    queryKey: ["get-cases", currentPage],
+    enabled: !!ticketId,
+  });
+
+  return (
+    <Box>
+      <CustomTable
+        emptyState={{
+          title: "لا توجد طلبات حتى الآن",
+          subtitle: "لم تقم بإضافة أي طلب بعد. يُمكنك إضافة طلب جديد من هنا",
+        }}
+        title={ticket?.title}
+        columns={[
+          { key: "id", label: "رقم الطلب" },
+          { key: "created_at.human", label: "تاريخ الطلب" },
+          {
+            key: "status.value",
+            label: "حالة الطلب",
+            renderValue: (row) => {
+              return (
+                <StatusChip
+                  status={row?.status?.value}
+                  text={row?.status?.label}
+                />
+              );
+            },
+          },
+          {
+            key: "actions",
+            label: "الإجراءات",
+            sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
+            renderValue: (row) => (
+              <Stack direction="row" gap={1}>
+                {/* {row?.actions?.is_viewable && (
+                  <IconButton
+                    onClick={() => openMaintenanceRequestModal(row, false)}
+                    sx={{ width: "32px", height: "32px" }}
+                  >
+                    <img src="/assets/images/icons/eye.svg" />
+                  </IconButton>
+                )}
+                {row?.actions?.is_editable && (
+                  <IconButton
+                    onClick={() => openMaintenanceRequestModal(row, true)}
+                    sx={{ width: "32px", height: "32px" }}
+                  >
+                    <img src="/assets/images/icons/edit.svg" />
+                  </IconButton>
+                )} */}
+                {/* {row?.actions?.delete && ( */}
+                <IconButton
+                  onClick={() =>
+                    typeof row?.id === "number" && handleDeleteRequest(row?.id)
+                  }
+                  sx={{ width: "32px", height: "32px" }}
+                >
+                  <SvgColor
+                    src="/assets/images/icons/delete.svg"
+                    color="black"
+                    width={20}
+                  />
+                </IconButton>
+                {/* )} */}
+              </Stack>
+            ),
+          },
+        ]}
+        rows={cases?.data || []}
+        isLoading={isLoading}
+        hasPagination
+        totalPagesCount={cases?.meta?.last_page}
+        totalItems={cases?.meta?.total}
+        perPage={cases?.meta?.per_page}
+        handlePageChange={setCurrentPage}
+        page={currentPage}
+        buttons={
+          // <AuthorizationBoundary
+          //   isElement
+          //   permissions={"maintenance_requests.create"}
+          // >
+          <Button
+            variant="contained"
+            startIcon={
+              <SvgColor width={20} src="/assets/images/icons/plus-circle.svg" />
+            }
+            // onClick={() => openMaintenanceRequestModal()}
+          >
+            إضافة طلب جديد
+          </Button>
+          // {/* </AuthorizationBoundary> */}
+        }
+      />
+
+      <DeleteDialogue
+        open={!!openDeleteModal}
+        close={handleCloseDeleteModal}
+        onDelete={deleteMaintenanceRequest.mutate}
+      />
+    </Box>
+  );
 }

@@ -10,7 +10,7 @@ import {
   deleteTicketService,
   getTicketsService,
   toggleTicketStatusService,
-} from "@/services/tickets";
+} from "@/services/tickets/managerTickets";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Button, Grid, IconButton, Stack, Typography } from "@mui/material";

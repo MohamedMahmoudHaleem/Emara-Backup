@@ -38,7 +38,7 @@ const RequestsRouter = () => {
       ),
     },
     {
-      path: "tickets/:id",
+      path: "tickets/:ticketId",
       element: (
         // <AuthorizationBoundary
         //   permissions={"technical_support_requests.view_any"}

@@ -9,7 +9,7 @@ import {
   createTicketService,
   editTicketService,
   showTicketService,
-} from "@/services/tickets";
+} from "@/services/tickets/managerTickets";
 import { getWorkflowsOptionsService } from "@/services/workflow";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";

@@ -1,5 +1,5 @@
 import { useAbilities } from "@/Contexts/AbilitiesContext";
-import { getTicketsSidebarService } from "@/services/tickets";
+import { getTicketsSidebarService } from "@/services/tickets/employeeTickets";
 import { Box, List, ListItem, styled, Toolbar } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { navActions, navData } from "./navData";
