@@ -1,4 +1,9 @@
-import { delRequest, getRequest } from "@/utils/connection/network";
+import {
+  delRequest,
+  getRequest,
+  postRequest,
+  TBody,
+} from "@/utils/connection/network";
 
 const employeeTicketsAPI = "employee/tickets";
 const getCasesAPI = (id: number | string) => `employee/tickets/${id}/cases`;
@@ -44,6 +49,20 @@ export const deleteCaseService = async ({
   const data = await delRequest({
     endPoint: getCasesAPI(ticketId),
     params: id,
+  });
+  return data;
+};
+
+export const createCaseService = async ({
+  sendData,
+  ticketId,
+}: {
+  sendData: TBody;
+  ticketId: number | string;
+}) => {
+  const data = await postRequest({
+    endPoint: getCasesAPI(ticketId),
+    body: sendData,
   });
   return data;
 };

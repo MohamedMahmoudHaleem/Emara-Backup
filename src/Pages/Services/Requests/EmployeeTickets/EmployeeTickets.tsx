@@ -12,23 +12,29 @@ import { Box, Button, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import CreateEmployeeTicketModal from "./CreateEmployeeTicketModal";
+import { TEmployeeTicket } from "./employee-ticket.type";
 
 export default function EmployeeTickets() {
   const queryClient = useQueryClient();
   const toast = useToaster();
   const { ticketId } = useParams();
 
-  const { data: ticket } = useQuery({
+  const { data: ticket } = useQuery<TEmployeeTicket>({
     queryFn: async () => ticketId && showEmployeeTicketService({ ticketId }),
     queryKey: ["show-employee-ticket"],
     enabled: !!ticketId,
   });
 
+  const [openCreateModal, setOpenCreateModal] = useState(false);
+  const handleOpenCreateModal = () => setOpenCreateModal(true);
+  const handleCloseCreateModal = () => setOpenCreateModal(false);
+
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
   const handleCloseDeleteModal = () => setOpenDeleteModal(null);
 
-  const deleteMaintenanceRequest = useMutation({
+  const deleteCaseRequest = useMutation({
     mutationFn: async () => {
       if (openDeleteModal && ticketId)
         return await deleteCaseService({
@@ -38,7 +44,7 @@ export default function EmployeeTickets() {
     },
 
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["get-maintenance"] });
+      queryClient.invalidateQueries({ queryKey: ["get-cases"] });
       toast.success({
         title: "تم الحذف!",
         msg: "تم حذف الطلب الخاص بك",
@@ -95,7 +101,7 @@ export default function EmployeeTickets() {
               <Stack direction="row" gap={1}>
                 {/* {row?.actions?.is_viewable && (
                   <IconButton
-                    onClick={() => openMaintenanceRequestModal(row, false)}
+                    onClick={() => openCaseRequestModal(row, false)}
                     sx={{ width: "32px", height: "32px" }}
                   >
                     <img src="/assets/images/icons/eye.svg" />
@@ -103,7 +109,7 @@ export default function EmployeeTickets() {
                 )}
                 {row?.actions?.is_editable && (
                   <IconButton
-                    onClick={() => openMaintenanceRequestModal(row, true)}
+                    onClick={() => openCaseRequestModal(row, true)}
                     sx={{ width: "32px", height: "32px" }}
                   >
                     <img src="/assets/images/icons/edit.svg" />
@@ -138,14 +144,15 @@ export default function EmployeeTickets() {
         buttons={
           // <AuthorizationBoundary
           //   isElement
-          //   permissions={"maintenance_requests.create"}
+          //   permissions={"case_requests.create"}
           // >
           <Button
             variant="contained"
             startIcon={
               <SvgColor width={20} src="/assets/images/icons/plus-circle.svg" />
             }
-            // onClick={() => openMaintenanceRequestModal()}
+            onClick={handleOpenCreateModal}
+            disabled={!ticketId || !ticket?.form?.inputs?.length}
           >
             إضافة طلب جديد
           </Button>
@@ -156,8 +163,18 @@ export default function EmployeeTickets() {
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
-        onDelete={deleteMaintenanceRequest.mutate}
+        onDelete={deleteCaseRequest.mutate}
       />
+
+      {!!ticketId && (
+        <CreateEmployeeTicketModal
+          key={ticketId}
+          open={openCreateModal}
+          onClose={handleCloseCreateModal}
+          ticketId={ticketId}
+          inputs={ticket?.form?.inputs ?? []}
+        />
+      )}
     </Box>
   );
 }

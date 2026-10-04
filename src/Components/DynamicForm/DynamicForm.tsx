@@ -266,8 +266,7 @@ export default function DynamicForm({ inputs }: Props) {
                                       checked
                                         ? [...selectedValues, option.value]
                                         : selectedValues.filter(
-                                            (value) =>
-                                              value !== option.value,
+                                            (value) => value !== option.value,
                                           ),
                                     )
                                   }
