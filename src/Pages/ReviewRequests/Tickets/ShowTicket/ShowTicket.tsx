@@ -5,6 +5,7 @@ import { Avatar, Box, Grid, Stack, Tab, Tabs, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import CaseDetails from "./CaseDetails";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -22,7 +23,7 @@ function CustomTabPanel(props: TabPanelProps) {
       aria-labelledby={`simple-tab-${index}`}
       {...other}
     >
-      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
+      {value === index && <div>{children}</div>}
     </div>
   );
 }
@@ -147,7 +148,7 @@ export default function ShowTicket() {
               value={currentTab}
               index={"details"}
             >
-              <></>
+              <CaseDetails />
             </CustomTabPanel>
             <CustomTabPanel
               key={"workflow"}
