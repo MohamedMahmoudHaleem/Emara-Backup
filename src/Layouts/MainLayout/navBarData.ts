@@ -357,6 +357,11 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  "review-requests": {
+    label: "إدارة الطلبات",
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "إدارة الطلبات" }],
+  },
+
   notifications: {
     label: "الإشعارات",
     crumbs: [{ name: "الرئيسية", path: "/" }, { name: "الإشعارات" }],

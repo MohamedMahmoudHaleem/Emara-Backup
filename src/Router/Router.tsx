@@ -1,3 +1,4 @@
+import { AbilitiesContextProvider } from "@/Contexts/AbilitiesContext";
 import { EnumsContextProvider } from "@/Contexts/EnumsContext/EnumsContext";
 import Settings from "@/Pages/Settings/Settings";
 import { lazy } from "react";
@@ -7,7 +8,6 @@ import MainLayout from "../Layouts/MainLayout/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
-import { AbilitiesContextProvider } from "@/Contexts/AbilitiesContext";
 
 const LoginCallback = lazy(() => import("../Pages/Login/LoginCallback"));
 const Login = lazy(() => import("../Pages/Login/Login"));
@@ -27,6 +27,9 @@ const AuthorizationRouter = lazy(
 );
 const UnitManagementRouter = lazy(
   () => import("../Pages/UnitManagement/UnitManagementRouter"),
+);
+const ReviewRequestsRouter = lazy(
+  () => import("../Pages/ReviewRequests/ReviewRequestsRouter"),
 );
 
 let IconsPage: React.LazyExoticComponent<() => React.ReactElement> | undefined;
@@ -61,6 +64,7 @@ const MainRouter = () => {
         { path: "business/*", element: <BusinessRouter /> },
         { path: "authorization/*", element: <AuthorizationRouter /> },
         { path: "unit-management/*", element: <UnitManagementRouter /> },
+        { path: "review-requests/*", element: <ReviewRequestsRouter /> },
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },
         { path: "settings", element: <Settings /> },

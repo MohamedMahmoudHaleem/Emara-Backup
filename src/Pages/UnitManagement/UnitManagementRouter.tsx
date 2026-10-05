@@ -1,11 +1,11 @@
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
-import TicketsRouter from "./Tickets/TicketsRouter";
 
 const DepartmentsRouter = lazy(() => import("./Departments/DepartmentsRouter"));
 const FormsRouter = lazy(() => import("./Forms/FormsRouter"));
 const WorkflowRouter = lazy(() => import("./Workflow/WorkflowRouter"));
+const TicketsRouter = lazy(() => import("./Tickets/TicketsRouter"));
 
 const UnitManagementRouter = () => {
   return useRoutes([

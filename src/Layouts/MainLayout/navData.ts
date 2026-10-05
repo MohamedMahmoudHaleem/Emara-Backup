@@ -252,6 +252,12 @@ export const navData = (
       },
     ],
   },
+
+  {
+    label: "إدارة الطلبات",
+    path: "/review-requests",
+    icon: "file-settings.svg",
+  },
 ];
 
 export type NavAction = {
