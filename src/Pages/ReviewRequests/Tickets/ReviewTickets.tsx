@@ -13,7 +13,7 @@ import { formatFilters } from "@/utils/helpers/formatFilters";
 import { Box, Grid, IconButton } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 const ticketsCounts = [
   {
@@ -118,17 +118,16 @@ export default function ReviewTickets() {
               key: "actions",
               label: "الإجراءات",
               sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
-              renderValue: () => (
-                <IconButton
-                  //   onClick={() => row?.id && handleViewCase(row?.id)}
-                  sx={{ width: "32px", height: "32px" }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/eye.svg"
-                    color="black"
-                    width={20}
-                  />
-                </IconButton>
+              renderValue: (row) => (
+                <Link to={`/review-requests/${ticketId}/${row?.id}`}>
+                  <IconButton sx={{ width: "32px", height: "32px" }}>
+                    <SvgColor
+                      src="/assets/images/icons/eye.svg"
+                      color="black"
+                      width={20}
+                    />
+                  </IconButton>
+                </Link>
               ),
             },
           ]}

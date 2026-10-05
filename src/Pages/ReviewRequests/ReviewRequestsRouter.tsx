@@ -2,7 +2,7 @@ import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
 const ReviewRequests = lazy(() => import("./ReviewRequests"));
-const ReviewTickets = lazy(() => import("./Tickets/ReviewTickets"));
+const ReviewTicketsRouter = lazy(() => import("./Tickets/ReviewTicketsRouter"));
 
 const ReviewRequestsRouter = () => {
   return useRoutes([
@@ -16,10 +16,10 @@ const ReviewRequestsRouter = () => {
     },
 
     {
-      path: ":ticketId",
+      path: ":ticketId/*",
       element: (
         // <AuthorizationBoundary permissions={"departments.view_any"}>
-        <ReviewTickets />
+        <ReviewTicketsRouter />
         //  </AuthorizationBoundary>
       ),
     },
