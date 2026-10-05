@@ -9,12 +9,13 @@ import CaseDetails from "./CaseDetails";
 
 interface TabPanelProps {
   children?: React.ReactNode;
-  index: string;
-  value: string;
+  index: number;
+  value: number;
 }
 
 function CustomTabPanel(props: TabPanelProps) {
   const { children, value, index, ...other } = props;
+
   return (
     <div
       role="tabpanel"
@@ -28,7 +29,7 @@ function CustomTabPanel(props: TabPanelProps) {
   );
 }
 
-function a11yProps(index: string) {
+function a11yProps(index: number) {
   return {
     id: `simple-tab-${index}`,
     "aria-controls": `simple-tabpanel-${index}`,
@@ -36,16 +37,16 @@ function a11yProps(index: string) {
 }
 
 const tabs = [
-  { label: "تفاصيل الطلب", key: "details" },
-  { label: "مسار العمل", key: "workflow" },
-  { label: "التسلسل الزمني للإجراءات", key: "logs" },
+  { label: "تفاصيل الطلب" },
+  { label: "مسار العمل" },
+  { label: "التسلسل الزمني للإجراءات" },
 ];
 
 export default function ShowTicket() {
   const { caseId, ticketId } = useParams();
-  const [currentTab, setCurrentTab] = useState("details");
+  const [currentTab, setCurrentTab] = useState(0);
 
-  const handleChange = (_: React.SyntheticEvent, newValue: string) => {
+  const handleChange = (_: React.SyntheticEvent, newValue: number) => {
     setCurrentTab(newValue);
   };
 
@@ -126,9 +127,9 @@ export default function ShowTicket() {
               },
             }}
           >
-            {tabs?.map((tab) => (
+            {tabs?.map((tab, index) => (
               <Tab
-                key={tab?.key}
+                key={index}
                 label={tab?.label}
                 sx={{
                   color: "#384250",
@@ -136,28 +137,20 @@ export default function ShowTicket() {
                   "&.Mui-selected": { fontWeight: 700, color: "text.primary" },
                   flexGrow: 1,
                 }}
-                {...a11yProps(tab?.key)}
+                {...a11yProps(index)}
               />
             ))}
           </Tabs>
         </Grid>
         <Grid size={{ xs: 12, md: 9 }}>
           <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
-            <CustomTabPanel
-              key={"details"}
-              value={currentTab}
-              index={"details"}
-            >
+            <CustomTabPanel value={currentTab} index={0}>
               <CaseDetails />
             </CustomTabPanel>
-            <CustomTabPanel
-              key={"workflow"}
-              value={currentTab}
-              index={"workflow"}
-            >
+            <CustomTabPanel value={currentTab} index={1}>
               <></>
             </CustomTabPanel>
-            <CustomTabPanel key={"logs"} value={currentTab} index={"logs"}>
+            <CustomTabPanel value={currentTab} index={2}>
               <></>
             </CustomTabPanel>
           </Box>
