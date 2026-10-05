@@ -4,8 +4,12 @@ import Loader from "@/Components/Loader";
 import SectionTitle from "@/Components/SectionTitle";
 import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
-import { getCasesService } from "@/services/tickets/employeeTickets";
-import { showReviewTicketService } from "@/services/tickets/reviewTickets";
+import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
+import {
+  getReviewerCasesService,
+  showReviewTicketService,
+} from "@/services/tickets/reviewTickets";
+import { formatFilters } from "@/utils/helpers/formatFilters";
 import { Box, Grid, IconButton } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -44,6 +48,7 @@ const ticketsCounts = [
 
 export default function ReviewTickets() {
   const { ticketId } = useParams();
+  const { enums } = useEnums();
 
   const { data: ticket, isLoading } = useQuery({
     queryFn: async () => ticketId && showReviewTicketService({ ticketId }),
@@ -52,15 +57,18 @@ export default function ReviewTickets() {
   });
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [filters, setFilters] = useState<Record<string, any>>();
+
 
   const { data: cases, isPending } = useQuery({
     queryFn: async () =>
       ticketId &&
-      getCasesService({
+      getReviewerCasesService({
         page: currentPage,
         ticketId,
+        filters: formatFilters(filters),
       }),
-    queryKey: ["get-cases", currentPage],
+    queryKey: ["get-cases", currentPage, filters],
     enabled: !!ticketId,
   });
 
@@ -124,6 +132,24 @@ export default function ReviewTickets() {
               ),
             },
           ]}
+          filters={[
+            {
+              type: "date-range",
+              label: "تاريخ الطلب",
+              children: [
+                { name: "created_at_from", label: "من" },
+                { name: "created_at_to", label: "إلى" },
+              ],
+            },
+            {
+              name: "status",
+              label: "حالة الطلب",
+              type: "select",
+              options: enums?.tickets?.cases?.status,
+            },
+          ]}
+          setFiltersValue={setFilters}
+          filtersValue={filters}
           rows={cases?.data || []}
           isLoading={isLoading}
           hasPagination

@@ -1,6 +1,7 @@
 import { getRequest } from "@/utils/connection/network";
 
 const reviewRequestsAPI = "reviewer/tickets";
+const getCasesAPI = (id: number | string) => `reviewer/tickets/${id}/cases`;
 
 export const getReviewTicketsService = async () => {
   const { data } = await getRequest({
@@ -20,4 +21,19 @@ export const showReviewTicketService = async ({
     params: ticketId,
   });
   return data;
+};
+
+export const getReviewerCasesService = async ({
+  page,
+  ticketId,
+  filters,
+}: {
+  page?: number;
+  ticketId: number | string;
+  filters?: Record<string, any>;
+}) => {
+  return await getRequest({
+    endPoint: getCasesAPI(ticketId),
+    query: { page, ...filters },
+  });
 };
