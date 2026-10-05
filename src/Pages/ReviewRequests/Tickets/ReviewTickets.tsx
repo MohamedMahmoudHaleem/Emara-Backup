@@ -74,7 +74,7 @@ export default function ReviewTickets() {
 
   return (
     <Box>
-      <SectionTitle title="إدارة ومتابعة طلبات بطاقة العمل" />
+      <SectionTitle title={`إدارة ومتابعة طلبات ${ticket?.data?.title}`} />
       <Grid container spacing={3} sx={{ my: 3, flexGrow: 1 }}>
         {ticketsCounts.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 3 }} key={item.title}>

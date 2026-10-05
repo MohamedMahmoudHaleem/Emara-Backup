@@ -57,7 +57,7 @@ export const showCaseService = async ({
   id,
   ticketId,
 }: {
-  id: number;
+  id: number | string;
   ticketId: number | string;
 }) => {
   const { data } = await getRequest({
