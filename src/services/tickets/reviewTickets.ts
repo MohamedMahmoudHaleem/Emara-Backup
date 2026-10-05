@@ -9,3 +9,15 @@ export const getReviewTicketsService = async () => {
 
   return data;
 };
+
+export const showReviewTicketService = async ({
+  ticketId,
+}: {
+  ticketId: number | string;
+}) => {
+  const data = await getRequest({
+    endPoint: reviewRequestsAPI,
+    params: ticketId,
+  });
+  return data;
+};
