@@ -53,6 +53,20 @@ export const deleteCaseService = async ({
   return data;
 };
 
+export const showCaseService = async ({
+  id,
+  ticketId,
+}: {
+  id: number;
+  ticketId: number | string;
+}) => {
+  const { data } = await getRequest({
+    endPoint: getCasesAPI(ticketId),
+    params: id,
+  });
+  return data;
+};
+
 export const createCaseService = async ({
   sendData,
   ticketId,

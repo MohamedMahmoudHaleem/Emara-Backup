@@ -12,6 +12,7 @@ import { Box, Button, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import CaseViewModal from "./CaseDetails/CaseViewModal";
 import CreateEmployeeTicketModal from "./CreateEmployeeTicketModal";
 import { TEmployeeTicket } from "./employee-ticket.type";
 
@@ -29,6 +30,10 @@ export default function EmployeeTickets() {
   const [openCreateModal, setOpenCreateModal] = useState(false);
   const handleOpenCreateModal = () => setOpenCreateModal(true);
   const handleCloseCreateModal = () => setOpenCreateModal(false);
+
+  const [viewCaseId, setViewCaseId] = useState<number | null>(null);
+  const handleViewCase = (id: number) => setViewCaseId(id);
+  const handleCloseViewCase = () => setViewCaseId(null);
 
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
   const handleDeleteRequest = (id: number) => setOpenDeleteModal(id);
@@ -99,22 +104,18 @@ export default function EmployeeTickets() {
             sx: { width: "1%", whiteSpace: "nowrap", minWidth: "100px" },
             renderValue: (row) => (
               <Stack direction="row" gap={1}>
-                {/* {row?.actions?.is_viewable && (
-                  <IconButton
-                    onClick={() => openCaseRequestModal(row, false)}
-                    sx={{ width: "32px", height: "32px" }}
-                  >
-                    <img src="/assets/images/icons/eye.svg" />
-                  </IconButton>
-                )}
-                {row?.actions?.is_editable && (
-                  <IconButton
-                    onClick={() => openCaseRequestModal(row, true)}
-                    sx={{ width: "32px", height: "32px" }}
-                  >
-                    <img src="/assets/images/icons/edit.svg" />
-                  </IconButton>
-                )} */}
+                {/* {row?.actions?.is_viewable && ( */}
+                <IconButton
+                  onClick={() => row?.id && handleViewCase(row?.id)}
+                  sx={{ width: "32px", height: "32px" }}
+                >
+                  <SvgColor
+                    src="/assets/images/icons/eye.svg"
+                    color="black"
+                    width={20}
+                  />
+                </IconButton>
+                {/* )} */}
                 {/* {row?.actions?.delete && ( */}
                 <IconButton
                   onClick={() =>
@@ -165,6 +166,16 @@ export default function EmployeeTickets() {
         close={handleCloseDeleteModal}
         onDelete={deleteCaseRequest.mutate}
       />
+
+      {!!ticketId && (
+        <CaseViewModal
+          open={!!viewCaseId}
+          onClose={handleCloseViewCase}
+          ticketId={ticketId}
+          caseId={viewCaseId}
+          inputs={ticket?.form?.inputs ?? []}
+        />
+      )}
 
       {!!ticketId && (
         <CreateEmployeeTicketModal

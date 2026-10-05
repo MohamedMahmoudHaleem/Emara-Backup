@@ -27,7 +27,7 @@ type Props = { inputs: IFormInput[] };
 export default function DynamicForm({ inputs }: Props) {
   const {
     control,
-    formState: { errors },
+    formState: { errors, disabled },
   } = useFormContext();
 
   return (
@@ -210,7 +210,12 @@ export default function DynamicForm({ inputs }: Props) {
                           <FormControlLabel
                             key={option.value}
                             value={option.value}
-                            control={<Radio sx={{ p: 0, ml: 0.5 }} />}
+                            control={
+                              <Radio
+                                disabled={disabled}
+                                sx={{ p: 0, ml: 0.5 }}
+                              />
+                            }
                             label={option.label}
                           />
                         ))}

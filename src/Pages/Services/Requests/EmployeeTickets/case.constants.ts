@@ -5,8 +5,9 @@ import {
   InputTypeValue,
 } from "@/Pages/UnitManagement/Forms/types/forms.type";
 import { TObject } from "@/utils/connection/network";
-import { format } from "date-fns";
+import { format, parse } from "date-fns";
 import * as yup from "yup";
+import { TCase } from "./employee-ticket.type";
 
 const TEXTAREA_ROWS = 4;
 
@@ -335,6 +336,46 @@ export const buildAnswersFormData = (
   );
 
   return formData;
+};
+
+/**
+ * Stored answers become the form's starting values. Dates and times come back
+ * as the strings we sent, which the pickers need as `Date`, and a case may
+ * predate the current form, so an answer with no matching input is ignored.
+ */
+export const getCaseValues = (
+  caseData: Pick<TCase, "answers"> | undefined,
+  inputs: FormInputResponse[],
+): TObject => {
+  const values = getDefaultValues(inputs);
+
+  inputs.forEach((input) => {
+    const answer = caseData?.answers?.[getName(input)];
+
+    if (answer === null || answer === undefined || answer === "") return;
+
+    switch (getType(input)) {
+      case "date":
+      case "time": {
+        // Parsed with the format the answer was written in, so the value stays
+        // local: `new Date("2026-01-05")` would be UTC midnight and show the
+        // previous day west of Greenwich.
+        const answerDate = parse(
+          answer as string,
+          getType(input) === "date" ? DATE_FORMAT : toTimeFormat(input.metadata),
+          new Date(),
+        );
+        values[getName(input)] = Number.isNaN(answerDate.getTime())
+          ? null
+          : answerDate;
+        return;
+      }
+      default:
+        values[getName(input)] = answer;
+    }
+  });
+
+  return values;
 };
 
 /** Server errors are keyed `answers.1` / `answers[1]`; fields are named by id. */
