@@ -1,6 +1,13 @@
 import Loader from "@/Components/Loader";
 import SectionTitle from "@/Components/SectionTitle";
-import { showCaseService } from "@/services/tickets/employeeTickets";
+import {
+  STEP_COLORS,
+  StepColor,
+} from "@/Pages/UnitManagement/Workflow/statusColor.enum";
+import {
+  showReviewCaseService,
+  showReviewTicketService,
+} from "@/services/tickets/reviewTickets";
 import { Avatar, Box, Grid, Stack, Tab, Tabs, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -50,12 +57,32 @@ export default function ShowTicket() {
     setCurrentTab(newValue);
   };
 
+  const { data: ticket, isPending } = useQuery({
+    queryFn: async () => ticketId && showReviewTicketService({ ticketId }),
+    queryKey: ["show-review-ticket"],
+    enabled: !!ticketId,
+  });
+
   const { data, isLoading } = useQuery({
     queryFn: () =>
-      caseId && ticketId && showCaseService({ id: caseId, ticketId }),
+      caseId && ticketId && showReviewCaseService({ id: caseId, ticketId }),
     queryKey: ["show-case", ticketId, caseId],
     enabled: !!caseId && !!ticketId,
   });
+
+
+    console.log("====================================");
+    console.log(data);
+    console.log("====================================");
+    const statusColor =
+      STEP_COLORS[
+        ({
+          pending: "warning",
+          in_progress: "warning",
+          approved: "success",
+          rejected: "danger",
+        }[data?.status?.value as string] ?? "transparent") as StepColor
+      ];
 
   return (
     <Box>
@@ -77,15 +104,39 @@ export default function ShowTicket() {
                 {data?.created_at?.human}
               </InfoBox>
             </Stack>
-            <Stack direction="row" gap={2} mb={1.5}>
-              <Typography>حالة الطلب الحالية</Typography>
+            <Stack direction="row" gap={2} mb={1.5} alignItems="center">
+              <Stack direction="row" gap={0.5} alignItems="center">
+                <Box
+                  sx={{
+                    borderRadius: "50%",
+                    backgroundColor: statusColor?.color,
+                    width: 8,
+                    height: 8,
+                  }}
+                />
+                <Typography>حالة الطلب الحالية</Typography>
+              </Stack>
+
+              <Box
+                sx={{
+                  backgroundColor: statusColor?.bgColor,
+                  color: statusColor?.color,
+                  border: `1px solid ${statusColor?.borderColor}`,
+                  px: 1,
+                  py: 0.5,
+                  width: "fit-content",
+                  borderRadius: 0.5,
+                }}
+              >
+                <Typography>{data?.status?.label}</Typography>
+              </Box>
             </Stack>
 
             <Stack direction="row" gap={1}>
               <Avatar
                 // src={manager?.avatar?.url || ""}
                 // alt={manager?.name}
-                style={{ width: 32, height: 32 }}
+                style={{ width: 40, height: 40 }}
               >
                 {/* {manager?.name?.charAt(0)?.toUpperCase()} */}
               </Avatar>
@@ -145,7 +196,14 @@ export default function ShowTicket() {
         <Grid size={{ xs: 12, md: 9 }}>
           <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
             <CustomTabPanel value={currentTab} index={0}>
-              <CaseDetails />
+              {isLoading || isPending ? (
+                <Loader />
+              ) : (
+                <CaseDetails
+                  inputs={ticket?.data?.form?.inputs}
+                  caseData={data}
+                />
+              )}
             </CustomTabPanel>
             <CustomTabPanel value={currentTab} index={1}>
               <></>

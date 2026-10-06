@@ -37,3 +37,17 @@ export const getReviewerCasesService = async ({
     query: { page, ...filters },
   });
 };
+
+export const showReviewCaseService = async ({
+  id,
+  ticketId,
+}: {
+  id: number | string;
+  ticketId: number | string;
+}) => {
+  const { data } = await getRequest({
+    endPoint: getCasesAPI(ticketId),
+    params: id,
+  });
+  return data;
+};

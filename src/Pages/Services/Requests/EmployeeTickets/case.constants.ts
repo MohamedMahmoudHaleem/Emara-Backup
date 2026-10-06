@@ -362,7 +362,9 @@ export const getCaseValues = (
         // previous day west of Greenwich.
         const answerDate = parse(
           answer as string,
-          getType(input) === "date" ? DATE_FORMAT : toTimeFormat(input.metadata),
+          getType(input) === "date"
+            ? DATE_FORMAT
+            : toTimeFormat(input.metadata),
           new Date(),
         );
         values[getName(input)] = Number.isNaN(answerDate.getTime())
