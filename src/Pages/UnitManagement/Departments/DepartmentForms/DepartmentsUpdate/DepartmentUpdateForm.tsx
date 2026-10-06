@@ -81,7 +81,7 @@ export default function DepartmentUpdateForm({
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      department_id: department?.department_id,
+      department_id: department?.department_id ?? undefined,
       name: department?.name,
       description: department?.description,
       manager_id: department?.manager?.id,
@@ -132,6 +132,7 @@ export default function DepartmentUpdateForm({
       toast.error({ msg: "حدث خطأ غير متوقع" });
     },
   });
+
   return (
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
