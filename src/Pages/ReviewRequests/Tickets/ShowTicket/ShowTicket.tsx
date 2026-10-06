@@ -12,8 +12,9 @@ import { Avatar, Box, Grid, Stack, Tab, Tabs, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import CaseActions from "./CaseActions/CaseActions";
 import CaseDetails from "./CaseDetails";
-import CaseWorkflow from "./CaseWorkflow";
+import CaseWorkflow from "./CaseWorkflow/CaseWorkflow";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -67,7 +68,7 @@ export default function ShowTicket() {
   const { data, isLoading } = useQuery({
     queryFn: () =>
       caseId && ticketId && showReviewCaseService({ id: caseId, ticketId }),
-    queryKey: ["show-case", ticketId, caseId],
+    queryKey: ["show-review-case", ticketId, caseId],
     enabled: !!caseId && !!ticketId,
   });
 
@@ -88,11 +89,19 @@ export default function ShowTicket() {
     <Box>
       <SectionTitle title="إدارة ومتابعة الطلب" />
 
-      <Box sx={{ p: 2, backgroundColor: "#fff", borderRadius: "16px" }}>
+      <Box
+        sx={{
+          p: 2,
+          backgroundColor: "#fff",
+          borderRadius: "16px",
+          display: "flex",
+          justifyContent: "space-between",
+        }}
+      >
         {isLoading ? (
           <Loader />
         ) : (
-          <>
+          <Box>
             <Stack direction="row" gap={1} mb={1.5}>
               <Typography fontWeight={700} fontSize={20}>
                 عرض الطلب
@@ -149,8 +158,9 @@ export default function ShowTicket() {
                 </Typography>
               </Box>
             </Stack>
-          </>
+          </Box>
         )}
+        <CaseActions />
       </Box>
 
       <Grid container spacing={2} mt={3}>
@@ -194,22 +204,22 @@ export default function ShowTicket() {
           </Tabs>
         </Grid>
         <Grid size={{ xs: 12, md: 10 }}>
-            <CustomTabPanel value={currentTab} index={0}>
-              {isLoading || isPending ? (
-                <Loader />
-              ) : (
-                <CaseDetails
-                  inputs={ticket?.data?.form?.inputs}
-                  caseData={data}
-                />
-              )}
-            </CustomTabPanel>
-            <CustomTabPanel value={currentTab} index={1}>
-              <CaseWorkflow steps={data?.workflow?.steps} />
-            </CustomTabPanel>
-            <CustomTabPanel value={currentTab} index={2}>
-              <></>
-            </CustomTabPanel>
+          <CustomTabPanel value={currentTab} index={0}>
+            {isLoading || isPending ? (
+              <Loader />
+            ) : (
+              <CaseDetails
+                inputs={ticket?.data?.form?.inputs}
+                caseData={data}
+              />
+            )}
+          </CustomTabPanel>
+          <CustomTabPanel value={currentTab} index={1}>
+            <CaseWorkflow steps={data?.workflow?.steps} />
+          </CustomTabPanel>
+          <CustomTabPanel value={currentTab} index={2}>
+            <></>
+          </CustomTabPanel>
         </Grid>
       </Grid>
     </Box>

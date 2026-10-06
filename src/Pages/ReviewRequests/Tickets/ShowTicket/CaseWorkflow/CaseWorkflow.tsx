@@ -7,7 +7,7 @@ type Props = { steps?: IStep[] };
 export default function CaseWorkflow({ steps }: Props) {
   return (
     <Box>
-      <Box sx={{ p: 2, borderRadius: 2, backgroundColor: "#fff", mb:1 }}>
+      <Box sx={{ p: 2, borderRadius: 2, backgroundColor: "#fff", mb: 1 }}>
         <Typography fontWeight={700} fontSize={20} mb={1}>
           مسار الاعتماد المباشر
         </Typography>
