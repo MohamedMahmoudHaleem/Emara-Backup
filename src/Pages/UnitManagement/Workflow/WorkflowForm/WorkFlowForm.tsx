@@ -218,7 +218,7 @@ export default function WorkFlowForm({ workflow, isEdit, isShow }: Props) {
 
               <Typography>{description ?? "وصف المسار"}</Typography>
             </Box>
-            <WorkflowGraph steps={steps} />
+            <WorkflowGraph steps={steps as any} />
           </Grid>
         </Grid>
       </form>
