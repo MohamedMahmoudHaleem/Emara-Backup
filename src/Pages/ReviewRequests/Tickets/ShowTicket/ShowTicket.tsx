@@ -71,7 +71,6 @@ export default function ShowTicket() {
     enabled: !!caseId && !!ticketId,
   });
 
-
     console.log("====================================");
     console.log(data);
     console.log("====================================");
@@ -155,7 +154,7 @@ export default function ShowTicket() {
       </Box>
 
       <Grid container spacing={2} mt={3}>
-        <Grid size={{ xs: 12, md: 3 }}>
+        <Grid size={{ xs: 12, md: 2 }}>
           <Tabs
             variant="scrollable"
             scrollButtons="auto"
@@ -194,7 +193,7 @@ export default function ShowTicket() {
             ))}
           </Tabs>
         </Grid>
-        <Grid size={{ xs: 12, md: 9 }}>
+        <Grid size={{ xs: 12, md: 10 }}>
             <CustomTabPanel value={currentTab} index={0}>
               {isLoading || isPending ? (
                 <Loader />
