@@ -13,6 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import CaseDetails from "./CaseDetails";
+import CaseWorkflow from "./CaseWorkflow";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -194,7 +195,6 @@ export default function ShowTicket() {
           </Tabs>
         </Grid>
         <Grid size={{ xs: 12, md: 9 }}>
-          <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
             <CustomTabPanel value={currentTab} index={0}>
               {isLoading || isPending ? (
                 <Loader />
@@ -206,12 +206,11 @@ export default function ShowTicket() {
               )}
             </CustomTabPanel>
             <CustomTabPanel value={currentTab} index={1}>
-              <></>
+              <CaseWorkflow steps={data?.workflow?.steps} />
             </CustomTabPanel>
             <CustomTabPanel value={currentTab} index={2}>
               <></>
             </CustomTabPanel>
-          </Box>
         </Grid>
       </Grid>
     </Box>

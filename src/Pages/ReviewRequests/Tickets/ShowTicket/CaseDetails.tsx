@@ -6,7 +6,7 @@ import {
 import { TCase } from "@/Pages/Services/Requests/EmployeeTickets/employee-ticket.type";
 import { FormInputResponse } from "@/Pages/UnitManagement/Forms/types/forms.type";
 import { TObject } from "@/utils/connection/network";
-import { Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { FormProvider, useForm } from "react-hook-form";
 
 type Props = {
@@ -21,7 +21,7 @@ export default function CaseDetails({ caseData, inputs = [] }: Props) {
   });
 
   return (
-    <div>
+    <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", p: 2 }}>
       <Typography mb={2.5} fontWeight={700} fontSize={20}>
         تفاصيل الطلب
       </Typography>
@@ -30,6 +30,6 @@ export default function CaseDetails({ caseData, inputs = [] }: Props) {
           <DynamicForm inputs={mapInputsToFormInputs(inputs)} />
         </form>
       </FormProvider>
-    </div>
+    </Box>
   );
 }

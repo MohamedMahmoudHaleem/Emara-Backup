@@ -7,7 +7,11 @@ const hiddenHandle = { visibility: "hidden", width: 0, height: 0 } as const;
 
 export default function StepNode({ data }: NodeProps<Node<TGraphNode>>) {
   const stepColor =
-    STEP_COLORS[(data?.step?.status?.color ?? "transparent") as StepColor];
+    STEP_COLORS[
+      (data?.step?.status?.color?.value ??
+        data?.step?.status?.color ??
+        "transparent") as StepColor
+    ];
 
   return (
     <Box
