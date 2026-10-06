@@ -62,6 +62,7 @@ export const acceptCaseService = async ({
   const { data } = await patchRequest({
     endPoint: getCasesAPI(ticketId),
     params: id + "/approve",
+    body: { comment: "" },
   });
   return data;
 };

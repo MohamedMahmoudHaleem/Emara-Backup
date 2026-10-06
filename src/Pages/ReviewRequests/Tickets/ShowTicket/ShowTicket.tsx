@@ -14,6 +14,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import CaseActions from "./CaseActions/CaseActions";
 import CaseDetails from "./CaseDetails";
+import CaseLogs from "./CaseLogs";
 import CaseWorkflow from "./CaseWorkflow/CaseWorkflow";
 
 interface TabPanelProps {
@@ -72,9 +73,6 @@ export default function ShowTicket() {
     enabled: !!caseId && !!ticketId,
   });
 
-    console.log("====================================");
-    console.log(data);
-    console.log("====================================");
     const statusColor =
       STEP_COLORS[
         ({
@@ -143,24 +141,25 @@ export default function ShowTicket() {
 
             <Stack direction="row" gap={1}>
               <Avatar
-                // src={manager?.avatar?.url || ""}
-                // alt={manager?.name}
+                src={data?.employee?.avatar?.url || ""}
+                alt={data?.employee?.name}
                 style={{ width: 40, height: 40 }}
               >
-                {/* {manager?.name?.charAt(0)?.toUpperCase()} */}
+                {data?.employee?.name?.charAt(0)?.toUpperCase()}
               </Avatar>
-              <Box>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography fontWeight={700} variant="body2">
-                  {/* {manager?.name} */}
+                  {data?.employee?.name}
                 </Typography>
-                <Typography color="#1F2A37" variant="caption">
-                  {/* {position ?? "مدير الإدارة"} */}
-                </Typography>
+                {/* <Typography color="#1F2A37" variant="caption">
+                  {position ?? "مدير الإدارة"}
+                </Typography> */}
               </Box>
             </Stack>
           </Box>
         )}
-        <CaseActions />
+        {(data?.status?.value === "pending" ||
+          data?.status?.value === "in_progress") && <CaseActions />}
       </Box>
 
       <Grid container spacing={2} mt={3}>
@@ -218,7 +217,7 @@ export default function ShowTicket() {
             <CaseWorkflow steps={data?.workflow?.steps} />
           </CustomTabPanel>
           <CustomTabPanel value={currentTab} index={2}>
-            <></>
+            <CaseLogs steps={data?.steps} />
           </CustomTabPanel>
         </Grid>
       </Grid>

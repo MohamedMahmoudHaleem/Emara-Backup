@@ -46,10 +46,11 @@ export default function RefuseCaseModal({ open, onClose }: Props) {
         queryClient.invalidateQueries({ queryKey: ["show-review-ticket"] });
         queryClient.invalidateQueries({ queryKey: ["show-review-case"] });
         toast.success({
-          title: "تمت الموافقة بنجاح!",
-          msg: "تم القبول المبدئي للطلب وانتقاله إلى المرحلة التالية، وسيتم إشعار الموظف بالتحديث.",
+          title: "تم الإرسال بنجاح!",
+          msg: "تم رفض الطلب، وسيتلقى الموظف إشعاراً بالتحديث",
         });
         reset();
+        onClose();
       } else {
         toast.error(data?.message);
       }
