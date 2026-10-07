@@ -264,7 +264,10 @@ export default function TicketsList() {
           subtitle: "لم تقم بإضافة أي طلب بعد. يُمكنك إضافة طلب جديد من هنا",
         }}
         buttons={
-          <AuthorizationBoundary isElement permissions={"tickets.create"}>
+          <AuthorizationBoundary
+            isElement
+            permissions={"manager.tickets.create"}
+          >
             <Button
               variant="contained"
               startIcon={

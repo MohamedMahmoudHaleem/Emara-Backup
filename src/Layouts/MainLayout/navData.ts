@@ -238,7 +238,7 @@ export const navData = (
       {
         label: "مسارات العمل",
         path: "/workflow",
-        canView: abilities?.workflow?.view_any,
+        canView: abilities?.workflows?.view_any,
       },
       {
         label: "النماذج",
@@ -248,7 +248,7 @@ export const navData = (
       {
         label: "الطلبات",
         path: "/tickets",
-        canView: abilities?.tickets?.view_any,
+        canView: abilities?.manager?.tickets?.view_any,
       },
     ],
   },
@@ -257,6 +257,7 @@ export const navData = (
     label: "إدارة الطلبات",
     path: "/review-requests",
     icon: "file-settings.svg",
+    canView: abilities?.reviewer?.tickets?.view_any,
   },
 ];
 

@@ -36,7 +36,7 @@ const UnitManagementRouter = () => {
     {
       path: "tickets/*",
       element: (
-        <AuthorizationBoundary permissions={"tickets.view_any"}>
+        <AuthorizationBoundary permissions={"manager.tickets.view_any"}>
           <TicketsRouter />
         </AuthorizationBoundary>
       ),
