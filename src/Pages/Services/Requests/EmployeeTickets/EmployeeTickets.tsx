@@ -23,7 +23,7 @@ export default function EmployeeTickets() {
 
   const { data: ticket } = useQuery<TEmployeeTicket>({
     queryFn: async () => ticketId && showEmployeeTicketService({ ticketId }),
-    queryKey: ["show-employee-ticket"],
+    queryKey: ["show-employee-ticket", ticketId],
     enabled: !!ticketId,
   });
 
@@ -71,7 +71,7 @@ export default function EmployeeTickets() {
         page: currentPage,
         ticketId,
       }),
-    queryKey: ["get-cases", currentPage],
+    queryKey: ["get-cases", currentPage, ticketId],
     enabled: !!ticketId,
   });
 

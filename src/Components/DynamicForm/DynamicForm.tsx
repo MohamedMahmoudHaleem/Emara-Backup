@@ -212,19 +212,18 @@ export default function DynamicForm({ inputs }: Props) {
                           value={field.value ?? ""}
                           name={input?.name}
                         >
-                          {(input?.options ?? []).map((option) => (
-                            <FormControlLabel
-                              key={option.value}
-                              value={option.value}
-                              control={
-                                <Radio
-                                  disabled={disabled}
-                                  sx={{ p: 0, ml: 0.5 }}
-                                />
-                              }
-                              label={option.label}
-                            />
-                          ))}
+                          <Stack gap="8px" direction="row">
+                            {(input?.options ?? []).map((option) => (
+                              <FormControlLabel
+                                key={option.value}
+                                value={option.value}
+                                control={
+                                  <Radio disabled={disabled} sx={{ ml: 0.5 }} />
+                                }
+                                label={option.label}
+                              />
+                            ))}
+                          </Stack>
                         </RadioGroup>
                         <FormHelperText>
                           {errorMessage?.message as any}
@@ -264,7 +263,7 @@ export default function DynamicForm({ inputs }: Props) {
                             )}
                             {input?.label}
                           </Typography>
-                          <Stack gap="8px">
+                          <Stack gap="8px" direction="row">
                             {(input?.options ?? []).map((option) => (
                               <FormControlLabel
                                 key={option.value}
