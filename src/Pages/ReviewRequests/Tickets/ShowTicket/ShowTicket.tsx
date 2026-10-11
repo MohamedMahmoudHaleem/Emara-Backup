@@ -73,9 +73,8 @@ export default function ShowTicket() {
     enabled: !!caseId && !!ticketId,
   });
 
-    const statusColor =
-      STEP_COLORS[data?.current_step?.status?.color?.value as StepColor];
-   
+  const statusColor =
+    STEP_COLORS[data?.current_step?.status?.color?.value as StepColor];
   return (
     <Box>
       <SectionTitle title="إدارة ومتابعة الطلب" />
@@ -151,8 +150,7 @@ export default function ShowTicket() {
             </Stack>
           </Box>
         )}
-        {(data?.status?.value === "pending" ||
-          data?.status?.value === "in_progress") && <CaseActions />}
+        <CaseActions abilities={data?.abilities} />
       </Box>
 
       <Grid container spacing={2} mt={3}>

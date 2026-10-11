@@ -6,7 +6,14 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import RefuseCaseModal from "./RefuseCaseModal";
 
-export default function CaseActions() {
+type Props = {
+  abilities: {
+    approved: boolean;
+    rejected: boolean;
+  };
+};
+
+export default function CaseActions({ abilities }: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const { ticketId, caseId } = useParams();
@@ -41,21 +48,25 @@ export default function CaseActions() {
   return (
     <>
       <Stack direction="row" gap={2}>
-        <Button
-          variant="contained"
-          onClick={() => mutate()}
-          loading={isPending}
-          disabled={open}
-        >
-          قبول
-        </Button>
-        <Button
-          disabled={isPending}
-          sx={{ color: "text.primary" }}
-          onClick={() => setOpen(true)}
-        >
-          رفض
-        </Button>
+        {abilities?.approved && (
+          <Button
+            variant="contained"
+            onClick={() => mutate()}
+            loading={isPending}
+            disabled={open}
+          >
+            قبول
+          </Button>
+        )}
+        {abilities?.rejected && (
+          <Button
+            disabled={isPending}
+            sx={{ color: "text.primary" }}
+            onClick={() => setOpen(true)}
+          >
+            رفض
+          </Button>
+        )}
       </Stack>
 
       <RefuseCaseModal open={open} onClose={() => setOpen(false)} />
