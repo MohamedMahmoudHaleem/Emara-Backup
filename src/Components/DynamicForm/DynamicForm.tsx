@@ -32,214 +32,167 @@ export default function DynamicForm({ inputs }: Props) {
 
   return (
     <Grid container spacing={2}>
-      {inputs?.map((input) => (
-        <Grid size={input?.size ?? 12} key={input?.name}>
-          {input?.customInput ??
-            {
-              text: (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => (
-                    <CustomInput
-                      fullWidth
-                      label={input?.label}
-                      required={input?.required}
-                      multiline={!!input?.rows}
-                      rows={input?.rows}
-                      placeholder={input?.placeholder}
-                      style={{ backgroundColor: "#fff" }}
-                      {...field}
-                    />
-                  )}
-                />
-              ),
-              number: (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => (
-                    <CustomInput
-                      type="number"
-                      fullWidth
-                      label={input?.label}
-                      required={input?.required}
-                      multiline={!!input?.rows}
-                      rows={input?.rows}
-                      placeholder={input?.placeholder}
-                      slotProps={{ htmlInput: { min: input?.min } }}
-                      style={{ backgroundColor: "#fff" }}
-                      {...field}
-                    />
-                  )}
-                />
-              ),
-              select: (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => (
-                    <FormControl fullWidth>
-                      <CustomSelect
-                        {...field}
-                        value={
-                          field.value ?? (input?.multiple ? [] : undefined)
-                        }
-                        required={input?.required}
-                        multiple={input?.multiple}
+      {inputs?.map((input) => {
+        const errorMessage = input?.name
+          .replace(/\[(\d+)\]/g, ".$1")
+          .split(".")
+          .reduce((acc, key) => acc?.[key] as any, errors);
+
+        return (
+          <Grid size={input?.size ?? 12} key={input?.name}>
+            {input?.customInput ??
+              {
+                text: (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => (
+                      <CustomInput
+                        fullWidth
                         label={input?.label}
-                        displayEmpty
-                        options={input?.options ?? []}
+                        required={input?.required}
+                        multiline={!!input?.rows}
+                        rows={input?.rows}
                         placeholder={input?.placeholder}
-                        error={!!errors?.[input?.name]}
-                        helperText={errors?.[input?.name]?.message as string}
+                        slotProps={{
+                          input: { style: { backgroundColor: "#fff" } },
+                        }}
+                        error={!!errorMessage}
+                        helperText={errorMessage?.message as any}
+                        {...field}
+                      />
+                    )}
+                  />
+                ),
+                number: (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => (
+                      <CustomInput
+                        type="number"
+                        fullWidth
+                        label={input?.label}
+                        required={input?.required}
+                        multiline={!!input?.rows}
+                        rows={input?.rows}
+                        placeholder={input?.placeholder}
+                        slotProps={{ htmlInput: { min: input?.min } }}
+                        style={{ backgroundColor: "#fff" }}
+                        error={!!errorMessage}
+                        helperText={errorMessage?.message as any}
+                        {...field}
+                      />
+                    )}
+                  />
+                ),
+                select: (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => (
+                      <FormControl fullWidth>
+                        <CustomSelect
+                          {...field}
+                          value={
+                            field.value ?? (input?.multiple ? [] : undefined)
+                          }
+                          required={input?.required}
+                          multiple={input?.multiple}
+                          label={input?.label}
+                          displayEmpty
+                          options={input?.options ?? []}
+                          placeholder={input?.placeholder}
+                          error={!!errorMessage}
+                          helperText={errorMessage?.message as any}
+                          style={{ backgroundColor: "#fff" }}
+                        />
+                      </FormControl>
+                    )}
+                  />
+                ),
+
+                date: (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => (
+                      <DateInput
+                        {...field}
+                        label={input?.label}
+                        required={input?.required}
+                        error={!!errorMessage}
+                        helperText={errorMessage?.message as any}
+                      />
+                    )}
+                  />
+                ),
+
+                users: (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => (
+                      <AsyncAutoComplete
+                        {...field}
+                        required={input?.required}
+                        fetchItems={({ page }) =>
+                          getUsersService({ page, me: input?.me ?? false })
+                        }
+                        label={input?.label}
+                        getOptionLabel={(option) => option?.name}
+                        getOptionKey={(option) => option?.id}
+                        multiple={input?.multiple}
+                        placeholder={input?.placeholder}
+                        error={!!errorMessage}
+                        helperText={errorMessage?.message as any}
+                      />
+                    )}
+                  />
+                ),
+
+                asyncSelect: input?.service && (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => (
+                      <AsyncSelect
+                        {...field}
+                        fetchItems={input?.service}
+                        label={input?.label}
+                        renderLabel={input?.renderLabel}
+                        required={input?.required}
+                        error={!!errorMessage}
+                        helperText={errorMessage?.message as any}
                         style={{ backgroundColor: "#fff" }}
                       />
-                    </FormControl>
-                  )}
-                />
-              ),
+                    )}
+                  />
+                ),
+                file: (
+                  <FileInput
+                    id={input?.name}
+                    control={control}
+                    label={input?.label}
+                    errorMessage={
+                      input?.multiple
+                        ? (errorMessage as any)?.[0]?.message
+                        : (errorMessage?.message as any)
+                    }
+                    multiple={input?.multiple}
+                    accept={ACCEPTED_FILE_TYPES}
+                    setDeletedFiles={input?.setDeletedFiles}
+                  />
+                ),
 
-              date: (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => (
-                    <DateInput
-                      {...field}
-                      label={input?.label}
-                      required={input?.required}
-                      error={
-                        !!errors?.[input?.name] ||
-                        !!errors?.[input?.name]?.message
-                      }
-                      helperText={
-                        (errors?.[input?.name]?.message ||
-                          errors?.[input?.name]?.message) as string
-                      }
-                    />
-                  )}
-                />
-              ),
-
-              users: (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => (
-                    <AsyncAutoComplete
-                      {...field}
-                      required={input?.required}
-                      fetchItems={({ page }) =>
-                        getUsersService({ page, me: input?.me ?? false })
-                      }
-                      label={input?.label}
-                      getOptionLabel={(option) => option?.name}
-                      getOptionKey={(option) => option?.id}
-                      multiple={input?.multiple}
-                      placeholder={input?.placeholder}
-                      error={!!errors?.[input?.name]}
-                      helperText={errors?.[input?.name]?.message as string}
-                    />
-                  )}
-                />
-              ),
-
-              asyncSelect: input?.service && (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => (
-                    <AsyncSelect
-                      {...field}
-                      fetchItems={input?.service}
-                      label={input?.label}
-                      renderLabel={input?.renderLabel}
-                      required={input?.required}
-                      error={!!errors?.[input?.name]}
-                      helperText={errors?.[input?.name]?.message as string}
-                      style={{ backgroundColor: "#fff" }}
-                    />
-                  )}
-                />
-              ),
-              file: (
-                <FileInput
-                  id={input?.name}
-                  control={control}
-                  label={input?.label}
-                  errorMessage={
-                    input?.multiple
-                      ? (errors?.[input?.name] as any)?.[0]?.message
-                      : (errors?.[input?.name]?.message as string)
-                  }
-                  multiple={input?.multiple}
-                  accept={ACCEPTED_FILE_TYPES}
-                  setDeletedFiles={input?.setDeletedFiles}
-                />
-              ),
-
-              radio: (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => (
-                    <FormControl
-                      fullWidth
-                      error={!!errors?.[input?.name]}
-                      component="fieldset"
-                    >
-                      <Typography
-                        sx={{ mb: 1 }}
-                        variant="body2"
-                        color="text.primary"
-                      >
-                        {input?.required && (
-                          <Typography component="span" color="error" mr={0.5}>
-                            *
-                          </Typography>
-                        )}
-                        {input?.label}
-                      </Typography>
-                      <RadioGroup
-                        {...field}
-                        value={field.value ?? ""}
-                        name={input?.name}
-                      >
-                        {(input?.options ?? []).map((option) => (
-                          <FormControlLabel
-                            key={option.value}
-                            value={option.value}
-                            control={
-                              <Radio
-                                disabled={disabled}
-                                sx={{ p: 0, ml: 0.5 }}
-                              />
-                            }
-                            label={option.label}
-                          />
-                        ))}
-                      </RadioGroup>
-                      <FormHelperText>
-                        {errors?.[input?.name]?.message as string}
-                      </FormHelperText>
-                    </FormControl>
-                  )}
-                />
-              ),
-
-              checkbox: (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => {
-                    const selectedValues: (string | number)[] =
-                      field.value ?? [];
-
-                    return (
+                radio: (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => (
                       <FormControl
                         fullWidth
-                        error={!!errors?.[input?.name]}
+                        error={!!errorMessage}
                         component="fieldset"
                       >
                         <Typography
@@ -254,87 +207,145 @@ export default function DynamicForm({ inputs }: Props) {
                           )}
                           {input?.label}
                         </Typography>
-                        <Stack gap="8px">
+                        <RadioGroup
+                          {...field}
+                          value={field.value ?? ""}
+                          name={input?.name}
+                        >
                           {(input?.options ?? []).map((option) => (
                             <FormControlLabel
                               key={option.value}
-                              sx={{ mr: 0 }}
-                              label={option.label}
+                              value={option.value}
                               control={
-                                <CustomCheckbox
-                                  sx={{ p: 0, mr: 1 }}
-                                  checked={selectedValues.includes(
-                                    option.value,
-                                  )}
-                                  onChange={(_, checked) =>
-                                    field.onChange(
-                                      checked
-                                        ? [...selectedValues, option.value]
-                                        : selectedValues.filter(
-                                            (value) => value !== option.value,
-                                          ),
-                                    )
-                                  }
+                                <Radio
+                                  disabled={disabled}
+                                  sx={{ p: 0, ml: 0.5 }}
                                 />
                               }
+                              label={option.label}
                             />
                           ))}
-                        </Stack>
+                        </RadioGroup>
                         <FormHelperText>
-                          {errors?.[input?.name]?.message as string}
+                          {errorMessage?.message as any}
                         </FormHelperText>
                       </FormControl>
-                    );
-                  }}
-                />
-              ),
+                    )}
+                  />
+                ),
 
-              time: (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => (
-                    <TimeInput
-                      {...field}
-                      value={field.value ?? null}
-                      label={input?.label}
-                      placeholder={input?.placeholder}
-                      required={input?.required}
-                      error={!!errors?.[input?.name]}
-                      helperText={errors?.[input?.name]?.message as string}
-                    />
-                  )}
-                />
-              ),
+                checkbox: (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => {
+                      const selectedValues: (string | number)[] =
+                        field.value ?? [];
 
-              switch: (
-                <Controller
-                  name={input?.name}
-                  control={control}
-                  render={({ field }) => (
-                    <Stack
-                      direction="row"
-                      alignItems="center"
-                      justifyContent="space-between"
-                    >
-                      <Typography
-                        sx={{
-                          fontSize: 16,
-                          lineHeight: "24px",
-                          color: "rgba(22, 22, 22, 1)",
-                        }}
+                      return (
+                        <FormControl
+                          fullWidth
+                          error={!!errorMessage}
+                          component="fieldset"
+                        >
+                          <Typography
+                            sx={{ mb: 1 }}
+                            variant="body2"
+                            color="text.primary"
+                          >
+                            {input?.required && (
+                              <Typography
+                                component="span"
+                                color="error"
+                                mr={0.5}
+                              >
+                                *
+                              </Typography>
+                            )}
+                            {input?.label}
+                          </Typography>
+                          <Stack gap="8px">
+                            {(input?.options ?? []).map((option) => (
+                              <FormControlLabel
+                                key={option.value}
+                                sx={{ mr: 0 }}
+                                label={option.label}
+                                control={
+                                  <CustomCheckbox
+                                    sx={{ p: 0, mr: 1 }}
+                                    checked={selectedValues.includes(
+                                      option.value,
+                                    )}
+                                    onChange={(_, checked) =>
+                                      field.onChange(
+                                        checked
+                                          ? [...selectedValues, option.value]
+                                          : selectedValues.filter(
+                                              (value) => value !== option.value,
+                                            ),
+                                      )
+                                    }
+                                  />
+                                }
+                              />
+                            ))}
+                          </Stack>
+                          <FormHelperText>
+                            {errorMessage?.message as any}
+                          </FormHelperText>
+                        </FormControl>
+                      );
+                    }}
+                  />
+                ),
+
+                time: (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => (
+                      <TimeInput
+                        {...field}
+                        value={field.value ?? null}
+                        label={input?.label}
+                        placeholder={input?.placeholder}
+                        required={input?.required}
+                        error={!!errorMessage}
+                        helperText={errorMessage?.message as any}
+                      />
+                    )}
+                  />
+                ),
+
+                switch: (
+                  <Controller
+                    name={input?.name}
+                    control={control}
+                    render={({ field }) => (
+                      <Stack
+                        direction="row"
+                        alignItems="center"
+                        justifyContent="space-between"
                       >
-                        {input?.label}
-                      </Typography>
-                      <CustomSwitch {...field} checked={!!field.value} />
-                    </Stack>
-                  )}
-                />
-              ),
-              custom: input?.component,
-            }[input?.type]}
-        </Grid>
-      ))}
+                        <Typography
+                          sx={{
+                            fontSize: 16,
+                            lineHeight: "24px",
+                            color: "rgba(22, 22, 22, 1)",
+                          }}
+                        >
+                          {input?.label}
+                        </Typography>
+                        <CustomSwitch {...field} checked={!!field.value} />
+                      </Stack>
+                    )}
+                  />
+                ),
+                custom: input?.component,
+              }[input?.type]}
+          </Grid>
+        );
+      })}
     </Grid>
   );
 }
