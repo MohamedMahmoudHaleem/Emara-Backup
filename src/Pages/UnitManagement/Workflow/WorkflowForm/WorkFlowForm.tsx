@@ -34,10 +34,7 @@ const schema = yup.object({
 
         title: yup.string().required("عنوان الخطوة مطلوب"),
         status: yup.object({
-          color: yup
-            .string()
-            .oneOf(["info", "warning"], "لون حالة الخطوة غير صالح")
-            .required("لون حالة الخطوة مطلوب"),
+          color: yup.string().required("لون حالة الخطوة مطلوب"),
           name: yup.string().required("اسم حالة الخطوة مطلوب"),
         }),
 
@@ -85,6 +82,7 @@ export default function WorkFlowForm({ workflow, isEdit, isShow }: Props) {
     },
     disabled: isShow,
   });
+
   const { handleSubmit, setError } = methods;
 
   const onSubmit = handleSubmit((data) => {

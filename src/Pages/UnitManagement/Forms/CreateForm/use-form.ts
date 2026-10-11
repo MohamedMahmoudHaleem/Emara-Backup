@@ -24,8 +24,8 @@ import {
   mapFormDetailsToFormValues,
   mapInputsToPayload,
 } from "./form.constants";
-import { cloneInput, createDefaultInput } from "./input-types";
 import { formFormSchema } from "./form.schema";
+import { cloneInput, createDefaultInput } from "./input-types";
 
 type UseFormFormArgs = {
   mode?: "create" | "edit" | "view";
@@ -130,7 +130,7 @@ export function useFormForm({ mode = "create", formId }: UseFormFormArgs) {
         reset(getFormDefaultValues());
       }
 
-      navigate("/services/other-services/forms");
+      navigate("/unit-management/forms");
     },
     onError: (err: any) => {
       handleFormErrors(err, setError);
