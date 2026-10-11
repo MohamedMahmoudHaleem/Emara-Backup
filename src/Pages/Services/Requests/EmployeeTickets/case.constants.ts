@@ -42,8 +42,6 @@ const toNumber = (value?: number | string) => {
 const toTimeFormat = (metadata?: FormInputMetadata | null) =>
   metadata?.time === FULL_DAY_TIME_FORMAT ? "HH:mm" : MERIDIEM_TIME_FORMAT;
 
-const isMultipleFiles = (input: FormInputResponse) =>
-  (toNumber(input.metadata?.max_files) ?? 1) > 1;
 
 const toSelectOptions = (input: FormInputResponse) =>
   getOptions(input).map((option) => ({ label: option, value: option }));
@@ -225,7 +223,7 @@ export const mapInputsToFormInputs = (
         return {
           ...baseInput,
           type: "file",
-          multiple: isMultipleFiles(input),
+          multiple: true,
         };
 
       case "date":
@@ -248,7 +246,7 @@ export const getDefaultValues = (inputs: FormInputResponse[]): TObject => {
         values[name] = [];
         return;
       case "file":
-        values[name] = isMultipleFiles(input) ? [] : null;
+        values[name] = [];
         return;
       case "text":
       case "textarea":
