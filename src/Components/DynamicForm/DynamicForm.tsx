@@ -271,6 +271,7 @@ export default function DynamicForm({ inputs }: Props) {
                                 label={option.label}
                                 control={
                                   <CustomCheckbox
+                                    disabled={disabled}
                                     sx={{ p: 0, mr: 1 }}
                                     checked={selectedValues.includes(
                                       option.value,
