@@ -8,8 +8,8 @@ import RefuseCaseModal from "./RefuseCaseModal";
 
 type Props = {
   abilities: {
-    approved: boolean;
-    rejected: boolean;
+    approve: boolean;
+    reject: boolean;
   };
 };
 
@@ -48,7 +48,7 @@ export default function CaseActions({ abilities }: Props) {
   return (
     <>
       <Stack direction="row" gap={2}>
-        {abilities?.approved && (
+        {abilities?.approve && (
           <Button
             variant="contained"
             onClick={() => mutate()}
@@ -58,7 +58,7 @@ export default function CaseActions({ abilities }: Props) {
             قبول
           </Button>
         )}
-        {abilities?.rejected && (
+        {abilities?.reject && (
           <Button
             disabled={isPending}
             sx={{ color: "text.primary" }}
