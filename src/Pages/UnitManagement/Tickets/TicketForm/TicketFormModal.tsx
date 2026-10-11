@@ -197,9 +197,7 @@ export default function TicketFormModal({
       open={open}
       onClose={onClose}
       isLoading={isFetching}
-      title={
-        isShow ? "عرض الطلب" : isEdit ? "تعديل الطلب" : "إضافة طلب جديد"
-      }
+      title={isShow ? "عرض الطلب" : isEdit ? "تعديل الطلب" : "إضافة طلب جديد"}
       icon={
         <SvgColor
           width={20}
@@ -254,6 +252,7 @@ export default function TicketFormModal({
                     render={({ field }) => (
                       <AsyncAutoComplete
                         {...field}
+                        allowAll
                         multiple
                         required
                         fetchItems={async () => {

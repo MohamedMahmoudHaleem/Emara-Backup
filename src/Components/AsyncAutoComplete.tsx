@@ -28,6 +28,9 @@ export type FetchResponse = {
   meta: { current_page: number | null; next_page: number | null };
 };
 
+/** Sentinel id for the special "select all" option. Never emitted through `onChange`. */
+const ALL_OPTION_ID = "__all__";
+
 export type AsyncAutocompleteProps<Multiple extends boolean | undefined = false> = {
   label?: string;
   name?: string;
@@ -52,6 +55,10 @@ export type AsyncAutocompleteProps<Multiple extends boolean | undefined = false>
   getOptionLabel?: (option: Option) => string;
   isOptionEqualToValue?: (option: Option, value: Option) => boolean;
   required?: boolean;
+  /** Enables the special "select all" option. Only applies when `multiple` is true. Defaults to false. */
+  allowAll?: boolean;
+  /** Label for the special "select all" option. Only shown when `allowAll` and `multiple` are true. */
+  allOptionLabel?: string;
 } & Omit<
   React.ComponentProps<typeof Autocomplete<Option, Multiple, false, false>>,
   "renderInput" | "options" | "onChange" | "multiple" | "value"
@@ -74,6 +81,8 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
   getOptionKey,
   required,
   disabled,
+  allowAll = false,
+  allOptionLabel = "الكل",
   ...props
 }: AsyncAutocompleteProps<Multiple>) {
   const [search, setSearch] = useState("");
@@ -128,13 +137,37 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
     [data]
   );
 
+  // The "select all" pseudo-option (enabled via `allowAll`). It only lives
+  // inside this component and is never pushed to the outer state (onChange only
+  // ever emits real option ids).
+  const allOption = useMemo<Option>(
+    () => ({ id: ALL_OPTION_ID, label: allOptionLabel }),
+    [allOptionLabel]
+  );
+
+  const allSelected = useMemo(() => {
+    if (!allowAll || !multiple || options.length === 0 || !Array.isArray(value))
+      return false;
+    return options.every((opt) => value.includes(opt.id));
+  }, [allowAll, multiple, options, value]);
+
+  // Options rendered in the listbox, with the "All" entry prepended.
+  const displayOptions = useMemo(
+    () =>
+      allowAll && multiple && options.length > 0
+        ? [allOption, ...options]
+        : options,
+    [allowAll, multiple, options, allOption]
+  );
+
   const selectedOption = useMemo(() => {
     if (multiple) {
-      if (!Array.isArray(value)) return [];
-      return options.filter((opt) => value.includes(opt.id));
+      if (!Array.isArray(value)) return allSelected ? [allOption] : [];
+      const selected = options.filter((opt) => value.includes(opt.id));
+      return allSelected ? [allOption, ...selected] : selected;
     }
     return options.find((opt) => opt.id === value) || null;
-  }, [options, value, multiple]);
+  }, [options, value, multiple, allSelected, allOption]);
 
   return (
     <>
@@ -157,7 +190,7 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
           multiple={multiple}
           disablePortal
           filterOptions={(x) => x}
-          options={options}
+          options={displayOptions}
           loading={isFetching}
           value={selectedOption as any}
           getOptionLabel={getOptionLabel}
@@ -165,7 +198,36 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
           isOptionEqualToValue={isOptionEqualToValue}
           onChange={(_, newValue) => {
             if (multiple) {
-              const ids = (newValue as Option[]).map((opt) => opt.id);
+              const newOptions = newValue as Option[];
+              const hasAll = newOptions.some(
+                (opt) => opt.id === ALL_OPTION_ID
+              );
+
+              // "All" was just clicked -> select every loaded option.
+              if (hasAll && !allSelected) {
+                const existingIds = Array.isArray(value) ? value : [];
+                onChange?.(
+                  Array.from(
+                    new Set([
+                      ...existingIds,
+                      ...options.map((opt) => opt.id),
+                    ])
+                  ) as any
+                );
+                return;
+              }
+
+              // "All" was unchecked -> clear the selection.
+              if (!hasAll && allSelected) {
+                onChange?.([] as any);
+                return;
+              }
+
+              // Normal selection: strip the sentinel so it never reaches the
+              // outer state.
+              const ids = newOptions
+                .filter((opt) => opt.id !== ALL_OPTION_ID)
+                .map((opt) => opt.id);
               onChange?.(ids as any);
             } else {
               const id = (newValue as Option | null)?.id ?? "";
