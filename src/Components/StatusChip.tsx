@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, SxProps, Typography } from "@mui/material";
 
 export type StatusType =
   | "urgent"
@@ -54,12 +54,14 @@ export default function StatusChip({
   color,
   backgroundColor,
   removeDot,
+  sx,
 }: {
   status: StatusType;
   text?: string;
   color?: string;
   backgroundColor?: string;
   removeDot?: boolean;
+  sx?: SxProps;
 }) {
   return (
     <Box
@@ -74,6 +76,7 @@ export default function StatusChip({
         px: 1,
         py: 0.5,
         gap: 0.5,
+        ...sx,
       }}
     >
       {!removeDot && (
