@@ -1,3 +1,4 @@
+import CustomCard from "@/Components/CustomCard";
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import SectionTitle from "@/Components/SectionTitle";
@@ -9,6 +10,7 @@ import {
   getDepartmentsService,
 } from "@/services/department";
 import { formatFilters } from "@/utils/helpers/formatFilters";
+import useHasPermission from "@/utils/hooks/useHasPermission";
 import useToaster from "@/utils/hooks/useSnackbar";
 import {
   Box,
@@ -24,7 +26,6 @@ import { useNavigate } from "react-router-dom";
 import { IDepartment } from "../department.type";
 import DepartmentCreateModal from "../DepartmentForms/DepartmentCreateModal";
 import DepartmentEditModal from "../DepartmentForms/DepartmentsUpdate/DepartmentEditModal";
-import CustomCard from "@/Components/CustomCard";
 
 const departmentsCounts = [
   {
@@ -54,6 +55,7 @@ export default function DepartmentsList() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const toast = useToaster();
+  const hasPermission = useHasPermission();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState<Record<string, any>>();
@@ -164,7 +166,8 @@ export default function DepartmentsList() {
       <CustomTable
         emptyState={{
           title: "لا توجد إدارات حتى الآن",
-          subtitle: "لم تقم بإضافة أي إدارة بعد. يُمكنك إضافة إدارة جديدة من هنا",
+          subtitle:
+            "لم تقم بإضافة أي إدارة بعد. يُمكنك إضافة إدارة جديدة من هنا",
         }}
         title="الإدارات"
         columns={[
@@ -207,24 +210,26 @@ export default function DepartmentsList() {
                     <img src="/assets/images/icons/eye.svg" />
                   </IconButton>
                 )}
-                {row?.abilities?.update && (
-                  <IconButton
-                    onClick={() =>
-                      openEditDepartmentModal({
-                        department: row as IDepartment,
-                      })
-                    }
-                    sx={{ width: "32px", height: "32px" }}
-                  >
-                    <img src="/assets/images/icons/edit.svg" />
-                  </IconButton>
-                )}
+                {row?.abilities?.update &&
+                  hasPermission("authorization.roles.view_any") && (
+                    <IconButton
+                      onClick={() =>
+                        openEditDepartmentModal({
+                          department: row as IDepartment,
+                        })
+                      }
+                      sx={{ width: "32px", height: "32px" }}
+                    >
+                      <img src="/assets/images/icons/edit.svg" />
+                    </IconButton>
+                  )}
 
                 {(row?.abilities?.delete || row?.abilities?.create) && (
                   <SettingsButton
                     btnSx={{ rotate: "90deg" }}
                     menuItems={[
-                      ...(row?.abilities?.create
+                      ...(row?.abilities?.create &&
+                      hasPermission?.("authorization.roles.view_any")
                         ? [
                             {
                               label: "إضافة إدارة فرعية",

@@ -1,4 +1,9 @@
-import { Handle, Node, Position, type NodeProps } from "@xyflow/react";
+import DeleteDialogue from "@/Components/DeleteDialogue";
+import SettingsButton from "@/Components/SettingsButton";
+import { deleteDepartmentService } from "@/services/department";
+import { IUser } from "@/types/user.type";
+import useHasPermission from "@/utils/hooks/useHasPermission";
+import useToaster from "@/utils/hooks/useSnackbar";
 import {
   Avatar,
   AvatarGroup,
@@ -7,22 +12,19 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { TGraphNode } from "../types/graph.types";
-import { useParams } from "react-router-dom";
-import SettingsButton from "@/Components/SettingsButton";
-import { IUser } from "@/types/user.type";
-import DeleteDialogue from "@/Components/DeleteDialogue";
-import DepartmentEditModal from "../../DepartmentForms/DepartmentsUpdate/DepartmentEditModal";
-import DepartmentCreateModal from "../../DepartmentForms/DepartmentCreateModal";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteDepartmentService } from "@/services/department";
+import { Handle, Node, Position, type NodeProps } from "@xyflow/react";
 import { useState } from "react";
+import { useParams } from "react-router-dom";
 import { IDepartment } from "../../department.type";
-import useToaster from "@/utils/hooks/useSnackbar";
+import DepartmentCreateModal from "../../DepartmentForms/DepartmentCreateModal";
+import DepartmentEditModal from "../../DepartmentForms/DepartmentsUpdate/DepartmentEditModal";
+import { TGraphNode } from "../types/graph.types";
 
 export default function DepartmentNode({ data }: NodeProps<Node<TGraphNode>>) {
   const toast = useToaster();
   const queryClient = useQueryClient();
+  const hasPermission = useHasPermission();
 
   const { id } = useParams();
   const { department } = data;
@@ -141,7 +143,8 @@ export default function DepartmentNode({ data }: NodeProps<Node<TGraphNode>>) {
           </Typography>
           <SettingsButton
             menuItems={[
-              ...(department?.abilities?.create
+              ...(department?.abilities?.create &&
+              hasPermission("authorization.roles.view_any")
                 ? [
                     {
                       label: "إضافة إدارة فرعية",
@@ -154,7 +157,8 @@ export default function DepartmentNode({ data }: NodeProps<Node<TGraphNode>>) {
                     },
                   ]
                 : []),
-              ...(department?.abilities?.update
+              ...(department?.abilities?.update &&
+              hasPermission("authorization.roles.view_any")
                 ? [
                     {
                       label: "تعديل",
