@@ -106,6 +106,9 @@ export default function ReviewTickets() {
               key: "status.value",
               label: "حالة الطلب",
               renderValue: (row) => {
+                console.log('====================================');
+                console.log(row?.status?.value);
+                console.log('====================================');
                 return (
                   <StatusChip
                     status={row?.status?.value}

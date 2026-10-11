@@ -74,15 +74,8 @@ export default function ShowTicket() {
   });
 
     const statusColor =
-      STEP_COLORS[
-        ({
-          pending: "warning",
-          in_progress: "warning",
-          approved: "success",
-          rejected: "danger",
-        }[data?.status?.value as string] ?? "transparent") as StepColor
-      ];
-
+      STEP_COLORS[data?.current_step?.status?.color?.value as StepColor];
+   
   return (
     <Box>
       <SectionTitle title="إدارة ومتابعة الطلب" />
@@ -135,7 +128,7 @@ export default function ShowTicket() {
                   borderRadius: 0.5,
                 }}
               >
-                <Typography>{data?.status?.label}</Typography>
+                <Typography>{data?.current_step?.status?.name}</Typography>
               </Box>
             </Stack>
 

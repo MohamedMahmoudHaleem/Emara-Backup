@@ -11,6 +11,7 @@ export type StatusType =
   | "upcoming"
   | "pending"
   | "approved"
+  | "in_progress"
   | "custom";
 
 interface StatusData {
@@ -22,6 +23,7 @@ const STATUS_DATA: Record<StatusType, StatusData> = {
   urgent: { backgroundColor: "#EFF8FF", color: "#1849A9" },
   under_review: { backgroundColor: "#FFFAEB", color: "#93370D" },
   pending: { backgroundColor: "#FFF4E6", color: "#FF9800" },
+  in_progress: { backgroundColor: "#FFFAEB", color: "#93370D" },
   completed: { backgroundColor: "#ECFDF3", color: "#085D3A" },
   approved: { backgroundColor: "#E8F5E9", color: "#4CAF50" },
   rejected: { backgroundColor: "#FFEBEE", color: "#F44336" },
@@ -35,6 +37,7 @@ const STATUS_LOCALIZATION = {
   urgent: "عاجلة",
   under_review: "قيد المراجعة",
   pending: "قيد التنفيذ",
+  in_progress: "قيد التنفيذ",
   completed: "مكتمل",
   approved: "معتمد",
   rejected: "مرفوض",
