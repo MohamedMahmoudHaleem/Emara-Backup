@@ -4,7 +4,7 @@ import {
   STEP_COLORS,
   StepColor,
 } from "@/Pages/UnitManagement/Workflow/statusColor.enum";
-import { Avatar, Box, Stack, Typography } from "@mui/material";
+import { Avatar, Box, Grid, Stack, Typography } from "@mui/material";
 
 type Props = { steps: any[] };
 
@@ -31,55 +31,57 @@ const Step = ({ step }: { step: any }) => {
     ];
 
   return (
-    <Stack direction="row" width={1} py={1.5} px={2} justifyContent="space-between">
-      <Stack direction="row">
-        <Box
-          display={"flex"}
-          flexDirection="column"
-          alignItems={"center"}
-          mr={3}
-        >
+    <Grid container py={1.5} px={2} spacing={2}>
+      <Grid size={{ xs: 12, lg: 8 }}>
+        <Stack direction="row">
           <Box
-            sx={{
-              width: "40px",
-              height: "40px",
-              backgroundColor: stepColor.bgColor,
-              borderRadius: "50%",
-              display: "grid",
-              placeItems: "center",
-              p: 1,
-            }}
+            display={"flex"}
+            flexDirection="column"
+            alignItems={"center"}
+            mr={3}
           >
-            <SvgColor
-              src="/assets/images/icons/file-settings.svg"
-              color={stepColor.color}
-              width={20}
+            <Box
+              sx={{
+                width: "40px",
+                height: "40px",
+                backgroundColor: stepColor.bgColor,
+                borderRadius: "50%",
+                display: "grid",
+                placeItems: "center",
+                p: 1,
+              }}
+            >
+              <SvgColor
+                src="/assets/images/icons/file-settings.svg"
+                color={stepColor.color}
+                width={20}
+              />
+            </Box>
+
+            <Box
+              sx={{
+                width: "4px",
+                height: "47px",
+                backgroundColor: "#E5E7EB",
+                mt: 0.5,
+              }}
             />
           </Box>
 
-          <Box
-            sx={{
-              width: "4px",
-              height: "47px",
-              backgroundColor: "#E5E7EB",
-              mt: 0.5,
-            }}
-          />
-        </Box>
+          <Box sx={{ width: 1 }}>
+            <Typography fontWeight={700} variant="h6" mb={1}>
+              {step?.workflow_step?.title}
+            </Typography>
+            <Typography>
+              {step?.comment === "approved"
+                ? "تمت الموافقة على الطلب"
+                : step?.comment}
+            </Typography>
+          </Box>
+        </Stack>
+      </Grid>
 
-        <Box sx={{ width: 1 }}>
-          <Typography fontWeight={700} variant="h6" mb={1}>
-            {step?.workflow_step?.title}
-          </Typography>
-          <Typography>
-            {step?.comment === "approved"
-              ? "تمت الموافقة على الطلب"
-              : step?.comment}
-          </Typography>
-        </Box>
-      </Stack>
-
-      <Box>
+      <Grid size={{ xs: 12, lg: 4 }}>
         <Stack direction="row" gap={5}>
           <Stack direction="row" gap={1}>
             <Avatar
@@ -102,14 +104,13 @@ const Step = ({ step }: { step: any }) => {
             color={stepColor?.color}
             backgroundColor={stepColor?.bgColor}
             text={step?.workflow_step?.status?.name}
-            sx={{ flexGrow: 1 }}
           />
         </Stack>
         <Stack direction="row" gap={1} alignItems={"center"} mt={2}>
           <img src="/assets/images/icons/calendar.svg" alt="" />
           <Typography fontWeight={700}>{step?.created_at?.human}</Typography>
         </Stack>
-      </Box>
-    </Stack>
+      </Grid>
+    </Grid>
   );
 };
