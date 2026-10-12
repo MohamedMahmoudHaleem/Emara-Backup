@@ -24,6 +24,9 @@ export default function StepNode({ data }: NodeProps<Node<TGraphNode>>) {
         position: "relative",
         cursor: "default",
         p: 2,
+        border: data?.step?.isCurrentStep
+          ? `2px dashed ${stepColor?.borderColor}`
+          : "none",
       }}
       dir="rtl"
     >

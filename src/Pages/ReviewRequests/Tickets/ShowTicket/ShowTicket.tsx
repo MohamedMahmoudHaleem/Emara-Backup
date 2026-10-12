@@ -16,6 +16,7 @@ import CaseActions from "./CaseActions/CaseActions";
 import CaseDetails from "./CaseDetails";
 import CaseLogs from "./CaseLogs";
 import CaseWorkflow from "./CaseWorkflow/CaseWorkflow";
+import { IStep } from "@/Pages/UnitManagement/Workflow/WorkflowForm/WorkFlowGraph/types/graph.types";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -205,7 +206,12 @@ export default function ShowTicket() {
             )}
           </CustomTabPanel>
           <CustomTabPanel value={currentTab} index={1}>
-            <CaseWorkflow steps={data?.workflow?.steps} />
+            <CaseWorkflow
+              steps={data?.workflow?.steps?.map((step: IStep) => ({
+                ...step,
+                isCurrentStep: step?.id === data?.current_step?.id,
+              }))}
+            />
           </CustomTabPanel>
           <CustomTabPanel value={currentTab} index={2}>
             <CaseLogs steps={data?.steps} />
