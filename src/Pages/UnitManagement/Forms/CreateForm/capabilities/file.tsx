@@ -33,7 +33,6 @@ const MAX_FILE_SIZE_OPTIONS = [
   { label: "2", value: 2097152 },
   { label: "3", value: 3145728 },
   { label: "5", value: 5242880 },
-  { label: "10", value: 10485760 },
 ];
 
 const FILE_SETTINGS_DEFAULTS = getDefaultFileSettings();

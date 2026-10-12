@@ -17,8 +17,6 @@ const DATE_FORMAT = "yyyy-MM-dd";
 const FULL_DAY_TIME_FORMAT = "H:i";
 /** date-fns equivalent of PHP's 12-hour `h:i A`. */
 const MERIDIEM_TIME_FORMAT = "hh:mm a";
-/** `metadata.max_file_size` is in KB. */
-const KB_IN_BYTES = 1024;
 
 const REQUIRED_MESSAGE = "هذا الحقل مطلوب";
 const INVALID_OPTION_MESSAGE = "القيمة المختارة غير صحيحة";
@@ -85,7 +83,7 @@ const buildFileSchema = (metadata?: FormInputMetadata | null) => {
           (value: any) =>
             !value?.size ||
             maxFileSize === undefined ||
-            value.size <= maxFileSize * KB_IN_BYTES,
+            value.size <= maxFileSize,
         )
         .test(
           "file_type",
