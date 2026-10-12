@@ -94,10 +94,10 @@ export const dateCapability: InputCapability = {
   schemaFields: () => ({
     date_settings: yup
       .object({
-        min: yup.string().required("الحد الأدنى للتاريخ مطلوب"),
+        min: yup.string().optional(),
         max: yup
           .string()
-          .required("الحد الأقصى للتاريخ مطلوب")
+          .optional()
           .test(
             "max-after-min",
             "الحد الأقصى يجب أن يكون بعد أو يساوي الحد الأدنى",

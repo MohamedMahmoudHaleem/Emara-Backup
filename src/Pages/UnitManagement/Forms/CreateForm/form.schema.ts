@@ -81,13 +81,9 @@ export const formFormSchema = yup.object({
   title: yup
     .string()
     .trim()
-    .max(255, "اسم الاستبيان طويل للغاية")
-    .required("اسم الاستبيان مطلوب"),
-  description: yup
-    .string()
-    .trim()
-    .max(5000, "الوصف طويل للغاية")
-    .required("الوصف مطلوب"),
+    .max(255, "اسم النموذج طويل للغاية")
+    .required("اسم النموذج مطلوب"),
+  description: yup.string().trim().max(5000, "الوصف طويل للغاية").optional(),
   inputs: yup
     .array()
     .of(yup.lazy((value) => buildInputSchema(value?.type ?? "text")))

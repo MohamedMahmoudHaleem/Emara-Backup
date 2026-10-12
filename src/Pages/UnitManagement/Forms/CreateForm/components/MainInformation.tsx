@@ -72,7 +72,7 @@ export default function MainInformation({
             <Input
               {...field}
               value={field.value ?? ""}
-              placeholder="الوصف العام للإستبيان"
+              placeholder="الوصف العام للنموذج"
               fullWidth
               multiline
               disableUnderline
