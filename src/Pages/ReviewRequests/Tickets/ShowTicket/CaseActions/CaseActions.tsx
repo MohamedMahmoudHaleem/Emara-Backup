@@ -30,8 +30,12 @@ export default function CaseActions({ abilities }: Props) {
 
     onSuccess: (data: any) => {
       if (data?.code === 200) {
-        queryClient.invalidateQueries({ queryKey: ["show-review-ticket"] });
-        queryClient.invalidateQueries({ queryKey: ["show-review-case"] });
+        queryClient.invalidateQueries({
+          queryKey: ["show-review-ticket", ticketId],
+        });
+        queryClient.invalidateQueries({
+          queryKey: ["show-review-case", ticketId, caseId],
+        });
         toast.success({
           title: "تمت الموافقة بنجاح!",
           msg: "تم القبول المبدئي للطلب وانتقاله إلى المرحلة التالية، وسيتم إشعار الموظف بالتحديث.",

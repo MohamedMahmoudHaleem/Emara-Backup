@@ -63,7 +63,7 @@ export default function ShowTicket() {
 
   const { data: ticket, isPending } = useQuery({
     queryFn: async () => ticketId && showReviewTicketService({ ticketId }),
-    queryKey: ["show-review-ticket"],
+    queryKey: ["show-review-ticket", ticketId],
     enabled: !!ticketId,
   });
 

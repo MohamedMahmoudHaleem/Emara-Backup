@@ -76,7 +76,7 @@ export const rejectCaseService = async ({
   ticketId: number | string;
   comment: string;
 }) => {
-  const { data } = await patchRequest({
+  const data = await patchRequest({
     endPoint: getCasesAPI(ticketId),
     params: id + "/reject",
     body: { comment },

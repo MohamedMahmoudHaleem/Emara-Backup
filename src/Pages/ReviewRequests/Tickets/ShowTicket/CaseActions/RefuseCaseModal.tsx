@@ -43,8 +43,12 @@ export default function RefuseCaseModal({ open, onClose }: Props) {
 
     onSuccess: (data: any) => {
       if (data?.code === 200) {
-        queryClient.invalidateQueries({ queryKey: ["show-review-ticket"] });
-        queryClient.invalidateQueries({ queryKey: ["show-review-case"] });
+        queryClient.invalidateQueries({
+          queryKey: ["show-review-ticket", ticketId],
+        });
+        queryClient.invalidateQueries({
+          queryKey: ["show-review-case", ticketId, caseId],
+        });
         toast.success({
           title: "تم الإرسال بنجاح!",
           msg: "تم رفض الطلب، وسيتلقى الموظف إشعاراً بالتحديث",
