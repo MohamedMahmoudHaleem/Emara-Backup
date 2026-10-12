@@ -62,7 +62,9 @@ export default function CreateEmployeeTicketModal({
 
     onSuccess: (data: any) => {
       if (data?.code === 200) {
-        queryClient.invalidateQueries({ queryKey: ["get-cases", ticketId] });
+        queryClient.invalidateQueries({
+          queryKey: ["get-employee-cases"],
+        });
         toast.success({
           title: "تم الإرسال بنجاح!",
           msg: "تم إرسال الطلب الخاص بك، وسيتم مراجعته من قِبل الإدارة المختصة",

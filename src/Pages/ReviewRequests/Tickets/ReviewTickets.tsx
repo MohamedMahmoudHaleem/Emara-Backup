@@ -68,7 +68,7 @@ export default function ReviewTickets() {
         ticketId,
         filters: formatFilters(filters),
       }),
-    queryKey: ["get-cases", currentPage, filters],
+    queryKey: ["get-review-cases", currentPage, filters],
     enabled: !!ticketId,
   });
 

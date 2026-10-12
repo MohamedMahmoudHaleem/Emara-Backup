@@ -49,7 +49,7 @@ export default function EmployeeTickets() {
     },
 
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["get-cases"] });
+      queryClient.invalidateQueries({ queryKey: ["get-employee-cases"] });
       toast.success({
         title: "تم الحذف!",
         msg: "تم حذف الطلب الخاص بك",
@@ -71,7 +71,7 @@ export default function EmployeeTickets() {
         page: currentPage,
         ticketId,
       }),
-    queryKey: ["get-cases", currentPage, ticketId],
+    queryKey: ["get-employee-cases", currentPage, ticketId],
     enabled: !!ticketId,
   });
 
