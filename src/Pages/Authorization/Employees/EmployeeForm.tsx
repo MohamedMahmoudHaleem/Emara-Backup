@@ -2,25 +2,38 @@ import { AsyncSelect } from "@/Components/AsyncSelect";
 import { getRolesService } from "@/services/authorization";
 import { Box, Button, Grid } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
-import { IEmployeeForm } from "./employee.type";
+import { IEmployee, IEmployeeForm } from "./employee.type";
 
 interface Props {
+  employee?: IEmployee | null;
   btnText?: string;
   onClose?: () => void;
-  btnClick?: () => void;
   isLoading: boolean;
 }
 
 export default function EmployeeForm({
+  employee,
   onClose,
   btnText = "إرسال",
-  btnClick,
   isLoading,
 }: Props) {
   const {
     control,
     formState: { errors },
   } = useFormContext<IEmployeeForm>();
+
+  const assignedRoleIds = employee?.roles?.map((role) => role?.id) ?? [];
+
+  // hide the roles the employee already has
+  const fetchRoles = async ({ page }: { page: number }) => {
+    const res = await getRolesService({ page });
+    return {
+      ...res,
+      data: res?.data?.filter(
+        (role: { id: number }) => !assignedRoleIds.includes(role?.id),
+      ),
+    };
+  };
 
   return (
     <>
@@ -31,7 +44,8 @@ export default function EmployeeForm({
             control={control}
             render={({ field }) => (
               <AsyncSelect
-                fetchItems={getRolesService as any}
+                fetchItems={fetchRoles as any}
+                queryKey={`employee-roles-${employee?.id}`}
                 renderLabel={(role) => role?.name}
                 renderValue={(role) => role?.id}
                 required
@@ -47,26 +61,14 @@ export default function EmployeeForm({
       </Grid>
 
       <Box sx={{ display: "flex", gap: 2, mt: 3 }}>
-        {btnClick ? (
-          <Button
-            type="button"
-            variant="contained"
-            fullWidth
-            onClick={btnClick}
-            key="btn"
-          >
-            {btnText}
-          </Button>
-        ) : (
-          <Button
-            loading={isLoading}
-            type="submit"
-            variant="contained"
-            fullWidth
-          >
-            {btnText}
-          </Button>
-        )}
+        <Button
+          loading={isLoading}
+          type="submit"
+          variant="contained"
+          fullWidth
+        >
+          {btnText}
+        </Button>
         {onClose && (
           <Button
             disabled={isLoading}

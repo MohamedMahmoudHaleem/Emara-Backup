@@ -1,10 +1,11 @@
-import { editEmployeeService } from "@/services/authorization";
+import CustomModal from "@/Components/CustomModal";
+import { SvgColor } from "@/Components/SvgColor";
+import { addEmployeeRoleService } from "@/services/authorization";
 import { TObject } from "@/utils/connection/network";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useToaster from "@utils/hooks/useSnackbar";
-import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { IEmployee } from "../employee.type";
@@ -15,29 +16,32 @@ const schema = yup.object({
 });
 
 type Props = {
-  onClose: () => void;
+  open: boolean;
   employee?: IEmployee | null;
-  editing?: boolean;
-  openEditMode: () => void;
+  onClose: () => void;
 };
-export default function EditEmployeeForm({
-  onClose,
-  editing,
+
+export default function AddRoleModal({ open, employee, onClose }: Props) {
+  return (
+    <CustomModal
+      open={open}
+      onClose={onClose}
+      title="إضافة دور"
+      icon={<SvgColor src="/assets/images/icons/file.svg" color="#067647 " />}
+    >
+      {open && <AddRoleForm employee={employee} onClose={onClose} />}
+    </CustomModal>
+  );
+}
+
+function AddRoleForm({
   employee,
-  openEditMode,
-}: Props) {
+  onClose,
+}: Omit<Props, "open">) {
   const queryClient = useQueryClient();
   const toast = useToaster();
 
-  const [isEditing, setIsEditing] = useState(editing);
-
-  const methods = useForm({
-    resolver: yupResolver(schema),
-    defaultValues: {
-      role_id: employee?.role?.id as number,
-    },
-    disabled: !isEditing,
-  });
+  const methods = useForm({ resolver: yupResolver(schema) });
 
   const { handleSubmit, setError } = methods;
   const onSubmit = handleSubmit((data) => mutate(data));
@@ -45,7 +49,7 @@ export default function EditEmployeeForm({
   const { mutate, isPending } = useMutation({
     mutationFn: async (sendData: TObject) => {
       if (employee?.id)
-        return await editEmployeeService({
+        return await addEmployeeRoleService({
           sendData,
           id: employee?.id,
         });
@@ -57,12 +61,12 @@ export default function EditEmployeeForm({
         });
 
         toast.success({
-          title: "تم تحديث الدور بنجاح",
-          msg: "تم تحديث الدور.",
+          title: "تمت إضافة الدور بنجاح",
+          msg: "تمت إضافة الدور للموظف.",
         });
         onClose();
       } else {
-        toast.error(data?.message);
+        toast.error({ msg: data?.message });
       }
     },
     onError: (err: any) => {
@@ -75,17 +79,10 @@ export default function EditEmployeeForm({
     <FormProvider {...methods}>
       <form onSubmit={onSubmit}>
         <EmployeeForm
+          employee={employee}
           isLoading={isPending}
           onClose={onClose}
-          {...(!isEditing
-            ? {
-                btnClick: () => {
-                  setIsEditing(true);
-                  openEditMode();
-                },
-                btnText: "تعديل",
-              }
-            : { btnText: "حفظ التغييرات" })}
+          btnText="إضافة"
         />
       </form>
     </FormProvider>

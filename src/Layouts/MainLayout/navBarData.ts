@@ -321,6 +321,15 @@ const headerData: Record<string, NavBarItem> = {
       { name: "الموظفين" },
     ],
   },
+  "temporary-roles": {
+    label: "صلاحيات الموظف المؤقتة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "الأدوار والصلاحيات" },
+      { name: "الموظفون", path: "/authorization/employees" },
+      { name: "الصلاحيات المؤقتة للموظف" },
+    ],
+  },
   "organizational-structure": {
     label: "الهيكل التنظيمي",
     crumbs: [

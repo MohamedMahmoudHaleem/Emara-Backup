@@ -220,7 +220,7 @@ export const navData = (
       {
         label: "الموظفين",
         path: "/employees",
-        canView: abilities?.employees?.view_any,
+        canView: abilities?.admin?.employees?.view_any,
       },
     ],
   },

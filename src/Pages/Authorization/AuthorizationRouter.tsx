@@ -4,6 +4,9 @@ import { Navigate, useRoutes } from "react-router-dom";
 
 const RolesRouter = lazy(() => import("./Roles/RolesRouter"));
 const Employees = lazy(() => import("./Employees/Employees"));
+const TemporaryRoles = lazy(
+  () => import("./Employees/TemporaryRoles/TemporaryRoles"),
+);
 
 const AuthorizationRouter = () => {
   return useRoutes([
@@ -18,8 +21,18 @@ const AuthorizationRouter = () => {
     {
       path: "employees",
       element: (
-        <AuthorizationBoundary permissions={"employees.view_any"}>
+        <AuthorizationBoundary permissions={"admin.employees.view_any"}>
           <Employees />
+        </AuthorizationBoundary>
+      ),
+    },
+    {
+      path: "employees/:employeeId/temporary-roles",
+      element: (
+        <AuthorizationBoundary
+          permissions={"admin.employees.temporary_role_assignments.view_any"}
+        >
+          <TemporaryRoles />
         </AuthorizationBoundary>
       ),
     },
