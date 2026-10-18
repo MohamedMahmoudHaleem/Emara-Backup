@@ -46,8 +46,8 @@ const schema = yup.object({
     .required("يجب اختيار دور الموظفين"),
   storage: yup
     .number()
-    .integer()
-    .positive()
+    .integer("يجب ان يكون رقم صحيح")
+    .positive("يجب ان يكون رقم صحيح")
     .required("المساحة التخزينية مطلوبة"),
   attachment: yup
     .mixed()
