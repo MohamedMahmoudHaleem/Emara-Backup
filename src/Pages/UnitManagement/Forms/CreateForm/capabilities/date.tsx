@@ -1,6 +1,6 @@
 import { MenuItem, Stack, TextField } from "@mui/material";
 import { parseISO, format } from "date-fns";
-import { Controller } from "react-hook-form";
+import { Controller, useWatch } from "react-hook-form";
 import * as yup from "yup";
 
 import DateInput from "@/Components/DateInput";
@@ -19,13 +19,13 @@ const toDateObject = (value?: string | null) => {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 };
 
-/**
- * Selectable date range for a date input. The API requires a calendar type and
- * `min`/`max` (as `Y-m-d`), so all three are surfaced in the settings panel.
- */
 function DateSection({ control, index }: SettingsSectionProps) {
   const { enums } = useEnums();
   const calendarOptions = enums?.inputs?.metadata?.date?.calendar_type ?? [];
+  const calendarType = useWatch({
+    control,
+    name: `inputs.${index}.date_settings.calendarType`,
+  }) as "gregorian" | "hijri";
 
   return (
     <Stack gap="12px">
@@ -41,11 +41,13 @@ function DateSection({ control, index }: SettingsSectionProps) {
               error={Boolean(fieldState.error)}
               helperText={fieldState.error?.message}
             >
-              {calendarOptions.map((option: { value: string; label: string }) => (
-                <MenuItem key={option.value} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
+              {calendarOptions.map(
+                (option: { value: string; label: string }) => (
+                  <MenuItem key={option.value} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ),
+              )}
             </TextField>
           </SettingsField>
         )}
@@ -63,6 +65,7 @@ function DateSection({ control, index }: SettingsSectionProps) {
             }
             error={Boolean(fieldState.error)}
             helperText={fieldState.error?.message}
+            calendarType={calendarType}
           />
         )}
       />
@@ -79,6 +82,7 @@ function DateSection({ control, index }: SettingsSectionProps) {
             }
             error={Boolean(fieldState.error)}
             helperText={fieldState.error?.message}
+            calendarType={calendarType}
           />
         )}
       />

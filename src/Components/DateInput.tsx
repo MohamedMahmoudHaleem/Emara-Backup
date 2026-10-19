@@ -9,9 +9,10 @@ import {
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Day, format } from "date-fns";
 import { ar } from "date-fns/locale";
-import { forwardRef, type Ref } from "react";
+import { forwardRef, useMemo, type Ref } from "react";
 import { ObjectSchema } from "yup";
 import { SvgColor } from "./SvgColor";
+import { AdapterMomentHijri } from "@mui/x-date-pickers/AdapterMomentHijri";
 
 type Props = DatePickerProps & {
   isDisabled?: boolean;
@@ -19,6 +20,7 @@ type Props = DatePickerProps & {
   required?: boolean;
   helperText?: string;
   error?: boolean;
+  calendarType?: "gregorian" | "hijri";
 };
 
 const arWithSundayStart = {
@@ -58,10 +60,18 @@ export default forwardRef(function DateInput(
     error,
     value,
     disablePast = true,
+    calendarType = "gregorian",
     ...props
   }: Props,
   ref: Ref<HTMLInputElement> | undefined,
 ) {
+  const localizationProps = useMemo(() => {
+    if (calendarType === "hijri") return { dateAdapter: AdapterMomentHijri };
+    else {
+      return { dateAdapter: AdapterDateFns, adapterLocale: arWithSundayStart };
+    }
+  }, [calendarType]);
+
   return (
     <>
       {label && (
@@ -77,8 +87,8 @@ export default forwardRef(function DateInput(
         </InputLabel>
       )}
       <LocalizationProvider
-        dateAdapter={AdapterDateFns}
-        adapterLocale={arWithSundayStart}
+        dateAdapter={localizationProps?.dateAdapter as any}
+        adapterLocale={localizationProps?.adapterLocale}
       >
         <DatePicker
           ref={ref}
