@@ -141,7 +141,20 @@ export default function DepartmentNode({ data }: NodeProps<Node<TGraphNode>>) {
           style={{ visibility: "hidden", width: 0, height: 0 }}
         />
         <Stack direction="row" justifyContent="space-between">
-          <Typography fontWeight={700} color="#1F2A37" variant="h6">
+          <Typography
+            fontWeight={700}
+            color="#1F2A37"
+            variant="h6"
+            sx={{
+              WebkitLineClamp: 1,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              display: "-webkit-box",
+              WebkitBoxOrient: "vertical",
+              wordBreak: "break-word",
+              whiteSpace: "pre-line",
+            }}
+          >
             {department.name}
           </Typography>
           <SettingsButton
