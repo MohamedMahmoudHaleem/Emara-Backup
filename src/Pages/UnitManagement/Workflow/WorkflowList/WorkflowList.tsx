@@ -92,7 +92,7 @@ export default function WorkflowList() {
         {workflowsCounts.map((item) => (
           <Grid size={{ xs: 12, md: 6, lg: 4 }} key={item.title}>
             <CustomCard
-              count={data?.counts?.[item?.key] || 0}
+              count={data?.count?.[item?.key] || 0}
               title={item.title}
               icon={item.icon}
               isLoading={isLoading}
