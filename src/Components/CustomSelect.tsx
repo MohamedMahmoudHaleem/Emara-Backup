@@ -99,7 +99,10 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
             ref={ref}
             sx={{ borderRadius: "8px", ...sx }}
             disabled={isDisabled}
-            MenuProps={{ sx: { maxHeight: "350px" } }}
+            MenuProps={{
+              sx: { maxHeight: "350px" },
+              // slotProps: { paper: { sx: { maxWidth: "750px" } } },
+            }}
             inputProps={{ ...props?.inputProps, readOnly: disabled }}
             displayEmpty={!!placeholder}
             readOnly={disabled}
@@ -122,7 +125,20 @@ const CustomSelect = forwardRef<HTMLSelectElement, SelectInputProps>(
                 key={option?.id ?? renderValue?.(option) ?? option?.value}
                 value={renderValue ? renderValue(option) : option?.value}
               >
-                {renderLabel ? renderLabel(option) : option?.label}
+                <Typography
+                  sx={{
+                    maxWidth: "720px",
+                    WebkitLineClamp: 1,
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    display: "-webkit-box",
+                    WebkitBoxOrient: "vertical",
+                    wordBreak: "break-word",
+                    whiteSpace: "pre-line",
+                  }}
+                >
+                  {renderLabel ? renderLabel(option) : option?.label}
+                </Typography>
               </MenuItem>
             ))}
             {loading && (
