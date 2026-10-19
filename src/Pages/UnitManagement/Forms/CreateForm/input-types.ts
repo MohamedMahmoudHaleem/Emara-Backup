@@ -155,7 +155,7 @@ export const createDefaultInput = (
     options: [],
     limits: { min: 1, max: 255 },
     file_settings: getDefaultFileSettings(),
-    date_settings: { min: "", max: "", calendarType: "" },
+    date_settings: { min: "", max: "", calendarType: "gregorian" },
     time_settings: { time: "" },
   };
 
