@@ -9,7 +9,6 @@ import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { SettingsField } from "../components/settings-panel-fields";
 import type { InputCapability, SettingsSectionProps } from "./types";
 
-/** Stores dates as `Y-m-d` strings in the form; the picker works with Dates. */
 const toDateObject = (value?: string | null) => {
   if (!value) {
     return null;
@@ -40,6 +39,7 @@ function DateSection({ control, index }: SettingsSectionProps) {
               fullWidth
               error={Boolean(fieldState.error)}
               helperText={fieldState.error?.message}
+              onChange={(e) => field.onChange(e.target.value)}
             >
               {calendarOptions.map(
                 (option: { value: string; label: string }) => (
@@ -95,7 +95,7 @@ function DateSection({ control, index }: SettingsSectionProps) {
 export const dateCapability: InputCapability = {
   key: "date",
   createDefaults: () => ({
-    date_settings: { min: "", max: "", calendarType: "" },
+    date_settings: { min: "", max: "", calendarType: "gregorian" },
   }),
   schemaFields: () => ({
     date_settings: yup
@@ -132,7 +132,7 @@ export const dateCapability: InputCapability = {
     formValue.date_settings = {
       min: response.metadata?.min ? String(response.metadata.min) : "",
       max: response.metadata?.max ? String(response.metadata.max) : "",
-      calendarType: response.metadata?.calendar_type ?? "",
+      calendarType: response.metadata?.calendar_type ?? "gregorian",
     };
   },
   SettingsSection: DateSection,

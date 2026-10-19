@@ -27,6 +27,8 @@ export type IFormInput = (
       min?: never;
       setDeletedFiles?: never;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "select";
@@ -39,6 +41,8 @@ export type IFormInput = (
       min?: never;
       setDeletedFiles?: never;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "users";
@@ -51,6 +55,8 @@ export type IFormInput = (
       min?: never;
       setDeletedFiles?: never;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "asyncSelect";
@@ -63,6 +69,8 @@ export type IFormInput = (
       min?: never;
       setDeletedFiles?: never;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "number";
@@ -75,6 +83,8 @@ export type IFormInput = (
       setDeletedFiles?: never;
       min?: number;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "file";
@@ -87,9 +97,13 @@ export type IFormInput = (
       service?: never;
       min?: never;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "date";
+      calendarType?: "gregorian" | "hijri";
+      disablePast?: boolean;
       multiple?: never;
       setDeletedFiles?: never;
       rows?: never;
@@ -111,6 +125,8 @@ export type IFormInput = (
       min?: never;
       setDeletedFiles?: never;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "checkbox";
@@ -123,6 +139,8 @@ export type IFormInput = (
       min?: never;
       setDeletedFiles?: never;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "time";
@@ -135,6 +153,8 @@ export type IFormInput = (
       service?: never;
       min?: never;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "switch";
@@ -147,6 +167,8 @@ export type IFormInput = (
       service?: never;
       min?: never;
       component?: never;
+      calendarType?: never;
+      disablePast?: never;
     }
   | {
       type: "custom";
@@ -159,6 +181,8 @@ export type IFormInput = (
       service?: never;
       min?: never;
       component: React.ReactNode;
+      calendarType?: never;
+      disablePast?: never;
     }
 ) &
   BaseInput;

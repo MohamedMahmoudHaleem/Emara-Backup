@@ -9,10 +9,12 @@ import {
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { Day, format } from "date-fns";
 import { ar } from "date-fns/locale";
-import { forwardRef, useMemo, type Ref } from "react";
+import { forwardRef, useEffect, useMemo, useRef, type Ref } from "react";
 import { ObjectSchema } from "yup";
 import { SvgColor } from "./SvgColor";
 import { AdapterMomentHijri } from "@mui/x-date-pickers/AdapterMomentHijri";
+
+export type TCalendarType = "gregorian" | "hijri";
 
 type Props = DatePickerProps & {
   isDisabled?: boolean;
@@ -20,7 +22,7 @@ type Props = DatePickerProps & {
   required?: boolean;
   helperText?: string;
   error?: boolean;
-  calendarType?: "gregorian" | "hijri";
+  calendarType?: TCalendarType;
 };
 
 const arWithSundayStart = {
@@ -59,6 +61,9 @@ export default forwardRef(function DateInput(
     helperText,
     error,
     value,
+    onChange,
+    minDate,
+    maxDate,
     disablePast = true,
     calendarType = "gregorian",
     ...props
@@ -71,6 +76,42 @@ export default forwardRef(function DateInput(
       return { dateAdapter: AdapterDateFns, adapterLocale: arWithSundayStart };
     }
   }, [calendarType]);
+
+  const isHijri = calendarType === "hijri";
+
+  const hijriAdapter = useMemo(() => new AdapterMomentHijri(), []);
+
+  const toHijriMoment = (val: unknown) => {
+    if (val == null || val === "") return null;
+    if (typeof (val as { isValid?: unknown })?.isValid === "function") {
+      return val;
+    }
+    return hijriAdapter.date(val as any);
+  };
+
+  const pickerValue: any = isHijri ? toHijriMoment(value) : value || null;
+  const pickerMinDate: any = isHijri ? toHijriMoment(minDate) : minDate;
+  const pickerMaxDate: any = isHijri ? toHijriMoment(maxDate) : maxDate;
+
+  const handleChange = (newValue: unknown, context: unknown) => {
+    const result =
+      isHijri &&
+      newValue &&
+      typeof (newValue as { toDate?: unknown }).toDate === "function"
+        ? (newValue as { toDate: () => Date }).toDate()
+        : newValue;
+    onChange?.(result as any, context as any);
+  };
+
+  const prevCalendarType = useRef(calendarType);
+  useEffect(() => {
+    if (prevCalendarType.current !== calendarType) {
+      prevCalendarType.current = calendarType;
+      onChange?.(null as any, {} as any);
+    }
+  }, [calendarType, onChange]);
+
+  const pickerKey = useMemo(() => `date-input-${calendarType}`, [calendarType]);
 
   return (
     <>
@@ -91,13 +132,17 @@ export default forwardRef(function DateInput(
         adapterLocale={localizationProps?.adapterLocale}
       >
         <DatePicker
+          key={pickerKey}
           ref={ref}
           readOnly={disabled}
           disabled={isDisabled}
-          value={value || null}
+          value={pickerValue}
+          onChange={handleChange}
+          minDate={pickerMinDate}
+          maxDate={pickerMaxDate}
           disablePast={disablePast}
           dayOfWeekFormatter={(date) => format(date, "EEE", { locale: ar })}
-          closeOnSelect={false}
+          closeOnSelect={isHijri ? false : false}
           {...props}
           slots={{
             openPickerIcon: () => (

@@ -225,7 +225,12 @@ export const mapInputsToFormInputs = (
         };
 
       case "date":
-        return { ...baseInput, type: "date" };
+        return {
+          ...baseInput,
+          type: "date",
+          calendarType: input?.metadata?.calendar_type,
+          disablePast: false,
+        };
 
       case "time":
         return { ...baseInput, type: "time" };

@@ -1,3 +1,5 @@
+import { TCalendarType } from "@/Components/DateInput";
+
 export interface IForm {
   id: number;
   title: string;
@@ -41,7 +43,7 @@ export type InputDateSettingsFormValue = {
   /** `Y-m-d` string, as the API expects. */
   min: string;
   max: string;
-  calendarType: string;
+  calendarType: TCalendarType;
 };
 
 export type InputTimeSettingsFormValue = {
@@ -81,7 +83,7 @@ export type FormInputMetadata = {
   max_files?: number;
   max_file_size?: number;
   options?: string[];
-  calendar_type?: string;
+  calendar_type?: TCalendarType;
   time?: string;
 };
 
