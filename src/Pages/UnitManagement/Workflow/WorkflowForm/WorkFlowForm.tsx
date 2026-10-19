@@ -21,7 +21,7 @@ const schema = yup.object({
 
   description: yup.string().max(5000, "النص طويل جداً").required("الوصف مطلوب"),
 
-  is_active: yup.boolean().required("حالة التفعيل مطلوبة"),
+  is_active: yup.boolean().optional(),
 
   steps: yup
     .array()
@@ -72,7 +72,7 @@ export default function WorkFlowForm({ workflow, isEdit, isShow }: Props) {
     defaultValues: {
       title: workflow?.title,
       description: workflow?.description,
-      is_active: workflow?.is_active,
+      is_active: workflow?.is_active || false,
       steps: workflow?.steps?.length
         ? workflow.steps.map((step) => ({
             id: step.id,
