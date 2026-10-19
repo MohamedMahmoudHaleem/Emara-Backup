@@ -186,6 +186,7 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
 
       <FormControl fullWidth error={error} disabled={isDisabled}>
         <Autocomplete
+          disableCloseOnSelect
           limitTags={2}
           multiple={multiple}
           disablePortal
@@ -199,20 +200,15 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
           onChange={(_, newValue) => {
             if (multiple) {
               const newOptions = newValue as Option[];
-              const hasAll = newOptions.some(
-                (opt) => opt.id === ALL_OPTION_ID
-              );
+              const hasAll = newOptions.some((opt) => opt.id === ALL_OPTION_ID);
 
               // "All" was just clicked -> select every loaded option.
               if (hasAll && !allSelected) {
                 const existingIds = Array.isArray(value) ? value : [];
                 onChange?.(
                   Array.from(
-                    new Set([
-                      ...existingIds,
-                      ...options.map((opt) => opt.id),
-                    ])
-                  ) as any
+                    new Set([...existingIds, ...options.map((opt) => opt.id)]),
+                  ) as any,
                 );
                 return;
               }
@@ -288,7 +284,7 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
                     {...itemProps}
                   />
                 );
-              }
+              },
             )
           }
           renderInput={(params) => (
@@ -327,8 +323,8 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
             isError
               ? "حدث خطأ أثناء تحميل البيانات"
               : status === "success" && options.length === 0
-              ? "لا توجد نتائج"
-              : "جار التحميل..."
+                ? "لا توجد نتائج"
+                : "جار التحميل..."
           }
           {...props}
         />
