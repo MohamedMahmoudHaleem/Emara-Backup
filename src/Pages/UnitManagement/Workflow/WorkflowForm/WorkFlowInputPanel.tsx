@@ -241,6 +241,7 @@ export default function WorkFlowInputPanel({ isEdit }: Props) {
                             name: `steps.${i}.assigned_to`,
                             options: enums?.workflows?.steps?.assigned_to,
                             multiple: true,
+                            required: true,
                           },
                           {
                             type: "asyncSelect",
