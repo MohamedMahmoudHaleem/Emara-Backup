@@ -17,9 +17,9 @@ import WorkflowGraph from "./WorkFlowGraph/WorkflowGraph";
 import WorkFlowInputPanel from "./WorkFlowInputPanel";
 
 const schema = yup.object({
-  title: yup.string().required("العنوان مطلوب"),
+  title: yup.string().max(255, "النص طويل جداً").required("العنوان مطلوب"),
 
-  description: yup.string().required("الوصف مطلوب"),
+  description: yup.string().max(5000, "النص طويل جداً").required("الوصف مطلوب"),
 
   is_active: yup.boolean().required("حالة التفعيل مطلوبة"),
 
@@ -32,10 +32,16 @@ const schema = yup.object({
           .nullable()
           .typeError("معرّف الموظف يجب أن يكون رقمًا"),
 
-        title: yup.string().required("عنوان الخطوة مطلوب"),
+        title: yup
+          .string()
+          .max(255, "النص طويل جداً")
+          .required("عنوان الخطوة مطلوب"),
         status: yup.object({
           color: yup.string().required("لون حالة الخطوة مطلوب"),
-          name: yup.string().required("اسم حالة الخطوة مطلوب"),
+          name: yup
+            .string()
+            .max(255, "النص طويل جداً")
+            .required("اسم حالة الخطوة مطلوب"),
         }),
 
         assigned_to: yup
