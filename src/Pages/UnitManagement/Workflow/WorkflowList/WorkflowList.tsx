@@ -11,7 +11,7 @@ import {
 } from "@/services/workflow";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useToaster from "@/utils/hooks/useSnackbar";
-import { Button, Grid, IconButton, Stack, Typography } from "@mui/material";
+import { Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -116,11 +116,8 @@ export default function WorkflowList() {
         columns={[
           { key: "title", label: "عنوان المسار" },
           {
-            key: "steps",
+            key: "steps_count",
             label: "مراحل المسار",
-            renderValue: (row) => (
-              <Typography>{row?.steps?.length ?? 0}</Typography>
-            ),
           },
           {
             key: "is_active",
