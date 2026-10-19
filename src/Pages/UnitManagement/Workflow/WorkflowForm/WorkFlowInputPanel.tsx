@@ -82,7 +82,11 @@ type Props = {
 
 export default function WorkFlowInputPanel({ isEdit }: Props) {
   const { enums } = useEnums();
-  const { control, watch } = useFormContext();
+  const {
+    control,
+    watch,
+    formState: { errors },
+  } = useFormContext();
   const { fields, append, remove, move } = useFieldArray({
     control,
     name: "steps",
@@ -146,6 +150,7 @@ export default function WorkFlowInputPanel({ isEdit }: Props) {
           strategy={verticalListSortingStrategy}
         >
           {fields?.map((field: any, i) => {
+            const hasError = Boolean((errors as any)?.steps?.[i]);
             return (
               <SortableStep key={field?.key} id={field?.key} disabled={!isEdit}>
                 {(dragHandle) => (
@@ -154,6 +159,9 @@ export default function WorkFlowInputPanel({ isEdit }: Props) {
                       backgroundColor: "#F3F4F6",
                       boxShadow: "none",
                       borderRadius: "16px !important ",
+                      border: hasError
+                        ? "1px solid #d32f2f"
+                        : "1px solid transparent",
                       "&:before": { display: "none", backgroundColor: "red" },
                       mb: "1rem !important",
                     }}
