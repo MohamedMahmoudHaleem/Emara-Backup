@@ -52,12 +52,12 @@ const schema = yup.object({
       "file_size_must_be_less_than_2MB",
       "يجب ألا يتجاوز حجم الملف 2 ميجابايت",
       (value: any) => {
-        if (!value) return true;
+        if (!value || value?.id) return true;
         return value && value.size <= 2 * 1024 * 1024;
       },
     )
     .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
-      if (!value) return true;
+      if (!value || value?.id) return true;
       return value && SUPPORTED_FORMATS.includes(value.type);
     })
     .nullable()
