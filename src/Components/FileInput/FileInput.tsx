@@ -13,8 +13,8 @@ import { type Control, Controller } from "react-hook-form";
 import { SvgColor } from "../SvgColor/SvgColor";
 import FileCard from "./FileCard";
 
-const getDefaultHint = (size: number = 2) =>
-  `الحد الأقصى لحجم الملف المسموح به هو ${size} ميجابايت`;
+const DEFAULT_HINT =
+  "الحد الأقصى لحجم الملف المسموح به هو 2 ميجابايت، وتشمل الصيغ المدعومة .jpg و .png و .pdf.";
 
 type FileInputProps = {
   control: Control<any>;
@@ -29,7 +29,6 @@ type FileInputProps = {
   required?: boolean;
   /** Overrides the default size/format line under the drop zone title. */
   hint?: ReactNode;
-  maxFileSize?: number;
 };
 
 interface ControllerRendererProps {
@@ -45,7 +44,6 @@ interface ControllerRendererProps {
   setDeletedFiles?: (id: number) => void;
   required?: boolean;
   hint?: ReactNode;
-  maxFileSize?: number;
 }
 
 export default function FileInput({
@@ -61,7 +59,6 @@ export default function FileInput({
   setDeletedFiles,
   required,
   hint,
-  maxFileSize,
 }: FileInputProps & { sx?: SxProps }) {
   return (
     <Controller
@@ -83,7 +80,6 @@ export default function FileInput({
           setDeletedFiles={setDeletedFiles}
           required={required}
           hint={hint}
-          maxFileSize={maxFileSize}
         />
       )}
     />
@@ -103,7 +99,6 @@ const ControllerRenderer = ({
   required,
   hint,
   label,
-  maxFileSize,
 }: ControllerRendererProps & { sx?: SxProps }) => {
   const onDrop = (acceptedFiles: File[]) => {
     if (disabled) return;
@@ -208,7 +203,7 @@ const ControllerRenderer = ({
                   variant="caption"
                   color={disabled ? "#9DA4AE" : "#384250"}
                 >
-                  {hint ?? getDefaultHint(maxFileSize)}
+                  {hint ?? DEFAULT_HINT}
                 </Typography>
               )}
               <Typography

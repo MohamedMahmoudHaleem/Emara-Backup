@@ -185,7 +185,7 @@ export default function DynamicForm({ inputs }: Props) {
                     multiple={input?.multiple}
                     accept={ACCEPTED_FILE_TYPES}
                     setDeletedFiles={input?.setDeletedFiles}
-                    maxFileSize={input?.maxFileSize}
+                    hint={input?.hint}
                   />
                 ),
 
