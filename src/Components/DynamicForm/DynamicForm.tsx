@@ -123,6 +123,8 @@ export default function DynamicForm({ inputs }: Props) {
                         required={input?.required}
                         error={!!errorMessage}
                         helperText={errorMessage?.message as any}
+                        disablePast={input?.disablePast}
+                        calendarType={input?.calendarType}
                       />
                     )}
                   />
@@ -176,8 +178,9 @@ export default function DynamicForm({ inputs }: Props) {
                     label={input?.label}
                     errorMessage={
                       input?.multiple
-                        ? (errorMessage as any)?.[0]?.message
-                        : (errorMessage?.message as any)
+                        ? errorMessage?.message ||
+                          (errorMessage as any)?.[0]?.message
+                        : errorMessage?.message
                     }
                     multiple={input?.multiple}
                     accept={ACCEPTED_FILE_TYPES}
