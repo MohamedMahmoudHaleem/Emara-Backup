@@ -19,9 +19,10 @@ export default forwardRef(function CustomInput(
     disabled = false,
     isDisabled = false,
     required,
+    slotProps,
     ...props
   }: Props,
-  ref: Ref<HTMLInputElement> | undefined
+  ref: Ref<HTMLInputElement> | undefined,
 ) {
   return (
     <>
@@ -42,10 +43,10 @@ export default forwardRef(function CustomInput(
         variant={variant}
         disabled={isDisabled}
         slotProps={{
-          ...props?.slotProps,
+          ...slotProps,
           input: {
-            ...props?.slotProps?.input,
             readOnly: disabled,
+            ...slotProps?.input,
           },
         }}
         {...props}
