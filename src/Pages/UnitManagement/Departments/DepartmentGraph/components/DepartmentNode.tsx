@@ -15,7 +15,7 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Handle, Node, Position, type NodeProps } from "@xyflow/react";
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { IDepartment } from "../../department.type";
 import DepartmentCreateModal from "../../DepartmentForms/DepartmentCreateModal";
 import DepartmentEditModal from "../../DepartmentForms/DepartmentsUpdate/DepartmentEditModal";
@@ -25,6 +25,7 @@ export default function DepartmentNode({ data }: NodeProps<Node<TGraphNode>>) {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const hasPermission = useHasPermission();
+  const navigate = useNavigate();
 
   const { id } = useParams();
   const { department } = data;
@@ -71,15 +72,17 @@ export default function DepartmentNode({ data }: NodeProps<Node<TGraphNode>>) {
         });
     },
 
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["get-departments"] });
-      queryClient.invalidateQueries({ queryKey: ["show-department", id] });
-
+    onSuccess: ({ id: deletedId }: any) => {
       toast.success({
         title: "تم الحذف!",
         msg: "تم حذف الطلب الخاص بك",
       });
 
+      queryClient.invalidateQueries({ queryKey: ["get-departments"] });
+
+      if (deletedId === Number(id)) return navigate(-1);
+
+      queryClient.invalidateQueries({ queryKey: ["show-department", id] });
       handleCloseDeleteModal();
     },
     onError: () => {

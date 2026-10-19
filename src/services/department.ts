@@ -61,7 +61,7 @@ export const deleteDepartmentService = async ({ id }: { id: number }) => {
     endPoint: departmentsAPI,
     params: id,
   });
-  return data;
+  return {...data, id};
 };
 
 export const getDepartmentsOptionsService = async ({
