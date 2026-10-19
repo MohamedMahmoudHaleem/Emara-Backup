@@ -175,7 +175,7 @@ export default function FormsList() {
                 {row?.abilities?.update && (
                   <IconButton
                     onClick={() =>
-                      navigate(`/unit-management/forms/${row?.id}`)
+                      navigate(`/unit-management/forms/${row?.id}/edit`)
                     }
                     sx={{ width: "32px", height: "32px" }}
                   >
