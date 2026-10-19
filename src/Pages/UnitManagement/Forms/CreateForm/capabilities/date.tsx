@@ -65,6 +65,7 @@ function DateSection({ control, index }: SettingsSectionProps) {
             }
             error={Boolean(fieldState.error)}
             helperText={fieldState.error?.message}
+            disablePast={false}
             calendarType={calendarType}
           />
         )}
@@ -83,6 +84,7 @@ function DateSection({ control, index }: SettingsSectionProps) {
             error={Boolean(fieldState.error)}
             helperText={fieldState.error?.message}
             calendarType={calendarType}
+            disablePast={false}
           />
         )}
       />
