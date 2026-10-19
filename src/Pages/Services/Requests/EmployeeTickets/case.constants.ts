@@ -222,6 +222,9 @@ export const mapInputsToFormInputs = (
           ...baseInput,
           type: "file",
           multiple: true,
+          maxFileSize: Math.round(
+            (input?.metadata?.max_file_size ?? 0) / (1024 * 1024),
+          ),
         };
 
       case "date":

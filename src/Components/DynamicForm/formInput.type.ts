@@ -29,6 +29,7 @@ export type IFormInput = (
       component?: never;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
   | {
       type: "select";
@@ -43,6 +44,7 @@ export type IFormInput = (
       component?: never;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
   | {
       type: "users";
@@ -57,6 +59,7 @@ export type IFormInput = (
       component?: never;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
   | {
       type: "asyncSelect";
@@ -71,6 +74,7 @@ export type IFormInput = (
       component?: never;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
   | {
       type: "number";
@@ -85,10 +89,12 @@ export type IFormInput = (
       component?: never;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
   | {
       type: "file";
       multiple?: boolean;
+      maxFileSize?: number;
       setDeletedFiles?: () => void;
       rows?: never;
       options?: never;
@@ -113,6 +119,7 @@ export type IFormInput = (
       service?: never;
       min?: never;
       component?: never;
+      maxFileSize?: never;
     }
   | {
       type: "radio";
@@ -127,6 +134,7 @@ export type IFormInput = (
       component?: never;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
   | {
       type: "checkbox";
@@ -141,6 +149,7 @@ export type IFormInput = (
       component?: never;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
   | {
       type: "time";
@@ -155,6 +164,7 @@ export type IFormInput = (
       component?: never;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
   | {
       type: "switch";
@@ -169,6 +179,7 @@ export type IFormInput = (
       component?: never;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
   | {
       type: "custom";
@@ -183,6 +194,7 @@ export type IFormInput = (
       component: React.ReactNode;
       calendarType?: never;
       disablePast?: never;
+      maxFileSize?: never;
     }
 ) &
   BaseInput;
