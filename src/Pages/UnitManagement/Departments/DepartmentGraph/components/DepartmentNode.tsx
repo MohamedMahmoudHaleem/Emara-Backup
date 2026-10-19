@@ -75,7 +75,7 @@ export default function DepartmentNode({ data }: NodeProps<Node<TGraphNode>>) {
     onSuccess: ({ id: deletedId }: any) => {
       toast.success({
         title: "تم الحذف!",
-        msg: "تم حذف الطلب الخاص بك",
+        msg: "تم حذف هذه الإدارة من الهيكل التنظيمي",
       });
 
       queryClient.invalidateQueries({ queryKey: ["get-departments"] });
