@@ -366,6 +366,25 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  content: {
+    label: "المحتوى",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى" },
+    ],
+  },
+
+  "news-content": {
+    label: "يومية الإمارة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "يومية الإمارة" },
+    ],
+  },
+
   "review-requests": {
     label: "إدارة الطلبات",
     crumbs: [{ name: "الرئيسية", path: "/" }, { name: "إدارة الطلبات" }],

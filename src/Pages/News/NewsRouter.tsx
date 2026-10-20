@@ -10,7 +10,7 @@ const NewsRouter = () => {
     {
       path: "emirate",
       element: (
-        <AuthorizationBoundary permissions={"news_articles.emirate.view_any"}>
+        <AuthorizationBoundary permissions={"employee.news_articles.view_any"}>
           <Emirate />
         </AuthorizationBoundary>
       ),

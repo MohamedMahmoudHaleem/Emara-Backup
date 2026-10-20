@@ -29,7 +29,7 @@ export const navData = (
     label: "يومية الإمارة",
     path: "/news/emirate",
     icon: "nav/building.svg",
-    canView: abilities?.news_articles?.emirate?.view_any,
+    canView: abilities?.employee?.news_articles?.view_any,
   },
   {
     label: "الخدمات",
@@ -234,6 +234,11 @@ export const navData = (
         label: "الهيكل التنظيمي",
         path: "/organizational-structure",
         canView: abilities?.departments?.view_any,
+      },
+      {
+        label: "المحتوى",
+        path: "/content",
+        // canView: abilities?.manager?.tickets?.view_any,
       },
       {
         label: "مسارات العمل",

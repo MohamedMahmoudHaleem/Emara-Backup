@@ -1,17 +1,13 @@
 import CustomTable from "@/Components/CustomTable/CustomTable";
-import { SvgColor } from "@/Components/SvgColor";
-import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getNewsService } from "@/services/news";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
-import { Button, IconButton, Stack, Typography } from "@mui/material";
+import { IconButton, Stack, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import CreateNewsModal from "../Components/CreateNewsModal";
 import NewsModal from "../Components/NewsModal";
 
 export default function News() {
-  const [addNewsOpen, setAddNewsOpen] = useState(false);
   const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
   const [filters, setFilters] = useState<Record<string, any>>();
   const [search, setSearch] = useState<string>();
@@ -29,7 +25,6 @@ export default function News() {
     queryFn: async () =>
       getNewsService({
         page: currentPage,
-        type: "emirate",
         filters: formatFilters(filters),
         q,
       }),
@@ -38,12 +33,6 @@ export default function News() {
 
   return (
     <div>
-      <CreateNewsModal
-        type="emirate"
-        open={addNewsOpen}
-        onClose={() => setAddNewsOpen(false)}
-      />
-
       <NewsModal open={newsOpen} onClose={closeNews} />
 
       <Typography fontWeight={700} fontSize={"20px"}>
@@ -55,25 +44,6 @@ export default function News() {
           title: "لا توجد أخبار حتى الآن",
           subtitle: "لم تقم بإضافة أي خبر بعد. يُمكنك إضافة خبر جديد من هنا",
         }}
-        buttons={
-          <AuthorizationBoundary
-            isElement
-            permissions={"news_articles.emirate.create"}
-          >
-            <Button
-              variant="contained"
-              startIcon={
-                <SvgColor
-                  width={20}
-                  src="/assets/images/icons/plus-circle.svg"
-                />
-              }
-              onClick={() => setAddNewsOpen(true)}
-            >
-              إضافة خبر
-            </Button>
-          </AuthorizationBoundary>
-        }
         isLoading={isLoading}
         title="يومية الإمارة و المحافظات"
         columns={[
