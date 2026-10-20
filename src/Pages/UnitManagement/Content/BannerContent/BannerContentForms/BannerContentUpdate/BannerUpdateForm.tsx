@@ -34,11 +34,11 @@ export default function BannerUpdateForm({
     resolver: yupResolver(bannerSchema),
     defaultValues: {
       title: banner?.title,
-      url: banner?.url ?? "",
-      starts_at: banner?.starts_at ? new Date(banner?.starts_at?.date) : undefined,
-      ends_at: banner?.ends_at ? new Date(banner?.ends_at?.date) : undefined,
+      content: banner?.content,
+      published_at: banner?.published_at
+        ? new Date(banner?.published_at?.date)
+        : undefined,
       image: banner?.image,
-      is_active: !!banner?.is_active,
     },
     disabled: isView,
   });

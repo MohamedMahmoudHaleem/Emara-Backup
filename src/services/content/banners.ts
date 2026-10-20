@@ -6,7 +6,6 @@ import {
   TBody,
 } from "@/utils/connection/network";
 
-// TODO: Confirm the final endpoint with the backend docs
 const bannersAPI = "manager/banners";
 
 export const getBannersService = async ({

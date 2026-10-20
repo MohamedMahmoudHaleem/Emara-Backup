@@ -25,9 +25,6 @@ export default function CreateBannerModal({ open, onClose, onSuccess }: Props) {
 
   const methods = useForm({
     resolver: yupResolver(bannerSchema),
-    defaultValues: {
-      is_active: true,
-    },
   });
 
   const { handleSubmit, reset, setError } = methods;

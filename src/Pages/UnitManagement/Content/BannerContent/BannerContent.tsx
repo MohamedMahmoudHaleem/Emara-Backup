@@ -27,18 +27,18 @@ const bannerCounts = [
     iconColor: "#175CD3",
   },
   {
-    key: "active",
-    title: "البانرات النشطة",
-    icon: "/assets/images/icons/correct-circle.svg",
-    iconBgColor: "#ECFDF3",
-    iconColor: "#067647",
-  },
-  {
-    key: "inactive",
-    title: "البانرات غير النشطة",
+    key: "unpublished",
+    title: "البانرات قيد الإعداد",
     icon: "/assets/images/icons/form-draft.svg",
     iconBgColor: "#F9FAFB",
     iconColor: "#161616",
+  },
+  {
+    key: "published",
+    title: "البانرات المنشورة",
+    icon: "/assets/images/icons/correct-circle.svg",
+    iconBgColor: "#ECFDF3",
+    iconColor: "#067647",
   },
 ];
 
@@ -156,37 +156,17 @@ export default function BannerContent() {
         }}
         columns={[
           { key: "title", label: "عنوان البانر" },
+          { key: "content", label: "محتوى البانر" },
+          { key: "published_at.human", label: "تاريخ النشر" },
           {
-            key: "image",
-            label: "صورة البانر",
-            renderValue: (row) =>
-              row?.image?.url ? (
-                <Box
-                  component="img"
-                  src={row?.image?.url}
-                  alt={row?.title}
-                  sx={{
-                    width: "80px",
-                    height: "32px",
-                    objectFit: "cover",
-                    borderRadius: "6px",
-                  }}
-                />
-              ) : (
-                "-"
-              ),
-          },
-          { key: "starts_at.human", label: "تاريخ بداية العرض" },
-          { key: "ends_at.human", label: "تاريخ نهاية العرض" },
-          {
-            key: "is_active",
+            key: "is_published",
             label: "حالة البانر",
             renderValue: (row) => (
               <StatusChip
                 status={"custom"}
-                text={row?.is_active ? "نشط" : "غير نشط"}
-                color={row?.is_active ? "#085D3A" : "#4D5761"}
-                backgroundColor={row?.is_active ? "#ECFDF3" : "#F9FAFB"}
+                text={row?.is_published ? "منشور" : "قيد الإعداد"}
+                color={row?.is_published ? "#085D3A" : "#4D5761"}
+                backgroundColor={row?.is_published ? "#ECFDF3" : "#F9FAFB"}
               />
             ),
           },
@@ -250,26 +230,17 @@ export default function BannerContent() {
         filters={[
           {
             type: "date-range",
-            label: "تاريخ بداية العرض",
+            label: "تاريخ النشر",
             children: [
-              { name: "starts_at_from", label: "من" },
-              { name: "starts_at_to", label: "إلى" },
-            ],
-          },
-          {
-            name: "is_active",
-            label: "حالة البانر",
-            type: "select",
-            options: [
-              { label: "نشط", value: "1" },
-              { label: "غير نشط", value: "0" },
+              { name: "published_at_from", label: "من" },
+              { name: "published_at_to", label: "إلى" },
             ],
           },
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <AuthorizationBoundary isElement permissions={"banners.create"}>
+          <AuthorizationBoundary isElement permissions={"manager.banners.create"}>
             <Button
               variant="contained"
               startIcon={
