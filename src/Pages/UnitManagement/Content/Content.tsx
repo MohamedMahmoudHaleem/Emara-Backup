@@ -11,6 +11,17 @@ const contentRoutes = [
     icon: "/assets/images/icons/news.svg",
     iconColor: "#067647 ",
     iconBgColor: "#F3FCF6",
+    permissionKey: "manager.news_articles.view_any",
+    full_path: undefined,
+  },
+  // TODO: Confirm the permission key once the backend delivers the permissions docs
+  {
+    label: "البانرات",
+    description: "",
+    path: "banner-content",
+    icon: "/assets/images/icons/manage/image.svg",
+    iconColor: "#067647 ",
+    iconBgColor: "#F3FCF6",
     permissionKey: undefined,
     full_path: undefined,
   },
@@ -20,13 +31,13 @@ export default function Content() {
   const hasPermission = useHasPermission();
 
   return (
-    <Grid container>
-      <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-        {contentRoutes
-          ?.filter((route) =>
-            route?.permissionKey ? hasPermission(route?.permissionKey) : true,
-          )
-          ?.map((route) => (
+    <Grid container spacing={2.5}>
+      {contentRoutes
+        ?.filter((route) =>
+          route?.permissionKey ? hasPermission(route?.permissionKey) : true,
+        )
+        ?.map((route) => (
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Card
               elevation={0}
               sx={{ backgroundColor: "#FFFFFF", borderRadius: "16px" }}
@@ -78,8 +89,8 @@ export default function Content() {
                 </Box>
               </CardActionArea>
             </Card>
-          ))}
-      </Grid>
+          </Grid>
+        ))}
     </Grid>
   );
 }
