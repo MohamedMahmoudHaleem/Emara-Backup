@@ -385,6 +385,15 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  folders: {
+    label: "الملفات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "الملفات" },
+    ],
+  },
+
   "review-requests": {
     label: "إدارة الطلبات",
     crumbs: [{ name: "الرئيسية", path: "/" }, { name: "إدارة الطلبات" }],

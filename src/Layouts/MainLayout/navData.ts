@@ -251,6 +251,10 @@ export const navData = (
         canView: abilities?.forms?.view_any,
       },
       {
+        label: "الملفات",
+        path: "/folders",
+      },
+      {
         label: "الطلبات",
         path: "/tickets",
         canView: abilities?.manager?.tickets?.view_any,
