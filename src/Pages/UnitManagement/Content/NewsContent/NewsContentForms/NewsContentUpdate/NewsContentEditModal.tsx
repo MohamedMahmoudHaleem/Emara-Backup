@@ -26,7 +26,7 @@ export default function NewsContentEditModal({
   const { data, isLoading } = useQuery({
     queryFn: () =>
       newsContent?.id && showNewsContentService({ id: newsContent?.id }),
-    queryKey: ["show-newsContent", newsContent?.id],
+    queryKey: ["show-news-content", newsContent?.id],
     enabled: !!newsContent?.id,
   });
 

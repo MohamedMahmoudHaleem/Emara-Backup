@@ -108,14 +108,14 @@ export default function NewsContentUpdateForm({
     },
     onSuccess: (data: any) => {
       if (data?.code === 200) {
-        queryClient.invalidateQueries({ queryKey: ["get-newsContents"] });
+        queryClient.invalidateQueries({ queryKey: ["get-news-contents"] });
         queryClient.invalidateQueries({
-          queryKey: ["show-newsContent", newsContent?.id],
+          queryKey: ["show-news-content", newsContent?.id],
         });
         onSuccess?.();
         toast.success({
           title: "تم حفظ التغييرات بنجاح!",
-          msg: "تم تعديل بيانات الإدارة",
+          msg: "تم تعديل بيانات الخبر",
         });
         reset();
         onClose();

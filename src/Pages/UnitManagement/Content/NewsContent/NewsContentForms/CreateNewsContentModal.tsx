@@ -97,7 +97,7 @@ export default function CreateNewsContentModal({
 
         toast.success({
           title: "تمت الإضافة بنجاح!",
-          msg: "تم إضافة إدارة جديدة",
+          msg: "تم إضافة خبر جديد",
         });
         reset();
         onClose();
