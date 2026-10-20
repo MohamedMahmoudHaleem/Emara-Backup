@@ -247,15 +247,15 @@ export default function NewsContent() {
               { name: "published_at_to", label: "إلى" },
             ],
           },
-          {
-            name: "is_published",
-            label: "حالة الاجتماع",
-            type: "select",
-            options: [
-              { label: "مسودة", value: "0" },
-              { label: "تم النشر", value: "1" },
-            ],
-          },
+          //   {
+          //     name: "is_published",
+          //     label: "حالة الخبر",
+          //     type: "select",
+          //     options: [
+          //       { label: "مسودة", value: "0" },
+          //       { label: "تم النشر", value: "1" },
+          //     ],
+          //   },
         ]}
         setFiltersValue={setFilters}
         filtersValue={filters}
