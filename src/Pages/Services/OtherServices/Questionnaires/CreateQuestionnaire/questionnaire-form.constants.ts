@@ -91,7 +91,7 @@ export const QUESTION_TYPE_GROUPS: QuestionTypeGroup[] = [
       },
       {
         value: "multiple_choice",
-        label: "اختيار متعدد",
+        label: "اختيار من متعدد",
         icon: `${QUESTION_ICONS_PATH}/multiple-choice.svg`,
       },
       {

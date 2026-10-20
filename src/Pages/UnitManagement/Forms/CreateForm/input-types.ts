@@ -98,7 +98,7 @@ export const INPUT_TYPES = {
     },
   },
   radio: {
-    label: "اختيار متعدد",
+    label: "اختيار من متعدد",
     icon: `${INPUT_ICONS_PATH}/multiple-choice.svg`,
     group: "choice",
     capabilities: { options: true },
