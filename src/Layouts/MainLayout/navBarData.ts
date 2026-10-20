@@ -358,11 +358,11 @@ const headerData: Record<string, NavBarItem> = {
   },
 
   tickets: {
-    label: "الطلبات",
+    label: "إدارة الطلبات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
       { name: "إدارة الوحدات" },
-      { name: "الطلبات" },
+      { name: "إدارة الطلبات" },
     ],
   },
 
@@ -396,8 +396,8 @@ const headerData: Record<string, NavBarItem> = {
   },
 
   "review-requests": {
-    label: "إدارة الطلبات",
-    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "إدارة الطلبات" }],
+    label: "متابعة الطلبات",
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "متابعة الطلبات" }],
   },
 
   notifications: {

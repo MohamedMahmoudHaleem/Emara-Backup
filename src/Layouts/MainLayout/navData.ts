@@ -251,7 +251,7 @@ export const navData = (
         canView: abilities?.forms?.view_any,
       },
       {
-        label: "الطلبات",
+        label: "إدارة الطلبات",
         path: "/tickets",
         canView: abilities?.manager?.tickets?.view_any,
       },
@@ -259,7 +259,7 @@ export const navData = (
   },
 
   {
-    label: "إدارة الطلبات",
+    label: "متابعة الطلبات",
     path: "/review-requests",
     icon: "file-settings.svg",
     canView: abilities?.reviewer?.tickets?.view_any,
