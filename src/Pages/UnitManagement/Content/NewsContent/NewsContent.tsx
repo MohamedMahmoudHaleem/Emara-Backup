@@ -174,7 +174,7 @@ export default function NewsContent() {
             renderValue: (row) => (
               <StatusChip
                 status={"custom"}
-                text={row?.is_published ? "تم النشر" : "مسودة"}
+                text={row?.is_published ? "منشور" : "غير منشور"}
                 color={row?.is_published ? "#085D3A" : "#4D5761"}
                 backgroundColor={row?.is_published ? "#ECFDF3" : "#F9FAFB"}
               />
