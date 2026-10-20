@@ -13,10 +13,8 @@ import {
 } from "@/services/tickets/managerTickets";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useToaster from "@/utils/hooks/useSnackbar";
-import { Button, Grid, IconButton, Stack, Typography } from "@mui/material";
+import { Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { format } from "date-fns";
-import { ar } from "date-fns/locale";
 import { useState } from "react";
 import TicketFormModal from "../TicketForm/TicketFormModal";
 import { ITicket } from "../ticket.type";
@@ -155,17 +153,17 @@ export default function TicketsList() {
             ),
           },
           {
-            key: "created_at",
+            key: "created_at.human",
             label: "تاريخ النشر",
-            renderValue: (row) => (
-              <Typography>
-                {row?.created_at?.string
-                  ? format(new Date(row.created_at.string), "dd MMMM yyyy", {
-                      locale: ar,
-                    })
-                  : "-"}
-              </Typography>
-            ),
+            // renderValue: (row) => (
+            //   <Typography>
+            //     {row?.created_at?.string
+            //       ? format(new Date(row.created_at.string), "dd MMMM yyyy", {
+            //           locale: ar,
+            //         })
+            //       : "-"}
+            //   </Typography>
+            // ),
           },
           {
             key: "toggle",
