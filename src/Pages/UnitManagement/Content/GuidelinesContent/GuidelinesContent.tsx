@@ -245,7 +245,7 @@ export default function GuidelinesContent() {
         buttons={
           <AuthorizationBoundary
             isElement
-            permissions={"regulations.guidelines.create"}
+            permissions={"manager.regulations.guidelines.create"}
           >
             <Button
               variant="contained"

@@ -244,7 +244,7 @@ export default function DecisionsContent() {
         buttons={
           <AuthorizationBoundary
             isElement
-            permissions={"regulations.decisions.create"}
+            permissions={"manager.regulations.decisions.create"}
           >
             <Button
               variant="contained"

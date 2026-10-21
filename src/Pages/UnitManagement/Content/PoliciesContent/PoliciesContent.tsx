@@ -244,7 +244,7 @@ export default function PoliciesContent() {
         buttons={
           <AuthorizationBoundary
             isElement
-            permissions={"regulations.policies.create"}
+            permissions={"manager.regulations.policies.create"}
           >
             <Button
               variant="contained"

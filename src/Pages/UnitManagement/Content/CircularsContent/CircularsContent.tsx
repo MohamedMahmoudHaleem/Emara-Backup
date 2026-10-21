@@ -244,7 +244,7 @@ export default function CircularsContent() {
         buttons={
           <AuthorizationBoundary
             isElement
-            permissions={"regulations.circulars.create"}
+            permissions={"manager.regulations.circulars.create"}
           >
             <Button
               variant="contained"
