@@ -15,8 +15,8 @@ import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { IBanner } from "./bannerContent.type";
-import CreateBannerModal from "./BannerContentForms/CreateBannerModal";
 import BannerEditModal from "./BannerContentForms/BannerContentUpdate/BannerEditModal";
+import CreateBannerModal from "./BannerContentForms/CreateBannerModal";
 
 const bannerCounts = [
   {
@@ -156,7 +156,7 @@ export default function BannerContent() {
         }}
         columns={[
           { key: "title", label: "عنوان البانر" },
-          { key: "content", label: "محتوى البانر" },
+          { key: "description", label: "وصف البانر" },
           { key: "published_at.human", label: "تاريخ النشر" },
           {
             key: "is_published",
@@ -240,7 +240,10 @@ export default function BannerContent() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <AuthorizationBoundary isElement permissions={"manager.banners.create"}>
+          <AuthorizationBoundary
+            isElement
+            permissions={"manager.banners.create"}
+          >
             <Button
               variant="contained"
               startIcon={

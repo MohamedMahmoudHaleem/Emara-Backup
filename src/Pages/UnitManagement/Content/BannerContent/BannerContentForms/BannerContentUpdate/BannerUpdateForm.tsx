@@ -1,4 +1,5 @@
 import DynamicForm from "@/Components/DynamicForm/DynamicForm";
+import { editBannerService } from "@/services/content/banners";
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
@@ -7,9 +8,8 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Button } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
-import { editBannerService } from "@/services/content/banners";
-import { IBanner } from "../../bannerContent.type";
 import { bannerSchema } from "../../banner.schema";
+import { IBanner } from "../../bannerContent.type";
 import { bannerContentInputs } from "../bannerContent.inputs";
 
 type Props = {
@@ -34,7 +34,7 @@ export default function BannerUpdateForm({
     resolver: yupResolver(bannerSchema),
     defaultValues: {
       title: banner?.title,
-      content: banner?.content,
+      description: banner?.description,
       published_at: banner?.published_at
         ? new Date(banner?.published_at?.date)
         : undefined,

@@ -7,7 +7,7 @@ export const bannerSchema = yup.object({
     .max(255, "العنوان طويل جداً")
     .trim()
     .required("العنوان مطلوب"),
-  content: yup
+  description: yup
     .string()
     .max(5000, "المحتوى طويل جداً")
     .trim()
