@@ -11,7 +11,67 @@ const contentRoutes = [
     icon: "/assets/images/icons/news.svg",
     iconColor: "#067647 ",
     iconBgColor: "#F3FCF6",
-    permissionKey: undefined,
+    permissionKey: "manager.news_articles.view_any",
+    full_path: undefined,
+  },
+  {
+    label: "البانرات",
+    description: "",
+    path: "banner-content",
+    icon: "/assets/images/icons/manage/image.svg",
+    iconColor: "#067647 ",
+    iconBgColor: "#F3FCF6",
+    permissionKey: "manager.banners.view_any",
+    full_path: undefined,
+  },
+  {
+    label: "الأدلة الإرشادية",
+    description: "إدارة ومتابعة الأدلة الإرشادية",
+    path: "guidelines-content",
+    icon: "/assets/images/icons/document.svg",
+    iconColor: "#067647 ",
+    iconBgColor: "#F3FCF6",
+    permissionKey: "manager.regulations.guidelines.view_any",
+    full_path: undefined,
+  },
+  {
+    label: "القرارات",
+    description: "إدارة ومتابعة القرارات",
+    path: "decisions-content",
+    icon: "/assets/images/icons/document.svg",
+    iconColor: "#067647 ",
+    iconBgColor: "#F3FCF6",
+    permissionKey: "manager.regulations.decisions.view_any",
+    full_path: undefined,
+  },
+  {
+    label: "التعميمات",
+    description: "إدارة ومتابعة التعميمات",
+    path: "circulars-content",
+    icon: "/assets/images/icons/document.svg",
+    iconColor: "#067647 ",
+    iconBgColor: "#F3FCF6",
+    permissionKey: "manager.regulations.circulars.view_any",
+    full_path: undefined,
+  },
+  {
+    label: "السياسات",
+    description: "إدارة ومتابعة السياسات",
+    path: "policies-content",
+    icon: "/assets/images/icons/document.svg",
+    iconColor: "#067647 ",
+    iconBgColor: "#F3FCF6",
+    permissionKey: "manager.regulations.policies.view_any",
+    full_path: undefined,
+  },
+  {
+    label: "القواعد",
+    description: "إدارة ومتابعة القواعد",
+    path: "rules-content",
+    icon: "/assets/images/icons/document.svg",
+    iconColor: "#067647 ",
+    iconBgColor: "#F3FCF6",
+    permissionKey: "manager.regulations.rules.view_any",
     full_path: undefined,
   },
 ];
@@ -20,13 +80,13 @@ export default function Content() {
   const hasPermission = useHasPermission();
 
   return (
-    <Grid container>
-      <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-        {contentRoutes
-          ?.filter((route) =>
-            route?.permissionKey ? hasPermission(route?.permissionKey) : true,
-          )
-          ?.map((route) => (
+    <Grid container spacing={2.5}>
+      {contentRoutes
+        ?.filter((route) =>
+          route?.permissionKey ? hasPermission(route?.permissionKey) : true,
+        )
+        ?.map((route) => (
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Card
               elevation={0}
               sx={{ backgroundColor: "#FFFFFF", borderRadius: "16px" }}
@@ -78,8 +138,8 @@ export default function Content() {
                 </Box>
               </CardActionArea>
             </Card>
-          ))}
-      </Grid>
+          </Grid>
+        ))}
     </Grid>
   );
 }

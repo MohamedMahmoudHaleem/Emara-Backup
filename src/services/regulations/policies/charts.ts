@@ -2,7 +2,7 @@ import { ILabeledChartItem } from "@/types/chart.type";
 import { getRequest } from "@/utils/connection/network";
 import { IChartsParams } from "../../dashboard";
 
-const statisticsAPI = "regulations/policies/charts";
+const statisticsAPI = "employee/regulations/policies/charts";
 
 export const getPoliciesFileTypeChartService = async ({
   period,
@@ -20,7 +20,7 @@ export const getPoliciesCompletedChartService = async ({
 }: IChartsParams) => {
   const { data } = await getRequest({
     endPoint: statisticsAPI,
-    params: "completed-requests",
+    params: "total-counts",
     query: { period },
   });
   return data;

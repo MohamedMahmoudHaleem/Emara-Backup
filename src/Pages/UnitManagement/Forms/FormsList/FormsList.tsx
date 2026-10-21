@@ -124,7 +124,8 @@ export default function FormsList() {
       <CustomTable
         emptyState={{
           title: "لا توجد نماذج حتى الآن",
-          subtitle: "لم تقم بإضافة أي نموذج بعد. يُمكنك إضافة نموذج جديد من هنا",
+          subtitle:
+            "لم تقم بإضافة أي نموذج بعد. يُمكنك إضافة نموذج جديد من هنا",
         }}
         title="النماذج"
         columns={[
@@ -219,7 +220,7 @@ export default function FormsList() {
           },
           {
             name: "is_published",
-            label: "حالة الاجتماع",
+            label: "حالة النموذج",
             type: "select",
             options: [
               { label: "مسودة", value: "0" },

@@ -1,5 +1,7 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
+import { getTicketsSidebarService } from "@/services/tickets/employeeTickets";
 import { Box, Container, IconButton, styled, Typography } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import AccountMenu from "./AccountMenu";
@@ -25,7 +27,16 @@ const AccountContainer = styled("div")(() => ({
 
 export default function Navbar({ handleDrawerToggle }: Props) {
   const location = useLocation();
-  const pageData = useMemo(() => getNavBarData(location), [location]);
+
+  const { data } = useQuery({
+    queryFn: getTicketsSidebarService,
+    queryKey: ["get-tickets-sidebar"],
+  });
+
+  const pageData = useMemo(
+    () => getNavBarData(location, data?.data),
+    [location, data?.data],
+  );
 
   return (
     <Container>

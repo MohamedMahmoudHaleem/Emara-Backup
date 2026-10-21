@@ -1,21 +1,21 @@
 import { getRequest } from "@/utils/connection/network";
 
-const circularsApi = "regulations/circulars";
+const circularsApi = "employee/regulations/circulars";
 
 export const getCircularsService = async ({
   page = 1,
-  q,
+  perPage = 15,
   filters,
 }: {
   page?: number;
-  q?: string;
+  perPage?: number;
   filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: circularsApi,
     query: {
       page,
-      q,
+      per_page: perPage,
       ...filters,
     },
   });
@@ -29,5 +29,3 @@ export const exportCircularsService = async (filters?: Record<string, any>) => {
     query: filters,
   });
 };
-
-

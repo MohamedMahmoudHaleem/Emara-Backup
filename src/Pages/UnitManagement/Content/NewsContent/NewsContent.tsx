@@ -260,7 +260,10 @@ export default function NewsContent() {
         setFiltersValue={setFilters}
         filtersValue={filters}
         buttons={
-          <AuthorizationBoundary isElement permissions={"forms.create"}>
+          <AuthorizationBoundary
+            isElement
+            permissions={"manager.news_articles.view_any"}
+          >
             <Button
               variant="contained"
               startIcon={

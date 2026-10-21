@@ -358,11 +358,11 @@ const headerData: Record<string, NavBarItem> = {
   },
 
   tickets: {
-    label: "الطلبات",
+    label: "إدارة الطلبات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
       { name: "إدارة الوحدات" },
-      { name: "الطلبات" },
+      { name: "إدارة الطلبات" },
     ],
   },
 
@@ -394,9 +394,69 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  "banner-content": {
+    label: "البانرات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "البانرات" },
+    ],
+  },
+
+  "guidelines-content": {
+    label: "الأدلة الإرشادية",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "الأدلة الإرشادية" },
+    ],
+  },
+
+  "decisions-content": {
+    label: "القرارات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "القرارات" },
+    ],
+  },
+
+  "circulars-content": {
+    label: "التعميمات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "التعميمات" },
+    ],
+  },
+
+  "policies-content": {
+    label: "السياسات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "السياسات" },
+    ],
+  },
+
+  "rules-content": {
+    label: "القواعد",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "القواعد" },
+    ],
+  },
+
   "review-requests": {
-    label: "إدارة الطلبات",
-    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "إدارة الطلبات" }],
+    label: "متابعة الطلبات",
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "متابعة الطلبات" }],
   },
 
   notifications: {
@@ -530,7 +590,6 @@ const subPagesData: Record<string, Record<string, NavBarItem>> = {
   },
 };
 
-// appends the opened folders path (passed through the router state) to the crumbs
 const withFoldersTrail = (location: Location): NavBarItem => {
   const { label, crumbs } = subPagesData.folders.show;
   const trail: { id: number; name: string }[] = location?.state?.trail ?? [];
@@ -550,11 +609,36 @@ const withFoldersTrail = (location: Location): NavBarItem => {
   };
 };
 
-export const getNavBarData = (location: Location): NavBarItem | undefined => {
+const getTicketsData = (
+  tickets: { id: number; title: string }[],
+): Record<string, NavBarItem> => {
+  return tickets.reduce<Record<string, NavBarItem>>((data, ticket) => {
+    data[String(ticket?.id)] = {
+      label: ticket?.title,
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "الخدمات" },
+        { name: "الطلبات" },
+        { name: ticket?.title },
+      ],
+    };
+
+    return data;
+  }, {});
+};
+
+export const getNavBarData = (
+  location: Location,
+  tickets: { id: number; title: string }[] = [],
+): NavBarItem | undefined => {
   const path = location?.pathname;
 
   let key: string = path === "/" ? "/" : (path?.split("/")?.at(-1) ?? "");
   const parentKey: string = path?.split("/")?.at(-2) ?? "";
+
+  if (parentKey === "tickets") {
+    return getTicketsData(tickets)[key];
+  }
 
   if (hasSubPages?.includes(parentKey)) {
     if (Number(key)) key = "show";

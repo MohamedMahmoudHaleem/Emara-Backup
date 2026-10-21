@@ -1,32 +1,31 @@
 import { getRequest } from "@/utils/connection/network";
 
-const regulationsApi = "regulations/guidelines";
+const guidelinesApi = "employee/regulations/guidelines";
 
 export const getGuidelinesService = async ({
   page = 1,
-  q,
+  perPage = 15,
   filters,
 }: {
   page?: number;
-  q?: string;
+  perPage?: number;
   filters?: Record<string, any>;
 }) => {
-  const { data, meta } = await getRequest({
-    endPoint: regulationsApi,
+  return await getRequest({
+    endPoint: guidelinesApi,
     query: {
       page,
-      q,
+      per_page: perPage,
       ...filters,
     },
   });
-  return { ...data, meta };
 };
 
 export const exportGuidelinesService = async (
   filters?: Record<string, any>
 ) => {
   return await getRequest({
-    endPoint: regulationsApi,
+    endPoint: guidelinesApi,
     params: "export",
     options: { responseType: "blob" },
     query: filters,
@@ -35,7 +34,7 @@ export const exportGuidelinesService = async (
 
 export const downloadModelService = async ({ id }: { id: number }) => {
   const data = await getRequest({
-    endPoint: regulationsApi,
+    endPoint: guidelinesApi,
     params: id + "/download",
     options: { responseType: "blob" },
   });

@@ -15,8 +15,8 @@ export function CircularCard({ item }: Props) {
   const { mutate, isPending } = useMutation({
     mutationFn: async () =>
       await downloadFile({
-        service: () => downloadAttachmentService({ id: item?.id }),
-        name: item?.attachment?.file_name,
+        service: () => downloadAttachmentService({ id: item?.file?.id }),
+        name: item?.file?.file_name,
       }),
     onSuccess: () => {
       toast.success({
@@ -106,7 +106,7 @@ export function CircularCard({ item }: Props) {
               width={12}
               src="/assets/images/icons/calendar.svg"
             />
-            {item.created_at?.human}
+            {item?.published_at?.human}
           </Typography>
 
           {item.is_most_used && (
@@ -137,7 +137,7 @@ export function CircularCard({ item }: Props) {
             </Typography>
           )}
 
-          {item.attachment?.extension && (
+          {item?.file?.extension && (
             <Typography
               sx={{
                 fontSize: "12px",
@@ -159,7 +159,7 @@ export function CircularCard({ item }: Props) {
                 width={14}
                 src="/assets/images/icons/document.svg"
               />
-              {item.attachment?.extension}
+              {item?.file?.extension}
             </Typography>
           )}
         </Box>

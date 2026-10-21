@@ -105,7 +105,7 @@ export default function DepartmentsList() {
       queryClient.invalidateQueries({ queryKey: ["get-departments"] });
       toast.success({
         title: "تم الحذف!",
-        msg: "تم حذف الطلب الخاص بك",
+        msg: "تم حذف هذه الإدارة من الهيكل التنظيمي",
       });
 
       handleCloseDeleteModal();

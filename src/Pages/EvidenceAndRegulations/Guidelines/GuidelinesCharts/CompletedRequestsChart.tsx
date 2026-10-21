@@ -10,12 +10,12 @@ export default function CompletedRequestsChart() {
 
   const { data, isPending } = useQuery({
     queryFn: () => getGuidelinesCompletedChartService({ period }),
-    queryKey: ["charts", "regulations-guidelines", "completed-requests", period],
+    queryKey: ["charts", "regulations-guidelines", "total-counts", period],
   });
 
   return (
     <Box sx={{ backgroundColor: "#fff", p: 2, borderRadius: "16px" }}>
-      <ChartTitle title="تحميل الملفات" period={period} setPeriod={setPeriod} />
+      <ChartTitle title="إجمالي الملفات" period={period} setPeriod={setPeriod} />
 
       <LineChartWithGradientArea data={data} isPending={isPending} />
     </Box>
