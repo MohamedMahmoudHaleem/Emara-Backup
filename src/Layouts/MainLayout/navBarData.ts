@@ -395,6 +395,56 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  "guidelines-content": {
+    label: "الأدلة الإرشادية",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "الأدلة الإرشادية" },
+    ],
+  },
+
+  "decisions-content": {
+    label: "القرارات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "القرارات" },
+    ],
+  },
+
+  "circulars-content": {
+    label: "التعميمات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "التعميمات" },
+    ],
+  },
+
+  "policies-content": {
+    label: "السياسات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "السياسات" },
+    ],
+  },
+
+  "rules-content": {
+    label: "القواعد",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "القواعد" },
+    ],
+  },
+
   "review-requests": {
     label: "متابعة الطلبات",
     crumbs: [{ name: "الرئيسية", path: "/" }, { name: "متابعة الطلبات" }],
