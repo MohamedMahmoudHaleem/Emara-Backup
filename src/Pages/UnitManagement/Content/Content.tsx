@@ -78,7 +78,7 @@ const contentRoutes = [
     label: "الأسئلة الشائعة",
     description: "إدارة ومتابعة الأسئلة الشائعة",
     path: "faq-content",
-    icon: "/assets/images/icons/info-circle.svg",
+    icon: "/assets/images/icons/nav/question.svg",
     iconColor: "#067647 ",
     iconBgColor: "#F3FCF6",
     permissionKey: "manager.faqs.view_any",
