@@ -1,9 +1,7 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
-import { getDepartmentsService } from "@/services/department";
 import { getGuidelinesService } from "@/services/regulations/guidelines";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import useDebounce from "@/utils/hooks/useDebounce";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
@@ -21,7 +19,7 @@ const cards = [
     iconColor: "#175cd3",
   },
   {
-    key: "latest",
+    key: "recently_added",
     title: "المُضافة حديثًا",
     icon: "/assets/images/icons/timing.svg",
     iconBgColor: "#FFFAEB",
@@ -46,16 +44,16 @@ const cards = [
 export default function Guidelines() {
   const [page, setPage] = useState<number>(1);
   const [filters, setFilters] = useState<Record<string, any>>();
-  const [search, setSearch] = useState<string>();
-  const q = useDebounce(search);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["regulations", "guidelines", page, q, filters],
+    queryKey: ["regulations", "guidelines", page, filters],
     queryFn: () =>
-      getGuidelinesService({ page, filters: formatFilters(filters), q }),
+      getGuidelinesService({ page, filters: formatFilters(filters) }),
   });
 
-  const { counts, regulations, meta } = data ?? {};
+  const counts = data?.counts;
+  const regulations = data?.data;
+  const meta = data?.meta;
 
   return (
     <>
@@ -83,35 +81,14 @@ export default function Guidelines() {
         >
           <TableTopBar
             title="الملفات"
-            hasSearch
-            searchText={search}
-            setSearchText={setSearch}
             filters={[
               {
                 type: "date-range",
-                label: "تاريخ الإنشاء",
+                label: "تاريخ النشر",
                 children: [
-                  { name: "created_at_from", label: "من" },
-                  { name: "created_at_to", label: "إلى" },
+                  { name: "published_at_from", label: "من" },
+                  { name: "published_at_to", label: "إلى" },
                 ],
-              },
-              {
-                type: "text",
-                label: "اسم الملف",
-                name: "title",
-              },
-              {
-                type: "async-select",
-                label: "الإدارة",
-                name: "department_id",
-                getOptionLabel: (option: any) => option.name,
-                getOptionKey: (option: any) => option.id,
-                service: getDepartmentsService,
-              },
-              {
-                name: "is_most_used",
-                label: "الأكثر استخدامًا",
-                type: "checkbox",
               },
             ]}
             setFiltersValue={setFilters}

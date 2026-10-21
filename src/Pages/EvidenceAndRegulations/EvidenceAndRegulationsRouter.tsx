@@ -13,7 +13,9 @@ const EvidenceAndRegulationsRouter = () => {
     {
       path: "evidence",
       element: (
-        <AuthorizationBoundary permissions={"regulations.guidelines.view_any"}>
+        <AuthorizationBoundary
+          permissions={"employee.regulations.guidelines.view_any"}
+        >
           <Guidelines />
         </AuthorizationBoundary>
       ),
@@ -21,7 +23,9 @@ const EvidenceAndRegulationsRouter = () => {
     {
       path: "decisions",
       element: (
-        <AuthorizationBoundary permissions={"regulations.decisions.view_any"}>
+        <AuthorizationBoundary
+          permissions={"employee.regulations.decisions.view_any"}
+        >
           <Decisions />
         </AuthorizationBoundary>
       ),
@@ -29,7 +33,9 @@ const EvidenceAndRegulationsRouter = () => {
     {
       path: "circulars",
       element: (
-        <AuthorizationBoundary permissions={"regulations.circulars.view_any"}>
+        <AuthorizationBoundary
+          permissions={"employee.regulations.circulars.view_any"}
+        >
           <Circulars />
         </AuthorizationBoundary>
       ),
@@ -37,7 +43,9 @@ const EvidenceAndRegulationsRouter = () => {
     {
       path: "policies",
       element: (
-        <AuthorizationBoundary permissions={"regulations.policies.view_any"}>
+        <AuthorizationBoundary
+          permissions={"employee.regulations.policies.view_any"}
+        >
           <Policies />
         </AuthorizationBoundary>
       ),
@@ -45,7 +53,9 @@ const EvidenceAndRegulationsRouter = () => {
     {
       path: "rules",
       element: (
-        <AuthorizationBoundary permissions={"regulations.rules.view_any"}>
+        <AuthorizationBoundary
+          permissions={"employee.regulations.rules.view_any"}
+        >
           <Rules />
         </AuthorizationBoundary>
       ),

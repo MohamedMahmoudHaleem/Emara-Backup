@@ -1,21 +1,21 @@
 import { getRequest } from "@/utils/connection/network";
 
-const rulesApi = "regulations/rules";
+const rulesApi = "employee/regulations/rules";
 
 export const getRulesService = async ({
   page = 1,
-  q,
+  perPage = 15,
   filters,
 }: {
   page?: number;
-  q?: string;
+  perPage?: number;
   filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: rulesApi,
     query: {
       page,
-      q,
+      per_page: perPage,
       ...filters,
     },
   });

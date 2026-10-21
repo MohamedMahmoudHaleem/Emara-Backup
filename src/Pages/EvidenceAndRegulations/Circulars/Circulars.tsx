@@ -1,9 +1,7 @@
 import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
-import { getDepartmentsService } from "@/services/department";
 import { getCircularsService } from "@/services/regulations/circulars";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import useDebounce from "@/utils/hooks/useDebounce";
 import CustomCard from "@Components/CustomCard";
 import SectionTitle from "@Components/SectionTitle";
 import { Box, Grid } from "@mui/material";
@@ -13,18 +11,16 @@ import CircularsCharts from "./CircularsCharts/CircularsCharts";
 import CircularsList from "./components/CircularsList";
 
 export default function Circulars() {
-  const [search, setSearch] = useState<string>("");
-  const q = useDebounce(search);
   const [filters, setFilters] = useState<Record<string, any>>();
   const [page, setPage] = useState<number>(1);
   const { data, isLoading } = useQuery({
-    queryKey: ["regulations", "circulars", page, q, filters],
+    queryKey: ["regulations", "circulars", page, filters],
     queryFn: () =>
-      getCircularsService({ page, q, filters: formatFilters(filters) }),
+      getCircularsService({ page, filters: formatFilters(filters) }),
   });
 
   const cards = useMemo(() => {
-    const counts = (data as any)?.data?.counts || {};
+    const counts = (data as any)?.counts || {};
     return [
       {
         id: 1,
@@ -38,7 +34,7 @@ export default function Circulars() {
         id: 2,
         title: "المُضافة حديثًا",
         icon: "/assets/images/icons/timing.svg",
-        count: counts.latest ?? 0,
+        count: counts.recently_added ?? 0,
         iconBgColor: "#FFFAEB",
         iconColor: "#b54708",
       },
@@ -62,7 +58,7 @@ export default function Circulars() {
   }, [data]);
 
   const items = useMemo(() => {
-    return (data as any)?.data?.regulations ?? [];
+    return (data as any)?.data ?? [];
   }, [data]);
 
   return (
@@ -92,39 +88,18 @@ export default function Circulars() {
         >
           <TableTopBar
             title="الملفات"
-            hasSearch
             filters={[
               {
                 type: "date-range",
-                label: "تاريخ الطلب",
+                label: "تاريخ النشر",
                 children: [
-                  { name: "created_at_from", label: "من" },
-                  { name: "created_at_to", label: "إلى" },
+                  { name: "published_at_from", label: "من" },
+                  { name: "published_at_to", label: "إلى" },
                 ],
-              },
-              {
-                type: "text",
-                label: "اسم الملف",
-                name: "title",
-              },
-              {
-                type: "async-select",
-                label: "الإدارة",
-                name: "department_id",
-                getOptionLabel: (option: any) => option.name,
-                getOptionKey: (option: any) => option.id,
-                service: getDepartmentsService,
-              },
-              {
-                name: "is_most_used",
-                label: "الأكثر استخدامًا",
-                type: "checkbox",
               },
             ]}
             setFiltersValue={setFilters}
             filtersValue={filters}
-            searchText={search}
-            setSearchText={setSearch}
           />
           <CircularsList items={items} isLoading={isLoading} />
 
