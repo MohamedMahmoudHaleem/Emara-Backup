@@ -2,12 +2,10 @@ import CustomPagination from "@/Components/CustomTable/CustomPagination";
 import { TableNoData } from "@/Components/CustomTable/EmptyTable";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import DeleteDialogue from "@/Components/DeleteDialogue";
-import ExportButton from "@/Components/ExportButton";
 import { SvgColor } from "@/Components/SvgColor";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
-  deleteFolderService,
-  exportFoldersService,
+  deleteNodeService,
   getFolderChildrenService,
 } from "@/services/folders";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -18,6 +16,9 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import FileCard from "./components/FileCard";
 import FolderCard from "./components/FolderCard";
 import { INode, TFolderTrail } from "./folder.type";
+import FileUploadModal from "./FileForm/FileUploadModal";
+import FileDetailsModal from "./FileDetails/FileDetailsModal";
+import ShareNodeModal from "./ShareForm/ShareNodeModal";
 import FolderFormModal from "./FolderForm/FolderFormModal";
 
 const PER_PAGE = 12;
@@ -51,13 +52,17 @@ function FolderContent({ folderId }: { folderId: string }) {
     setFormModal({ open: true, isSubfolder: true });
   const closeFormModal = () => setFormModal({ open: false });
 
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [shareNode, setShareNode] = useState<INode | null>(null);
+  const [viewFileId, setViewFileId] = useState<number>();
+
   const [deleteNode, setDeleteNode] = useState<INode | null>(null);
 
   const closeDeleteModal = () => setDeleteNode(null);
 
   const deleteMutation = useMutation({
     mutationFn: async () => {
-      if (deleteNode) return await deleteFolderService({ id: deleteNode.id });
+      if (deleteNode) return await deleteNodeService({ id: deleteNode.id });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-folder-children"] });
@@ -120,9 +125,9 @@ function FolderContent({ folderId }: { folderId: string }) {
         >
           إضافة مجلد
         </Button>
-        {/* TODO: wire to the upload API */}
         <Button
           variant="contained"
+          onClick={() => setUploadOpen(true)}
           startIcon={
             <SvgColor width={20} src="/assets/images/icons/plus-circle.svg" />
           }
@@ -143,11 +148,32 @@ function FolderContent({ folderId }: { folderId: string }) {
         onClose={closeFormModal}
       />
 
+      <FileUploadModal
+        open={uploadOpen}
+        onClose={() => setUploadOpen(false)}
+        folderId={Number(folderId)}
+        departmentId={currentDepartmentId}
+      />
+
+      <ShareNodeModal
+        open={!!shareNode}
+        onClose={() => setShareNode(null)}
+        node={shareNode}
+      />
+
+      <FileDetailsModal
+        open={!!viewFileId}
+        onClose={() => setViewFileId(undefined)}
+        fileId={viewFileId}
+      />
+
       <DeleteDialogue
         open={!!deleteNode}
         close={closeDeleteModal}
         onDelete={deleteMutation.mutate}
-        title={deleteNode?.type?.value === "folder" ? "حذف المجلد" : "حذف الملف"}
+        title={
+          deleteNode?.type?.value === "folder" ? "حذف المجلد" : "حذف الملف"
+        }
         subtitle={`هل أنت متأكد من حذف ${
           deleteNode?.type?.value === "folder" ? "هذا المجلد" : "هذا الملف"
         }؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه`}
@@ -156,19 +182,14 @@ function FolderContent({ folderId }: { folderId: string }) {
       <TableTopBar
         title={currentFolder?.name ?? "محتوى المجلد"}
         buttons={
-          !isNoData && (
-            <Box sx={{ display: "flex", gap: 2 }}>
-              <ExportButton service={() => exportFoldersService()} />
-              {addButtons}
-            </Box>
-          )
+          !isNoData && <Box sx={{ display: "flex", gap: 2 }}>{addButtons}</Box>
         }
       />
 
       {isNoData ? (
         <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", my: 3 }}>
           <TableNoData
-            icon="/assets/images/icons/document.svg"
+            icon="/assets/images/icons/folder.svg"
             title="هذا المجلد فارغ"
             subtitle="لا توجد ملفات أو مجلدات داخل هذا المجلد بعد"
             action={addButtons}
@@ -193,11 +214,16 @@ function FolderContent({ folderId }: { folderId: string }) {
                       folder={node}
                       onOpen={() => openFolder(node)}
                       onEdit={() => openEditModal(node.id)}
+                      onShare={() => setShareNode(node)}
                       onDelete={() => setDeleteNode(node)}
                     />
                   ) : (
-                    // TODO: wire view / download / share once their APIs are ready
-                    <FileCard file={node} onDelete={() => setDeleteNode(node)} />
+                    <FileCard
+                      file={node}
+                      onView={() => setViewFileId(node.id)}
+                      onShare={() => setShareNode(node)}
+                      onDelete={() => setDeleteNode(node)}
+                    />
                   )}
                 </Grid>
               ))}

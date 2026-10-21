@@ -73,18 +73,9 @@ export const createFolderService = async ({
   return data;
 };
 
-// TODO: confirm the export / show / update / delete endpoints
-export const exportFoldersService = async (filters?: Record<string, any>) => {
-  const data = await getRequest({
-    endPoint: nodesAPI,
-    params: "export",
-    options: { responseType: "blob" },
-    query: filters,
-  });
-  return data;
-};
+// TODO: confirm the show / update endpoints
 
-export const showFolderService = async ({ id }: { id: number | string }) => {
+export const showNodeService = async ({ id }: { id: number | string }) => {
   const { data } = await getRequest({
     endPoint: nodesAPI,
     params: id,
@@ -107,10 +98,62 @@ export const editFolderService = async ({
   return data;
 };
 
-export const deleteFolderService = async ({ id }: { id: number }) => {
+// deletes a folder, a subfolder or a file
+export const deleteNodeService = async ({ id }: { id: number }) => {
   const data = await delRequest({
     endPoint: nodesAPI,
     params: id,
+  });
+  return data;
+};
+
+export const uploadFolderFileService = async ({
+  folderId,
+  sendData,
+}: {
+  folderId: number | string;
+  sendData: TBody;
+}) => {
+  const data = await postRequest({
+    endPoint: foldersAPI,
+    params: `${folderId}/files`,
+    body: sendData,
+  });
+  return data;
+};
+
+export const getNodePermissionsService = async ({
+  id,
+}: {
+  id: number | string;
+}) => {
+  const { data } = await getRequest({
+    endPoint: nodesAPI,
+    params: `${id}/permissions`,
+  });
+  return data;
+};
+
+export const shareNodeService = async ({
+  id,
+  sendData,
+}: {
+  id: number | string;
+  sendData: TBody;
+}) => {
+  const data = await putRequest({
+    endPoint: nodesAPI,
+    params: `${id}/share`,
+    body: sendData,
+  });
+  return data;
+};
+
+export const downloadNodeService = async ({ id }: { id: number | string }) => {
+  const data = await getRequest({
+    endPoint: nodesAPI,
+    params: `${id}/download`,
+    options: { responseType: "blob" },
   });
   return data;
 };

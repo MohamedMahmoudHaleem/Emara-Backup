@@ -6,7 +6,7 @@ import { getDepartmentsOptionsService } from "@/services/department";
 import {
   createFolderService,
   editFolderService,
-  showFolderService,
+  showNodeService,
 } from "@/services/folders";
 import { TObject } from "@/utils/connection/network";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
@@ -87,7 +87,7 @@ export default function FolderFormModal({
   const { handleSubmit, reset, setError } = methods;
 
   const { data: folder, isFetching } = useQuery<INode>({
-    queryFn: () => showFolderService({ id: folderId as number }),
+    queryFn: () => showNodeService({ id: folderId as number }),
     queryKey: ["show-folder", folderId],
     enabled: open && isEdit,
   });
@@ -197,7 +197,7 @@ export default function FolderFormModal({
       icon={
         <SvgColor
           width={20}
-          src="/assets/images/icons/document.svg"
+          src="/assets/images/icons/folder.svg"
           color="#067647"
         />
       }

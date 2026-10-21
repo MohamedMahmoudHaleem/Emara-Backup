@@ -5,15 +5,10 @@ import {
 } from "@/Components/CustomTable/EmptyTable";
 import TableTopBar from "@/Components/CustomTable/TableTopBar";
 import DeleteDialogue from "@/Components/DeleteDialogue";
-import ExportButton from "@/Components/ExportButton";
 import { SvgColor } from "@/Components/SvgColor";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getDepartmentsService } from "@/services/department";
-import {
-  deleteFolderService,
-  exportFoldersService,
-  getFoldersService,
-} from "@/services/folders";
+import { deleteNodeService, getFoldersService } from "@/services/folders";
 import { formatFilters } from "@/utils/helpers/formatFilters";
 import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -24,6 +19,7 @@ import { useNavigate } from "react-router-dom";
 import FolderCard from "./components/FolderCard";
 import { INode } from "./folder.type";
 import FolderFormModal from "./FolderForm/FolderFormModal";
+import ShareNodeModal from "./ShareForm/ShareNodeModal";
 
 const PER_PAGE = 9;
 
@@ -47,6 +43,8 @@ export default function Folders() {
     setFormModal({ open: true, folderId });
   const closeFormModal = () => setFormModal({ open: false });
 
+  const [shareFolder, setShareFolder] = useState<INode | null>(null);
+
   const [openDeleteModal, setOpenDeleteModal] = useState<number | null>(null);
 
   const openDelete = (id: number) => setOpenDeleteModal(id);
@@ -55,7 +53,7 @@ export default function Folders() {
   const deleteFolder = useMutation({
     mutationFn: async () => {
       if (openDeleteModal)
-        return await deleteFolderService({ id: openDeleteModal });
+        return await deleteNodeService({ id: openDeleteModal });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-folders"] });
@@ -112,6 +110,12 @@ export default function Folders() {
         onClose={closeFormModal}
       />
 
+      <ShareNodeModal
+        open={!!shareFolder}
+        onClose={() => setShareFolder(null)}
+        node={shareFolder}
+      />
+
       <DeleteDialogue
         open={!!openDeleteModal}
         close={handleCloseDeleteModal}
@@ -143,21 +147,14 @@ export default function Folders() {
         filtersValue={filters}
         handlePageChange={setCurrentPage}
         buttons={
-          !isNoData && (
-            <Box sx={{ display: "flex", gap: 2 }}>
-              <ExportButton
-                service={() => exportFoldersService(formatFilters(filters))}
-              />
-              {addButton}
-            </Box>
-          )
+          !isNoData && <Box sx={{ display: "flex", gap: 2 }}>{addButton}</Box>
         }
       />
 
       {isNoData ? (
         <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", my: 3 }}>
           <TableNoData
-            icon="/assets/images/icons/document.svg"
+            icon="/assets/images/icons/folder.svg"
             title="لا توجد مجلدات حتى الآن"
             subtitle="لم تقم بإضافة أي مجلد بعد. يُمكنك إضافة مجلد جديد من هنا"
             action={addButton}
@@ -194,6 +191,7 @@ export default function Folders() {
                     })
                   }
                   onEdit={() => openEditModal(folder.id)}
+                  onShare={() => setShareFolder(folder)}
                   onDelete={() => openDelete(folder.id)}
                 />
               </Grid>

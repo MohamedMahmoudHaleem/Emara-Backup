@@ -3,22 +3,18 @@ import { SvgColor } from "@/Components/SvgColor";
 import { Avatar, Box, Tooltip, Typography } from "@mui/material";
 import { INode } from "../folder.type";
 import { blueChipSx, cardIconSx, cardSx, greyChipSx } from "./cardStyles";
+import useDownloadNode from "./useDownloadNode";
 
 type Props = {
   file: INode;
   onView?: () => void;
-  onDownload?: () => void;
   onShare?: () => void;
   onDelete?: () => void;
 };
 
-export default function FileCard({
-  file,
-  onView,
-  onDownload,
-  onShare,
-  onDelete,
-}: Props) {
+export default function FileCard({ file, onView, onShare, onDelete }: Props) {
+  const { download, isDownloading } = useDownloadNode(file);
+
   const menuItems = [
     ...(file?.abilities?.view
       ? [
@@ -34,7 +30,8 @@ export default function FileCard({
           {
             label: "تحميل",
             icon: "/assets/images/icons/download.svg",
-            onClick: onDownload,
+            onClick: () => download(),
+            loading: isDownloading,
           },
         ]
       : []),

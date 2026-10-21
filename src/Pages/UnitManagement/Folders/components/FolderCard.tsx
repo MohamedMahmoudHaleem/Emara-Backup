@@ -8,10 +8,17 @@ type Props = {
   folder: INode;
   onEdit?: () => void;
   onDelete?: () => void;
+  onShare?: () => void;
   onOpen?: () => void;
 };
 
-export default function FolderCard({ folder, onEdit, onDelete, onOpen }: Props) {
+export default function FolderCard({
+  folder,
+  onEdit,
+  onDelete,
+  onShare,
+  onOpen,
+}: Props) {
   // the children endpoint doesn't return nested children, so the count is hidden there
   const filesCount = folder.children?.filter(
     (child) => child.type?.value === "file",
@@ -24,6 +31,15 @@ export default function FolderCard({ folder, onEdit, onDelete, onOpen }: Props) 
             label: "تعديل",
             icon: "/assets/images/icons/edit.svg",
             onClick: onEdit,
+          },
+        ]
+      : []),
+    ...(folder?.abilities?.share && onShare
+      ? [
+          {
+            label: "مشاركة",
+            icon: "/assets/images/icons/sent.svg",
+            onClick: onShare,
           },
         ]
       : []),
@@ -55,7 +71,7 @@ export default function FolderCard({ folder, onEdit, onDelete, onOpen }: Props) 
           <SvgColor
             color="#067647"
             width={22}
-            src="/assets/images/icons/document.svg"
+            src="/assets/images/icons/folder.svg"
           />
         </Box>
 

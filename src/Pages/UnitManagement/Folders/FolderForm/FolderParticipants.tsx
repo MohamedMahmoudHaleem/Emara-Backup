@@ -10,18 +10,32 @@ import {
   useFormContext,
   useWatch,
 } from "react-hook-form";
-import {
-  FOLDER_PERMISSIONS,
-  IFolderParticipant,
-  TFolderPermission,
-} from "../folder.type";
+import { FOLDER_PERMISSIONS, IFolderParticipant } from "../folder.type";
 
 type TParticipantsForm = {
   department_id?: number;
-  participants?: { user_id?: number; permission?: TFolderPermission }[];
+  participants?: { user_id?: number; permission?: string }[];
 };
 
-export default function FolderParticipants() {
+type TUserOption = { id: number; name: string; job_title?: string | null };
+
+type Props = {
+  /** folders and files have different permission options */
+  permissions?: { value: string; label: string }[];
+  /**
+   * on create, the rows are replaced with the department's pre-selected users when it changes.
+   * turn it off when editing existing participants (share)
+   */
+  prefillSelected?: boolean;
+  /** users already in the rows that may not belong to the selected department */
+  knownUsers?: TUserOption[];
+};
+
+export default function FolderParticipants({
+  permissions = FOLDER_PERMISSIONS,
+  prefillSelected = true,
+  knownUsers,
+}: Props) {
   const {
     control,
     formState: { errors, disabled },
@@ -49,6 +63,8 @@ export default function FolderParticipants() {
   // replace the rows with its pre-selected ones (with full permission)
   const prefilledDepartmentId = useRef<number | undefined>(undefined);
   useEffect(() => {
+    if (!prefillSelected) return;
+
     if (!departmentId) {
       prefilledDepartmentId.current = undefined;
       if (fields.length) replace([]);
@@ -62,9 +78,26 @@ export default function FolderParticipants() {
     replace(
       participantsOptions
         .filter((user) => user.selected)
-        .map((user) => ({ user_id: user.id, permission: "all" as const })),
+        .map((user) => ({ user_id: user.id, permission: "all" })),
     );
-  }, [departmentId, participantsOptions, fields.length, replace]);
+  }, [prefillSelected, departmentId, participantsOptions, fields.length, replace]);
+
+  // every user seen so far, so a row keeps its label after switching the department
+  const seenUsers = useRef(new Map<number, TUserOption>());
+  [...(knownUsers ?? []), ...(participantsOptions ?? [])].forEach((user) =>
+    seenUsers.current.set(user.id, user),
+  );
+
+  const rowUserIds = participants?.map((participant) => participant?.user_id);
+  const availableUsers = [
+    ...(participantsOptions ?? []),
+    // keep the rows' users that aren't in the current department
+    ...[...seenUsers.current.values()].filter(
+      (user) =>
+        rowUserIds?.includes(user.id) &&
+        !participantsOptions?.some((option) => option.id === user.id),
+    ),
+  ];
 
   return (
     <Box sx={{ mt: 3 }}>
@@ -109,7 +142,7 @@ export default function FolderParticipants() {
             ?.filter((_, i) => i !== index)
             .map((participant) => participant?.user_id);
 
-          const userOptions = (participantsOptions ?? [])
+          const userOptions = availableUsers
             .filter((user) => !pickedIds?.includes(user.id))
             .map((user) => ({
               value: user.id,
@@ -149,7 +182,7 @@ export default function FolderParticipants() {
                   render={({ field }) => (
                     <CustomSelect
                       {...field}
-                      options={FOLDER_PERMISSIONS}
+                      options={permissions}
                       placeholder="الصلاحية"
                       error={!!rowErrors?.permission}
                       helperText={rowErrors?.permission?.message}

@@ -78,3 +78,22 @@ export interface IFolderParticipant {
   department_name: string | null;
   selected: boolean;
 }
+
+export type TFilePermission = "all" | "view" | "download" | "delete";
+
+export const FILE_PERMISSIONS: { value: TFilePermission; label: string }[] = [
+  { value: "all", label: "الكل" },
+  { value: "view", label: "عرض" },
+  { value: "download", label: "تحميل" },
+  { value: "delete", label: "حذف" },
+];
+
+export interface INodePermission {
+  id: number;
+  user_id: number;
+  user: INodeOwner;
+  job_title: string | null;
+  permission: { value: TFilePermission; label: string };
+  created_by: INodeOwner;
+  created_at: IDateTime;
+}
