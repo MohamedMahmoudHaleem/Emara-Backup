@@ -18,6 +18,7 @@ const PoliciesContent = lazy(
 );
 const RulesContent = lazy(() => import("./RulesContent/RulesContent"));
 const FAQContent = lazy(() => import("./FAQContent/FAQContent"));
+const StaticPagesRouter = lazy(() => import("./StaticPages/StaticPagesRouter"));
 
 export default function ContentRouter() {
   return useRoutes([
@@ -56,6 +57,10 @@ export default function ContentRouter() {
     {
       path: "faq-content",
       element: <FAQContent />,
+    },
+    {
+      path: "static-pages/*",
+      element: <StaticPagesRouter />,
     },
     {
       path: "*",

@@ -84,6 +84,16 @@ const contentRoutes = [
     permissionKey: "manager.faqs.view_any",
     full_path: undefined,
   },
+  {
+    label: "الصفحات الثابتة",
+    description: "إدارة ومتابعة الصفحات الثابتة",
+    path: "static-pages",
+    icon: "/assets/images/icons/document.svg",
+    iconColor: "#067647 ",
+    iconBgColor: "#F3FCF6",
+    // permissionKey: "manager.static_pages.view_any",
+    full_path: undefined,
+  },
 ];
 
 export default function Content() {
