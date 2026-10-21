@@ -2,23 +2,23 @@ import { TAbilities } from "@/Contexts/AbilitiesContext";
 
 export type NavItem =
   | {
-    label: string;
-    icon?: string;
-    path: string;
-    children?: never;
-    type?: string;
-    Icon?: React.ReactNode;
-    canView?: boolean;
-  }
+      label: string;
+      icon?: string;
+      path: string;
+      children?: never;
+      type?: string;
+      Icon?: React.ReactNode;
+      canView?: boolean;
+    }
   | {
-    label: string;
-    icon?: string;
-    children: NavItem[];
-    path?: string;
-    type?: string;
-    Icon?: React.ReactNode;
-    canView?: boolean;
-  };
+      label: string;
+      icon?: string;
+      children: NavItem[];
+      path?: string;
+      type?: string;
+      Icon?: React.ReactNode;
+      canView?: boolean;
+    };
 
 export const navData = (
   abilities: TAbilities,
@@ -249,6 +249,10 @@ export const navData = (
         label: "النماذج",
         path: "/forms",
         canView: abilities?.forms?.view_any,
+      },
+      {
+        label: "الملفات",
+        path: "/folders",
       },
       {
         label: "إدارة الطلبات",

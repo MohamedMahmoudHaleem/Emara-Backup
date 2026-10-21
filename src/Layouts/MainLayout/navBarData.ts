@@ -385,6 +385,15 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  folders: {
+    label: "الملفات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "الملفات" },
+    ],
+  },
+
   "banner-content": {
     label: "البانرات",
     crumbs: [
@@ -470,9 +479,20 @@ const hasSubPages: string[] = [
   "questionnaires",
   "forms",
   "workflow",
+  "folders",
 ];
 
 const subPagesData: Record<string, Record<string, NavBarItem>> = {
+  folders: {
+    show: {
+      label: "الملفات",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "إدارة الوحدات" },
+        { name: "الملفات", path: "/unit-management/folders" },
+      ],
+    },
+  },
   workflow: {
     create: {
       label: "مسارات العمل",
@@ -570,6 +590,25 @@ const subPagesData: Record<string, Record<string, NavBarItem>> = {
   },
 };
 
+const withFoldersTrail = (location: Location): NavBarItem => {
+  const { label, crumbs } = subPagesData.folders.show;
+  const trail: { id: number; name: string }[] = location?.state?.trail ?? [];
+
+  return {
+    label,
+    crumbs: [
+      ...crumbs,
+      ...trail.map((folder, index) => ({
+        name: folder.name,
+        path:
+          index < trail.length - 1
+            ? `/unit-management/folders/${folder.id}`
+            : undefined,
+      })),
+    ],
+  };
+};
+
 const getTicketsData = (
   tickets: { id: number; title: string }[],
 ): Record<string, NavBarItem> => {
@@ -604,6 +643,8 @@ export const getNavBarData = (
   if (hasSubPages?.includes(parentKey)) {
     if (Number(key)) key = "show";
     if (location?.search?.includes("edit")) key = "edit";
+
+    if (parentKey === "folders") return withFoldersTrail(location);
 
     return subPagesData[parentKey][key];
   }

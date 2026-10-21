@@ -7,7 +7,7 @@ export type TEmptyState = {
   action?: React.ReactNode;
 };
 
-function EmptyStateContent({ icon, title, subtitle, action }: TEmptyState) {
+export function EmptyStateContent({ icon, title, subtitle, action }: TEmptyState) {
   return (
     <Box sx={{ display: "grid", placeItems: "center", textAlign: "center" }}>
       <Box

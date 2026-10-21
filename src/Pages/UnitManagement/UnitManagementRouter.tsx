@@ -7,6 +7,7 @@ const FormsRouter = lazy(() => import("./Forms/FormsRouter"));
 const WorkflowRouter = lazy(() => import("./Workflow/WorkflowRouter"));
 const TicketsRouter = lazy(() => import("./Tickets/TicketsRouter"));
 const ContentRouter = lazy(() => import("./Content/ContentRouter"));
+const FoldersRouter = lazy(() => import("./Folders/FoldersRouter"));
 
 const UnitManagementRouter = () => {
   return useRoutes([
@@ -49,6 +50,10 @@ const UnitManagementRouter = () => {
           <ContentRouter />
         </AuthorizationBoundary>
       ),
+    },
+    {
+      path: "folders/*",
+      element: <FoldersRouter />,
     },
     {
       path: "*",
