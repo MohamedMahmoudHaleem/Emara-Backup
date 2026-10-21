@@ -22,7 +22,7 @@ const bannerCounts = [
   {
     key: "total",
     title: "إجمالى البانرات",
-    icon: "/assets/images/icons/card.svg",
+    icon: "/assets/images/icons/manage/image.svg",
     iconBgColor: "#EFF8FF",
     iconColor: "#175CD3",
   },
