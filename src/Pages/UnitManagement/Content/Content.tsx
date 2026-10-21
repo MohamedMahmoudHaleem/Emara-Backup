@@ -74,6 +74,16 @@ const contentRoutes = [
     permissionKey: "manager.regulations.rules.view_any",
     full_path: undefined,
   },
+  {
+    label: "الأسئلة الشائعة",
+    description: "إدارة ومتابعة الأسئلة الشائعة",
+    path: "faq-content",
+    icon: "/assets/images/icons/info-circle.svg",
+    iconColor: "#067647 ",
+    iconBgColor: "#F3FCF6",
+    permissionKey: "manager.faqs.view_any",
+    full_path: undefined,
+  },
 ];
 
 export default function Content() {

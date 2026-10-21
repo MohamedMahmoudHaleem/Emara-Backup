@@ -1,5 +1,4 @@
 import { getFaqData } from "@/services/faq";
-import useDebounce from "@/utils/hooks/useDebounce";
 import TableTopBar from "@Components/CustomTable/TableTopBar";
 import SectionTitle from "@Components/SectionTitle";
 import {
@@ -19,27 +18,19 @@ type faqTypes = {
   answer: string;
 };
 export default function FAQ() {
-  const [search, setSearch] = useState<string>("");
-  const q = useDebounce(search);
   const [currentPage, setCurrentPage] = useState(1);
   const { data: questionsData, isLoading } = useQuery({
     queryFn: async () =>
       getFaqData({
         page: currentPage,
-        q,
       }),
-    queryKey: ["get-getFaqData", currentPage, q],
+    queryKey: ["get-getFaqData", currentPage],
   });
   return (
     <div>
       <SectionTitle title="إجابات سريعة على الأسئلة الأكثر شيوعاً" />
 
-      <TableTopBar
-        title="الأسئلة"
-        hasSearch
-        searchText={search}
-        setSearchText={setSearch}
-      />
+      <TableTopBar title="الأسئلة" />
 
       <Box sx={{ mt: 2.5 }}>
         {isLoading && <Typography>جاري التحميل</Typography>}
