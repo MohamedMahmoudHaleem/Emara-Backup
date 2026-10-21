@@ -20,6 +20,7 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid, Skeleton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import FolderCard from "./components/FolderCard";
 import { INode } from "./folder.type";
 import FolderFormModal from "./FolderForm/FolderFormModal";
@@ -29,6 +30,7 @@ const PER_PAGE = 9;
 export default function Folders() {
   const queryClient = useQueryClient();
   const toast = useToaster();
+  const navigate = useNavigate();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState<Record<string, any>>();
@@ -178,6 +180,19 @@ export default function Folders() {
               <Grid size={{ xs: 12, md: 6, lg: 4 }} key={folder.id}>
                 <FolderCard
                   folder={folder}
+                  onOpen={() =>
+                    navigate(`${folder.id}`, {
+                      state: {
+                        trail: [
+                          {
+                            id: folder.id,
+                            name: folder.name,
+                            department_id: folder.department_id,
+                          },
+                        ],
+                      },
+                    })
+                  }
                   onEdit={() => openEditModal(folder.id)}
                   onDelete={() => openDelete(folder.id)}
                 />

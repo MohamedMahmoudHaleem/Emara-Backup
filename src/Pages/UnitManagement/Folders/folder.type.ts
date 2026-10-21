@@ -51,5 +51,30 @@ export interface INode {
     share: boolean;
     add_children: boolean;
   };
-  children: INode[];
+  children?: INode[];
+}
+
+// the opened folders path, passed through the router state for the breadcrumbs
+export type TFolderTrail = {
+  id: number;
+  name: string;
+  department_id?: number | null;
+}[];
+
+export type TFolderPermission = "all" | "view" | "delete";
+
+export const FOLDER_PERMISSIONS: { value: TFolderPermission; label: string }[] =
+  [
+    { value: "all", label: "الكل" },
+    { value: "view", label: "عرض" },
+    { value: "delete", label: "حذف" },
+  ];
+
+export interface IFolderParticipant {
+  id: number;
+  name: string;
+  job_title: string | null;
+  department_id: number | null;
+  department_name: string | null;
+  selected: boolean;
 }

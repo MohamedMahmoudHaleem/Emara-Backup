@@ -2,17 +2,7 @@ import SettingsButton from "@/Components/SettingsButton";
 import { SvgColor } from "@/Components/SvgColor";
 import { Box, IconButton, Typography } from "@mui/material";
 import { INode } from "../folder.type";
-
-const chipSx = {
-  fontSize: "12px",
-  fontWeight: "500",
-  display: "flex",
-  alignItems: "center",
-  gap: ".25rem",
-  border: "solid 1px",
-  borderRadius: "4px",
-  p: "2px 6px",
-};
+import { blueChipSx, cardIconSx, cardSx, greyChipSx } from "./cardStyles";
 
 type Props = {
   folder: INode;
@@ -22,9 +12,10 @@ type Props = {
 };
 
 export default function FolderCard({ folder, onEdit, onDelete, onOpen }: Props) {
-  const filesCount =
-    folder.children?.filter((child) => child.type?.value === "file").length ??
-    0;
+  // the children endpoint doesn't return nested children, so the count is hidden there
+  const filesCount = folder.children?.filter(
+    (child) => child.type?.value === "file",
+  ).length;
 
   const menuItems = [
     ...(folder?.abilities?.update && onEdit
@@ -50,15 +41,8 @@ export default function FolderCard({ folder, onEdit, onDelete, onOpen }: Props) 
 
   return (
     <Box
-      sx={{
-        bgcolor: "#fff",
-        p: "16px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "1.2rem",
-        borderRadius: "16px",
-        height: 1,
-      }}
+      onClick={onOpen}
+      sx={{ ...cardSx, cursor: onOpen ? "pointer" : "default" }}
     >
       <Box
         sx={{
@@ -67,16 +51,7 @@ export default function FolderCard({ folder, onEdit, onDelete, onOpen }: Props) 
           justifyContent: "space-between",
         }}
       >
-        <Box
-          sx={{
-            width: 40,
-            height: 40,
-            borderRadius: "50%",
-            backgroundColor: "#ECFDF3",
-            display: "grid",
-            placeItems: "center",
-          }}
-        >
+        <Box sx={cardIconSx}>
           <SvgColor
             color="#067647"
             width={22}
@@ -93,15 +68,7 @@ export default function FolderCard({ folder, onEdit, onDelete, onOpen }: Props) 
 
       <Box sx={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>
         {folder.department_name && (
-          <Typography
-            component="span"
-            sx={{
-              ...chipSx,
-              color: "#1849A9",
-              backgroundColor: "#EFF8FF",
-              borderColor: "#B2DDFF",
-            }}
-          >
+          <Typography component="span" sx={blueChipSx}>
             <SvgColor
               color="#1849A9"
               width={12}
@@ -111,26 +78,19 @@ export default function FolderCard({ folder, onEdit, onDelete, onOpen }: Props) 
           </Typography>
         )}
 
-        <Typography
-          component="span"
-          sx={{
-            ...chipSx,
-            color: "#1F2A37",
-            backgroundColor: "#F9FAFB",
-            borderColor: "#E5E7EB",
-          }}
-        >
-          <SvgColor
-            color="#1F2A37"
-            width={12}
-            src="/assets/images/icons/document.svg"
-          />
-          {filesCount} ملف
-        </Typography>
+        {filesCount !== undefined && (
+          <Typography component="span" sx={greyChipSx}>
+            <SvgColor
+              color="#1F2A37"
+              width={12}
+              src="/assets/images/icons/document.svg"
+            />
+            {filesCount} ملف
+          </Typography>
+        )}
       </Box>
 
       <IconButton
-        onClick={onOpen}
         disabled={!onOpen}
         sx={{ width: "32px", height: "32px", mt: "auto", alignSelf: "flex-end" }}
       >

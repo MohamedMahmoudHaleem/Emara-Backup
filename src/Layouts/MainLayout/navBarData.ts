@@ -419,9 +419,20 @@ const hasSubPages: string[] = [
   "questionnaires",
   "forms",
   "workflow",
+  "folders",
 ];
 
 const subPagesData: Record<string, Record<string, NavBarItem>> = {
+  folders: {
+    show: {
+      label: "الملفات",
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: "إدارة الوحدات" },
+        { name: "الملفات", path: "/unit-management/folders" },
+      ],
+    },
+  },
   workflow: {
     create: {
       label: "مسارات العمل",
@@ -519,6 +530,26 @@ const subPagesData: Record<string, Record<string, NavBarItem>> = {
   },
 };
 
+// appends the opened folders path (passed through the router state) to the crumbs
+const withFoldersTrail = (location: Location): NavBarItem => {
+  const { label, crumbs } = subPagesData.folders.show;
+  const trail: { id: number; name: string }[] = location?.state?.trail ?? [];
+
+  return {
+    label,
+    crumbs: [
+      ...crumbs,
+      ...trail.map((folder, index) => ({
+        name: folder.name,
+        path:
+          index < trail.length - 1
+            ? `/unit-management/folders/${folder.id}`
+            : undefined,
+      })),
+    ],
+  };
+};
+
 export const getNavBarData = (location: Location): NavBarItem | undefined => {
   const path = location?.pathname;
 
@@ -528,6 +559,8 @@ export const getNavBarData = (location: Location): NavBarItem | undefined => {
   if (hasSubPages?.includes(parentKey)) {
     if (Number(key)) key = "show";
     if (location?.search?.includes("edit")) key = "edit";
+
+    if (parentKey === "folders") return withFoldersTrail(location);
 
     return subPagesData[parentKey][key];
   }

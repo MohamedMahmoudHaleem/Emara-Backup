@@ -1,5 +1,6 @@
 import CustomModal from "@/Components/CustomModal";
 import DynamicForm from "@/Components/DynamicForm/DynamicForm";
+import { IFormInput } from "@/Components/DynamicForm/formInput.type";
 import { SvgColor } from "@/Components/SvgColor";
 import { getDepartmentsOptionsService } from "@/services/department";
 import {
@@ -8,7 +9,6 @@ import {
   showFolderService,
 } from "@/services/folders";
 import { TObject } from "@/utils/connection/network";
-import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -17,7 +17,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { INode } from "../folder.type";
+import { FOLDER_PERMISSIONS, INode, TFolderPermission } from "../folder.type";
+import FolderParticipants from "./FolderParticipants";
 
 const schema = yup.object({
   name: yup
@@ -31,6 +32,23 @@ const schema = yup.object({
     .integer()
     .positive()
     .required("يجب اختيار الإدارة التابعة"),
+  participants: yup
+    .array(
+      yup.object({
+        user_id: yup
+          .number()
+          .typeError("يجب اختيار المشارك")
+          .required("يجب اختيار المشارك"),
+        permission: yup
+          .mixed<TFolderPermission>()
+          .oneOf(
+            FOLDER_PERMISSIONS.map(({ value }) => value),
+            "يجب اختيار الصلاحية",
+          )
+          .required("يجب اختيار الصلاحية"),
+      }),
+    )
+    .optional(),
 });
 
 type FolderFormValues = yup.InferType<typeof schema>;
@@ -40,15 +58,30 @@ type TSelectOption = { label: string; value: number };
 type Props = {
   open: boolean;
   onClose: () => void;
+  /** edit mode */
   folderId?: number;
+  /** subfolder create mode */
+  parentId?: number;
+  /** the parent folder department, used for subfolders */
+  departmentId?: number | null;
 };
 
-export default function FolderFormModal({ open, onClose, folderId }: Props) {
+export default function FolderFormModal({
+  open,
+  onClose,
+  folderId,
+  parentId,
+  departmentId,
+}: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
   const isEdit = !!folderId;
+  const isSubfolder = !isEdit && !!parentId;
+  const isRoot = !isEdit && !parentId;
+  // subfolders inherit the parent department when it's known
+  const hideDepartment = isSubfolder && !!departmentId;
 
-  const methods = useForm<FolderFormValues>({
+  const methods = useForm({
     resolver: yupResolver(schema),
   });
   const { handleSubmit, reset, setError } = methods;
@@ -62,7 +95,7 @@ export default function FolderFormModal({ open, onClose, folderId }: Props) {
   const { data: departmentsOptions } = useQuery<TSelectOption[]>({
     queryKey: ["get-departments-select-options"],
     queryFn: () => getDepartmentsOptionsService(),
-    enabled: open,
+    enabled: open && !hideDepartment,
   });
 
   // fill the form with the folder in edit mode, and clear it in create mode
@@ -70,7 +103,7 @@ export default function FolderFormModal({ open, onClose, folderId }: Props) {
     if (!open) return;
 
     if (!isEdit) {
-      reset({});
+      reset({ department_id: departmentId ?? undefined, participants: [] });
       return;
     }
 
@@ -80,27 +113,32 @@ export default function FolderFormModal({ open, onClose, folderId }: Props) {
       name: folder.name,
       department_id: folder.department_id ?? undefined,
     });
-  }, [open, isEdit, folder, reset]);
+  }, [open, isEdit, folder, departmentId, reset]);
 
   const onSubmit = handleSubmit((data) => {
     mutate(data);
   });
 
   const { mutate, isPending } = useMutation({
-    mutationFn: (submitData: TObject) => {
-      const formData = new FormData();
-
-      Object.entries(submitData).forEach(([key, value]) => {
-        appendFormData(formData, key, value);
-      });
+    mutationFn: ({ name, department_id, participants }: FolderFormValues) => {
+      const sendData: TObject = isEdit
+        ? { name, department_id }
+        : {
+            name,
+            department_id,
+            parent_id: parentId ?? null,
+            ...(isRoot && { participants: participants ?? [] }),
+          };
 
       return folderId
-        ? editFolderService({ sendData: formData, id: folderId })
-        : createFolderService({ sendData: formData });
+        ? editFolderService({ sendData, id: folderId })
+        : createFolderService({ sendData });
     },
     onSuccess: (data: any) => {
-      if (data?.code === 200) {
+      // create responds with 201
+      if (data?.success || [200, 201].includes(data?.code)) {
         queryClient.invalidateQueries({ queryKey: ["get-folders"] });
+        queryClient.invalidateQueries({ queryKey: ["get-folder-children"] });
         if (isEdit)
           queryClient.invalidateQueries({
             queryKey: ["show-folder", folderId],
@@ -122,12 +160,40 @@ export default function FolderFormModal({ open, onClose, folderId }: Props) {
     },
   });
 
+  const inputs: IFormInput[] = [
+    {
+      type: "text",
+      name: "name",
+      label: "عنوان المجلد",
+      placeholder: "أدخل عنوان المجلد",
+      required: true,
+    },
+    ...(hideDepartment
+      ? []
+      : [
+          {
+            type: "select" as const,
+            name: "department_id",
+            label: "الإدارة التابعة",
+            placeholder: "حدّد الإدارة التابعة",
+            options: departmentsOptions ?? [],
+            required: true,
+          },
+        ]),
+  ];
+
   return (
     <CustomModal
       open={open}
       onClose={onClose}
       isLoading={isFetching}
-      title={isEdit ? "تعديل المجلد" : "إضافة مجلد جديد"}
+      title={
+        isEdit
+          ? "تعديل المجلد"
+          : isSubfolder
+            ? "إضافة مجلد فرعي"
+            : "إضافة مجلد جديد"
+      }
       icon={
         <SvgColor
           width={20}
@@ -138,25 +204,9 @@ export default function FolderFormModal({ open, onClose, folderId }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <DynamicForm
-            inputs={[
-              {
-                type: "text",
-                name: "name",
-                label: "عنوان المجلد",
-                placeholder: "أدخل عنوان المجلد",
-                required: true,
-              },
-              {
-                type: "select",
-                name: "department_id",
-                label: "الإدارة التابعة",
-                placeholder: "حدّد الإدارة التابعة",
-                options: departmentsOptions ?? [],
-                required: true,
-              },
-            ]}
-          />
+          <DynamicForm inputs={inputs} />
+
+          {isRoot && <FolderParticipants />}
 
           <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>
             <Button
