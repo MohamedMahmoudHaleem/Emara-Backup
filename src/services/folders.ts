@@ -48,15 +48,18 @@ export const getFolderChildrenService = async ({
   });
 };
 
+// returns all the users, the required `department_id` marks its members as `selected`
 export const getFolderParticipantsService = async ({
   departmentId,
+  search,
 }: {
   departmentId: number | string;
+  search?: string;
 }) => {
   const { data } = await getRequest({
     endPoint: foldersAPI,
     params: "participants",
-    query: { department_id: departmentId },
+    query: { department_id: departmentId, search },
   });
   return data;
 };

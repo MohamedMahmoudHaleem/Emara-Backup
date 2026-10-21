@@ -17,8 +17,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { FOLDER_PERMISSIONS, INode, TFolderPermission } from "../folder.type";
+import { FOLDER_PERMISSIONS, INode } from "../folder.type";
 import FolderParticipants from "./FolderParticipants";
+import { mergeParticipants, participantsSchema } from "./participants.utils";
 
 const schema = yup.object({
   name: yup
@@ -32,23 +33,7 @@ const schema = yup.object({
     .integer()
     .positive()
     .required("يجب اختيار الإدارة التابعة"),
-  participants: yup
-    .array(
-      yup.object({
-        user_id: yup
-          .number()
-          .typeError("يجب اختيار المشارك")
-          .required("يجب اختيار المشارك"),
-        permission: yup
-          .mixed<TFolderPermission>()
-          .oneOf(
-            FOLDER_PERMISSIONS.map(({ value }) => value),
-            "يجب اختيار الصلاحية",
-          )
-          .required("يجب اختيار الصلاحية"),
-      }),
-    )
-    .optional(),
+  ...participantsSchema(FOLDER_PERMISSIONS),
 });
 
 type FolderFormValues = yup.InferType<typeof schema>;
@@ -78,11 +63,13 @@ export default function FolderFormModal({
   const isEdit = !!folderId;
   const isSubfolder = !isEdit && !!parentId;
   const isRoot = !isEdit && !parentId;
-  // subfolders inherit the parent department when it's known
-  const hideDepartment = isSubfolder && !!departmentId;
+  // subfolders inherit the parent department when it's known,
+  // and new folders pick it within the participants section
+  const hideDepartment = (isSubfolder && !!departmentId) || isRoot;
 
   const methods = useForm({
     resolver: yupResolver(schema),
+    context: { withParticipants: isRoot },
   });
   const { handleSubmit, reset, setError } = methods;
 
@@ -103,7 +90,11 @@ export default function FolderFormModal({
     if (!open) return;
 
     if (!isEdit) {
-      reset({ department_id: departmentId ?? undefined, participants: [] });
+      reset({
+        department_id: departmentId ?? undefined,
+        department_permission: "all",
+        participants: [],
+      });
       return;
     }
 
@@ -120,14 +111,17 @@ export default function FolderFormModal({
   });
 
   const { mutate, isPending } = useMutation({
-    mutationFn: ({ name, department_id, participants }: FolderFormValues) => {
+    mutationFn: async (data: FolderFormValues) => {
+      const { name, department_id } = data;
       const sendData: TObject = isEdit
         ? { name, department_id }
         : {
             name,
             department_id,
             parent_id: parentId ?? null,
-            ...(isRoot && { participants: participants ?? [] }),
+            ...(isRoot && {
+              participants: await mergeParticipants(queryClient, data),
+            }),
           };
 
       return folderId
@@ -206,7 +200,7 @@ export default function FolderFormModal({
         <form onSubmit={onSubmit}>
           <DynamicForm inputs={inputs} />
 
-          {isRoot && <FolderParticipants />}
+          {isRoot && <FolderParticipants departmentRequired />}
 
           <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>
             <Button

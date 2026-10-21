@@ -1,14 +1,12 @@
 import CustomModal from "@/Components/CustomModal";
-import DynamicForm from "@/Components/DynamicForm/DynamicForm";
 import { SvgColor } from "@/Components/SvgColor";
-import { getDepartmentsOptionsService } from "@/services/department";
 import { getNodePermissionsService, shareNodeService } from "@/services/folders";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Button, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import {
@@ -16,35 +14,24 @@ import {
   FOLDER_PERMISSIONS,
   INode,
   INodePermission,
-  TFilePermission,
 } from "../folder.type";
 import FolderParticipants from "../FolderForm/FolderParticipants";
+import {
+  mergeParticipants,
+  participantsSchema,
+} from "../FolderForm/participants.utils";
 
 const schema = yup.object({
-  // only used to load the participants, it's not sent
-  department_id: yup.number().typeError("يجب اختيار الإدارة"),
-  participants: yup
-    .array(
-      yup.object({
-        user_id: yup
-          .number()
-          .typeError("يجب اختيار المشارك")
-          .required("يجب اختيار المشارك"),
-        permission: yup
-          .mixed<TFilePermission>()
-          .oneOf(
-            FILE_PERMISSIONS.map(({ value }) => value),
-            "يجب اختيار الصلاحية",
-          )
-          .required("يجب اختيار الصلاحية"),
-      }),
-    )
-    .default([]),
+  // optional, shares the node with all its members, it's not sent
+  department_id: yup
+    .number()
+    .transform((value, original) => (original === "" ? undefined : value))
+    .typeError("يجب اختيار الإدارة"),
+  // FILE_PERMISSIONS covers the folders ones too
+  ...participantsSchema(FILE_PERMISSIONS),
 });
 
 type ShareFormValues = yup.InferType<typeof schema>;
-
-type TSelectOption = { label: string; value: number };
 
 type Props = {
   open: boolean;
@@ -68,45 +55,29 @@ export default function ShareNodeModal({ open, onClose, node }: Props) {
     enabled: open && !!node?.id,
   });
 
-  const { data: departmentsOptions } = useQuery<TSelectOption[]>({
-    queryKey: ["get-departments-select-options"],
-    queryFn: () => getDepartmentsOptionsService(),
-    enabled: open,
-  });
-
-  // the current participants, so their rows keep a label even from other departments
-  const knownUsers = useMemo(
-    () =>
-      permissions?.map(({ user, job_title }) => ({
-        id: user.id,
-        name: user.name,
-        job_title,
-      })) ?? [],
-    [permissions],
-  );
-
-  // fill the rows with the current participants
+  // the current participants are the rows, so they can be edited or removed
   useEffect(() => {
     if (!open || !permissions) return;
 
     reset({
-      department_id: node?.department_id ?? undefined,
+      department_id: undefined,
+      department_permission: "all",
       participants: permissions.map(({ user_id, permission }) => ({
         user_id,
         permission: permission?.value,
       })),
     });
-  }, [open, permissions, node?.department_id, reset]);
+  }, [open, permissions, reset]);
 
   const onSubmit = handleSubmit((data) => {
     mutate(data);
   });
 
   const { mutate, isPending } = useMutation({
-    mutationFn: ({ participants }: ShareFormValues) =>
+    mutationFn: async (data: ShareFormValues) =>
       shareNodeService({
         id: node?.id as number,
-        sendData: { participants },
+        sendData: { participants: await mergeParticipants(queryClient, data) },
       }),
     onSuccess: (data: any) => {
       if (data?.success || [200, 201].includes(data?.code)) {
@@ -154,22 +125,10 @@ export default function ShareNodeModal({ open, onClose, node }: Props) {
     >
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
-          <DynamicForm
-            inputs={[
-              {
-                type: "select",
-                name: "department_id",
-                label: "الإدارة",
-                placeholder: "حدّد الإدارة لإضافة موظفيها",
-                options: departmentsOptions ?? [],
-              },
-            ]}
-          />
-
           <FolderParticipants
             permissions={isFolder ? FOLDER_PERMISSIONS : FILE_PERMISSIONS}
-            prefillSelected={false}
-            knownUsers={knownUsers}
+            departmentLabel="مشاركة مع إدارة"
+            fallbackDepartmentId={node?.department_id}
           />
 
           <Box style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>

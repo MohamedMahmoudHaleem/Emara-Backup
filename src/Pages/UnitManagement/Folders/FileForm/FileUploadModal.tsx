@@ -2,19 +2,22 @@ import CustomModal from "@/Components/CustomModal";
 import DynamicForm from "@/Components/DynamicForm/DynamicForm";
 import FileInput from "@/Components/FileInput/FileInput";
 import { SvgColor } from "@/Components/SvgColor";
-import { getDepartmentsOptionsService } from "@/services/department";
 import { uploadFolderFileService } from "@/services/folders";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Button } from "@mui/material";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
-import { FILE_PERMISSIONS, TFilePermission } from "../folder.type";
+import { FILE_PERMISSIONS } from "../folder.type";
 import FolderParticipants from "../FolderForm/FolderParticipants";
+import {
+  mergeParticipants,
+  participantsSchema,
+} from "../FolderForm/participants.utils";
 
 const schema = yup.object({
   name: yup
@@ -22,34 +25,16 @@ const schema = yup.object({
     .max(255, "عنوان الملف طويل جداً")
     .trim()
     .required("عنوان الملف مطلوب"),
-  // only used to load the participants, it's not sent
+  // only used to share the file with its members, it's not sent
   department_id: yup
     .number()
     .typeError("يجب اختيار الإدارة التابعة")
     .required("يجب اختيار الإدارة التابعة"),
-  participants: yup
-    .array(
-      yup.object({
-        user_id: yup
-          .number()
-          .typeError("يجب اختيار المشارك")
-          .required("يجب اختيار المشارك"),
-        permission: yup
-          .mixed<TFilePermission>()
-          .oneOf(
-            FILE_PERMISSIONS.map(({ value }) => value),
-            "يجب اختيار الصلاحية",
-          )
-          .required("يجب اختيار الصلاحية"),
-      }),
-    )
-    .optional(),
+  ...participantsSchema(FILE_PERMISSIONS),
   file: yup.mixed<File>().required("الملف مطلوب"),
 });
 
 type FileFormValues = yup.InferType<typeof schema>;
-
-type TSelectOption = { label: string; value: number };
 
 type Props = {
   open: boolean;
@@ -81,25 +66,28 @@ export default function FileUploadModal({
 
   useEffect(() => {
     if (open)
-      reset({ department_id: departmentId ?? undefined, participants: [] });
+      reset({
+        department_id: departmentId ?? undefined,
+        department_permission: "all",
+        participants: [],
+      });
   }, [open, departmentId, reset]);
-
-  const { data: departmentsOptions } = useQuery<TSelectOption[]>({
-    queryKey: ["get-departments-select-options"],
-    queryFn: () => getDepartmentsOptionsService(),
-    enabled: open,
-  });
 
   const onSubmit = handleSubmit((data) => {
     mutate(data);
   });
 
   const { mutate, isPending } = useMutation({
-    mutationFn: ({ name, file, participants }: FileFormValues) => {
+    mutationFn: async (data: FileFormValues) => {
+      const { name, file } = data;
       const formData = new FormData();
 
       appendFormData(formData, "files", [
-        { file, name, participants: participants ?? [] },
+        {
+          file,
+          name,
+          participants: await mergeParticipants(queryClient, data),
+        },
       ]);
 
       return uploadFolderFileService({ folderId, sendData: formData });
@@ -150,18 +138,10 @@ export default function FileUploadModal({
                 placeholder: "أدخل عنوان الملف",
                 required: true,
               },
-              {
-                type: "select",
-                name: "department_id",
-                label: "الإدارة التابعة",
-                placeholder: "حدّد الإدارة التابعة",
-                options: departmentsOptions ?? [],
-                required: true,
-              },
             ]}
           />
 
-          <FolderParticipants permissions={FILE_PERMISSIONS} />
+          <FolderParticipants permissions={FILE_PERMISSIONS} departmentRequired />
 
           <Box sx={{ mt: 2 }}>
             <FileInput
