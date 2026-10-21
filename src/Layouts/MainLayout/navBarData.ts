@@ -454,6 +454,16 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  "faq-content": {
+    label: "الأسئلة الشائعة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة الوحدات" },
+      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "الأسئلة الشائعة" },
+    ],
+  },
+
   "review-requests": {
     label: "متابعة الطلبات",
     crumbs: [{ name: "الرئيسية", path: "/" }, { name: "متابعة الطلبات" }],
