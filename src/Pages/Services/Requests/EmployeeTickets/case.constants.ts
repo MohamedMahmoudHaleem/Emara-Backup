@@ -224,7 +224,11 @@ export const mapInputsToFormInputs = (
           multiple: true,
           hint: `الحد الأقصى لحجم الملف المسموح به هو ${Math.round(
             (input?.metadata?.max_file_size ?? 0) / (1024 * 1024),
-          )} ميجابايت`,
+          )} ميجابايت و تشمل الصيغ المدعومة ${
+            input?.metadata?.allow_types
+              ? input?.metadata?.types?.join(", ")
+              : ""
+          }`,
         };
 
       case "date":
