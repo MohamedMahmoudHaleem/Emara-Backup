@@ -175,6 +175,12 @@ export default function DepartmentsList() {
           { key: "manager.name", label: "رئيس الإدارة" },
           { key: "employees_count", label: "عدد الموظفين" },
           {
+            key: "children",
+            label: "الإدارات الفرعية",
+            renderValue: (row) =>
+              row?.children?.map((c: IDepartment) => c?.name)?.join(", "),
+          },
+          {
             key: "storage",
             label: "المساحة التخزينية المخصصة",
             renderValue: (row) => (
@@ -282,11 +288,6 @@ export default function DepartmentsList() {
               { name: "storage_from", label: "من", type: "number" },
               { name: "storage_to", label: "إلى", type: "number" },
             ],
-          },
-          {
-            name: "only_parents",
-            label: "بدون ادارات فرعية",
-            type: "checkbox",
           },
         ]}
         setFiltersValue={setFilters}
