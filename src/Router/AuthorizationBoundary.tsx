@@ -17,7 +17,9 @@ export default function AuthorizationBoundary({
 
   const permission = useMemo(
     () =>
-      Array.isArray(permissions) ? permissions : hasPermission(permissions),
+      Array.isArray(permissions)
+        ? permissions?.some((p) => hasPermission(p))
+        : hasPermission(permissions),
     [hasPermission, permissions],
   );
 
