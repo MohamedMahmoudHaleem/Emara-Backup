@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { EditorContent, useEditor } from "@tiptap/react";
+import { EditorContent, useEditor, type Editor } from "@tiptap/react";
 import { useEffect, useMemo, useRef } from "react";
 
 import { Color } from "@tiptap/extension-color";
@@ -48,6 +48,14 @@ export function RichTextEditor({
 }: RichTextEditorProps) {
   /** The images currently in the document, mapped by their file id. */
   const trackedImagesRef = useRef<Map<string, string>>(new Map());
+
+  /**
+   * The live editor instance. `useEditor` returns an instance that can be
+   * destroyed while the tree is hidden by a suspense boundary (the editor is
+   * then recreated), so the instance that is currently alive is kept in a ref
+   * and always checked before it is used.
+   */
+  const editorRef = useRef<Editor | null>(null);
 
   const extensions = useMemo(
     () => [
@@ -116,7 +124,14 @@ export function RichTextEditor({
     extensions,
     content: value ?? initialContent,
     editable,
+    onCreate: ({ editor: editorInstance }) => {
+      // Called again when the editor is recreated after a suspense replay.
+      editorRef.current = editorInstance;
+    },
     onUpdate: ({ editor: editorInstance }) => {
+      // Never read the content of a destroyed instance (its schema is null).
+      if (editorInstance.isDestroyed) return;
+
       onChange?.(editorInstance.getHTML());
 
       const currentImages = collectImages(editorInstance);
@@ -142,14 +157,27 @@ export function RichTextEditor({
     editor?.setEditable(editable);
   }, [editable, editor]);
 
+  // Always keep the ref pointing to the instance that is rendered right now.
+  useEffect(() => {
+    if (editor && !editor.isDestroyed) {
+      editorRef.current = editor;
+    }
+  }, [editor]);
+
   // Sync external value → editor
   useEffect(() => {
-    if (!editor || value === undefined) return;
-    if (value !== editor.getHTML()) {
-      editor.commands.setContent(value);
-      // The images of the new content have to be tracked as well.
-      trackedImagesRef.current = collectImages(editor);
+    const editorInstance = editorRef.current;
+
+    if (!editorInstance || editorInstance.isDestroyed || value === undefined) {
+      return;
     }
+
+    if (value !== editorInstance.getHTML()) {
+      editorInstance.commands.setContent(value);
+    }
+
+    // The images of the current content have to be tracked as well.
+    trackedImagesRef.current = collectImages(editorInstance);
   }, [value, editor]);
 
   if (!editor) return null;

@@ -89,19 +89,12 @@ export default function CreateStaticPage({
                 nav(`${STATIC_PAGES_PATH}/${staticPageId}/edit`)
               }
               onSubmit={() => setValue("is_published", true)}
-              saveAsDraft={
-                isReadOnly
-                  ? undefined
-                  : () => {
-                      setValue("is_published", false);
-                      handleFormSubmit();
-                    }
-              }
             />
 
             <StaticPageContent
               control={control}
               readOnly={isReadOnly}
+              isEditMode={isEditMode}
               onImageUpload={handleImageUpload}
               onImageDelete={handleImageDelete}
             />

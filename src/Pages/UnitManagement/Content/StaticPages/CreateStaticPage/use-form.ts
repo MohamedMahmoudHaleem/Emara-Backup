@@ -24,7 +24,8 @@ import {
   mapFormValuesToPayload,
   mapStaticPageToFormValues,
 } from "./form.constants";
-import { staticPageSchema } from "./form.schema";
+import { getStaticPageSchema } from "./form.schema";
+import { toLocalStartOfDay } from "@/utils/helpers/toLocalStartOfDay";
 
 const STATIC_PAGES_PATH = "/unit-management/content/static-pages";
 
@@ -86,9 +87,21 @@ export function useStaticPageForm({
     [createModeDefaults, editInitialValues, isEditMode, isViewMode],
   );
 
+  // An already published page can keep its (past) publish date, a new one
+  // cannot be dated before today.
+  const currentPublishedAt = useMemo(
+    () => toLocalStartOfDay(staticPage?.published_at?.date),
+    [staticPage?.published_at?.date],
+  );
+
+  const formSchema = useMemo(
+    () => getStaticPageSchema(currentPublishedAt),
+    [currentPublishedAt],
+  );
+
   const { control, handleSubmit, reset, watch, setValue, setError } =
     useForm<StaticPageFormValues>({
-      resolver: yupResolver(staticPageSchema),
+      resolver: yupResolver(formSchema),
       defaultValues: formDefaultValues,
     });
 

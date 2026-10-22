@@ -9,7 +9,7 @@ import { Box, Button } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 import { faqUpdateSchema } from "../../faq.schema";
-import { toLocalStartOfDay } from "../../faqContent.date";
+import { toLocalStartOfDay } from "@/utils/helpers/toLocalStartOfDay";
 import { IFAQContent } from "../../faqContent.type";
 import { faqContentInputs } from "../faqContent.inputs";
 import { buildFAQPayload } from "../faqContent.payload";

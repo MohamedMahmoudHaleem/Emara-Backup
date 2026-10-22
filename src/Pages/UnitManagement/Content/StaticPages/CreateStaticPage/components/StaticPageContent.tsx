@@ -1,4 +1,5 @@
 import CustomInput from "@/Components/CustomInput";
+import DateInput from "@/Components/DateInput";
 import { RichTextEditor } from "@/Components/RichTextEditor";
 import { FormHelperText, Stack, Typography } from "@mui/material";
 import { Control, Controller } from "react-hook-form";
@@ -7,11 +8,13 @@ import type { RichTextImageUploadResult } from "@/Components/RichTextEditor";
 export function StaticPageContent({
   control,
   readOnly = false,
+  isEditMode = false,
   onImageUpload,
   onImageDelete,
 }: {
   control: Control<any>;
   readOnly?: boolean;
+  isEditMode?: boolean;
   onImageUpload?: (file: File) => Promise<RichTextImageUploadResult>;
   onImageDelete?: (fileId: string | number) => void | Promise<void>;
 }) {
@@ -46,6 +49,23 @@ export function StaticPageContent({
           </>
         )}
       />
+
+      {!readOnly && (
+        <Controller
+          name="published_at"
+          control={control}
+          render={({ field, fieldState }) => (
+            <DateInput
+              {...field}
+              label="تاريخ النشر"
+              required
+              disablePast={!isEditMode}
+              error={!!fieldState.error}
+              helperText={fieldState.error?.message}
+            />
+          )}
+        />
+      )}
 
       <Controller
         name="content"
