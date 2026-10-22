@@ -15,6 +15,7 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import {
   Box,
   Button,
+  Chip,
   Grid,
   IconButton,
   Stack,
@@ -177,8 +178,48 @@ export default function DepartmentsList() {
           {
             key: "children",
             label: "الإدارات الفرعية",
-            renderValue: (row) =>
-              row?.children?.map((c: IDepartment) => c?.name)?.join(", "),
+            renderValue: (row) => {
+              const children: IDepartment[] = row?.children ?? [];
+
+              if (!children.length) return <Typography>-</Typography>;
+
+              const visibleChildren = children.slice(0, 2);
+              const remainingCount = children.length - visibleChildren.length;
+
+              return (
+                <Stack direction="row" gap={1} flexWrap="wrap">
+                  {visibleChildren.map((child) => (
+                    <Chip
+                      key={child.id}
+                      label={child.name}
+                      size="small"
+                      sx={{
+                        bgcolor: "#F3F4F6",
+                        border: "1px solid #E5E7EB",
+                        borderRadius: "4px",
+                        color: "#384250",
+                      }}
+                    />
+                  ))}
+                  {remainingCount > 0 && (
+                    <Chip
+                      label={`+${remainingCount}`}
+                      size="small"
+                      title={children
+                        .slice(2)
+                        .map((child) => child.name)
+                        .join("، ")}
+                      sx={{
+                        bgcolor: "#F3F4F6",
+                        border: "1px solid #E5E7EB",
+                        borderRadius: "4px",
+                        color: "#384250",
+                      }}
+                    />
+                  )}
+                </Stack>
+              );
+            },
           },
           {
             key: "storage",
