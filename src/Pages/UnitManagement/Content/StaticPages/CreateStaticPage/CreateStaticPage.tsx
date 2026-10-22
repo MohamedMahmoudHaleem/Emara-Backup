@@ -23,10 +23,8 @@ export default function CreateStaticPage({
 
   const {
     control,
-    setValue,
     handleFormSubmit,
     handleImageUpload,
-    handleImageDelete,
     pageTitle,
     workspaceTitle,
     submitLabel,
@@ -88,7 +86,6 @@ export default function CreateStaticPage({
               onEdit={() =>
                 nav(`${STATIC_PAGES_PATH}/${staticPageId}/edit`)
               }
-              onSubmit={() => setValue("is_published", true)}
             />
 
             <StaticPageContent
@@ -96,7 +93,6 @@ export default function CreateStaticPage({
               readOnly={isReadOnly}
               isEditMode={isEditMode}
               onImageUpload={handleImageUpload}
-              onImageDelete={handleImageDelete}
             />
           </Stack>
         </form>

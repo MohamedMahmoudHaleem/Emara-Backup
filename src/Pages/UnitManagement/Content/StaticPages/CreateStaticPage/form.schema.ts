@@ -15,18 +15,18 @@ export const getStaticPageSchema = (currentPublishedAt?: Date) =>
       .trim()
       .max(255, "عنوان الصفحة طويل للغاية")
       .required("عنوان الصفحة مطلوب"),
-    // The body is rich text, so it is validated on its plain text version:
-    // an empty editor still reports `<p></p>`.
+    // The body is rich text, so the API limit applies to the stored HTML
+    // (markup included), while emptiness is checked on the plain text
+    // version because an empty editor still reports `<p></p>`.
     content: yup
       .string()
-      .max(500_000, "محتوى الصفحة طويل للغاية")
+      .max(5_000, "محتوى الصفحة طويل للغاية")
       .required("محتوى الصفحة مطلوب")
       .test(
         "has-content",
         "محتوى الصفحة مطلوب",
         (value) => hasContent(value),
       ),
-    is_published: yup.boolean().default(true),
     published_at: yup
       .date()
       .typeError("تاريخ النشر مطلوب")

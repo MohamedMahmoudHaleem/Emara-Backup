@@ -16,10 +16,20 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getContentPreview } from "../staticPage.utils";
+import type {
+  StaticPageCounts,
+  StaticPagesListApiResponse,
+} from "../types/staticPages.type";
 
 const STATIC_PAGES_PATH = "/unit-management/content/static-pages";
 
-const staticPagesCounts = [
+const staticPagesCounts: {
+  key: keyof StaticPageCounts;
+  title: string;
+  icon: string;
+  iconBgColor: string;
+  iconColor: string;
+}[] = [
   {
     key: "total",
     title: "إجمالي الصفحات",
@@ -28,8 +38,8 @@ const staticPagesCounts = [
     iconColor: "#175cd3 ",
   },
   {
-    key: "draft",
-    title: "الصفحات قيد الإعداد",
+    key: "unpublished",
+    title: "الصفحات غير المنشورة",
     icon: "/assets/images/icons/form-draft.svg",
     iconBgColor: "#F9FAFB",
     iconColor: "#161616",
@@ -76,7 +86,7 @@ export default function StaticPagesList() {
     },
   });
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading } = useQuery<StaticPagesListApiResponse>({
     queryFn: async () =>
       getStaticPagesService({
         page: currentPage,
@@ -198,15 +208,6 @@ export default function StaticPagesList() {
             children: [
               { name: "published_at_from", label: "من" },
               { name: "published_at_to", label: "إلى" },
-            ],
-          },
-          {
-            name: "is_published",
-            label: "حالة الصفحة",
-            type: "select",
-            options: [
-              { label: "قيد الإعداد", value: "0" },
-              { label: "منشور", value: "1" },
             ],
           },
         ]}

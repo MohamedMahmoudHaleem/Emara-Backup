@@ -10,13 +10,11 @@ export function StaticPageContent({
   readOnly = false,
   isEditMode = false,
   onImageUpload,
-  onImageDelete,
 }: {
   control: Control<any>;
   readOnly?: boolean;
   isEditMode?: boolean;
   onImageUpload?: (file: File) => Promise<RichTextImageUploadResult>;
-  onImageDelete?: (fileId: string | number) => void | Promise<void>;
 }) {
   return (
     <Stack
@@ -89,7 +87,6 @@ export function StaticPageContent({
               minHeight={240}
               placeholderText="أدخل محتوى الصفحة"
               onImageUpload={onImageUpload}
-              onImageDelete={onImageDelete}
             />
 
             {fieldState.error && (

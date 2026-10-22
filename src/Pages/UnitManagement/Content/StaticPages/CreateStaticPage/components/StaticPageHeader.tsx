@@ -7,7 +7,6 @@ type StaticPageHeaderProps = {
   readOnly?: boolean;
   onCancel: () => void;
   onEdit: () => void;
-  onSubmit?: () => void;
 };
 
 export function StaticPageHeader({
@@ -17,7 +16,6 @@ export function StaticPageHeader({
   readOnly = false,
   onCancel,
   onEdit,
-  onSubmit,
 }: StaticPageHeaderProps) {
   return (
     <Box
@@ -57,7 +55,6 @@ export function StaticPageHeader({
               type="submit"
               disabled={isSubmitting}
               sx={{ px: "16px" }}
-              onClick={onSubmit}
             >
               {submitLabel}
             </Button>

@@ -6,12 +6,6 @@ import {
   TBody,
 } from "@/utils/connection/network";
 
-/**
- * TODO: placeholder endpoints for the static pages module. They follow the
- *       same REST shape used by the other `manager/*` content resources, but
- *       the real base path, the payload fields and the `counts` keys returned
- *       by the list endpoint have to be confirmed once the API docs arrive.
- */
 const staticPagesAPI = "manager/static-pages";
 
 export const getStaticPagesService = async ({
@@ -75,8 +69,8 @@ export const deleteStaticPageService = async ({ id }: { id: number }) => {
 };
 
 /**
- * TODO: placeholder upload endpoint. The response is expected to carry the
- *       url of the stored file and its id, e.g. `{ data: { id, url } }`.
+ * Uploads an image or a video used inside the page content.
+ * The API accepts `jpg/jpeg/png/webp/gif` and `mp4/webm/mov`, up to 4MB.
  */
 export const uploadStaticPageImageService = async ({ file }: { file: File }) => {
   const body = new FormData();
@@ -84,24 +78,8 @@ export const uploadStaticPageImageService = async ({ file }: { file: File }) => 
 
   const data = await postRequest({
     endPoint: staticPagesAPI,
-    params: "images",
+    params: "assets",
     body,
-  });
-  return data;
-};
-
-/**
- * TODO: placeholder delete endpoint, called when an image is removed from
- *       the editor so the stored file does not stay orphaned.
- */
-export const deleteStaticPageImageService = async ({
-  id,
-}: {
-  id: string | number;
-}) => {
-  const data = await delRequest({
-    endPoint: staticPagesAPI,
-    params: `images/${id}`,
   });
   return data;
 };

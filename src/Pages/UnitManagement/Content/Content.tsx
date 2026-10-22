@@ -91,7 +91,7 @@ const contentRoutes = [
     icon: "/assets/images/icons/document.svg",
     iconColor: "#067647 ",
     iconBgColor: "#F3FCF6",
-    // permissionKey: "manager.static_pages.view_any",
+    permissionKey: "manager.static_pages.view_any",
     full_path: undefined,
   },
 ];

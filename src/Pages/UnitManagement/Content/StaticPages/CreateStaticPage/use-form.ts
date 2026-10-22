@@ -6,15 +6,16 @@ import { useNavigate } from "react-router-dom";
 
 import {
   createStaticPageService,
-  deleteStaticPageImageService,
   editStaticPageService,
   showStaticPageService,
   uploadStaticPageImageService,
 } from "@/services/content/staticPages";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
+import { toLocalStartOfDay } from "@/utils/helpers/toLocalStartOfDay";
 import useToaster from "@/utils/hooks/useSnackbar";
 
 import {
+  type StaticPageAssetUploadApiResponse,
   type StaticPageDetailsApiResponse,
   type StaticPageFormValues,
   type StaticPagePayload,
@@ -25,7 +26,6 @@ import {
   mapStaticPageToFormValues,
 } from "./form.constants";
 import { getStaticPageSchema } from "./form.schema";
-import { toLocalStartOfDay } from "@/utils/helpers/toLocalStartOfDay";
 
 const STATIC_PAGES_PATH = "/unit-management/content/static-pages";
 
@@ -99,13 +99,11 @@ export function useStaticPageForm({
     [currentPublishedAt],
   );
 
-  const { control, handleSubmit, reset, watch, setValue, setError } =
+  const { control, handleSubmit, reset, setError } =
     useForm<StaticPageFormValues>({
       resolver: yupResolver(formSchema),
       defaultValues: formDefaultValues,
     });
-
-  const isPublished = watch("is_published");
 
   useEffect(() => {
     if ((isEditMode || isViewMode) && editInitialValues) {
@@ -157,7 +155,11 @@ export function useStaticPageForm({
     formMutation.mutate(mapFormValuesToPayload(formValues));
   });
 
-  const uploadImageMutation = useMutation({
+  const uploadImageMutation = useMutation<
+    StaticPageAssetUploadApiResponse,
+    unknown,
+    File
+  >({
     mutationFn: (file: File) => uploadStaticPageImageService({ file }),
     onError: () => {
       toast.error({
@@ -167,34 +169,17 @@ export function useStaticPageForm({
     },
   });
 
-  const deleteImageMutation = useMutation({
-    mutationFn: (id: string | number) => deleteStaticPageImageService({ id }),
-    onError: () => {
-      toast.error({
-        title: "حدث خطأ غير متوقع",
-        msg: "تعذر حذف الصورة. حاول مرة أخرى.",
-      });
-    },
-  });
-
   const handleImageUpload = async (file: File) => {
-    const response: any = await uploadImageMutation.mutateAsync(file);
-
-    // The shape of the upload response is not confirmed yet, so the url and
-    // the id are read from the most likely places.
-    const payload = response?.data?.file ?? response?.data ?? response;
-    const url = payload?.url ?? payload?.link ?? payload?.path;
-    const id = payload?.id ?? payload?.file_id;
+    const response = await uploadImageMutation.mutateAsync(file);
+    const url = response?.data?.url;
 
     if (!url) {
       throw new Error("لم يتم العثور على رابط الصورة المرفوعة.");
     }
 
-    return { url, id };
-  };
-
-  const handleImageDelete = (fileId: string | number) => {
-    deleteImageMutation.mutate(fileId);
+    // There is no documented endpoint for deleting an asset, so only the url
+    // is kept: nothing is deleted when the image is removed from the editor.
+    return { url };
   };
 
   const pageTitle = isViewMode
@@ -209,8 +194,7 @@ export function useStaticPageForm({
       ? "تعديل الصفحة الثابتة"
       : "مساحة إنشاء الصفحة الثابتة";
 
-  const submitLabel =
-    isEditMode && isPublished ? "حفظ التغييرات" : "نشر";
+  const submitLabel = isEditMode ? "حفظ التغييرات" : "نشر";
 
   const isDetailsLoading =
     (isEditMode || isViewMode) && (isLoadingDetails || isFetchingDetails);
@@ -225,14 +209,11 @@ export function useStaticPageForm({
     isViewMode,
     isReadOnly,
     control,
-    setValue,
     handleFormSubmit,
     handleImageUpload,
-    handleImageDelete,
     pageTitle,
     workspaceTitle,
     submitLabel,
-    isPublished,
     isDetailsLoading,
     isDetailsMissing,
     isSubmitting: isReadOnly ? false : formMutation.isPending,

@@ -12,7 +12,6 @@ import type {
 export const getStaticPageDefaultValues = (): StaticPageFormValues => ({
   title: "",
   content: "",
-  is_published: true,
   published_at: getTodayDate(),
 });
 
@@ -21,16 +20,18 @@ export const mapStaticPageToFormValues = (
 ): StaticPageFormValues => ({
   title: staticPage?.title ?? "",
   content: staticPage?.content ?? "",
-  is_published: Boolean(staticPage?.is_published),
   published_at:
     toLocalStartOfDay(staticPage?.published_at?.date) ?? getTodayDate(),
 });
 
+/**
+ * The API derives the publish status from `published_at`, so the payload
+ * only carries the title, the content and the publish date.
+ */
 export const mapFormValuesToPayload = (
   values: StaticPageFormValues,
 ): StaticPagePayload => ({
   title: values.title.trim(),
   content: values.content.trim(),
-  is_published: Boolean(values.is_published),
   published_at: format(new Date(values.published_at), "yyyy-MM-dd HH:mm:ss"),
 });
