@@ -637,9 +637,26 @@ const getTicketsData = (
   }, {});
 };
 
+const getStaticPagesData = (
+  staticPages: { id: number; title: string }[],
+): Record<string, NavBarItem> => {
+  return staticPages.reduce<Record<string, NavBarItem>>((data, page) => {
+    data[String(page?.id)] = {
+      label: page?.title,
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: page?.title },
+      ],
+    };
+
+    return data;
+  }, {});
+};
+
 export const getNavBarData = (
   location: Location,
   tickets: { id: number; title: string }[] = [],
+  staticPages: { id: number; title: string }[] = [],
 ): NavBarItem | undefined => {
   const path = location?.pathname;
 
@@ -648,6 +665,10 @@ export const getNavBarData = (
 
   if (parentKey === "tickets") {
     return getTicketsData(tickets)[key];
+  }
+
+  if (parentKey === "pages") {
+    return getStaticPagesData(staticPages)[key];
   }
 
   if (hasSubPages?.includes(parentKey)) {

@@ -31,6 +31,9 @@ const UnitManagementRouter = lazy(
 const ReviewRequestsRouter = lazy(
   () => import("../Pages/ReviewRequests/ReviewRequestsRouter"),
 );
+const DynamicPage = lazy(
+  () => import("../Pages/DynamicPages/DynamicPage"),
+);
 
 let IconsPage: React.LazyExoticComponent<() => React.ReactElement> | undefined;
 if (import.meta.env.DEV) {
@@ -65,6 +68,7 @@ const MainRouter = () => {
         { path: "authorization/*", element: <AuthorizationRouter /> },
         { path: "unit-management/*", element: <UnitManagementRouter /> },
         { path: "review-requests/*", element: <ReviewRequestsRouter /> },
+        { path: "pages/:pageId", element: <DynamicPage /> },
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },
         { path: "settings", element: <Settings /> },

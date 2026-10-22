@@ -1,4 +1,5 @@
 import { useAbilities } from "@/Contexts/AbilitiesContext";
+import { getEmployeeStaticPagesSidebarService } from "@/services/content/employeeStaticPages";
 import { getTicketsSidebarService } from "@/services/tickets/employeeTickets";
 import { Box, List, ListItem, styled, Toolbar } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
@@ -20,6 +21,11 @@ const DrawerContent = () => {
   const { data } = useQuery({
     queryFn: getTicketsSidebarService,
     queryKey: ["get-tickets-sidebar"],
+  });
+
+  const { data: staticPages } = useQuery({
+    queryFn: getEmployeeStaticPagesSidebarService,
+    queryKey: ["get-static-pages-sidebar"],
   });
 
   return (
@@ -45,7 +51,7 @@ const DrawerContent = () => {
             },
           }}
         >
-          {navData(abilities, data?.data).map((item) =>
+          {navData(abilities, data?.data, staticPages?.data).map((item) =>
             !item?.canView &&
             typeof item?.canView === "boolean" ? null : item?.children ? (
               <NavParentItem key={item.label} {...item} />

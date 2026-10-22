@@ -23,6 +23,11 @@ export type NavItem =
 export const navData = (
   abilities: TAbilities,
   tickets: { id: number; title: string }[] = [],
+  staticPages: {
+    id: number;
+    title: string;
+    abilities?: { view: boolean };
+  }[] = [],
 ): NavItem[] => [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
   {
@@ -268,6 +273,12 @@ export const navData = (
     icon: "file-settings.svg",
     canView: abilities?.reviewer?.tickets?.view_any,
   },
+
+  ...staticPages.map((page) => ({
+    label: page?.title,
+    path: `/pages/${page?.id}`,
+    canView: page?.abilities?.view,
+  })),
 ];
 
 export type NavAction = {
