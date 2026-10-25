@@ -207,9 +207,21 @@ export default function DeputyGovernorMeetings() {
         ]}
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at.human", label: "تاريخ الطلب" },
+          {
+            key: "created_at.human",
+            label: "تاريخ الطلب",
+            renderValue: (row) =>
+              row?.created_at?.string &&
+              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+          },
           { key: "interview_topic", label: "موضوع المقابلة" },
-          { key: "interview_started_at.human", label: "موعد المقابلة" },
+          {
+            key: "interview_started_at.human",
+            label: "موعد المقابلة",
+            renderValue: (row) =>
+              row?.interview_started_at?.string &&
+              new Date(row?.interview_started_at?.string).toLocaleDateString("ar-SA"),
+          },
           {
             key: "status.value",
             label: "حالة الطلب",

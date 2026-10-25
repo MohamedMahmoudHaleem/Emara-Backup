@@ -133,7 +133,13 @@ export default function TechnicalSupport() {
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at.string", label: "تاريخ الطلب" },
+          {
+            key: "created_at.string",
+            label: "تاريخ الطلب",
+            renderValue: (row) =>
+              row?.created_at?.string &&
+              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+          },
           { key: "type.label", label: "نوع المشكلة" },
           { key: "level.label", label: "مستوي الأهميه" },
           {

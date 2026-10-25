@@ -159,7 +159,13 @@ export default function RulesContent() {
         columns={[
           { key: "title", label: "عنوان القاعدة" },
           { key: "description", label: "وصف القاعدة" },
-          { key: "published_at.human", label: "تاريخ النشر" },
+          {
+            key: "published_at.human",
+            label: "تاريخ النشر",
+            renderValue: (row) =>
+              row?.published_at?.string &&
+              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+          },
           {
             key: "is_published",
             label: "حالة القاعدة",

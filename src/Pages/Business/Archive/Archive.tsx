@@ -140,7 +140,13 @@ export default function Archive() {
           { key: "file_name", label: "اسم الملف" },
           { key: "size.human", label: "الحجم" },
           { key: "type.label", label: "نوع الأرشفة" },
-          { key: "archived_at.human", label: "تاريخ الأرشفة" },
+          {
+            key: "archived_at.human",
+            label: "تاريخ الأرشفة",
+            renderValue: (row) =>
+              row?.archived_at?.string &&
+              new Date(row?.archived_at?.string).toLocaleDateString("ar-SA"),
+          },
           {
             key: "status.value",
             label: "الحالة",

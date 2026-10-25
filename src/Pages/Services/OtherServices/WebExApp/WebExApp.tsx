@@ -136,9 +136,21 @@ export default function WebExApp() {
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at.date", label: "تاريخ الطلب" },
+          {
+            key: "created_at.date",
+            label: "تاريخ الطلب",
+            renderValue: (row) =>
+              row?.created_at?.string &&
+              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+          },
           { key: "title", label: "عنوان الاجتماع" },
-          { key: "meeting_at.date", label: "تاريخ الاجتماع" },
+          {
+            key: "meeting_at.date",
+            label: "تاريخ الاجتماع",
+            renderValue: (row) =>
+              row?.meeting_at?.string &&
+              new Date(row?.meeting_at?.string).toLocaleDateString("ar-SA"),
+          },
           { key: "meeting_at.time", label: "وقت الاجتماع" },
           {
             key: "status.value",

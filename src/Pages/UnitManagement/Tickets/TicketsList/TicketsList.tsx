@@ -155,15 +155,9 @@ export default function TicketsList() {
           {
             key: "created_at.human",
             label: "تاريخ النشر",
-            // renderValue: (row) => (
-            //   <Typography>
-            //     {row?.created_at?.string
-            //       ? format(new Date(row.created_at.string), "dd MMMM yyyy", {
-            //           locale: ar,
-            //         })
-            //       : "-"}
-            //   </Typography>
-            // ),
+            renderValue: (row) =>
+              row?.created_at?.string &&
+              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
           },
           {
             key: "toggle",

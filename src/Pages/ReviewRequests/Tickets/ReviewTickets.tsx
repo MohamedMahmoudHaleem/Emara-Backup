@@ -101,7 +101,13 @@ export default function ReviewTickets() {
           title={"الطلبات"}
           columns={[
             { key: "id", label: "رقم الطلب" },
-            { key: "created_at.human", label: "تاريخ الطلب" },
+            {
+              key: "created_at.human",
+              label: "تاريخ الطلب",
+              renderValue: (row) =>
+                row?.created_at?.string &&
+                new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            },
             {
               key: "status.value",
               label: "حالة الطلب",

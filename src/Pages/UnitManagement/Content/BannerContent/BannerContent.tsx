@@ -157,7 +157,13 @@ export default function BannerContent() {
         columns={[
           { key: "title", label: "عنوان البانر" },
           { key: "description", label: "وصف البانر" },
-          { key: "published_at.human", label: "تاريخ النشر" },
+          {
+            key: "published_at.human",
+            label: "تاريخ النشر",
+            renderValue: (row) =>
+              row?.published_at?.string &&
+              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+          },
           {
             key: "is_published",
             label: "حالة البانر",

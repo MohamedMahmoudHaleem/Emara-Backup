@@ -172,7 +172,13 @@ export default function Suggestions() {
   const columns = useMemo(
     () => [
       { key: "id", label: "رقم الطلب" },
-      { key: "created_at.human", label: "تاريخ الطلب" },
+      {
+        key: "created_at.human",
+        label: "تاريخ الطلب",
+        renderValue: (row: Record<string, any>) =>
+          row?.created_at?.string &&
+          new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+      },
       { key: "title", label: "عنوان المبادرة" },
       { key: "type.label", label: "نوع المبادرة" },
       {

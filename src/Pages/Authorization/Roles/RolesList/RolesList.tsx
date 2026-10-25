@@ -61,7 +61,13 @@ export default function RolesList() {
         columns={[
           { key: "id", label: "الرقم" },
           { key: "name", label: "الاسم" },
-          { key: "created_at.human", label: "تاريخ الإنشاء" },
+          {
+            key: "created_at.human",
+            label: "تاريخ الإنشاء",
+            renderValue: (row) =>
+              row?.created_at?.string &&
+              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+          },
           {
             key: "actions",
             label: "الإجراءات",

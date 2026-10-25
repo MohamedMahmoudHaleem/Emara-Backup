@@ -160,7 +160,13 @@ export default function GuidelinesContent() {
         columns={[
           { key: "title", label: "عنوان الدليل الإرشادي" },
           { key: "description", label: "وصف الدليل الإرشادي" },
-          { key: "published_at.human", label: "تاريخ النشر" },
+          {
+            key: "published_at.human",
+            label: "تاريخ النشر",
+            renderValue: (row) =>
+              row?.published_at?.string &&
+              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+          },
           {
             key: "is_published",
             label: "حالة الدليل الإرشادي",

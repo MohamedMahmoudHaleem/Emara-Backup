@@ -111,7 +111,14 @@ export default function Notifications() {
               </Typography>
             ),
           },
-          { key: "created_at.human", label: "التاريخ", nowrap: true },
+          {
+            key: "created_at.human",
+            label: "التاريخ",
+            nowrap: true,
+            renderValue: (row) =>
+              row?.created_at?.string &&
+              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+          },
 
           {
             key: "actions",

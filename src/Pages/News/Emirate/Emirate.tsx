@@ -68,7 +68,14 @@ export default function News() {
               </Typography>
             ),
           },
-          { key: "published_at.human", label: "تاريخ النشر", nowrap: true },
+          {
+            key: "published_at.human",
+            label: "تاريخ النشر",
+            nowrap: true,
+            renderValue: (row) =>
+              row?.published_at?.string &&
+              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+          },
           {
             key: "actions",
             label: "الإجراءات",

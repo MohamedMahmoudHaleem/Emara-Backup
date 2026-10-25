@@ -133,8 +133,20 @@ export default function HospitalityRequest() {
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at.human", label: "تاريخ الطلب" },
-          { key: "reserved_at.human", label: "تاريخ الضيافة" },
+          {
+            key: "created_at.human",
+            label: "تاريخ الطلب",
+            renderValue: (row) =>
+              row?.created_at?.string &&
+              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+          },
+          {
+            key: "reserved_at.human",
+            label: "تاريخ الضيافة",
+            renderValue: (row) =>
+              row?.reserved_at?.string &&
+              new Date(row?.reserved_at?.string).toLocaleDateString("ar-SA"),
+          },
           { key: "reserved_at.time", label: "وقت الضيافة" },
           { key: "number_of_people", label: "عدد الاشخاص" },
           {

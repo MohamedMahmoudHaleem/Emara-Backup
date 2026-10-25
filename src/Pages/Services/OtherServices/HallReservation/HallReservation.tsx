@@ -161,9 +161,21 @@ export default function HallReservation() {
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at.date", label: "تاريخ الطلب" },
+          {
+            key: "created_at.date",
+            label: "تاريخ الطلب",
+            renderValue: (row) =>
+              row?.created_at?.string &&
+              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+          },
           { key: "hall.name", label: "اسم القاعة" },
-          { key: "reserved_at.date", label: "تاريخ حجز القاعة" },
+          {
+            key: "reserved_at.date",
+            label: "تاريخ حجز القاعة",
+            renderValue: (row) =>
+              row?.reserved_at?.string &&
+              new Date(row?.reserved_at?.string).toLocaleDateString("ar-SA"),
+          },
           { key: "reserved_at.time", label: "وقت حجز القاعة" },
           { key: "people_count", label: "عدد أشخاص" },
           {

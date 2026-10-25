@@ -152,8 +152,20 @@ export default function MediaCoverage() {
             title="الطلبات"
             columns={[
               { key: "id", label: "رقم الطلب" },
-              { key: "created_at.date", label: "تاريخ الطلب" },
-              { key: "coverage_at.date", label: "تاريخ التغطية الإعلامية" },
+              {
+                key: "created_at.date",
+                label: "تاريخ الطلب",
+                renderValue: (row) =>
+                  row?.created_at?.string &&
+                  new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+              },
+              {
+                key: "coverage_at.date",
+                label: "تاريخ التغطية الإعلامية",
+                renderValue: (row) =>
+                  row?.coverage_at?.string &&
+                  new Date(row?.coverage_at?.string).toLocaleDateString("ar-SA"),
+              },
               { key: "coverage_at.time", label: "وقت التغطية الإعلامية" },
               { key: "number_of_people", label: "عدد الأشخاص" },
               {

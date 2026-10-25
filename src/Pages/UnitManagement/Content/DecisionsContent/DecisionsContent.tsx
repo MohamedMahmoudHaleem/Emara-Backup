@@ -159,7 +159,13 @@ export default function DecisionsContent() {
         columns={[
           { key: "title", label: "عنوان القرار" },
           { key: "description", label: "وصف القرار" },
-          { key: "published_at.human", label: "تاريخ النشر" },
+          {
+            key: "published_at.human",
+            label: "تاريخ النشر",
+            renderValue: (row) =>
+              row?.published_at?.string &&
+              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+          },
           {
             key: "is_published",
             label: "حالة القرار",

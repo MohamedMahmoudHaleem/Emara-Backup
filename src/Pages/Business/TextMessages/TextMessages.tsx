@@ -132,7 +132,13 @@ export default function TextMessages() {
             ),
           },
           { key: "sender_name", label: "اسم المُرسل" },
-          { key: "created_at.date", label: "تاريخ الإرسال" },
+          {
+            key: "created_at.date",
+            label: "تاريخ الإرسال",
+            renderValue: (row) =>
+              row?.created_at?.string &&
+              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+          },
           {
             key: "actions",
             label: "الإجراءات",
