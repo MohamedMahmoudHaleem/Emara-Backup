@@ -8,6 +8,7 @@ import {
   deleteNodeService,
   getFolderChildrenService,
 } from "@/services/folders";
+import { getErrorMessage } from "@/utils/helpers/getErrorMessage";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid, Skeleton } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -76,12 +77,12 @@ function FolderContent({ folderId }: { folderId: string }) {
       });
       closeDeleteModal();
     },
-    onError: () => {
-      toast.error({ msg: "حدث خطأ غير متوقع" });
+    onError: (err) => {
+      toast.error({ msg: getErrorMessage(err) });
     },
   });
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryFn: async () =>
       getFolderChildrenService({
         id: folderId,
@@ -93,7 +94,7 @@ function FolderContent({ folderId }: { folderId: string }) {
 
   const nodes: INode[] = data?.data ?? [];
 
-  const isNoData = !isLoading && !nodes.length && currentPage <= 1;
+  const isNoData = !isLoading && !error && !nodes.length && currentPage <= 1;
 
   // the folder content shares its department, as a fallback when the trail doesn't carry it
   const currentDepartmentId =
@@ -182,11 +183,20 @@ function FolderContent({ folderId }: { folderId: string }) {
       <TableTopBar
         title={currentFolder?.name ?? "محتوى المجلد"}
         buttons={
-          !isNoData && <Box sx={{ display: "flex", gap: 2 }}>{addButtons}</Box>
+          !isNoData &&
+          !error && <Box sx={{ display: "flex", gap: 2 }}>{addButtons}</Box>
         }
       />
 
-      {isNoData ? (
+      {error ? (
+        <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", my: 3 }}>
+          <TableNoData
+            icon="/assets/images/icons/lock.svg"
+            title="تعذر عرض محتوى المجلد"
+            subtitle={getErrorMessage(error)}
+          />
+        </Box>
+      ) : isNoData ? (
         <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", my: 3 }}>
           <TableNoData
             icon="/assets/images/icons/folder.svg"
