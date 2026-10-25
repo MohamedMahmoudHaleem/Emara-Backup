@@ -176,7 +176,16 @@ export default function HallReservation() {
               row?.reserved_at?.string &&
               new Date(row?.reserved_at?.string).toLocaleDateString("ar-SA"),
           },
-          { key: "reserved_at.time", label: "وقت حجز القاعة" },
+          {
+            key: "reserved_at.time",
+            label: "وقت حجز القاعة",
+            renderValue: (row) =>
+              row?.reserved_at?.string &&
+              new Date(row?.reserved_at?.string).toLocaleTimeString("ar-SA", {
+                hour: "numeric",
+                minute: "2-digit",
+              }),
+          },
           { key: "people_count", label: "عدد أشخاص" },
           {
             key: "status.value",

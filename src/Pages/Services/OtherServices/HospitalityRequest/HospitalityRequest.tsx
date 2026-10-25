@@ -147,7 +147,16 @@ export default function HospitalityRequest() {
               row?.reserved_at?.string &&
               new Date(row?.reserved_at?.string).toLocaleDateString("ar-SA"),
           },
-          { key: "reserved_at.time", label: "وقت الضيافة" },
+          {
+            key: "reserved_at.time",
+            label: "وقت الضيافة",
+            renderValue: (row) =>
+              row?.reserved_at?.string &&
+              new Date(row?.reserved_at?.string).toLocaleTimeString("ar-SA", {
+                hour: "numeric",
+                minute: "2-digit",
+              }),
+          },
           { key: "number_of_people", label: "عدد الاشخاص" },
           {
             key: "status.value",

@@ -171,7 +171,16 @@ export default function ClinicAppointments() {
               row?.reserved_at?.string &&
               new Date(row?.reserved_at?.string).toLocaleDateString("ar-SA"),
           },
-          { key: "reserved_at.time", label: "وقت حجز الموعد" },
+          {
+            key: "reserved_at.time",
+            label: "وقت حجز الموعد",
+            renderValue: (row) =>
+              row?.reserved_at?.string &&
+              new Date(row?.reserved_at?.string).toLocaleTimeString("ar-SA", {
+                hour: "numeric",
+                minute: "2-digit",
+              }),
+          },
           {
             key: "status.value",
             label: "حالة الطلب",

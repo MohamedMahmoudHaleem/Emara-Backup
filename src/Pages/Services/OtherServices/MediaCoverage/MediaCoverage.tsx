@@ -166,7 +166,16 @@ export default function MediaCoverage() {
                   row?.coverage_at?.string &&
                   new Date(row?.coverage_at?.string).toLocaleDateString("ar-SA"),
               },
-              { key: "coverage_at.time", label: "وقت التغطية الإعلامية" },
+              {
+                key: "coverage_at.time",
+                label: "وقت التغطية الإعلامية",
+                renderValue: (row) =>
+                  row?.coverage_at?.string &&
+                  new Date(row?.coverage_at?.string).toLocaleTimeString("ar-SA", {
+                    hour: "numeric",
+                    minute: "2-digit",
+                  }),
+              },
               { key: "number_of_people", label: "عدد الأشخاص" },
               {
                 key: "status.value",

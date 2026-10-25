@@ -151,7 +151,16 @@ export default function WebExApp() {
               row?.meeting_at?.string &&
               new Date(row?.meeting_at?.string).toLocaleDateString("ar-SA"),
           },
-          { key: "meeting_at.time", label: "وقت الاجتماع" },
+          {
+            key: "meeting_at.time",
+            label: "وقت الاجتماع",
+            renderValue: (row) =>
+              row?.meeting_at?.string &&
+              new Date(row?.meeting_at?.string).toLocaleTimeString("ar-SA", {
+                hour: "numeric",
+                minute: "2-digit",
+              }),
+          },
           {
             key: "status.value",
             label: "حالة الطلب",
