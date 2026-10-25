@@ -29,7 +29,8 @@ export default function NewsModal({ open, onClose }: Props) {
           src="/assets/images/icons/calendar.svg"
         />
         <Typography color="text.secondary" variant="body2">
-          {open?.published_at?.string}
+          {open?.published_at?.string &&
+            new Date(open?.published_at?.string)?.toLocaleDateString("ar-SA")}
         </Typography>
       </Box>
 
