@@ -14,6 +14,7 @@ import { Box, Grid, IconButton } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const ticketsCounts = [
   {
@@ -104,9 +105,7 @@ export default function ReviewTickets() {
             {
               key: "created_at.human",
               label: "تاريخ الطلب",
-              renderValue: (row) =>
-                row?.created_at?.string &&
-                new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+              renderValue: (row) => formatLocalDate(row?.created_at),
             },
             {
               key: "status.value",

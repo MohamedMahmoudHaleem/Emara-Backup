@@ -27,6 +27,7 @@ import {
   type ComplaintDetailsResponse,
   type CreateComplaintFormValues,
 } from "./complain.types";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const typeOptions = [
   { value: "human_resources", label: "الموارد البشرية" },
@@ -294,7 +295,7 @@ export default function ComplaintModal({
               تاريخ الطلب :
             </Typography>
             <Typography color="#6C737F" variant="body2">
-              {complaint.created_at?.human ?? "--"}
+              {formatLocalDate(complaint.created_at) ?? "--"}
             </Typography>
           </Stack>
         </Stack>

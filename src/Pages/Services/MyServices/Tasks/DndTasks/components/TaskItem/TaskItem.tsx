@@ -11,6 +11,7 @@ import TaskModal from "../../../TaskForms/TaskModal.tsx/TaskModal";
 import TaskStatusModal from "../../../TaskForms/TaskStatusModal";
 import { type ITask } from "../../../types/tasks.type";
 import StatusLinearProgress from "./StatusLinearProgress";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type TaskItemProps = {
   task: ITask;
@@ -141,7 +142,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
             </Box>
             {menuItems?.length > 0 && <SettingsButton menuItems={menuItems} />}
           </Box>
-          {task?.deadline?.human && (
+          {formatLocalDate(task?.deadline) && (
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <img
                 src="/assets/images/icons/calendar.svg"
@@ -149,7 +150,7 @@ const TaskItem = ({ task }: TaskItemProps) => {
                 alt=""
               />
               <Typography variant="caption" ml={1}>
-                {task?.deadline?.human}
+                {formatLocalDate(task?.deadline)}
               </Typography>
             </Box>
           )}

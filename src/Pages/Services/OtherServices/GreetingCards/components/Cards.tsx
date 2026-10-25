@@ -8,6 +8,7 @@ import { SvgColor } from "@Components/SvgColor";
 import { Box, Grid, Skeleton, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 export interface Avatar {
   id: number;
@@ -214,7 +215,7 @@ export default function Cards({ data, isLoading }: CardsProps) {
                       width={12}
                       src="/assets/images/icons/calendar.svg"
                     />
-                    {item?.created_at?.date}
+                    {formatLocalDate(item?.created_at)}
                   </Typography>
                   <Typography
                     sx={{

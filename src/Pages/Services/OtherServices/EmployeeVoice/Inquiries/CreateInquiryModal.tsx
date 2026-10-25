@@ -22,6 +22,7 @@ import {
   type CreateInquiryFormValues,
   type InquiryDetailsResponse,
 } from "./inquiries.types";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const typeOptions = [
   { value: "finance", label: "الشؤون المالية" },
@@ -233,7 +234,7 @@ export default function CreateInquiryModal({
               تاريخ الطلب :
             </Typography>
             <Typography color="#6C737F" variant="body2">
-              {inquiry.created_at?.human ?? "--"}
+              {formatLocalDate(inquiry.created_at) ?? "--"}
             </Typography>
           </Stack>
         </Stack>

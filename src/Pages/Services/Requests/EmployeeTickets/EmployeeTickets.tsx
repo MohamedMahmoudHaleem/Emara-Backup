@@ -15,6 +15,7 @@ import { useParams } from "react-router-dom";
 import CaseViewModal from "./CaseDetails/CaseViewModal";
 import CreateEmployeeTicketModal from "./CreateEmployeeTicketModal";
 import { TEmployeeTicket } from "./employee-ticket.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 export default function EmployeeTickets() {
   const queryClient = useQueryClient();
@@ -88,9 +89,7 @@ export default function EmployeeTickets() {
           {
             key: "created_at.human",
             label: "تاريخ الطلب",
-            renderValue: (row) =>
-              row?.created_at?.string &&
-              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
           {
             key: "status.value",

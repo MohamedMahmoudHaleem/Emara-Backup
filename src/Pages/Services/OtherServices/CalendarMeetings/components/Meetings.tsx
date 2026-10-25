@@ -8,6 +8,7 @@ import { Box, Grid, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { Meeting } from "./types/meeting";
+import { formatLocalDate, formatLocalTime } from "@/utils/helpers/formatLocalDate";
 
 interface AnnualCalendarProps {
   meetings: Meeting[];
@@ -207,7 +208,7 @@ export default function Meetings({
                       width={12}
                       src="/assets/images/icons/calendar.svg"
                     />
-                    {item?.scheduled_at?.date}
+                    {formatLocalDate(item?.scheduled_at)}
                   </Typography>
                   <Typography
                     sx={{
@@ -229,7 +230,7 @@ export default function Meetings({
                       width={12}
                       src="/assets/images/icons/timing.svg"
                     />
-                    {item?.scheduled_at?.time}
+                    {formatLocalTime(item?.scheduled_at)}
                   </Typography>
                   {item?.reminder && (
                     <Typography

@@ -7,6 +7,7 @@ import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { IClinic } from "../../types/clinic.type";
 import EditClinicRequestForm from "./EditClinicRequestForm";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type Props = {
   open: {
@@ -61,7 +62,7 @@ export default function ShowClinicRequestModal({
                   تاريخ الطلب :
                 </Typography>
                 <Typography color="#6C737F" variant="body2">
-                  {data?.reserved_at?.date}
+                  {formatLocalDate(data?.reserved_at)}
                 </Typography>
               </Box>
             </Box>

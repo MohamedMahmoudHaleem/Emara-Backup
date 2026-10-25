@@ -20,6 +20,7 @@ import type {
   StaticPageCounts,
   StaticPagesListApiResponse,
 } from "../types/staticPages.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const STATIC_PAGES_PATH = "/unit-management/content/static-pages";
 
@@ -155,9 +156,7 @@ export default function StaticPagesList() {
           {
             key: "published_at.human",
             label: "تاريخ النشر",
-            renderValue: (row) =>
-              row?.published_at?.string &&
-              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.published_at),
           },
           {
             key: "abilities",

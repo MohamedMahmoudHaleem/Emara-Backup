@@ -24,6 +24,7 @@ import {
   type ComplaintRecord,
   type ComplaintsIndexResponse,
 } from "./complain.types";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const statusValues: StatusType[] = [
   "urgent",
@@ -178,8 +179,7 @@ export default function Complain() {
         key: "created_at.human",
         label: "تاريخ الطلب",
         renderValue: (row: Record<string, any>) =>
-          row?.created_at?.string &&
-          new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+          formatLocalDate(row?.created_at),
       },
       { key: "title", label: "عنوان الشكوى" },
       { key: "type.label", label: "نوع الشكوى" },

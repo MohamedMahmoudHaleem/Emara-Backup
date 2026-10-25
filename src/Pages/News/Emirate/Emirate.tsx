@@ -6,6 +6,7 @@ import { IconButton, Stack, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import NewsModal from "../Components/NewsModal";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 export default function News() {
   const [newsOpen, setNewsOpen] = useState<Record<string, unknown>>();
@@ -72,9 +73,7 @@ export default function News() {
             key: "published_at.human",
             label: "تاريخ النشر",
             nowrap: true,
-            renderValue: (row) =>
-              row?.published_at?.string &&
-              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.published_at),
           },
           {
             key: "actions",

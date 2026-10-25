@@ -11,7 +11,6 @@ import {
   getDeputyGovernorMeetingsRequestService,
 } from "@/services/deputyGovernorMeetings";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import useDebounce from "@/utils/hooks/useDebounce";
 import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import useToaster from "@/utils/hooks/useSnackbar";
@@ -29,6 +28,10 @@ import { TDeputyGovernorMeetingRequest } from "./deputyGovernorMeetings.type";
 import DeputyGovernorMeetingsCharts from "./DeputyGovernorMeetingsCharts/DeputyGovernorMeetingsCharts";
 import CreateDeputyGovernmentMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/CreateDeputyGovernmentMeetingRequestModal";
 import EditDeputyGovernorMeetingRequestModal from "./DeputyGovernorMeetingsRequestModals/EditDeputyGoverMeetingRequestModel/EditDeputyGovernorMeetingRequestModal";
+import {
+  formatLocalDate,
+  formatLocalDateTime,
+} from "@/utils/helpers/formatLocalDate";
 
 const DeputyGovernorMeetingsCounts = {
   total: {
@@ -144,7 +147,7 @@ export default function DeputyGovernorMeetings() {
           </Box>
           <Box>
             <Typography fontWeight={700} fontSize={18} mb={1}>
-              {getArabicDate()}
+              {formatLocalDate(new Date())}
             </Typography>
             <Typography color="#384250" fontSize={14}>
               يُمكنك حجز موعد للمقابلة في هذا اليوم
@@ -210,17 +213,14 @@ export default function DeputyGovernorMeetings() {
           {
             key: "created_at.human",
             label: "تاريخ الطلب",
-            renderValue: (row) =>
-              row?.created_at?.string &&
-              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
           { key: "interview_topic", label: "موضوع المقابلة" },
           {
             key: "interview_started_at.human",
             label: "موعد المقابلة",
             renderValue: (row) =>
-              row?.interview_started_at?.string &&
-              new Date(row?.interview_started_at?.string).toLocaleDateString("ar-SA"),
+              formatLocalDateTime(row?.interview_started_at),
           },
           {
             key: "status.value",

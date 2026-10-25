@@ -12,6 +12,7 @@ import { SvgColor } from "@Components/SvgColor/SvgColor";
 import { Grid, IconButton, Stack, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const notificationCards = {
   total: {
@@ -115,9 +116,7 @@ export default function Notifications() {
             key: "created_at.human",
             label: "التاريخ",
             nowrap: true,
-            renderValue: (row) =>
-              row?.created_at?.string &&
-              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
 
           {

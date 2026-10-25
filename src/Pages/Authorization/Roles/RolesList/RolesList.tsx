@@ -9,6 +9,7 @@ import { Button, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 export default function RolesList() {
   const toast = useToaster();
@@ -64,9 +65,7 @@ export default function RolesList() {
           {
             key: "created_at.human",
             label: "تاريخ الإنشاء",
-            renderValue: (row) =>
-              row?.created_at?.string &&
-              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
           {
             key: "actions",

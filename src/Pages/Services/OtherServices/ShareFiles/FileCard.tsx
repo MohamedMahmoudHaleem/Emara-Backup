@@ -3,7 +3,6 @@ import {
   favoriteShareFileService,
   unfavoriteShareFileService,
 } from "@/services/shareFiles";
-import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import DeleteDialogue from "@Components/DeleteDialogue";
 import SettingsButton from "@Components/SettingsButton";
@@ -12,6 +11,7 @@ import { Avatar, Box, IconButton, styled, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { type ShareFile } from "./shareFiles.types";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",
@@ -203,7 +203,7 @@ export default function FileCard({ file, onRefetch }: Props) {
             <AttendingBox>
               <SvgColor src="/assets/images/icons/calendar.svg" width={14} />
               <Typography fontWeight={500} variant="caption">
-                {getArabicDate(file.created_at.date)}
+                {formatLocalDate(file.created_at)}
               </Typography>
             </AttendingBox>
 

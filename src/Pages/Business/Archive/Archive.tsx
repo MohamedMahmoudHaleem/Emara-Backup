@@ -21,6 +21,7 @@ import { TArchiveRequest } from "./archive.types";
 import ArchiveCharts from "./ArchiveCharts/ArchiveCharts";
 import CreateArchiveModal from "./components/CreateArchiveModal";
 import EditArchiveRequestModal from "./components/EditArchiveModal/EditArchiveRequestModal";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const archiveCounts = {
   total: {
@@ -143,9 +144,7 @@ export default function Archive() {
           {
             key: "archived_at.human",
             label: "تاريخ الأرشفة",
-            renderValue: (row) =>
-              row?.archived_at?.string &&
-              new Date(row?.archived_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.archived_at),
           },
           {
             key: "status.value",

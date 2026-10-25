@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { StaticPageContent } from "./components/StaticPageContent";
 import { StaticPageHeader } from "./components/StaticPageHeader";
 import { useStaticPageForm } from "./use-form";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const STATIC_PAGES_PATH = "/unit-management/content/static-pages";
 
@@ -63,7 +64,7 @@ export default function CreateStaticPage({
             component="span"
             color="text.secondary"
           >
-            تاريخ النشر: {data?.data?.published_at?.human ?? "--"}
+            تاريخ النشر: {formatLocalDate(data?.data?.published_at) ?? "--"}
           </Typography>
         </Stack>
       ) : null}

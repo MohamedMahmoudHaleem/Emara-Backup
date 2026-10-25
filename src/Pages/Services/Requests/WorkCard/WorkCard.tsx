@@ -20,6 +20,7 @@ import { type TWorkCardRequest } from "./workCard.type";
 import WorkCardCharts from "./WorkCardCharts/WorkCardCharts";
 import CreateWorkCardRequestModal from "./WorkCardModals/CreateWorkCardRequestModal";
 import EditWorkCardRequestModal from "./WorkCardModals/EditWorkCardModal/EditWorkCardRequestModal";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const workCardCounts = {
   total: {
@@ -147,9 +148,7 @@ export default function WorkCard() {
           {
             key: "created_at.human",
             label: "تاريخ الطلب",
-            renderValue: (row) =>
-              row?.created_at?.string &&
-              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
           { key: "type.label", label: "نوع الطلب" },
           {

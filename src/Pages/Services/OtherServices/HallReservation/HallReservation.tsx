@@ -21,6 +21,10 @@ import CreateHallReservationModal from "./HallReservationForms/CreateHallReserva
 import ShowHallReservationModal from "./HallReservationForms/ShowHallReservation/ShowHallReservationModal";
 import HallReservationCharts from "./HallReservationCharts/HallReservationCharts";
 import { IHallReservation } from "./types/hallReservation.type";
+import {
+  formatLocalDate,
+  formatLocalTime,
+} from "@/utils/helpers/formatLocalDate";
 
 const requestCounts = {
   total: {
@@ -164,27 +168,18 @@ export default function HallReservation() {
           {
             key: "created_at.date",
             label: "تاريخ الطلب",
-            renderValue: (row) =>
-              row?.created_at?.string &&
-              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
           { key: "hall.name", label: "اسم القاعة" },
           {
             key: "reserved_at.date",
             label: "تاريخ حجز القاعة",
-            renderValue: (row) =>
-              row?.reserved_at?.string &&
-              new Date(row?.reserved_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.reserved_at),
           },
           {
             key: "reserved_at.time",
             label: "وقت حجز القاعة",
-            renderValue: (row) =>
-              row?.reserved_at?.string &&
-              new Date(row?.reserved_at?.string).toLocaleTimeString("ar-SA", {
-                hour: "numeric",
-                minute: "2-digit",
-              }),
+            renderValue: (row) => formatLocalTime(row?.reserved_at),
           },
           { key: "people_count", label: "عدد أشخاص" },
           {

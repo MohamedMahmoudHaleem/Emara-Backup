@@ -4,6 +4,7 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type Props = {
   item: any;
@@ -106,7 +107,7 @@ export function CircularCard({ item }: Props) {
               width={12}
               src="/assets/images/icons/calendar.svg"
             />
-            {item?.published_at?.human}
+            {formatLocalDate(item?.published_at)}
           </Typography>
 
           {item.is_most_used && (

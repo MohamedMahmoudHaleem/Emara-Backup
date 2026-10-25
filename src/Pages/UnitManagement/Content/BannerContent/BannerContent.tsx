@@ -17,6 +17,7 @@ import { useState } from "react";
 import { IBanner } from "./bannerContent.type";
 import BannerEditModal from "./BannerContentForms/BannerContentUpdate/BannerEditModal";
 import CreateBannerModal from "./BannerContentForms/CreateBannerModal";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const bannerCounts = [
   {
@@ -160,9 +161,7 @@ export default function BannerContent() {
           {
             key: "published_at.human",
             label: "تاريخ النشر",
-            renderValue: (row) =>
-              row?.published_at?.string &&
-              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.published_at),
           },
           {
             key: "is_published",

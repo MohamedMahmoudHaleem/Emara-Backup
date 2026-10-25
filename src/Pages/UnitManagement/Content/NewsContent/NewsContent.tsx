@@ -17,6 +17,7 @@ import { useState } from "react";
 import { INewsContent } from "./newsContent.type";
 import CreateNewsContentModal from "./NewsContentForms/CreateNewsContentModal";
 import NewsContentEditModal from "./NewsContentForms/NewsContentUpdate/NewsContentEditModal";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const newsCounts = [
   {
@@ -170,9 +171,7 @@ export default function NewsContent() {
           {
             key: "published_at.human",
             label: "تاريخ النشر",
-            renderValue: (row) =>
-              row?.published_at?.string &&
-              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.published_at),
           },
           {
             key: "is_published",

@@ -20,6 +20,10 @@ import CreateHospitalityRequestModal from "./HospitalityRequestModals/CreateHosp
 import EditHospitalityRequestModal from "./HospitalityRequestModals/EditHospitalityRequestModal/EditHospitalityRequestModal";
 import HospitalityRequestCharts from "./HospitalityRequestCharts/HospitalityRequestCharts";
 import { THospitalityRequest } from "./hospitalityRequest.type";
+import {
+  formatLocalDate,
+  formatLocalTime,
+} from "@/utils/helpers/formatLocalDate";
 
 const hospitalityCounts = {
   total: {
@@ -136,26 +140,17 @@ export default function HospitalityRequest() {
           {
             key: "created_at.human",
             label: "تاريخ الطلب",
-            renderValue: (row) =>
-              row?.created_at?.string &&
-              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
           {
             key: "reserved_at.human",
             label: "تاريخ الضيافة",
-            renderValue: (row) =>
-              row?.reserved_at?.string &&
-              new Date(row?.reserved_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.reserved_at),
           },
           {
             key: "reserved_at.time",
             label: "وقت الضيافة",
-            renderValue: (row) =>
-              row?.reserved_at?.string &&
-              new Date(row?.reserved_at?.string).toLocaleTimeString("ar-SA", {
-                hour: "numeric",
-                minute: "2-digit",
-              }),
+            renderValue: (row) => formatLocalTime(row?.reserved_at),
           },
           { key: "number_of_people", label: "عدد الاشخاص" },
           {

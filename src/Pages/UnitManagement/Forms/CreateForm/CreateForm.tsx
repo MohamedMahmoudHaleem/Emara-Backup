@@ -10,6 +10,7 @@ import { InputElementsPanel } from "./components/InputsElementsPanel";
 import { InputSettingsPanel } from "./components/InputSettingsPanel";
 import MainInformation from "./components/MainInformation";
 import { useFormForm } from "./use-form";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 /** Width of the inputs column in the design (1144 - two 270px panels - gaps). */
 const MIDDLE_COLUMN_WIDTH = 564;
@@ -81,7 +82,7 @@ export default function CreateForm({
             component="span"
             color="text.secondary"
           >
-            تاريخ الطلب: {data?.data?.published_at?.human ?? "--"}
+            تاريخ الطلب: {formatLocalDate(data?.data?.published_at) ?? "--"}
           </Typography>
         </Stack>
       ) : null}

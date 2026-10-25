@@ -20,6 +20,7 @@ import MaintenanceCharts from "./MaintenanceCharts/MaintenanceCharts";
 import CreateMaintenanceRequestModal from "./MaintenanceModals/CreateMaintenanceRequestModal";
 import EditMaintenanceRequestModal from "./MaintenanceModals/EditMaintenanceModal/EditMaintenanceRequestModal";
 import { TMaintenanceRequest } from "./maintenance.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const maintenanceCounts = {
   total: {
@@ -148,9 +149,7 @@ export default function Maintenance() {
           {
             key: "created_at.human",
             label: "تاريخ الطلب",
-            renderValue: (row) =>
-              row?.created_at?.string &&
-              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
           { key: "type.label", label: "نوع الصيانة" },
           { key: "level.label", label: "مستوي الأهميه" },

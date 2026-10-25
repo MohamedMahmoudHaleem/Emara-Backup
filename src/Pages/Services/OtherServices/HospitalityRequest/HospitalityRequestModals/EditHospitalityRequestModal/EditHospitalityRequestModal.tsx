@@ -7,6 +7,7 @@ import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { THospitalityRequest } from "../../hospitalityRequest.type";
 import EditHospitalityForm from "./EditHospitalityForm";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type Props = {
   open: {
@@ -60,7 +61,7 @@ export default function EditHospitalityRequestModal({
                 تاريخ الطلب :
               </Typography>
               <Typography color="#6C737F" variant="body2">
-                {request?.created_at?.human}
+                {formatLocalDate(request?.created_at)}
               </Typography>
             </Box>
           </Box>

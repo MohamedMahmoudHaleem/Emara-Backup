@@ -6,6 +6,7 @@ import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { IEmirateModel } from "../emirateModel.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type Props = { model: IEmirateModel };
 
@@ -120,7 +121,7 @@ export default function ModelCard({ model }: Props) {
             width={12}
             src="/assets/images/icons/calendar.svg"
           />
-          {model.updated_at.human}
+          {formatLocalDate(model.updated_at)}
         </Typography>
         {model.is_most_used && (
           <Typography

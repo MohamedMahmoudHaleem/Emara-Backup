@@ -20,6 +20,10 @@ import CreateMediaCoverageModal from "./MediaCoverageModals/CreateMediaCoverageM
 import EditMediaCoverageModal from "./MediaCoverageModals/EditMediaCoverageModal/EditMediaCoverageModal";
 import MediaCoverageCharts from "./MediaCoverageCharts/MediaCoverageCharts";
 import { TMediaCoverage } from "./mediaCoverage.type";
+import {
+  formatLocalDate,
+  formatLocalTime,
+} from "@/utils/helpers/formatLocalDate";
 
 const mediaCounts = {
   total: {
@@ -155,26 +159,17 @@ export default function MediaCoverage() {
               {
                 key: "created_at.date",
                 label: "تاريخ الطلب",
-                renderValue: (row) =>
-                  row?.created_at?.string &&
-                  new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+                renderValue: (row) => formatLocalDate(row?.created_at),
               },
               {
                 key: "coverage_at.date",
                 label: "تاريخ التغطية الإعلامية",
-                renderValue: (row) =>
-                  row?.coverage_at?.string &&
-                  new Date(row?.coverage_at?.string).toLocaleDateString("ar-SA"),
+                renderValue: (row) => formatLocalDate(row?.coverage_at),
               },
               {
                 key: "coverage_at.time",
                 label: "وقت التغطية الإعلامية",
-                renderValue: (row) =>
-                  row?.coverage_at?.string &&
-                  new Date(row?.coverage_at?.string).toLocaleTimeString("ar-SA", {
-                    hour: "numeric",
-                    minute: "2-digit",
-                  }),
+                renderValue: (row) => formatLocalTime(row?.coverage_at),
               },
               { key: "number_of_people", label: "عدد الأشخاص" },
               {

@@ -17,6 +17,7 @@ import { useState } from "react";
 import { IFAQContent } from "./faqContent.type";
 import CreateFAQModal from "./FAQContentForms/CreateFAQModal";
 import FAQEditModal from "./FAQContentForms/FAQContentUpdate/FAQEditModal";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const faqCounts = [
   {
@@ -173,9 +174,7 @@ export default function FAQContent() {
           {
             key: "published_at.human",
             label: "تاريخ النشر",
-            renderValue: (row) =>
-              row?.published_at?.string &&
-              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.published_at),
           },
           {
             key: "is_published",

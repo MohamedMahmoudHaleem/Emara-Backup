@@ -21,6 +21,10 @@ import CreateWebAppRequestModal from "./WebExAppRequestModal/CreateWebAppRequest
 import EditWebExModal from "./WebExAppRequestModal/EditWebExAppModal/EditWebExModal";
 import WebExAppCharts from "./WebExAppCharts/WebExAppCharts";
 import { TWebExAppMeetingRequest } from "./WebExAppTypes";
+import {
+  formatLocalDate,
+  formatLocalTime,
+} from "@/utils/helpers/formatLocalDate";
 
 const WebExAppDataCounts = {
   total: {
@@ -139,27 +143,18 @@ export default function WebExApp() {
           {
             key: "created_at.date",
             label: "تاريخ الطلب",
-            renderValue: (row) =>
-              row?.created_at?.string &&
-              new Date(row?.created_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
           { key: "title", label: "عنوان الاجتماع" },
           {
             key: "meeting_at.date",
             label: "تاريخ الاجتماع",
-            renderValue: (row) =>
-              row?.meeting_at?.string &&
-              new Date(row?.meeting_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.meeting_at),
           },
           {
             key: "meeting_at.time",
             label: "وقت الاجتماع",
-            renderValue: (row) =>
-              row?.meeting_at?.string &&
-              new Date(row?.meeting_at?.string).toLocaleTimeString("ar-SA", {
-                hour: "numeric",
-                minute: "2-digit",
-              }),
+            renderValue: (row) => formatLocalTime(row?.meeting_at),
           },
           {
             key: "status.value",

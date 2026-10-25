@@ -17,6 +17,7 @@ import { useState } from "react";
 import { IRule } from "./rulesContent.type";
 import CreateRuleModal from "./RulesContentForms/CreateRuleModal";
 import RuleEditModal from "./RulesContentForms/RulesContentUpdate/RuleEditModal";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const rulesCounts = [
   {
@@ -162,9 +163,7 @@ export default function RulesContent() {
           {
             key: "published_at.human",
             label: "تاريخ النشر",
-            renderValue: (row) =>
-              row?.published_at?.string &&
-              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.published_at),
           },
           {
             key: "is_published",

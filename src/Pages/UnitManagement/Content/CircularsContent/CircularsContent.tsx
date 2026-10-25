@@ -17,6 +17,7 @@ import { useState } from "react";
 import { ICircular } from "./circularsContent.type";
 import CircularEditModal from "./CircularsContentForms/CircularsContentUpdate/CircularEditModal";
 import CreateCircularModal from "./CircularsContentForms/CreateCircularModal";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const circularsCounts = [
   {
@@ -162,9 +163,7 @@ export default function CircularsContent() {
           {
             key: "published_at.human",
             label: "تاريخ النشر",
-            renderValue: (row) =>
-              row?.published_at?.string &&
-              new Date(row?.published_at?.string).toLocaleDateString("ar-SA"),
+            renderValue: (row) => formatLocalDate(row?.published_at),
           },
           {
             key: "is_published",
