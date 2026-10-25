@@ -5,12 +5,12 @@ import { useEffect, useMemo, useRef } from "react";
 import { Color } from "@tiptap/extension-color";
 import { Highlight } from "@tiptap/extension-highlight";
 import { Image } from "@tiptap/extension-image";
+import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { Subscript } from "@tiptap/extension-subscript";
 import { Superscript } from "@tiptap/extension-superscript";
 import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
 import { TextAlign } from "@tiptap/extension-text-align";
 import { TextStyle } from "@tiptap/extension-text-style";
-import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { Placeholder } from "@tiptap/extensions";
 import StarterKit from "@tiptap/starter-kit";
 
@@ -45,6 +45,8 @@ export function RichTextEditor({
   showToolbar = true,
   onImageUpload,
   onImageDelete,
+  boxSx,
+  padding = "12px",
 }: RichTextEditorProps) {
   /** The images currently in the document, mapped by their file id. */
   const trackedImagesRef = useRef<Map<string, string>>(new Map());
@@ -100,9 +102,9 @@ export function RichTextEditor({
     [],
   );
 
-  const collectImages = (editorInstance: NonNullable<
-    ReturnType<typeof useEditor>
-  >) => {
+  const collectImages = (
+    editorInstance: NonNullable<ReturnType<typeof useEditor>>,
+  ) => {
     const images = new Map<string, string>();
 
     editorInstance.state.doc.descendants((node) => {
@@ -146,7 +148,7 @@ export function RichTextEditor({
     },
     editorProps: {
       attributes: {
-        style: `min-height: ${minHeight}px; border: none; padding: 12px; outline: none;`,
+        style: `min-height: ${minHeight}px; border: none; padding: ${padding}; outline: none;`,
         class: "tiptap-editor", // Helps styling placeholder
       },
     },
@@ -188,6 +190,7 @@ export function RichTextEditor({
         border: "1px solid rgba(229, 231, 235, 1)",
         borderRadius: "8px",
         mt: 2,
+        ...boxSx,
       }}
     >
       {showToolbar ? (

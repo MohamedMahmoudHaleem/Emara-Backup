@@ -1,5 +1,5 @@
 import Loader from "@/Components/Loader";
-import Markdown from "@/Components/MarkDown/Markdown";
+import { RichTextEditor } from "@/Components/RichTextEditor";
 import SectionTitle from "@/Components/SectionTitle";
 import { showEmployeeStaticPageService } from "@/services/content/employeeStaticPages";
 import { Box, Typography } from "@mui/material";
@@ -44,7 +44,14 @@ export default function DynamicPage() {
           p: { xs: 2, md: 3 },
         }}
       >
-        <Markdown value={page.content} />
+        <RichTextEditor
+          value={page?.content}
+          editable={false}
+          showToolbar={false}
+          minHeight={240}
+          boxSx={{ border: "none", m: 0, p: 0 }}
+          padding={"0px"}
+        />
       </Box>
     </Box>
   );

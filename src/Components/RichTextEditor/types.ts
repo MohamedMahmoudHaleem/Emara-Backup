@@ -1,3 +1,4 @@
+import { SxProps } from "@mui/material";
 import type { Content } from "@tiptap/react";
 
 export type RichTextImageUploadResult = {
@@ -20,4 +21,6 @@ export type RichTextEditorProps = {
   onImageUpload?: (file: File) => Promise<RichTextImageUploadResult>;
   /** Called with the file id of every image removed from the editor. */
   onImageDelete?: (fileId: string | number) => void | Promise<void>;
+  boxSx?: SxProps;
+  padding?: string | number;
 };
