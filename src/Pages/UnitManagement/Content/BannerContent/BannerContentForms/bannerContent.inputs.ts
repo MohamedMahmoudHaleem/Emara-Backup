@@ -17,7 +17,7 @@ export const bannerContentInputs: IFormInput[] = [
   },
   {
     type: "text",
-    name: "content",
+    name: "description",
     label: "محتوى البانر",
     placeholder: "محتوى البانر",
     rows: 3,
