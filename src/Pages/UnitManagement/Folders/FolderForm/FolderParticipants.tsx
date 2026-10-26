@@ -1,7 +1,6 @@
 import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
 import CustomSelect from "@/Components/CustomSelect";
 import { SvgColor } from "@/Components/SvgColor";
-import { getDepartmentsOptionsService } from "@/services/department";
 import { getFolderParticipantsService } from "@/services/folders";
 import { Box, Button, IconButton, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
@@ -13,14 +12,13 @@ import {
 } from "react-hook-form";
 import { FOLDER_PERMISSIONS, IFolderParticipant } from "../folder.type";
 import { departmentParticipantsQuery } from "./participants.utils";
+import useFileDepartmentsOptions from "./useFileDepartmentsOptions";
 
 type TParticipantsForm = {
   department_id?: number;
   department_permission?: string;
   participants?: { user_id?: number; permission?: string }[];
 };
-
-type TSelectOption = { label: string; value: number };
 
 type Props = {
   /** folders and files have different permission options */
@@ -78,10 +76,7 @@ export default function FolderParticipants({
   const searchDepartmentId = departmentId || fallbackDepartmentId || undefined;
   const participants = useWatch({ control, name: "participants" });
 
-  const { data: departmentsOptions } = useQuery<TSelectOption[]>({
-    queryKey: ["get-departments-select-options"],
-    queryFn: () => getDepartmentsOptionsService(),
-  });
+  const departmentsOptions = useFileDepartmentsOptions();
 
   const { data: departmentUsers } = useQuery({
     ...departmentParticipantsQuery(departmentId),

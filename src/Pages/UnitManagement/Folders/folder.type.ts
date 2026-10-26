@@ -97,3 +97,12 @@ export interface INodePermission {
   created_by: INodeOwner;
   created_at: IDateTime;
 }
+
+export interface IFileDepartment {
+  id: number;
+  name: string;
+  is_manager: boolean;
+  storage: number;
+  used_storage: number;
+  free_storage: number;
+}

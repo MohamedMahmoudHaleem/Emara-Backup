@@ -160,3 +160,11 @@ export const downloadNodeService = async ({ id }: { id: number | string }) => {
   });
   return data;
 };
+
+// the departments available in the files module
+export const getFileDepartmentsService = async () => {
+  const { data } = await getRequest({
+    endPoint: "files/departments",
+  });
+  return data;
+};
