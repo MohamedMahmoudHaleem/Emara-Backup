@@ -10,7 +10,7 @@ import {
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Button, Chip, IconButton, Stack, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { format } from "date-fns";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { ITemporaryRole } from "../employee.type";
@@ -20,9 +20,6 @@ type TModal = {
   type: "form" | "delete" | null;
   temporaryRole?: ITemporaryRole | null;
 };
-
-const formatDate = (value?: string) =>
-  value ? format(new Date(value), "d/M/yyyy") : "-";
 
 export default function TemporaryRoles() {
   const { employeeId } = useParams();
@@ -119,14 +116,14 @@ export default function TemporaryRoles() {
             key: "started_at",
             label: "تاريخ بداية الصلاحية",
             renderValue: (row) => (
-              <Typography>{formatDate(row?.started_at?.string)}</Typography>
+              <Typography>{formatLocalDate(row?.started_at) ?? "-"}</Typography>
             ),
           },
           {
             key: "ended_at",
             label: "تاريخ نهاية الصلاحية",
             renderValue: (row) => (
-              <Typography>{formatDate(row?.ended_at?.string)}</Typography>
+              <Typography>{formatLocalDate(row?.ended_at) ?? "-"}</Typography>
             ),
           },
           {

@@ -5,6 +5,7 @@ import {
   StepColor,
 } from "@/Pages/UnitManagement/Workflow/statusColor.enum";
 import { Avatar, Box, Grid, Stack, Typography } from "@mui/material";
+import { formatLocalDateTime } from "@/utils/helpers/formatLocalDate";
 
 type Props = { steps: any[] };
 
@@ -108,7 +109,9 @@ const Step = ({ step }: { step: any }) => {
         </Stack>
         <Stack direction="row" gap={1} alignItems={"center"} mt={2}>
           <img src="/assets/images/icons/calendar.svg" alt="" />
-          <Typography fontWeight={700}>{step?.created_at?.human}</Typography>
+          <Typography fontWeight={700}>
+            {formatLocalDateTime(step?.created_at)}
+          </Typography>
         </Stack>
       </Grid>
     </Grid>

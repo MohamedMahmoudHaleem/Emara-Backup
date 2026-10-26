@@ -9,6 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import TextMessageModal from "./TextMessageModal";
 import { ITextMessage } from "./message.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const messagesCount = {
   total: {
@@ -132,7 +133,11 @@ export default function TextMessages() {
             ),
           },
           { key: "sender_name", label: "اسم المُرسل" },
-          { key: "created_at.date", label: "تاريخ الإرسال" },
+          {
+            key: "created_at.date",
+            label: "تاريخ الإرسال",
+            renderValue: (row) => formatLocalDate(row?.created_at),
+          },
           {
             key: "actions",
             label: "الإجراءات",

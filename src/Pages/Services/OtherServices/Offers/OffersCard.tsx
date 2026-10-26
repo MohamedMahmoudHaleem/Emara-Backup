@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import OfferDetailsModal from "./OfferDetailsModal";
 import Ratings from "./components/Ratings";
 import { type OfferListItem } from "./offers.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",
@@ -80,7 +81,7 @@ export default function OffersCard({ offer }: OffersCardProps) {
             <AttendingBox>
               <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
               <Typography fontWeight={400} variant="subtitle2">
-                ساري حتى: {offer.expired_at?.human ?? "--"}
+                ساري حتى: {formatLocalDate(offer.expired_at) ?? "--"}
               </Typography>
             </AttendingBox>
           </Box>

@@ -3,6 +3,7 @@ import { SvgColor } from "@/Components/SvgColor/SvgColor";
 import TitleChip from "@/Components/TitleChip";
 import { Box, Typography } from "@mui/material";
 import { ITextMessage } from "./message.type";
+import { formatLocalDate, formatLocalTime } from "@/utils/helpers/formatLocalDate";
 
 type Props = {
   open: boolean;
@@ -43,14 +44,14 @@ export default function TextMessageModal({ open, onClose, message }: Props) {
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <SvgColor src="/assets/images/icons/calendar.svg" />
             <Typography variant="button">
-              {message?.created_at?.date || "-"}
+              {formatLocalDate(message?.created_at) || "-"}
             </Typography>
           </Box>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <SvgColor src="/assets/images/icons/timing.svg" />
             <Typography variant="button">
-              {message?.created_at?.time || "-"}
+              {formatLocalTime(message?.created_at) || "-"}
             </Typography>
           </Box>
         </Box>

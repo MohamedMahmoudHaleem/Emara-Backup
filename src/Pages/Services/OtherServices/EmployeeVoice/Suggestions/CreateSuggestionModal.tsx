@@ -27,6 +27,7 @@ import {
     type CreateSuggestionFormValues,
     type SuggestionDetailsResponse,
 } from "./suggestions.types";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const typeOptions = [
   { value: "technical_development", label: "تطوير تقني" },
@@ -280,7 +281,7 @@ export default function CreateSuggestionModal({
               تاريخ الطلب :
             </Typography>
             <Typography color="#6C737F" variant="body2">
-              {suggestion.created_at?.human ?? "--"}
+              {formatLocalDate(suggestion.created_at) ?? "--"}
             </Typography>
           </Stack>
         </Stack>

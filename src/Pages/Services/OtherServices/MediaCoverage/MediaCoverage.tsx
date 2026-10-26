@@ -20,6 +20,10 @@ import CreateMediaCoverageModal from "./MediaCoverageModals/CreateMediaCoverageM
 import EditMediaCoverageModal from "./MediaCoverageModals/EditMediaCoverageModal/EditMediaCoverageModal";
 import MediaCoverageCharts from "./MediaCoverageCharts/MediaCoverageCharts";
 import { TMediaCoverage } from "./mediaCoverage.type";
+import {
+  formatLocalDate,
+  formatLocalTime,
+} from "@/utils/helpers/formatLocalDate";
 
 const mediaCounts = {
   total: {
@@ -152,9 +156,21 @@ export default function MediaCoverage() {
             title="الطلبات"
             columns={[
               { key: "id", label: "رقم الطلب" },
-              { key: "created_at.date", label: "تاريخ الطلب" },
-              { key: "coverage_at.date", label: "تاريخ التغطية الإعلامية" },
-              { key: "coverage_at.time", label: "وقت التغطية الإعلامية" },
+              {
+                key: "created_at.date",
+                label: "تاريخ الطلب",
+                renderValue: (row) => formatLocalDate(row?.created_at),
+              },
+              {
+                key: "coverage_at.date",
+                label: "تاريخ التغطية الإعلامية",
+                renderValue: (row) => formatLocalDate(row?.coverage_at),
+              },
+              {
+                key: "coverage_at.time",
+                label: "وقت التغطية الإعلامية",
+                renderValue: (row) => formatLocalTime(row?.coverage_at),
+              },
               { key: "number_of_people", label: "عدد الأشخاص" },
               {
                 key: "status.value",

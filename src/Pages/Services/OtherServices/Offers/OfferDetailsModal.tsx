@@ -9,6 +9,7 @@ import { SvgColor } from "../../../../Components/SvgColor";
 import TitleChip from "../../../../Components/TitleChip";
 import Ratings from "./components/Ratings";
 import { type OfferDetails } from "./offers.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type Props = { open: boolean; onClose: () => void; offerId: number };
 
@@ -134,7 +135,7 @@ export default function OfferDetailsModal({ open, onClose, offerId }: Props) {
                     color: "#6C737F",
                   }}
                 >
-                  ساري حتى : {offer.expired_at?.human ?? "--"}
+                  ساري حتى : {formatLocalDate(offer.expired_at) ?? "--"}
                 </Typography>
               </Box>
             </Box>

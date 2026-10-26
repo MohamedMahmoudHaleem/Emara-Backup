@@ -20,6 +20,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import QuestionnairesCharts from "./QuestionnairesCharts/QuestionnairesCharts";
 import { IQuestionnaire } from "./types/questionnaires.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const countCards = {
   total: {
@@ -192,7 +193,7 @@ export default function Questionnaires() {
           rows={data?.data?.questionnaires?.map(
             (questionnaire: IQuestionnaire) => ({
               id: questionnaire.id,
-              created_at: questionnaire.created_at.human,
+              created_at: formatLocalDate(questionnaire.created_at),
               title: questionnaire.title,
               status: (
                 <StatusChip

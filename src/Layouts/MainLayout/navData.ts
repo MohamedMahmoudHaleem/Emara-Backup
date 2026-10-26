@@ -23,6 +23,11 @@ export type NavItem =
 export const navData = (
   abilities: TAbilities,
   tickets: { id: number; title: string }[] = [],
+  staticPages: {
+    id: number;
+    title: string;
+    abilities?: { view: boolean };
+  }[] = [],
 ): NavItem[] => [
   { label: "الرئيسية", path: "/", icon: "nav/home.svg" },
   {
@@ -57,21 +62,6 @@ export const navData = (
         label: "الطلبات",
         path: "/requests",
         children: [
-          {
-            label: "بطاقة عمل",
-            path: "/work-card",
-            canView: abilities?.business_cards?.view_any,
-          },
-          {
-            label: "صيانه",
-            path: "/maintenance",
-            canView: abilities?.maintenance_requests?.view_any,
-          },
-          {
-            label: "دعم فني",
-            path: "/technical-support",
-            canView: abilities?.technical_support_requests?.view_any,
-          },
           ...tickets.map((ticket) => ({
             label: ticket?.title,
             path: `/tickets/${ticket?.id}`,
@@ -164,16 +154,20 @@ export const navData = (
       },
     ],
   },
-
   {
-    label: "الأعمال",
-    icon: "nav/suit-case.svg",
-    path: "/business",
-    // children: [
-    //   { label: "تسهيل الموارد", path: "/facilitating-resources" },
-    //   { label: "الرسائل النصية", path: "/text-messages" },
-    //   { label: "الأرشفة", path: "/archive" },
-    // ],
+    label: "المحتوى",
+    icon: "smart.svg",
+    path: "/content",
+    canView:
+      abilities?.manager?.news_articles?.view_any ||
+      abilities?.manager?.banners?.view_any ||
+      abilities?.manager?.regulations?.guidelines?.view_any ||
+      abilities?.manager?.regulations?.decisions?.view_any ||
+      abilities?.manager?.regulations?.circulars?.view_any ||
+      abilities?.manager?.regulations?.policies?.view_any ||
+      abilities?.manager?.regulations?.rules?.view_any ||
+      abilities?.manager?.static_pages?.view_any ||
+      abilities?.manager?.faqs?.view_any,
   },
   {
     label: "الأدلة و اللوائح",
@@ -236,11 +230,6 @@ export const navData = (
         canView: abilities?.departments?.view_any,
       },
       {
-        label: "المحتوى",
-        path: "/content",
-        // canView: abilities?.manager?.tickets?.view_any,
-      },
-      {
         label: "مسارات العمل",
         path: "/workflow",
         canView: abilities?.workflows?.view_any,
@@ -268,6 +257,12 @@ export const navData = (
     icon: "file-settings.svg",
     canView: abilities?.reviewer?.tickets?.view_any,
   },
+
+  ...staticPages.map((page) => ({
+    label: page?.title,
+    path: `/pages/${page?.id}`,
+    canView: page?.abilities?.view,
+  })),
 ];
 
 export type NavAction = {

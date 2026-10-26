@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { TWorkCardRequest } from "../../workCard.type";
 import EditWorkCardForm from "./EditWorkCardForm";
 import StatusChip from "@/Components/StatusChip";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type Props = {
   open: {
@@ -59,7 +60,7 @@ export default function EditWorkCardRequestModal({
                 تاريخ الطلب :
               </Typography>
               <Typography color="#6C737F" variant="body2">
-                {request?.created_at?.human}
+                {formatLocalDate(request?.created_at)}
               </Typography>
             </Box>
           </Box>

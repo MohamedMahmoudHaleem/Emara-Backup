@@ -60,7 +60,7 @@ export default function DoughnutChartWithPercentage({
               color: "#161616",
             }}
           >
-            {percentage ? `${percentage ?? 0}%` : "0%"}
+            {percentage ? `${percentage ?? 0}%` : ""}
           </text>
         )}
       </PieChart>

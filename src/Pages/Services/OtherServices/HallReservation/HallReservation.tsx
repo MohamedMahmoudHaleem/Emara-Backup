@@ -21,6 +21,10 @@ import CreateHallReservationModal from "./HallReservationForms/CreateHallReserva
 import ShowHallReservationModal from "./HallReservationForms/ShowHallReservation/ShowHallReservationModal";
 import HallReservationCharts from "./HallReservationCharts/HallReservationCharts";
 import { IHallReservation } from "./types/hallReservation.type";
+import {
+  formatLocalDate,
+  formatLocalTime,
+} from "@/utils/helpers/formatLocalDate";
 
 const requestCounts = {
   total: {
@@ -161,10 +165,22 @@ export default function HallReservation() {
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at.date", label: "تاريخ الطلب" },
+          {
+            key: "created_at.date",
+            label: "تاريخ الطلب",
+            renderValue: (row) => formatLocalDate(row?.created_at),
+          },
           { key: "hall.name", label: "اسم القاعة" },
-          { key: "reserved_at.date", label: "تاريخ حجز القاعة" },
-          { key: "reserved_at.time", label: "وقت حجز القاعة" },
+          {
+            key: "reserved_at.date",
+            label: "تاريخ حجز القاعة",
+            renderValue: (row) => formatLocalDate(row?.reserved_at),
+          },
+          {
+            key: "reserved_at.time",
+            label: "وقت حجز القاعة",
+            renderValue: (row) => formatLocalTime(row?.reserved_at),
+          },
           { key: "people_count", label: "عدد أشخاص" },
           {
             key: "status.value",

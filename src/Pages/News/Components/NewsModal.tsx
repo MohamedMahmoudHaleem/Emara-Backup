@@ -2,6 +2,7 @@ import CustomModal from "@Components/CustomModal";
 import Markdown from "@Components/MarkDown/Markdown";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Typography } from "@mui/material";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type Props = { open?: any; onClose: () => void };
 
@@ -29,7 +30,7 @@ export default function NewsModal({ open, onClose }: Props) {
           src="/assets/images/icons/calendar.svg"
         />
         <Typography color="text.secondary" variant="body2">
-          {open?.published_at?.string}
+          {formatLocalDate(open?.published_at)}
         </Typography>
       </Box>
 

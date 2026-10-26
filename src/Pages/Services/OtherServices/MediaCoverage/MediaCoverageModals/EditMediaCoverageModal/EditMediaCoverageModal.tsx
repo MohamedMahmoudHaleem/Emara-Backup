@@ -7,6 +7,7 @@ import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { TMediaCoverage } from "../../mediaCoverage.type";
 import EditMediaCoverageForm from "./EditMediaCoverageForm";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type Props = {
   open: {
@@ -64,7 +65,7 @@ export default function EditMediaCoverageModal({
                 تاريخ الطلب :
               </Typography>
               <Typography color="#6C737F" variant="body2">
-                {data?.created_at?.human}
+                {formatLocalDate(data?.created_at)}
               </Typography>
             </Box>
           </Box>

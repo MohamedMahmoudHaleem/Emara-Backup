@@ -19,6 +19,7 @@ import { useState } from "react";
 import CreateTechnicalSupportRequestModal from "./TechnicalSupportModals/CreateTechnicalSupportRequestModal";
 import EditTechnicalSupportRequestModal from "./TechnicalSupportModals/EditTechnicalSupportRequestModal";
 import TechnicalSupportCharts from "./TechnicalSupportCharts/TechnicalSupportCharts";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const techCount = {
   total: {
@@ -133,7 +134,11 @@ export default function TechnicalSupport() {
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at.string", label: "تاريخ الطلب" },
+          {
+            key: "created_at.string",
+            label: "تاريخ الطلب",
+            renderValue: (row) => formatLocalDate(row?.created_at),
+          },
           { key: "type.label", label: "نوع المشكلة" },
           { key: "level.label", label: "مستوي الأهميه" },
           {

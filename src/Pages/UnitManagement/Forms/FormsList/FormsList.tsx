@@ -17,6 +17,7 @@ import { Box, Button, Grid, IconButton, Stack } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const formsCounts = [
   {
@@ -143,7 +144,11 @@ export default function FormsList() {
               />
             ),
           },
-          { key: "published_at.human", label: "تاريخ النشر" },
+          {
+            key: "published_at.human",
+            label: "تاريخ النشر",
+            renderValue: (row) => formatLocalDate(row?.published_at),
+          },
           {
             key: "toggle",
             label: "إتاحة النموذج",

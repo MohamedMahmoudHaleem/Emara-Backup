@@ -10,6 +10,7 @@ import { QuestionnaireFormHeader } from "./components/QuestionnaireFormHeader";
 import { QuestionsBuilder } from "./components/QuestionsBuilder";
 import { QuestionSettingsPanel } from "./components/QuestionSettingsPanel";
 import { useQuestionnaireForm } from "./use-questionnaire-form";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 /** Width of the questions column in the design (1144 - two 270px panels - gaps). */
 const MIDDLE_COLUMN_WIDTH = 564;
@@ -76,7 +77,7 @@ export default function CreateQuestionnaire({
             component="span"
             color="text.secondary"
           >
-            تاريخ الطلب: {data?.data?.created_at?.human ?? "--"}
+            تاريخ الطلب: {formatLocalDate(data?.data?.created_at) ?? "--"}
           </Typography>
         </Stack>
       ) : null}

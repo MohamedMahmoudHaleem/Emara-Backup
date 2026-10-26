@@ -17,7 +17,7 @@ export const getDepartmentsService = async ({
 }) => {
   return await getRequest({
     endPoint: departmentsAPI,
-    query: { page, ...filters },
+    query: { page, ...filters, only_parents: "1" },
   });
 };
 

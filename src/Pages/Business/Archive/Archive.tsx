@@ -21,6 +21,7 @@ import { TArchiveRequest } from "./archive.types";
 import ArchiveCharts from "./ArchiveCharts/ArchiveCharts";
 import CreateArchiveModal from "./components/CreateArchiveModal";
 import EditArchiveRequestModal from "./components/EditArchiveModal/EditArchiveRequestModal";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const archiveCounts = {
   total: {
@@ -140,7 +141,11 @@ export default function Archive() {
           { key: "file_name", label: "اسم الملف" },
           { key: "size.human", label: "الحجم" },
           { key: "type.label", label: "نوع الأرشفة" },
-          { key: "archived_at.human", label: "تاريخ الأرشفة" },
+          {
+            key: "archived_at.human",
+            label: "تاريخ الأرشفة",
+            renderValue: (row) => formatLocalDate(row?.archived_at),
+          },
           {
             key: "status.value",
             label: "الحالة",

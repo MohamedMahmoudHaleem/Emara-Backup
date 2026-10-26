@@ -18,6 +18,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import TicketFormModal from "../TicketForm/TicketFormModal";
 import { ITicket } from "../ticket.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const ticketsCounts = [
   {
@@ -155,15 +156,7 @@ export default function TicketsList() {
           {
             key: "created_at.human",
             label: "تاريخ النشر",
-            // renderValue: (row) => (
-            //   <Typography>
-            //     {row?.created_at?.string
-            //       ? format(new Date(row.created_at.string), "dd MMMM yyyy", {
-            //           locale: ar,
-            //         })
-            //       : "-"}
-            //   </Typography>
-            // ),
+            renderValue: (row) => formatLocalDate(row?.created_at),
           },
           {
             key: "toggle",

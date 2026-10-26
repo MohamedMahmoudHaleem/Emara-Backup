@@ -1,6 +1,7 @@
 import { SvgColor } from "@/Components/SvgColor";
 import { Meeting } from "@/Pages/Services/OtherServices/CalendarMeetings/components/types/meeting";
 import { Box, Stack, Typography } from "@mui/material";
+import { formatLocalDate, formatLocalTime } from "@/utils/helpers/formatLocalDate";
 
 export default function UpcomingMeetings({
   upcomingMeetings,
@@ -52,8 +53,8 @@ export default function UpcomingMeetings({
                 <Box>
                   <Typography fontWeight={700}>{meeting?.title}</Typography>
                   <Typography variant="body2" fontWeight={500} mt={1}>
-                    {meeting?.scheduled_at?.date} -{" "}
-                    {meeting?.scheduled_at?.time}
+                    {formatLocalDate(meeting?.scheduled_at)} -{" "}
+                    {formatLocalTime(meeting?.scheduled_at)}
                   </Typography>
                 </Box>
               </Stack>

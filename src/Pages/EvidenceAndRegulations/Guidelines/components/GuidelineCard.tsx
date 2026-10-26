@@ -1,5 +1,6 @@
 import { downloadAttachmentService } from "@/services/attachment";
 import { downloadFile } from "@/services/downloadFile";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { SvgColor } from "@Components/SvgColor";
 import { Box, Button, Grid, Typography } from "@mui/material";
@@ -40,6 +41,7 @@ export function GuidelineCard({ item }: Props) {
           flexDirection: "column",
           gap: "1.2rem",
           borderRadius: "16px",
+          height: 1,
         }}
       >
         <Box
@@ -69,9 +71,21 @@ export function GuidelineCard({ item }: Props) {
           </Box>
         </Box>
 
-        <Box sx={{ display: "flex", flexDirection: "column", gap: ".5rem" }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: ".5rem",
+            flexGrow: 1,
+          }}
+        >
           <Typography
-            sx={{ color: "#1F2A37", fontSize: "18px", fontWeight: "700" }}
+            sx={{
+              color: "#1F2A37",
+              fontSize: "18px",
+              fontWeight: "700",
+              flexGrow: 1,
+            }}
           >
             {item.title}
           </Typography>
@@ -106,7 +120,7 @@ export function GuidelineCard({ item }: Props) {
                width={12}
                src="/assets/images/icons/calendar.svg"
              />
-             {item?.published_at?.human}
+             {formatLocalDate(item?.published_at)}
            </Typography>
 
            {item.is_most_used && (

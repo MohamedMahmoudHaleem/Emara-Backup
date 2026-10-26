@@ -5,6 +5,7 @@ import { SvgColor } from "@Components/SvgColor";
 import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import EditTechnicalSupportForm from "./EditTechnicalSupportForm";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 type TTSRequest = {
   id?: number | string;
@@ -72,7 +73,7 @@ export default function EditTechnicalSupportRequestModal({
                 تاريخ الطلب :
               </Typography>
               <Typography color="#6C737F" variant="body2">
-                {request?.created_at?.human}
+                {formatLocalDate(request?.created_at)}
               </Typography>
             </Box>
           </Box>

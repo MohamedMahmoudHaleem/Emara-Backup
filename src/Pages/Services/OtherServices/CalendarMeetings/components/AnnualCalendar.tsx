@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import { duration } from "./Meetings";
 import { Meeting } from "./types/meeting";
+import { formatLocalDate, formatLocalTime } from "@/utils/helpers/formatLocalDate";
 
 interface AnnualCalendarProps {
   scheduled: Meeting[];
@@ -206,7 +207,7 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
                               width={12}
                               src="/assets/images/icons/calendar.svg"
                             />
-                            {meeting?.scheduled_at?.date}
+                            {formatLocalDate(meeting?.scheduled_at)}
                           </Typography>
                           <Typography
                             sx={{
@@ -228,7 +229,7 @@ export default function AnnualCalendar({ scheduled }: AnnualCalendarProps) {
                               width={12}
                               src="/assets/images/icons/timing.svg"
                             />
-                            {meeting?.scheduled_at?.time}
+                            {formatLocalTime(meeting?.scheduled_at)}
                           </Typography>
                           {meeting?.reminder && (
                             <Typography

@@ -1,6 +1,5 @@
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import { deleteNoteService } from "@/services/notes";
-import { getArabicDate } from "@/utils/helpers/getArabicDate";
 import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
 import useToaster from "@/utils/hooks/useSnackbar";
 import SettingsButton from "@Components/SettingsButton";
@@ -10,6 +9,7 @@ import { Box, styled, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { TNote } from "./note.type";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const AttendingBox = styled(Box)(() => ({
   display: "flex",
@@ -150,7 +150,7 @@ export default function NoteCard({ note, openNotesModal }: NoteCardProps) {
           <AttendingBox>
             <SvgColor src={`/assets/images/icons/calendar.svg`} width={14} />
             <Typography fontWeight={500} variant="caption">
-              {getArabicDate(note?.created_at?.date)}
+              {formatLocalDate(note?.created_at)}
             </Typography>
           </AttendingBox>
           {note?.is_favorite && (

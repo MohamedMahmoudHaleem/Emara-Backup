@@ -20,6 +20,10 @@ import CreateClinicRequestModal from "./ClinicForms/CreateClinicRequestModal";
 import ShowClinicRequestModal from "./ClinicForms/ShowClinic/ShowClinicRequestModal";
 import ClinicAppointmentsCharts from "./ClinicAppointmentsCharts/ClinicAppointmentsCharts";
 import { IClinic } from "./types/clinic.type";
+import {
+  formatLocalDate,
+  formatLocalTime,
+} from "@/utils/helpers/formatLocalDate";
 
 const clinicCounts = {
   total: {
@@ -157,9 +161,21 @@ export default function ClinicAppointments() {
         title="الطلبات"
         columns={[
           { key: "id", label: "رقم الطلب" },
-          { key: "created_at.date", label: "تاريخ الطلب" },
-          { key: "reserved_at.date", label: "تاريخ حجز الموعد" },
-          { key: "reserved_at.time", label: "وقت حجز الموعد" },
+          {
+            key: "created_at.date",
+            label: "تاريخ الطلب",
+            renderValue: (row) => formatLocalDate(row?.created_at),
+          },
+          {
+            key: "reserved_at.date",
+            label: "تاريخ حجز الموعد",
+            renderValue: (row) => formatLocalDate(row?.reserved_at),
+          },
+          {
+            key: "reserved_at.time",
+            label: "وقت حجز الموعد",
+            renderValue: (row) => formatLocalTime(row?.reserved_at),
+          },
           {
             key: "status.value",
             label: "حالة الطلب",

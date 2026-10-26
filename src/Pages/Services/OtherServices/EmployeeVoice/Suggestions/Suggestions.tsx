@@ -22,6 +22,7 @@ import {
   type SuggestionRecord,
   type SuggestionsIndexResponse,
 } from "./suggestions.types";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const statusValues: StatusType[] = [
   "urgent",
@@ -172,7 +173,12 @@ export default function Suggestions() {
   const columns = useMemo(
     () => [
       { key: "id", label: "رقم الطلب" },
-      { key: "created_at.human", label: "تاريخ الطلب" },
+      {
+        key: "created_at.human",
+        label: "تاريخ الطلب",
+        renderValue: (row: Record<string, any>) =>
+          formatLocalDate(row?.created_at),
+      },
       { key: "title", label: "عنوان المبادرة" },
       { key: "type.label", label: "نوع المبادرة" },
       {

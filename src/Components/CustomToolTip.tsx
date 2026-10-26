@@ -1,6 +1,12 @@
 import Tooltip from "@mui/material/Tooltip";
 
-export default function CustomToolTip({ children, title }: any) {
+export default function CustomToolTip({
+  children,
+  title,
+}: {
+  title: string;
+  children: React.ReactElement;
+}) {
   return (
     <Tooltip
       title={title}

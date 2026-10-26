@@ -1,3 +1,4 @@
+import CustomToolTip from "@/Components/CustomToolTip";
 import DeleteDialogue from "@/Components/DeleteDialogue";
 import SettingsButton from "@/Components/SettingsButton";
 import { deleteDepartmentService } from "@/services/department";
@@ -241,13 +242,15 @@ export default function DepartmentNode({ data }: NodeProps<Node<TGraphNode>>) {
             }}
           >
             {department?.employees?.map((employee) => (
-              <Avatar
-                src={employee?.avatar?.url || ""}
-                alt={employee?.name}
-                style={{ width: 32, height: 32 }}
-              >
-                {employee?.name?.charAt(1)?.toUpperCase()}
-              </Avatar>
+              <CustomToolTip title={employee?.name}>
+                <Avatar
+                  src={employee?.avatar?.url || ""}
+                  alt={employee?.name}
+                  style={{ width: 32, height: 32 }}
+                >
+                  {employee?.name?.charAt(1)?.toUpperCase()}
+                </Avatar>
+              </CustomToolTip>
             ))}
           </AvatarGroup>
         </Box>

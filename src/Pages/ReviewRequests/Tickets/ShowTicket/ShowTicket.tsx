@@ -17,6 +17,7 @@ import CaseDetails from "./CaseDetails";
 import CaseLogs from "./CaseLogs";
 import CaseWorkflow from "./CaseWorkflow/CaseWorkflow";
 import { IStep } from "@/Pages/UnitManagement/Workflow/WorkflowForm/WorkFlowGraph/types/graph.types";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -101,7 +102,7 @@ export default function ShowTicket() {
               <InfoBox>#{caseId}</InfoBox>
               <InfoBox>
                 <img src="/assets/images/icons/calendar.svg" alt="" />{" "}
-                {data?.created_at?.human}
+                {formatLocalDate(data?.created_at)}
               </InfoBox>
             </Stack>
             <Stack direction="row" gap={2} mb={1.5} alignItems="center">

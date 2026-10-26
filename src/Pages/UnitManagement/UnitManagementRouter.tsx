@@ -6,7 +6,6 @@ const DepartmentsRouter = lazy(() => import("./Departments/DepartmentsRouter"));
 const FormsRouter = lazy(() => import("./Forms/FormsRouter"));
 const WorkflowRouter = lazy(() => import("./Workflow/WorkflowRouter"));
 const TicketsRouter = lazy(() => import("./Tickets/TicketsRouter"));
-const ContentRouter = lazy(() => import("./Content/ContentRouter"));
 const FoldersRouter = lazy(() => import("./Folders/FoldersRouter"));
 
 const UnitManagementRouter = () => {
@@ -40,14 +39,6 @@ const UnitManagementRouter = () => {
       element: (
         <AuthorizationBoundary permissions={"manager.tickets.view_any"}>
           <TicketsRouter />
-        </AuthorizationBoundary>
-      ),
-    },
-    {
-      path: "content/*",
-      element: (
-        <AuthorizationBoundary permissions={"manager.tickets.view_any"}>
-          <ContentRouter />
         </AuthorizationBoundary>
       ),
     },

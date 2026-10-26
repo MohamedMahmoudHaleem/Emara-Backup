@@ -24,6 +24,7 @@ import {
   type ComplaintRecord,
   type ComplaintsIndexResponse,
 } from "./complain.types";
+import { formatLocalDate } from "@/utils/helpers/formatLocalDate";
 
 const statusValues: StatusType[] = [
   "urgent",
@@ -174,7 +175,12 @@ export default function Complain() {
   const columns = useMemo(
     () => [
       { key: "id", label: "رقم الطلب" },
-      { key: "created_at.human", label: "تاريخ الطلب" },
+      {
+        key: "created_at.human",
+        label: "تاريخ الطلب",
+        renderValue: (row: Record<string, any>) =>
+          formatLocalDate(row?.created_at),
+      },
       { key: "title", label: "عنوان الشكوى" },
       { key: "type.label", label: "نوع الشكوى" },
       {

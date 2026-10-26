@@ -368,19 +368,14 @@ const headerData: Record<string, NavBarItem> = {
 
   content: {
     label: "المحتوى",
-    crumbs: [
-      { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى" },
-    ],
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "المحتوى" }],
   },
 
   "news-content": {
     label: "يومية الإمارة",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "يومية الإمارة" },
     ],
   },
@@ -398,8 +393,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "البانرات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "البانرات" },
     ],
   },
@@ -408,8 +402,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "الأدلة الإرشادية",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "الأدلة الإرشادية" },
     ],
   },
@@ -418,8 +411,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "القرارات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "القرارات" },
     ],
   },
@@ -428,8 +420,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "التعميمات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "التعميمات" },
     ],
   },
@@ -438,8 +429,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "السياسات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "السياسات" },
     ],
   },
@@ -448,9 +438,17 @@ const headerData: Record<string, NavBarItem> = {
     label: "القواعد",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "القواعد" },
+    ],
+  },
+
+  "faq-content": {
+    label: "الأسئلة الشائعة",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "المحتوى", path: "/content" },
+      { name: "الأسئلة الشائعة" },
     ],
   },
 
@@ -627,9 +625,26 @@ const getTicketsData = (
   }, {});
 };
 
+const getStaticPagesData = (
+  staticPages: { id: number; title: string }[],
+): Record<string, NavBarItem> => {
+  return staticPages.reduce<Record<string, NavBarItem>>((data, page) => {
+    data[String(page?.id)] = {
+      label: page?.title,
+      crumbs: [
+        { name: "الرئيسية", path: "/" },
+        { name: page?.title },
+      ],
+    };
+
+    return data;
+  }, {});
+};
+
 export const getNavBarData = (
   location: Location,
   tickets: { id: number; title: string }[] = [],
+  staticPages: { id: number; title: string }[] = [],
 ): NavBarItem | undefined => {
   const path = location?.pathname;
 
@@ -638,6 +653,10 @@ export const getNavBarData = (
 
   if (parentKey === "tickets") {
     return getTicketsData(tickets)[key];
+  }
+
+  if (parentKey === "pages") {
+    return getStaticPagesData(staticPages)[key];
   }
 
   if (hasSubPages?.includes(parentKey)) {
