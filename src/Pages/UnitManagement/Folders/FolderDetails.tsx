@@ -117,7 +117,7 @@ function FolderContent({ folderId }: { folderId: string }) {
     });
 
   const addButtons = (
-    <AuthorizationBoundary isElement permissions={"forms.create"}>
+    <AuthorizationBoundary isElement permissions={"file_nodes.create"}>
       <Box sx={{ display: "flex", gap: 2 }}>
         <Button
           variant="outlined"

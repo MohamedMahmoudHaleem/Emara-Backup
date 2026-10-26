@@ -92,7 +92,7 @@ export default function Folders() {
     !isLoading && !error && !folders.length && currentPage <= 1 && !isFiltered;
 
   const addButton = (
-    <AuthorizationBoundary isElement permissions={"forms.create"}>
+    <AuthorizationBoundary isElement permissions={"file_nodes.create"}>
       <Button
         variant="contained"
         startIcon={
