@@ -1,9 +1,9 @@
 import CustomInput from "@/Components/CustomInput";
 import { getFunctionalDataService } from "@/services/FunctionalData";
-import { Box, Grid, LinearProgress, Typography } from "@mui/material";
+import { Grid, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import Documents from "./Documents";
-import Career from "./Career";
+// import Documents from "./Documents";
+// import Career from "./Career";
 
 export default function FunctionalData() {
   const { data } = useQuery({
@@ -14,38 +14,38 @@ export default function FunctionalData() {
     },
   });
 
-  const jobs = [
-    {
-      id: 1,
-      title: "مدير القسم الإداري",
-      subtitle: "مدير قسم",
-      from: "1/08/2021",
-      to: "حتى الآن",
-      status: "الوظيفة الحالية",
-      color: "#085D3A",
-      bg: "#DCFCE7",
-    },
-    {
-      id: 2,
-      title: "قائد فريق القسم الإداري",
-      subtitle: "قائد فريق",
-      from: "28/10/2015",
-      to: "1/08/2021",
-      status: "الوظيفة السابقة",
-      color: "#1849A9",
-      bg: "#DBEAFE",
-    },
-    {
-      id: 3,
-      title: "موظف بالقسم الإداري",
-      subtitle: "موظف",
-      from: "30/05/2011",
-      to: "28/10/2015",
-      status: "الوظيفة السابقة",
-      color: "#1849A9",
-      bg: "#DBEAFE",
-    },
-  ];
+  // const jobs = [
+  //   {
+  //     id: 1,
+  //     title: "مدير القسم الإداري",
+  //     subtitle: "مدير قسم",
+  //     from: "1/08/2021",
+  //     to: "حتى الآن",
+  //     status: "الوظيفة الحالية",
+  //     color: "#085D3A",
+  //     bg: "#DCFCE7",
+  //   },
+  //   {
+  //     id: 2,
+  //     title: "قائد فريق القسم الإداري",
+  //     subtitle: "قائد فريق",
+  //     from: "28/10/2015",
+  //     to: "1/08/2021",
+  //     status: "الوظيفة السابقة",
+  //     color: "#1849A9",
+  //     bg: "#DBEAFE",
+  //   },
+  //   {
+  //     id: 3,
+  //     title: "موظف بالقسم الإداري",
+  //     subtitle: "موظف",
+  //     from: "30/05/2011",
+  //     to: "28/10/2015",
+  //     status: "الوظيفة السابقة",
+  //     color: "#1849A9",
+  //     bg: "#DBEAFE",
+  //   },
+  // ];
 
   return (
     <>
@@ -131,7 +131,7 @@ export default function FunctionalData() {
         </Grid>
       </Grid>
 
-      <Career jobs={jobs} />
+      {/* <Career jobs={jobs} />
 
       <Documents />
 
@@ -223,7 +223,7 @@ export default function FunctionalData() {
             </Box>
           </Box>
         </Box>
-      </Box>
+      </Box> */}
     </>
   );
 }
