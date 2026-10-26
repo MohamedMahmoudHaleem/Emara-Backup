@@ -368,19 +368,14 @@ const headerData: Record<string, NavBarItem> = {
 
   content: {
     label: "المحتوى",
-    crumbs: [
-      { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى" },
-    ],
+    crumbs: [{ name: "الرئيسية", path: "/" }, { name: "المحتوى" }],
   },
 
   "news-content": {
     label: "يومية الإمارة",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "يومية الإمارة" },
     ],
   },
@@ -398,8 +393,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "البانرات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "البانرات" },
     ],
   },
@@ -408,8 +402,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "الأدلة الإرشادية",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "الأدلة الإرشادية" },
     ],
   },
@@ -418,8 +411,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "القرارات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "القرارات" },
     ],
   },
@@ -428,8 +420,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "التعميمات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "التعميمات" },
     ],
   },
@@ -438,8 +429,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "السياسات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "السياسات" },
     ],
   },
@@ -448,8 +438,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "القواعد",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "القواعد" },
     ],
   },
@@ -458,8 +447,7 @@ const headerData: Record<string, NavBarItem> = {
     label: "الأسئلة الشائعة",
     crumbs: [
       { name: "الرئيسية", path: "/" },
-      { name: "إدارة الوحدات" },
-      { name: "المحتوى", path: "/unit-management/content" },
+      { name: "المحتوى", path: "/content" },
       { name: "الأسئلة الشائعة" },
     ],
   },

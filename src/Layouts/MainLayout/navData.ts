@@ -169,16 +169,20 @@ export const navData = (
       },
     ],
   },
-
   {
-    label: "الأعمال",
-    icon: "nav/suit-case.svg",
-    path: "/business",
-    // children: [
-    //   { label: "تسهيل الموارد", path: "/facilitating-resources" },
-    //   { label: "الرسائل النصية", path: "/text-messages" },
-    //   { label: "الأرشفة", path: "/archive" },
-    // ],
+    label: "المحتوى",
+    icon: "smart.svg",
+    path: "/content",
+    canView:
+      abilities?.manager?.news_articles?.view_any ||
+      abilities?.manager?.banners?.view_any ||
+      abilities?.manager?.regulations?.guidelines?.view_any ||
+      abilities?.manager?.regulations?.decisions?.view_any ||
+      abilities?.manager?.regulations?.circulars?.view_any ||
+      abilities?.manager?.regulations?.policies?.view_any ||
+      abilities?.manager?.regulations?.rules?.view_any ||
+      abilities?.manager?.static_pages?.view_any ||
+      abilities?.manager?.faqs?.view_any,
   },
   {
     label: "الأدلة و اللوائح",
@@ -239,20 +243,6 @@ export const navData = (
         label: "الهيكل التنظيمي",
         path: "/organizational-structure",
         canView: abilities?.departments?.view_any,
-      },
-      {
-        label: "المحتوى",
-        path: "/content",
-        canView:
-          abilities?.manager?.news_articles?.view_any ||
-          abilities?.manager?.banners?.view_any ||
-          abilities?.manager?.regulations?.guidelines?.view_any ||
-          abilities?.manager?.regulations?.decisions?.view_any ||
-          abilities?.manager?.regulations?.circulars?.view_any ||
-          abilities?.manager?.regulations?.policies?.view_any ||
-          abilities?.manager?.regulations?.rules?.view_any ||
-          abilities?.manager?.static_pages?.view_any ||
-          abilities?.manager?.faqs?.view_any,
       },
       {
         label: "مسارات العمل",

@@ -8,6 +8,7 @@ import MainLayout from "../Layouts/MainLayout/MainLayout";
 import { NotFound } from "../Pages/NotFound/NotFound";
 import ProtectedAuth from "./ProtectedAuth";
 import ProtectedRoute from "./ProtectedRoute";
+import AuthorizationBoundary from "./AuthorizationBoundary";
 
 const LoginCallback = lazy(() => import("../Pages/Login/LoginCallback"));
 const Login = lazy(() => import("../Pages/Login/Login"));
@@ -15,7 +16,7 @@ const FAQ = lazy(() => import("../Pages/FAQ/FAQ"));
 const EvidenceAndRegulationsRouter = lazy(
   () => import("../Pages/EvidenceAndRegulations/EvidenceAndRegulationsRouter"),
 );
-const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
+// const BusinessRouter = lazy(() => import("../Pages/Business/BusinessRouter"));
 const Dashboard = lazy(() => import("../Pages/Dashboard/Dashboard"));
 const NewsRouter = lazy(() => import("../Pages/News/NewsRouter"));
 const ServicesRouter = lazy(() => import("../Pages/Services/ServicesRouter"));
@@ -34,6 +35,8 @@ const ReviewRequestsRouter = lazy(
 const DynamicPage = lazy(
   () => import("../Pages/DynamicPages/DynamicPage"),
 );
+
+const ContentRouter = lazy(() => import("../Pages/Content/ContentRouter"));
 
 let IconsPage: React.LazyExoticComponent<() => React.ReactElement> | undefined;
 if (import.meta.env.DEV) {
@@ -64,7 +67,27 @@ const MainRouter = () => {
           path: "evidence-regulations/*",
           element: <EvidenceAndRegulationsRouter />,
         },
-        { path: "business/*", element: <BusinessRouter /> },
+        // { path: "business/*", element: <BusinessRouter /> },
+        {
+          path: "content/*",
+          element: (
+            <AuthorizationBoundary
+              permissions={[
+                "manager.news_articles.view_any",
+                "manager.banners.view_any",
+                "manager.regulations.guidelines.view_any",
+                "manager.regulations.decisions.view_any",
+                "manager.regulations.circulars.view_any",
+                "manager.regulations.policies.view_any",
+                "manager.regulations.rules.view_any",
+                "manager.static_pages.view_any",
+                "manager.faqs.view_any",
+              ]}
+            >
+              <ContentRouter />
+            </AuthorizationBoundary>
+          ),
+        },
         { path: "authorization/*", element: <AuthorizationRouter /> },
         { path: "unit-management/*", element: <UnitManagementRouter /> },
         { path: "review-requests/*", element: <ReviewRequestsRouter /> },

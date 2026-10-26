@@ -113,7 +113,7 @@ export default function Content() {
             >
               <CardActionArea
                 component={Link}
-                to={route.full_path ?? `/unit-management/content/${route.path}`}
+                to={route.full_path ?? `/content/${route.path}`}
                 sx={{ p: 2 }}
               >
                 <Box
