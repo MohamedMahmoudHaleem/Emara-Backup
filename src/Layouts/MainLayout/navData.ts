@@ -62,21 +62,6 @@ export const navData = (
         label: "الطلبات",
         path: "/requests",
         children: [
-          {
-            label: "بطاقة عمل",
-            path: "/work-card",
-            canView: abilities?.business_cards?.view_any,
-          },
-          {
-            label: "صيانه",
-            path: "/maintenance",
-            canView: abilities?.maintenance_requests?.view_any,
-          },
-          {
-            label: "دعم فني",
-            path: "/technical-support",
-            canView: abilities?.technical_support_requests?.view_any,
-          },
           ...tickets.map((ticket) => ({
             label: ticket?.title,
             path: `/tickets/${ticket?.id}`,
