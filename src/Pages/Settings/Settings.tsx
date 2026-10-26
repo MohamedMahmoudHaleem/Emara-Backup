@@ -5,12 +5,13 @@ import { Box, Typography } from "@mui/material";
 import Appearance from "./components/Appearance";
 import Notifications from "./components/Notifications/Notifications";
 import PersonalAccount from "./components/PersonalAccount";
+import Security from "./components/Security";
 import { EditSettingsContextProvider } from "./context/EditSettingsContext";
 
 const myTabs = [
   { label: "الحساب الشخصي", content: <PersonalAccount /> },
   { label: "الإشعارات", content: <Notifications /> },
-  // { label: "الأمان", content: <Security /> },
+  { label: "الأمان", content: <Security /> },
   { label: "المظهر", content: <Appearance /> },
 ];
 
