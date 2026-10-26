@@ -6,6 +6,8 @@ type Props = {
   data?: IChartItem[];
   isPending?: boolean;
   period?: string;
+  /** the labels are dates by default, pass it for other labels (e.g. names) */
+  labelFormatter?: (label: string) => string;
 };
 
 const formatDate = (dateString: string, period?: string) => {
@@ -26,7 +28,12 @@ const formatDate = (dateString: string, period?: string) => {
   return formatter.format(date);
 };
 
-export default function SimpleBarChart({ data, isPending, period }: Props) {
+export default function SimpleBarChart({
+  data,
+  isPending,
+  period,
+  labelFormatter = (label) => formatDate(label, period),
+}: Props) {
   return (
     <Box
       sx={{
@@ -52,7 +59,7 @@ export default function SimpleBarChart({ data, isPending, period }: Props) {
           {
             dataKey: "label",
             tickLabelStyle: { direction: "rtl" },
-            valueFormatter: (v: string) => formatDate(v, period),
+            valueFormatter: (v: string) => labelFormatter(v),
           },
         ]}
         yAxis={[{ tickLabelStyle: { display: "none" } }]}
