@@ -1,6 +1,10 @@
 import CustomModal from "@/Components/CustomModal";
 import { SvgColor } from "@/Components/SvgColor";
 import { getNodePermissionsService, shareNodeService } from "@/services/folders";
+import {
+  DEFAULT_ERROR_MESSAGE,
+  getErrorMessage,
+} from "@/utils/helpers/getErrorMessage";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -51,8 +55,15 @@ export default function ShareNodeModal({ open, onClose, node }: Props) {
 
   const { data: permissions, isFetching } = useQuery<INodePermission[]>({
     queryKey: ["get-node-permissions", node?.id],
-    queryFn: () => getNodePermissionsService({ id: node?.id as number }),
+    // the node can't be shared without its participants, e.g. no permission on it
+    queryFn: () =>
+      getNodePermissionsService({ id: node?.id as number }).catch((err) => {
+        toast.error({ msg: getErrorMessage(err) });
+        onClose();
+        throw err;
+      }),
     enabled: open && !!node?.id,
+    retry: false,
   });
 
   // the current participants are the rows, so they can be edited or removed
@@ -93,12 +104,12 @@ export default function ShareNodeModal({ open, onClose, node }: Props) {
         });
         onClose();
       } else {
-        toast.error(data?.message);
+        toast.error({ msg: data?.message || DEFAULT_ERROR_MESSAGE });
       }
     },
     onError: (err: any) => {
       handleFormErrors(err, setError);
-      toast.error({ msg: "حدث خطأ غير متوقع" });
+      toast.error({ msg: getErrorMessage(err) });
     },
   });
 

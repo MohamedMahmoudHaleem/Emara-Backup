@@ -9,6 +9,10 @@ import {
   showNodeService,
 } from "@/services/folders";
 import { TObject } from "@/utils/connection/network";
+import {
+  DEFAULT_ERROR_MESSAGE,
+  getErrorMessage,
+} from "@/utils/helpers/getErrorMessage";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -74,9 +78,16 @@ export default function FolderFormModal({
   const { handleSubmit, reset, setError } = methods;
 
   const { data: folder, isFetching } = useQuery<INode>({
-    queryFn: () => showNodeService({ id: folderId as number }),
+    // the folder can't be edited without fetching it, e.g. no permission on it
+    queryFn: () =>
+      showNodeService({ id: folderId as number }).catch((err) => {
+        toast.error({ msg: getErrorMessage(err) });
+        onClose();
+        throw err;
+      }),
     queryKey: ["show-folder", folderId],
     enabled: open && isEdit,
+    retry: false,
   });
 
   const { data: departmentsOptions } = useQuery<TSelectOption[]>({
@@ -145,12 +156,12 @@ export default function FolderFormModal({
         reset({});
         onClose();
       } else {
-        toast.error(data?.message);
+        toast.error({ msg: data?.message || DEFAULT_ERROR_MESSAGE });
       }
     },
     onError: (err: any) => {
       handleFormErrors(err, setError);
-      toast.error({ msg: "حدث خطأ غير متوقع" });
+      toast.error({ msg: getErrorMessage(err) });
     },
   });
 

@@ -3,6 +3,8 @@ import DynamicForm from "@/Components/DynamicForm/DynamicForm";
 import { IFormInput } from "@/Components/DynamicForm/formInput.type";
 import { SvgColor } from "@/Components/SvgColor";
 import { showNodeService } from "@/services/folders";
+import { getErrorMessage } from "@/utils/helpers/getErrorMessage";
+import useToaster from "@/utils/hooks/useSnackbar";
 import { Avatar, Box, Button, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
@@ -41,10 +43,19 @@ type Props = {
 };
 
 export default function FileDetailsModal({ open, onClose, fileId }: Props) {
+  const toast = useToaster();
+
   const { data: file, isFetching } = useQuery<INode>({
     queryKey: ["show-node", fileId],
-    queryFn: () => showNodeService({ id: fileId as number }),
+    // e.g. no permission on the file
+    queryFn: () =>
+      showNodeService({ id: fileId as number }).catch((err) => {
+        toast.error({ msg: getErrorMessage(err) });
+        onClose();
+        throw err;
+      }),
     enabled: open && !!fileId,
+    retry: false,
   });
 
   const { download, isDownloading } = useDownloadNode(file);

@@ -4,6 +4,10 @@ import FileInput from "@/Components/FileInput/FileInput";
 import { SvgColor } from "@/Components/SvgColor";
 import { uploadFolderFileService } from "@/services/folders";
 import { appendFormData } from "@/utils/helpers/appendFormData";
+import {
+  DEFAULT_ERROR_MESSAGE,
+  getErrorMessage,
+} from "@/utils/helpers/getErrorMessage";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -105,12 +109,12 @@ export default function FileUploadModal({
         reset({});
         onClose();
       } else {
-        toast.error(data?.message);
+        toast.error({ msg: data?.message || DEFAULT_ERROR_MESSAGE });
       }
     },
     onError: (err: any) => {
       handleFormErrors(err, setError);
-      toast.error({ msg: "حدث خطأ غير متوقع" });
+      toast.error({ msg: getErrorMessage(err) });
     },
   });
 

@@ -10,6 +10,7 @@ import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import { getDepartmentsService } from "@/services/department";
 import { deleteNodeService, getFoldersService } from "@/services/folders";
 import { formatFilters } from "@/utils/helpers/formatFilters";
+import { getErrorMessage } from "@/utils/helpers/getErrorMessage";
 import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Box, Button, Grid, Skeleton } from "@mui/material";
@@ -63,12 +64,12 @@ export default function Folders() {
       });
       handleCloseDeleteModal();
     },
-    onError: () => {
-      toast.error({ msg: "حدث خطأ غير متوقع" });
+    onError: (err) => {
+      toast.error({ msg: getErrorMessage(err) });
     },
   });
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryFn: async () =>
       getFoldersService({
         page: currentPage,
@@ -86,7 +87,7 @@ export default function Folders() {
       (value) => value !== undefined && value !== null && value !== "",
     );
   const isNoData =
-    !isLoading && !folders.length && currentPage <= 1 && !isFiltered;
+    !isLoading && !error && !folders.length && currentPage <= 1 && !isFiltered;
 
   const addButton = (
     <AuthorizationBoundary isElement permissions={"forms.create"}>
@@ -151,7 +152,15 @@ export default function Folders() {
         }
       />
 
-      {isNoData ? (
+      {error ? (
+        <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", my: 3 }}>
+          <TableNoData
+            icon="/assets/images/icons/lock.svg"
+            title="تعذر عرض المجلدات"
+            subtitle={getErrorMessage(error)}
+          />
+        </Box>
+      ) : isNoData ? (
         <Box sx={{ backgroundColor: "#fff", borderRadius: "16px", my: 3 }}>
           <TableNoData
             icon="/assets/images/icons/folder.svg"

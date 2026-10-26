@@ -1,5 +1,6 @@
 import { downloadFile } from "@/services/downloadFile";
 import { downloadNodeService } from "@/services/folders";
+import { getBlobErrorMessage } from "@/utils/helpers/getErrorMessage";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { useMutation } from "@tanstack/react-query";
 import { INode } from "../folder.type";
@@ -25,8 +26,8 @@ export default function useDownloadNode(file?: INode) {
         msg: "تم تحميل الملف بنجاح",
       });
     },
-    onError: () => {
-      toast.error({ msg: "حدث خطأ غير متوقع" });
+    onError: async (err) => {
+      toast.error({ msg: await getBlobErrorMessage(err) });
     },
   });
 
