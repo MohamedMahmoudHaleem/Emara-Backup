@@ -1,14 +1,15 @@
 import CustomCard from "@/Components/CustomCard";
+import ExportMenuButton from "@/Components/ExportMenuButton";
 import SectionTitle from "@/Components/SectionTitle";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
 import {
+  exportDashboardService,
   getDashboardSummaryService,
   IDashboardSummary,
 } from "@/services/reportManagement/dashboard";
 import { Box, Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import DashboardCharts from "./charts/DashboardCharts";
-import ExportMenuButton from "./components/ExportMenuButton";
 
 const summaryCards: {
   key: keyof IDashboardSummary;
@@ -59,7 +60,13 @@ export default function ReportsDashboard() {
         title="إدارة ومتابعة الإحصائيات والمؤشرات"
         button={
           <AuthorizationBoundary isElement permissions="manager.dashboard.export">
-            <ExportMenuButton />
+            {/* the page has no overall period, the charts have their own */}
+            <ExportMenuButton
+              fileName="الإحصائيات والمؤشرات"
+              service={(format) =>
+                exportDashboardService({ format, period: "monthly" })
+              }
+            />
           </AuthorizationBoundary>
         }
       />

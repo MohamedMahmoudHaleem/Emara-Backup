@@ -1,35 +1,38 @@
 import { SvgColor } from "@/Components/SvgColor";
 import { downloadFile } from "@/services/downloadFile";
-import {
-  exportDashboardService,
-  TExportFormat,
-} from "@/services/reportManagement/dashboard";
 import { getBlobErrorMessage } from "@/utils/helpers/getErrorMessage";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { Button, CircularProgress, Menu, MenuItem } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
+export type TExportFormat = "pdf" | "excel";
+
 const exportOptions: { label: string; format: TExportFormat }[] = [
   { label: "تنزيل PDF", format: "pdf" },
   { label: "تنزيل Excel", format: "excel" },
 ];
 
-type Props = { period?: string };
+type Props = {
+  service: (format: TExportFormat) => Promise<Blob>;
+  /** the file name without its extension */
+  fileName: string;
+};
 
-export default function ExportMenuButton({ period = "monthly" }: Props) {
+// a "تنزيل" button with a pdf / excel menu
+export default function ExportMenuButton({ service, fileName }: Props) {
   const toast = useToaster();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   const { mutate, isPending } = useMutation({
     mutationFn: async (format: TExportFormat) => {
-      const blob = await exportDashboardService({ format, period });
+      const blob = await service(format);
       // name the file by what the server actually returned
       const extension = blob.type.includes("pdf") ? "pdf" : "xlsx";
 
       await downloadFile({
         service: async () => blob,
-        name: `الإحصائيات والمؤشرات ${new Date().toLocaleDateString("en-CA")}.${extension}`,
+        name: `${fileName} ${new Date().toLocaleDateString("en-CA")}.${extension}`,
       });
     },
     onSuccess: () => {

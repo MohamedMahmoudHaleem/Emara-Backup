@@ -1,3 +1,4 @@
+import { TExportFormat } from "@/Components/ExportMenuButton";
 import { IChartItem } from "@/types/chart.type";
 import { getRequest } from "@/utils/connection/network";
 import { IChartsParams } from "../dashboard";
@@ -18,8 +19,6 @@ export interface IRequestsStatus {
   closed: number;
   closed_percentage: number;
 }
-
-export type TExportFormat = "pdf" | "excel";
 
 type TTopChartParams = IChartsParams & { limit?: number };
 
