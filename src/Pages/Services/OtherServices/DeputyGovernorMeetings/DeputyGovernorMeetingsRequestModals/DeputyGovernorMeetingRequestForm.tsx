@@ -40,6 +40,8 @@ export default function DeputyGovernorMeetingRequestForm({
                 placeholder="موضوع المقابلة"
                 {...field}
                 sx={{ height: "56px" }}
+                error={!!errors?.interview_topic}
+                helperText={errors?.interview_topic?.message}
               />
             )}
           />
@@ -96,6 +98,8 @@ export default function DeputyGovernorMeetingRequestForm({
                 rows={4}
                 multiline
                 {...field}
+                error={!!errors?.interview_reason}
+                helperText={errors?.interview_reason?.message}
               />
             )}
           />

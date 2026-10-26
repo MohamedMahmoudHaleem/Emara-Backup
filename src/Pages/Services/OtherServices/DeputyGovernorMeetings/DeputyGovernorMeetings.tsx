@@ -188,11 +188,6 @@ export default function DeputyGovernorMeetings() {
             ],
           },
           {
-            name: "interview_topic",
-            label: "موضوع المقابلة",
-            type: "text",
-          },
-          {
             type: "date-time-range",
             label: "موعد المقابلة",
             children: [
