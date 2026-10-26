@@ -1,7 +1,6 @@
 import CustomTabs from "@/Components/CustomTabs";
 import { TAbilities, useAbilities } from "@/Contexts/AbilitiesContext";
 import { Box, Grid, Typography } from "@mui/material";
-import DefinitionEmployee from "./Components/DefinitionEmployee/DefinitionEmployee";
 import EmployeeProfileData from "./Components/EmployeeProfileData";
 import FunctionalData from "./Components/FunctionalData/FunctionalData";
 import PersonalData from "./Components/PersonalData/PersonalData";
@@ -13,7 +12,6 @@ const getProfileTabs = (abilities: TAbilities) => [
   ...(abilities?.salaries?.view_any
     ? [{ label: "الرواتب", content: <Salaries /> }]
     : []),
-  { label: "تعريف الموظف", content: <DefinitionEmployee /> },
 ];
 
 export default function EmployeeProfile() {
