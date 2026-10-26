@@ -33,46 +33,50 @@ const PaginationButton = ({
         gap: 2,
       }}
     >
-      <Button
-        onClick={handlePrev}
-        disabled={isFirstPage}
-        variant="contained"
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: 1,
-          transition: "all 0.3s ease",
-        }}
-      >
-        <SvgColor
-          width={18}
-          src="/assets/images/icons/nextArrow.svg"
-          color="white"
-          style={{
-            transform: "rotate(180deg)",
+      {!isFirstPage && (
+        <Button
+          onClick={handlePrev}
+          disabled={isFirstPage}
+          variant="contained"
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            transition: "all 0.3s ease",
           }}
-        />
-        السابق
-      </Button>
+        >
+          <SvgColor
+            width={18}
+            src="/assets/images/icons/nextArrow.svg"
+            color="white"
+            style={{
+              transform: "rotate(180deg)",
+            }}
+          />
+          السابق
+        </Button>
+      )}
 
-      <Button
-        onClick={handleNext}
-        disabled={isLastPage}
-        variant="contained"
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: 1,
-          transition: "all 0.3s ease",
-        }}
-      >
-        التالي
-        <SvgColor
-          width={18}
-          src="/assets/images/icons/nextArrow.svg"
-          color="white"
-        />
-      </Button>
+      {!isLastPage && (
+        <Button
+          onClick={handleNext}
+          disabled={isLastPage}
+          variant="contained"
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            transition: "all 0.3s ease",
+          }}
+        >
+          التالي
+          <SvgColor
+            width={18}
+            src="/assets/images/icons/nextArrow.svg"
+            color="white"
+          />
+        </Button>
+      )}
     </Box>
   );
 };
