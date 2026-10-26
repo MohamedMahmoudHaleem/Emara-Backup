@@ -18,7 +18,7 @@ import { IFilter } from "./FilterButton/types/filter.type";
 import TableTopBar from "./TableTopBar";
 
 // cleared filters are kept as "" by the filter modal, so they don't count
-const hasActiveFilters = (filters?: Record<string, any>) =>
+export const hasActiveFilters = (filters?: Record<string, any>) =>
   Object.values(filters ?? {}).some(
     (value) =>
       value !== undefined &&

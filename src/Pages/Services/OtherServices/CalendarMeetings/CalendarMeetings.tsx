@@ -16,11 +16,17 @@ import CreateMeetingModal from "./components/MeetingForms/CreateMeetingModal";
 import ShowMeetingModal from "./components/MeetingForms/ShowMeeting/ShowMeetingModal";
 import Meetings from "./components/Meetings";
 import { Meeting } from "./components/types/meeting";
+import { hasActiveFilters } from "@/Components/CustomTable/CustomTable";
+import {
+  EmptyStateContent,
+  TableNoData,
+} from "@/Components/CustomTable/EmptyTable";
 
 interface MeetingsResponse {
   counts: Record<string, number>;
   meetings: Meeting[];
   scheduled: any[];
+  meta: { current_page: number };
 }
 
 interface MeetingModalState {
@@ -74,7 +80,15 @@ export default function CalendarMeetings() {
     queryFn: () => getMeetingsService({ q, filters: formatFilters(filters) }),
     queryKey: ["get-meetings", q, filters],
   });
-  const { counts, meetings, scheduled } = data || {};
+  const { counts, meetings, scheduled, meta } = data || {};
+
+  const isSearchedOrFiltered = !!q?.trim() || hasActiveFilters(filters);
+
+  const isNoData =
+    !isPending &&
+    !meetings?.length &&
+    (meta?.current_page ?? 1) <= 1 &&
+    !isSearchedOrFiltered;
 
   return (
     <Box>
@@ -140,25 +154,24 @@ export default function CalendarMeetings() {
           setSearchText={setSearch}
           filtersValue={filters}
           setFiltersValue={setFilters}
-          buttons={
-            <AuthorizationBoundary isElement permissions={"meetings.create"}>
-              <Button
-                onClick={() => openMeetingModal()}
-                variant="contained"
-                startIcon={
-                  <SvgColor
-                    width={20}
-                    src="/assets/images/icons/plus-circle.svg"
-                  />
-                }
-              >
-                اضافة اجتماع جديد
-              </Button>
-            </AuthorizationBoundary>
-          }
+          buttons={<CreateButton openMeetingModal={openMeetingModal} />}
         />
         {isPending ? (
           <Loader />
+        ) : isNoData ? (
+          <TableNoData
+            title="لا يوجد اجتماعات حتى الآن"
+            subtitle="لم تتم إضافة أي اجتماعات بعد"
+            action={<CreateButton openMeetingModal={openMeetingModal} />}
+          />
+        ) : !meetings?.length ? (
+          <Box sx={{ width: 1, py: 16 }}>
+            <EmptyStateContent
+              icon="/assets/images/icons/table/search-failed.svg"
+              title="لا توجد نتائج"
+              subtitle="عذرًا!، لم يتم العثور على أي نتائج تطابق بحثك"
+            />
+          </Box>
         ) : (
           <Meetings
             meetings={meetings || []}
@@ -169,3 +182,22 @@ export default function CalendarMeetings() {
     </Box>
   );
 }
+
+
+const CreateButton = ({
+  openMeetingModal,
+}: {
+  openMeetingModal: () => void;
+}) => (
+  <AuthorizationBoundary isElement permissions={"meetings.create"}>
+    <Button
+      onClick={() => openMeetingModal()}
+      variant="contained"
+      startIcon={
+        <SvgColor width={20} src="/assets/images/icons/plus-circle.svg" />
+      }
+    >
+      اضافة اجتماع جديد
+    </Button>
+  </AuthorizationBoundary>
+);
