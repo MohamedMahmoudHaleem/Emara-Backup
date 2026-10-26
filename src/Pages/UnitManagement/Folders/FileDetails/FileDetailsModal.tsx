@@ -16,7 +16,6 @@ const halfSize = { xs: 12, md: 6 };
 
 const detailsInputs: IFormInput[] = [
   { type: "text", name: "name", label: "اسم الملف" },
-  { type: "text", name: "description", label: "الوصف", rows: 2 },
   { type: "text", name: "extension", label: "صيغة الملف", size: halfSize },
   { type: "text", name: "size", label: "حجم الملف", size: halfSize },
   { type: "text", name: "department", label: "الإدارة", size: halfSize },
@@ -27,7 +26,6 @@ const detailsInputs: IFormInput[] = [
 
 const getDetailsValues = (file?: INode) => ({
   name: file?.name ?? "",
-  description: file?.description || "-",
   extension: file?.extension?.toUpperCase() || "-",
   size: file?.size?.human ?? "-",
   department: file?.department_name || "-",

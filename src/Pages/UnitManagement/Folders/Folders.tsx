@@ -77,6 +77,8 @@ export default function Folders() {
         filters: { ...formatFilters(filters), q: q?.trim() || undefined },
       }),
     queryKey: ["get-folders", currentPage, q, filters],
+    // show errors like a 403 right away
+    retry: false,
   });
 
   const folders: INode[] = data?.data ?? [];
@@ -148,7 +150,8 @@ export default function Folders() {
         filtersValue={filters}
         handlePageChange={setCurrentPage}
         buttons={
-          !isNoData && <Box sx={{ display: "flex", gap: 2 }}>{addButton}</Box>
+          !isNoData &&
+          !error && <Box sx={{ display: "flex", gap: 2 }}>{addButton}</Box>
         }
       />
 

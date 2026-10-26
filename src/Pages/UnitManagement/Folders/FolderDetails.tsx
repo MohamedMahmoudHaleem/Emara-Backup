@@ -90,6 +90,8 @@ function FolderContent({ folderId }: { folderId: string }) {
         perPage: PER_PAGE,
       }),
     queryKey: ["get-folder-children", folderId, currentPage],
+    // show errors like a 403 right away
+    retry: false,
   });
 
   const nodes: INode[] = data?.data ?? [];
