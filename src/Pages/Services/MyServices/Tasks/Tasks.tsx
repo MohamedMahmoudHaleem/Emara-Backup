@@ -98,11 +98,6 @@ export default function Tasks() {
         }
         filters={[
           {
-            type: "text",
-            name: "title",
-            label: "اسم المهمة",
-          },
-          {
             type: "date-range",
             label: "تاريخ الإستحقاق",
             children: [
