@@ -90,6 +90,8 @@ function FolderContent({ folderId }: { folderId: string }) {
         perPage: PER_PAGE,
       }),
     queryKey: ["get-folder-children", folderId, currentPage],
+    // show errors like a 403 right away
+    retry: false,
   });
 
   const nodes: INode[] = data?.data ?? [];
@@ -115,7 +117,7 @@ function FolderContent({ folderId }: { folderId: string }) {
     });
 
   const addButtons = (
-    <AuthorizationBoundary isElement permissions={"forms.create"}>
+    <AuthorizationBoundary isElement permissions={"file_nodes.create"}>
       <Box sx={{ display: "flex", gap: 2 }}>
         <Button
           variant="outlined"
