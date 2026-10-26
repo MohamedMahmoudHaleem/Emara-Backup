@@ -1,10 +1,6 @@
 import CustomInput from "@/Components/CustomInput";
-import DeleteDialogue from "@/Components/DeleteDialogue";
-import useToaster from "@/utils/hooks/useSnackbar";
-import { SvgColor } from "@/Components/SvgColor";
 import {
   Box,
-  Button,
   FormControl,
   Grid,
   MenuItem,
@@ -13,24 +9,8 @@ import {
   Typography,
 } from "@mui/material";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
 export default function PersonalAccount() {
-  const toast = useToaster();
-  const [image, setImage] = useState<string | null>(null);
-  const [openDeleteModal, setOpenDeleteModal] = useState(false);
-
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setImage(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
   const [nationality, setNationality] = useState("");
 
   const handleChangeNationality = (event: SelectChangeEvent) => {
@@ -43,139 +23,25 @@ export default function PersonalAccount() {
   };
   return (
     <>
-      <Box
-        sx={{
-          justifyContent: "space-between",
-          display: "flex",
-          alignItems: "center",
-        }}
-      >
+      <Box sx={{ my: "1.4rem" }}>
         <Box
           sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: ".5rem",
-            my: "1.4rem",
+            width: "150px",
+            height: "150px",
+            borderRadius: "100px",
+            border: "solid 4px #D2D6DB",
+            overflow: "hidden",
+            p: ".1rem",
           }}
-        >
-          <Box
-            sx={{
-              width: "150px",
-              height: "150px",
-              borderRadius: "100px",
-              border: "solid 4px #D2D6DB",
-              overflow: "hidden",
-              p: ".1rem",
-            }}
-          >
-            <img
-              src={image || "/assets/images//Image.svg"} // الصورة الافتراضية
-              alt="Employee"
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          </Box>
-          <Box>
-            <Typography
-              component="h3"
-              sx={{ fontWeight: "700", fontSize: "18px", color: "#161616" }}
-            >
-              الصورة الشخصية
-            </Typography>
-            <Typography
-              sx={{ color: "#384250", fontSize: "14px", py: ".2rem" }}
-            >
-              قم بتحديث الصورة الشخصية الخاصة بك JPG أو PNG، بحد أقصى 2MB
-            </Typography>
-
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: ".4rem",
-                mt: ".5rem",
-              }}
-            >
-              <label htmlFor="upload-image">
-                <input
-                  accept="image/*"
-                  id="upload-image"
-                  type="file"
-                  style={{ display: "none" }}
-                  onChange={handleImageChange}
-                />
-                <Typography
-                  component="span"
-                  sx={{
-                    cursor: "pointer",
-                    color: "#161616",
-                    fontSize: "16px",
-                    py: ".2rem",
-                    fontWeight: "500",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".5rem",
-                    bgcolor: "#F3F4F6",
-                    borderRadius: "4px",
-                    padding: "16px",
-                    width: "max-content",
-                    height: "40px",
-                    "&:hover": {
-                      bgcolor: "#e5e7eb",
-                    },
-                  }}
-                >
-                  <SvgColor
-                    src="/assets/images/icons/upload.svg"
-                    width={20}
-                    color="#000000"
-                  />
-                  رفع صورة جديدة
-                </Typography>
-              </label>
-              <Button
-                onClick={() => setOpenDeleteModal(true)}
-                sx={{
-                  border: "solid 1px #D2D6DB",
-                  borderRadius: "4px",
-                  padding: "16px",
-                  height: "40px",
-                  width: "40px",
-                  minWidth: "40px",
-                }}
-              >
-                <SvgColor
-                  src="/assets/images/icons/delete.svg"
-                  width={20}
-                  color="black"
-                />
-              </Button>
-            </Box>
-          </Box>
-        </Box>
-        <Link
-          style={{
-            background: "#1B8354",
-            color: "#fff",
-            textDecoration: "none",
-            fontWeight: "500",
-            display: "flex",
-            alignItems: "center",
-            gap: ".5rem",
-            borderRadius: "4px",
-            padding: "10px 16px",
-          }}
-          to="/"
         >
           <img
-            style={{ marginTop: ".3rem" }}
-            src={`/assets/images/icons/pen.svg`}
-            alt=""
-            width={16}
-          />{" "}
-          تحديث البيانات
-        </Link>
+            src={"/assets/images//Image.svg"}
+            alt="Employee"
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </Box>
       </Box>
-      {/* =========================================== */}
+
       <Grid container spacing={3}>
         {/* اسم الموظف */}
         <Grid size={{ md: 12, lg: 6 }}>
@@ -270,60 +136,7 @@ export default function PersonalAccount() {
             placeholder="555-123-456"
           />
         </Grid>
-
-        <Grid size={{ md: 12 }}>
-          <Grid size={{ md: 4 }}>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-                gap: "1rem",
-                mt: "1rem",
-              }}
-            >
-              <Button
-                variant="contained"
-                sx={{
-                  minWidth: "150px",
-                  bgcolor: "#007F4E",
-                  "&:hover": { bgcolor: "#00673F" },
-                  textTransform: "none",
-                  width: "100%",
-                }}
-              >
-                حفظ التغييرات
-              </Button>
-              <Button
-                variant="outlined"
-                sx={{
-                  minWidth: "150px",
-                  borderColor: "#D0D5DD",
-                  color: "#000",
-                  fontWeight: 500,
-                  textTransform: "none",
-                  width: "100%",
-                }}
-              >
-                إلغاء
-              </Button>
-            </Box>
-          </Grid>
-        </Grid>
       </Grid>
-      <DeleteDialogue
-        open={openDeleteModal}
-        close={() => setOpenDeleteModal(false)}
-        title="حذف صورة الملف الشخصي"
-        subtitle="هل أنت متأكد من حذف هذا صورة الملف الشخصي؟، هذا الإجراء إذا قمت به لا يمكن التراجع عنه"
-        onDelete={() => {
-          setImage(null);
-          setOpenDeleteModal(false);
-          toast.success({
-            title: "تم الحذف!",
-            msg: "تم حذف صورة الملف الشخصي الخاص بك",
-          });
-        }}
-      />
     </>
   );
 }
