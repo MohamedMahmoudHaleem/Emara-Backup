@@ -452,6 +452,24 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
+  dashboard: {
+    label: "الإحصائيات والمؤشرات",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة التقارير" },
+      { name: "الإحصائيات والمؤشرات" },
+    ],
+  },
+
+  reports: {
+    label: "التقارير",
+    crumbs: [
+      { name: "الرئيسية", path: "/" },
+      { name: "إدارة التقارير" },
+      { name: "التقارير" },
+    ],
+  },
+
   "review-requests": {
     label: "متابعة الطلبات",
     crumbs: [{ name: "الرئيسية", path: "/" }, { name: "متابعة الطلبات" }],

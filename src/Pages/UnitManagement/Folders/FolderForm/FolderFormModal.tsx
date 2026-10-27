@@ -2,7 +2,6 @@ import CustomModal from "@/Components/CustomModal";
 import DynamicForm from "@/Components/DynamicForm/DynamicForm";
 import { IFormInput } from "@/Components/DynamicForm/formInput.type";
 import { SvgColor } from "@/Components/SvgColor";
-import { getDepartmentsOptionsService } from "@/services/department";
 import {
   createFolderService,
   editFolderService,
@@ -23,6 +22,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { FOLDER_PERMISSIONS, INode } from "../folder.type";
 import FolderParticipants from "./FolderParticipants";
+import useFileDepartmentsOptions from "./useFileDepartmentsOptions";
 import { mergeParticipants, participantsSchema } from "./participants.utils";
 
 const schema = yup.object({
@@ -41,8 +41,6 @@ const schema = yup.object({
 });
 
 type FolderFormValues = yup.InferType<typeof schema>;
-
-type TSelectOption = { label: string; value: number };
 
 type Props = {
   open: boolean;
@@ -90,11 +88,7 @@ export default function FolderFormModal({
     retry: false,
   });
 
-  const { data: departmentsOptions } = useQuery<TSelectOption[]>({
-    queryKey: ["get-departments-select-options"],
-    queryFn: () => getDepartmentsOptionsService(),
-    enabled: open && !hideDepartment,
-  });
+  const departmentsOptions = useFileDepartmentsOptions(open && !hideDepartment);
 
   // fill the form with the folder in edit mode, and clear it in create mode
   useEffect(() => {

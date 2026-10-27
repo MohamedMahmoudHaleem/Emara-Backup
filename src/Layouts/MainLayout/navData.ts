@@ -252,6 +252,27 @@ export const navData = (
   },
 
   {
+    label: "إدارة التقارير",
+    path: "/report-management",
+    icon: "manage/analytics.svg",
+    canView:
+      abilities?.manager?.dashboard?.view ||
+      abilities?.manager?.reports?.view_any,
+    children: [
+      {
+        label: "الإحصائيات والمؤشرات",
+        path: "/dashboard",
+        canView: abilities?.manager?.dashboard?.view,
+      },
+      {
+        label: "التقارير",
+        path: "/reports",
+        canView: abilities?.manager?.reports?.view_any,
+      },
+    ],
+  },
+
+  {
     label: "متابعة الطلبات",
     path: "/review-requests",
     icon: "file-settings.svg",

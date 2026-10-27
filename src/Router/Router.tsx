@@ -29,6 +29,9 @@ const AuthorizationRouter = lazy(
 const UnitManagementRouter = lazy(
   () => import("../Pages/UnitManagement/UnitManagementRouter"),
 );
+const ReportManagementRouter = lazy(
+  () => import("../Pages/ReportManagement/ReportManagementRouter"),
+);
 const ReviewRequestsRouter = lazy(
   () => import("../Pages/ReviewRequests/ReviewRequestsRouter"),
 );
@@ -90,6 +93,7 @@ const MainRouter = () => {
         },
         { path: "authorization/*", element: <AuthorizationRouter /> },
         { path: "unit-management/*", element: <UnitManagementRouter /> },
+        { path: "report-management/*", element: <ReportManagementRouter /> },
         { path: "review-requests/*", element: <ReviewRequestsRouter /> },
         { path: "pages/:pageId", element: <DynamicPage /> },
         { path: "notifications", element: <Notifications /> },
