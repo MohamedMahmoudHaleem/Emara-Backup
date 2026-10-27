@@ -7,13 +7,18 @@ import SectionTitle from "@/Components/SectionTitle";
 import StatusChip from "@/Components/StatusChip";
 import { SvgColor } from "@/Components/SvgColor";
 import AuthorizationBoundary from "@/Router/AuthorizationBoundary";
+import { downloadFile } from "@/services/downloadFile";
 import {
   deleteReportService,
+  downloadReportService,
   exportReportsService,
   getReportsService,
 } from "@/services/reportManagement/reports";
 import { formatFilters } from "@/utils/helpers/formatFilters";
-import { getErrorMessage } from "@/utils/helpers/getErrorMessage";
+import {
+  getBlobErrorMessage,
+  getErrorMessage,
+} from "@/utils/helpers/getErrorMessage";
 import useDebounce from "@/utils/hooks/useDebounce";
 import useToaster from "@/utils/hooks/useSnackbar";
 import {
@@ -28,6 +33,8 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { IReport, IReportsCounts, TReportFrequency } from "./report.type";
+import ReportFormModal from "./ReportForm/ReportFormModal";
+import ShareReportModal from "./ShareForm/ShareReportModal";
 
 const reportsCounts: {
   key: keyof IReportsCounts;
@@ -102,6 +109,13 @@ export default function Reports() {
   const q = useDebounce(search);
 
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [shareReport, setShareReport] = useState<IReport | null>(null);
+  // create, view or edit
+  const [formModal, setFormModal] = useState<{
+    open: boolean;
+    reportId?: number;
+    isView?: boolean;
+  }>({ open: false });
 
   const deleteReport = useMutation({
     mutationFn: async () => {
@@ -114,6 +128,34 @@ export default function Reports() {
     },
     onError: (err) => {
       toast.error({ msg: getErrorMessage(err) });
+    },
+  });
+
+  const downloadReport = useMutation({
+    mutationFn: async (report: IReport) => {
+      const blob = await downloadReportService({
+        id: report.id,
+        format: report.export_format?.value,
+      });
+      // the extension of what the server returned, else the report export format
+      const extension = blob.type.includes("pdf")
+        ? "pdf"
+        : blob.type.includes("csv")
+          ? "csv"
+          : blob.type.includes("sheet")
+            ? "xlsx"
+            : (report.export_format?.value ?? "xlsx");
+
+      await downloadFile({
+        service: async () => blob,
+        name: `${report.title}.${extension}`,
+      });
+    },
+    onSuccess: () => {
+      toast.success({ title: "التحميل", msg: "تم تحميل التقرير بنجاح" });
+    },
+    onError: async (err) => {
+      toast.error({ msg: await getBlobErrorMessage(err) });
     },
   });
 
@@ -147,6 +189,20 @@ export default function Reports() {
           </Grid>
         ))}
       </Grid>
+
+      <ReportFormModal
+        open={formModal.open}
+        reportId={formModal.reportId}
+        isView={formModal.isView}
+        onEdit={() => setFormModal((prev) => ({ ...prev, isView: false }))}
+        onClose={() => setFormModal({ open: false })}
+      />
+
+      <ShareReportModal
+        open={!!shareReport}
+        report={shareReport}
+        onClose={() => setShareReport(null)}
+      />
 
       <DeleteDialogue
         open={!!deleteId}
@@ -208,13 +264,14 @@ export default function Reports() {
             renderValue: (row) => {
               const report = row as IReport;
 
-              // TODO: wire view / update / download / share once their APIs are ready
               const menuItems = [
                 ...(report.abilities?.download
                   ? [
                       {
                         label: "تحميل التقرير",
                         icon: "/assets/images/icons/download.svg",
+                        loading: downloadReport.isPending,
+                        onClick: () => downloadReport.mutate(report),
                       },
                     ]
                   : []),
@@ -223,6 +280,7 @@ export default function Reports() {
                       {
                         label: "مشاركة التقرير",
                         icon: "/assets/images/icons/sent.svg",
+                        onClick: () => setShareReport(report),
                       },
                     ]
                   : []),
@@ -241,12 +299,26 @@ export default function Reports() {
               return (
                 <Stack direction="row" gap={1} alignItems="center">
                   {report.abilities?.view && (
-                    <IconButton sx={{ width: "32px", height: "32px" }}>
+                    <IconButton
+                      onClick={() =>
+                        setFormModal({
+                          open: true,
+                          reportId: report.id,
+                          isView: true,
+                        })
+                      }
+                      sx={{ width: "32px", height: "32px" }}
+                    >
                       <img src="/assets/images/icons/eye.svg" alt="" />
                     </IconButton>
                   )}
                   {report.abilities?.update && (
-                    <IconButton sx={{ width: "32px", height: "32px" }}>
+                    <IconButton
+                      onClick={() =>
+                        setFormModal({ open: true, reportId: report.id })
+                      }
+                      sx={{ width: "32px", height: "32px" }}
+                    >
                       <img src="/assets/images/icons/edit.svg" alt="" />
                     </IconButton>
                   )}
@@ -301,15 +373,18 @@ export default function Reports() {
                 service={(format) =>
                   exportReportsService({
                     format,
-                    filters: { q, ...formatFilters(filters) },
+                    filters: {
+                      q: q?.trim() || undefined,
+                      ...formatFilters(filters),
+                    },
                   })
                 }
               />
             </AuthorizationBoundary>
-            {/* TODO: open the create report form */}
             <AuthorizationBoundary isElement permissions="manager.reports.create">
               <Button
                 variant="contained"
+                onClick={() => setFormModal({ open: true })}
                 startIcon={
                   <SvgColor
                     width={20}

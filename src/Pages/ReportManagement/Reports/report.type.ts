@@ -27,6 +27,14 @@ export interface IReport {
   creator: string;
   department: string | null;
   my_permission: string;
+  // the show response only
+  offering?: { id: number; title: string } | null;
+  beneficiaries?: { id: number; name: string; avatar?: { url: string } }[];
+  // not returned yet, used when the backend adds them
+  department_id?: number;
+  statuses?: (string | TEnum)[];
+  columns?: (string | { key: string })[];
+  is_custom_template?: boolean;
   abilities?: {
     view: boolean;
     update: boolean;
@@ -41,4 +49,19 @@ export interface IReportsCounts {
   scheduled: number;
   custom_templates: number;
   shared_with_me: number;
+}
+
+export interface IReportShare {
+  id: number;
+  user: { id: number; name: string; avatar?: { url: string } | null };
+  permission: TEnum;
+  shared_at: IDateTime;
+}
+
+export interface IReportColumn {
+  key: string;
+  label: string;
+  type: TEnum;
+  /** the offering form inputs */
+  is_dynamic: boolean;
 }

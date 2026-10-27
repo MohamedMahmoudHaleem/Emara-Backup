@@ -6,11 +6,11 @@ import { Button, CircularProgress, Menu, MenuItem } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
-export type TExportFormat = "pdf" | "excel";
+export type TExportFormat = "pdf" | "xlsx";
 
 const exportOptions: { label: string; format: TExportFormat }[] = [
   { label: "تنزيل PDF", format: "pdf" },
-  { label: "تنزيل Excel", format: "excel" },
+  { label: "تنزيل Excel", format: "xlsx" },
 ];
 
 type Props = {
