@@ -108,11 +108,6 @@ export default function Notes() {
               ],
             },
             {
-              label: "عنوان الملاحظة",
-              name: "title",
-              type: "text",
-            },
-            {
               name: "type",
               label: " نوع الملاحظة",
               type: "select",
