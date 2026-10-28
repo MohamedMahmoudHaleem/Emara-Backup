@@ -104,7 +104,6 @@ const schema = yup.object({
     .when("is_scheduled", ([isScheduled], schema) =>
       isScheduled ? scheduleSchema : schema.optional(),
     ),
-  is_custom_template: yup.boolean().default(false),
 });
 
 const defaultValues = {
@@ -112,7 +111,6 @@ const defaultValues = {
   statuses: [],
   columns: [],
   is_scheduled: false,
-  is_custom_template: false,
   schedule: { recipients: [] },
 };
 
@@ -384,7 +382,7 @@ export default function ReportFormModal({
     {
       type: "asyncSelect",
       name: "offering_id",
-      label: "الخدمة",
+      label: "الطلب المراد إدراجه",
       service: ({ page }) => getTicketsService({ page }),
       renderLabel: (option) => option?.title,
       required: true,
@@ -411,11 +409,6 @@ export default function ReportFormModal({
     },
     { type: "switch", name: "is_scheduled", label: "جدولة التقرير" },
     ...scheduleInputs,
-    {
-      type: "switch",
-      name: "is_custom_template",
-      label: "حفظ كقالب مخصص",
-    },
   ];
 
   return (

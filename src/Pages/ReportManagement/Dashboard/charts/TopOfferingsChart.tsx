@@ -16,7 +16,7 @@ export default function TopOfferingsChart() {
   return (
     <Box sx={{ backgroundColor: "#fff", p: 2, borderRadius: "16px" }}>
       <ChartTitle
-        title="الخدمات الأكثر استخدامًا"
+        title="الطلبات الأكثر استخدامًا"
         period={period}
         setPeriod={setPeriod}
       />

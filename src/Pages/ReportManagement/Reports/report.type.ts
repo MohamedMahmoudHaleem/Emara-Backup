@@ -34,7 +34,6 @@ export interface IReport {
   department_id?: number;
   statuses?: (string | TEnum)[];
   columns?: (string | { key: string })[];
-  is_custom_template?: boolean;
   abilities?: {
     view: boolean;
     update: boolean;

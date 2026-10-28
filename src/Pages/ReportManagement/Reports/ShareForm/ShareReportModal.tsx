@@ -1,4 +1,3 @@
-import CustomInput from "@/Components/CustomInput";
 import CustomModal from "@/Components/CustomModal";
 import DynamicForm from "@/Components/DynamicForm/DynamicForm";
 import { IFormInput } from "@/Components/DynamicForm/formInput.type";
@@ -23,7 +22,6 @@ import {
   Button,
   CircularProgress,
   IconButton,
-  InputAdornment,
   Stack,
   Typography,
 } from "@mui/material";
@@ -131,55 +129,11 @@ export default function ShareReportModal({ open, onClose, report }: Props) {
     },
   });
 
-  const copyLink = () => {
-    if (!data?.report_url) return;
-    navigator.clipboard.writeText(data.report_url);
-    toast.success({ title: "تم النسخ!", msg: "تم نسخ رابط التقرير" });
-  };
-
   const onSubmit = handleSubmit((data) => {
     share.mutate(data);
   });
 
   const inputs: IFormInput[] = [
-    {
-      type: "custom",
-      name: "report_url",
-      label: "رابط التقرير",
-      component: (
-        <CustomInput
-          label="رابط التقرير"
-          required
-          fullWidth
-          size="small"
-          // read only, it's the report link from the shares response
-          disabled
-          value={data?.report_url ?? ""}
-          placeholder="أدخل رابط التقرير"
-          sx={{ "& input": { direction: "ltr", textAlign: "right" } }}
-          slotProps={{
-            input: {
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton
-                    size="small"
-                    title="نسخ الرابط"
-                    disabled={!data?.report_url}
-                    onClick={copyLink}
-                  >
-                    <SvgColor
-                      width={18}
-                      src="/assets/images/icons/link.svg"
-                      color="#6C737F"
-                    />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            },
-          }}
-        />
-      ),
-    },
     {
       type: "users",
       name: "user_id",
