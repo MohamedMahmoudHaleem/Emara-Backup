@@ -1,23 +1,24 @@
 import { SvgColor } from "@/Components/SvgColor";
-import { Box, Slider, Switch, Typography } from "@mui/material";
+import { Box, Slider, Typography } from "@mui/material";
 import { useState } from "react";
 import { useEditSettings } from "../context/EditSettingsContext";
+
+
+  // const dashboardItems = [
+  //   "عرض إحصائيات الإجازات",
+  //   "عرض إحصائيات المهام",
+  //   "عرض إحصائيات الحضور",
+  //   "عرض إحصائيات إنجاز المهام",
+  //   "عرض المراسلات الأخيرة",
+  //   "عرض آخر الأخبار",
+  //   "عرض الفعاليات ومواعيد مقابلة وكيل الإمارة",
+  // ];
 
 export default function Appearance() {
   const { settings, updateSettings, isUpdating } = useEditSettings();
   const [fontSize, setFontSize] = useState(
     settings?.["appearance.font_size"] ?? 16
   );
-
-  const dashboardItems = [
-    "عرض إحصائيات الإجازات",
-    "عرض إحصائيات المهام",
-    "عرض إحصائيات الحضور",
-    "عرض إحصائيات إنجاز المهام",
-    "عرض المراسلات الأخيرة",
-    "عرض آخر الأخبار",
-    "عرض الفعاليات ومواعيد مقابلة وكيل الإمارة",
-  ];
 
   return (
     <Box>
@@ -113,7 +114,7 @@ export default function Appearance() {
           </Typography>
         </Box>
 
-        <Box sx={{ mt: 3 }}>
+        {/* <Box sx={{ mt: 3 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
             <Box
               sx={{
@@ -192,7 +193,7 @@ export default function Appearance() {
               </Box>
             ))}
           </Box>
-        </Box>
+        </Box> */}
       </Box>
     </Box>
   );
