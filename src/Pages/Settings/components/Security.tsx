@@ -1,28 +1,57 @@
+import DeleteDialogue from "@/Components/DeleteDialogue";
 import { SvgColor } from "@/Components/SvgColor";
 import { Avatar, Box, Button, Chip, Typography } from "@mui/material";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const activeDevices = [
+  {
+    id: 1,
+    name: "Windows PC - Chrome",
+    location: "الدمام، المملكة العربية السعودية",
+    status: "الجهاز الحالي",
+    time: "الآن",
+    icon: "/assets/images/icons/smart.svg",
+  },
+  {
+    id: 2,
+    name: "MacBook Pro - Safari",
+    location: "الدمام، المملكة العربية السعودية",
+    status: "منذ يومين",
+    time: "منذ يومين",
+    icon: "/assets/images/icons/smart.svg",
+  },
+];
 
 export default function Security() {
-  const activeDevices = [
-    {
-      id: 1,
-      name: "Windows PC - Chrome",
-      location: "الدمام، المملكة العربية السعودية",
-      status: "الجهاز الحالي",
-      time: "الآن",
-      icon: "/assets/images/icons/smart.svg",
-    },
-    {
-      id: 2,
-      name: "MacBook Pro - Safari",
-      location: "الدمام، المملكة العربية السعودية",
-      status: "منذ يومين",
-      time: "منذ يومين",
-      icon: "/assets/images/icons/smart.svg",
-    },
-  ];
+  const navigate = useNavigate();
+  const [logoutOpen, setOpenLogout] = useState(false);
 
+  const openLogout = () => setOpenLogout(true);
+  const closeLogout = () => setOpenLogout(false);
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    navigate("/login");
+    closeLogout();
+  };
   return (
     <Box>
+      <DeleteDialogue
+        title="تسجيل الخروج"
+        subtitle="هل أنت متأكد من رغبتك في تسجيل الخروج من الحساب؟ يُمكنك تسجيل الدخول مرة أخرى في أي وقت"
+        open={logoutOpen}
+        close={closeLogout}
+        onDelete={logout}
+        icon={
+          <SvgColor
+            width={20}
+            src="/assets/images/icons/nav/logout.svg"
+            color="#B42318"
+          />
+        }
+        btnText="تسجيل الخروج"
+      />
       {/* قسم الأجهزة النشطة */}
       <Box sx={{ mb: 4 }}>
         <Typography
@@ -106,6 +135,7 @@ export default function Security() {
           fontWeight: "bold",
           bgcolor: "#F3F4F6",
         }}
+        onClick={openLogout}
       >
         تسجيل الخروج
       </Button>
