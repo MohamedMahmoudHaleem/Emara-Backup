@@ -191,8 +191,8 @@ export default function DeputyGovernorMeetings() {
             type: "date-time-range",
             label: "موعد المقابلة",
             children: [
-              { name: "coverage_at_from", label: "من" },
-              { name: "coverage_at_to", label: "إلى" },
+              { name: "interview_started_at", label: "من" },
+              { name: "interview_ended_at", label: "إلى" },
             ],
           },
 
