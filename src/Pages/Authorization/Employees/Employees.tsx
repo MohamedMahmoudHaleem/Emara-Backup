@@ -1,10 +1,8 @@
 import CustomTable from "@/Components/CustomTable/CustomTable";
 import DeleteDialogue from "@/Components/DeleteDialogue";
-import ExportButton from "@/Components/ExportButton";
 import SectionTitle from "@/Components/SectionTitle";
 import SettingsButton from "@/Components/SettingsButton";
 import {
-  exportEmployeesService,
   getEmployeesService,
   getRolesService,
   removeEmployeeRoleService,
@@ -95,13 +93,6 @@ export default function Employees() {
         ]}
         filtersValue={filters}
         setFiltersValue={setFilters}
-        buttons={
-          <ExportButton
-            service={() =>
-              exportEmployeesService({ q, ...formatFilters(filters) })
-            }
-          />
-        }
         emptyState={{
           title: "لا يوجد موظفون حتى الآن",
           subtitle: "لم تتم إضافة أي موظف بعد",
