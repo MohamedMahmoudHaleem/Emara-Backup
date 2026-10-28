@@ -117,10 +117,12 @@ export const revokeReportShareService = async ({
   id: number;
   shareId: number;
 }) => {
-  return await delRequest({
+  // delRequest returns the axios response, not its body
+  const { data } = await delRequest({
     endPoint: reportsAPI,
     params: `${id}/shares/${shareId}`,
   });
+  return data;
 };
 
 // TODO: confirm the delete endpoint
