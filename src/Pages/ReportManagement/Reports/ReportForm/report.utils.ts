@@ -71,7 +71,6 @@ export const reportToFormValues = (
   statuses: toValues(report.statuses),
   columns: toValues(report.columns),
   export_format: report.export_format?.value,
-  is_custom_template: !!report.is_custom_template,
   is_scheduled: !!report.is_scheduled,
   schedule: {
     frequency: report.schedule?.frequency?.value,
@@ -99,7 +98,8 @@ export const formValuesToBody = (data: TObject) => {
     statuses: data.statuses,
     columns: data.columns,
     export_format: data.export_format,
-    is_custom_template: !!data.is_custom_template,
+    // not in the form anymore
+    is_custom_template: false,
     is_scheduled: !!data.is_scheduled,
     ...(data.is_scheduled && {
       schedule: {

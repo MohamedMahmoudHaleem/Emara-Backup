@@ -1,6 +1,7 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import { getEmployeeStaticPagesSidebarService } from "@/services/content/employeeStaticPages";
 import { getTicketsSidebarService } from "@/services/tickets/employeeTickets";
+import usePageVisit from "@/utils/hooks/usePageVisit";
 import { Box, Container, IconButton, styled, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
@@ -43,6 +44,9 @@ export default function Navbar({ handleDrawerToggle }: Props) {
     () => getNavBarData(location, data?.data, staticPages?.data),
     [location, data?.data, staticPages?.data],
   );
+
+  // for the most visited pages
+  usePageVisit(pageData?.label);
 
   return (
     <Container>
