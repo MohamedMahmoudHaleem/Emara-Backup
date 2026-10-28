@@ -226,7 +226,7 @@ export default function WebExApp() {
           },
           { label: "عنوان الاجتماع", name: "title", type: "text" },
           {
-            type: "time-range",
+            type: "date-time-range",
             label: "وقت الاجتماع",
             children: [
               { name: "meeting_at_from", label: "من" },
