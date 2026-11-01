@@ -1,3 +1,4 @@
+import "@utils/echo";
 import { Suspense } from "react";
 import "./App.css";
 import RenderFallback from "./Components/RenderFallback";
