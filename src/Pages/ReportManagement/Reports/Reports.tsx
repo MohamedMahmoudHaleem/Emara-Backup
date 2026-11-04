@@ -216,7 +216,8 @@ export default function Reports() {
         title="التقارير"
         emptyState={{
           title: "لا توجد تقارير حتى الآن",
-          subtitle: "لم تقم بإضافة أي تقرير بعد. يُمكنك إضافة تقرير جديد من هنا",
+          subtitle:
+            "لم تقم بإضافة أي تقرير بعد. يُمكنك إضافة تقرير جديد من هنا",
         }}
         columns={[
           { key: "title", label: "اسم التقرير" },
@@ -367,21 +368,29 @@ export default function Reports() {
         filtersValue={filters}
         buttons={
           <Box sx={{ display: "flex", gap: 2 }}>
-            <AuthorizationBoundary isElement permissions="manager.reports.export">
-              <ExportMenuButton
-                fileName="التقارير"
-                service={(format) =>
-                  exportReportsService({
-                    format,
-                    filters: {
-                      q: q?.trim() || undefined,
-                      ...formatFilters(filters),
-                    },
-                  })
-                }
-              />
-            </AuthorizationBoundary>
-            <AuthorizationBoundary isElement permissions="manager.reports.create">
+            {data?.data?.length > 0 && (
+              <AuthorizationBoundary
+                isElement
+                permissions="manager.reports.export"
+              >
+                <ExportMenuButton
+                  fileName="التقارير"
+                  service={(format) =>
+                    exportReportsService({
+                      format,
+                      filters: {
+                        q: q?.trim() || undefined,
+                        ...formatFilters(filters),
+                      },
+                    })
+                  }
+                />
+              </AuthorizationBoundary>
+            )}
+            <AuthorizationBoundary
+              isElement
+              permissions="manager.reports.create"
+            >
               <Button
                 variant="contained"
                 onClick={() => setFormModal({ open: true })}
