@@ -1,6 +1,6 @@
 import { useAbilities } from "@/Contexts/AbilitiesContext";
 import { getEmployeeStaticPagesSidebarService } from "@/services/content/employeeStaticPages";
-import { getTicketsSidebarService } from "@/services/tickets/employeeTickets";
+import { getOfferingsSidebarService } from "@/services/offerings/employeeOfferings";
 import { Box, List, ListItem, styled, Toolbar } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { navActions, navData } from "./navData";
@@ -19,8 +19,8 @@ const DrawerContent = () => {
   const { abilities } = useAbilities();
 
   const { data } = useQuery({
-    queryFn: getTicketsSidebarService,
-    queryKey: ["get-tickets-sidebar"],
+    queryFn: getOfferingsSidebarService,
+    queryKey: ["get-offerings-sidebar"],
   });
 
   const { data: staticPages } = useQuery({

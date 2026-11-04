@@ -10,7 +10,7 @@ import {
   getReportColumnsService,
   showReportService,
 } from "@/services/reportManagement/reports";
-import { getTicketsService } from "@/services/tickets/managerTickets";
+import { getOfferingsService } from "@/services/offerings/managerOfferings";
 import { TObject } from "@/utils/connection/network";
 import {
   DEFAULT_ERROR_MESSAGE,
@@ -383,7 +383,7 @@ export default function ReportFormModal({
       type: "asyncSelect",
       name: "offering_id",
       label: "الطلب المراد إدراجه",
-      service: ({ page }) => getTicketsService({ page }),
+      service: ({ page }) => getOfferingsService({ page }),
       renderLabel: (option) => option?.title,
       required: true,
     },

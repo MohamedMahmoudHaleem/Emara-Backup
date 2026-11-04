@@ -32,8 +32,8 @@ const UnitManagementRouter = lazy(
 const ReportManagementRouter = lazy(
   () => import("../Pages/ReportManagement/ReportManagementRouter"),
 );
-const ReviewRequestsRouter = lazy(
-  () => import("../Pages/ReviewRequests/ReviewRequestsRouter"),
+const ReviewOfferingsRouter = lazy(
+  () => import("../Pages/ReviewOfferings/ReviewOfferingsRouter"),
 );
 const DynamicPage = lazy(
   () => import("../Pages/DynamicPages/DynamicPage"),
@@ -94,7 +94,7 @@ const MainRouter = () => {
         { path: "authorization/*", element: <AuthorizationRouter /> },
         { path: "unit-management/*", element: <UnitManagementRouter /> },
         { path: "report-management/*", element: <ReportManagementRouter /> },
-        { path: "review-requests/*", element: <ReviewRequestsRouter /> },
+        { path: "review-offerings/*", element: <ReviewOfferingsRouter /> },
         { path: "pages/:pageId", element: <DynamicPage /> },
         { path: "notifications", element: <Notifications /> },
         { path: "faq", element: <FAQ /> },

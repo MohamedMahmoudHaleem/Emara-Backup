@@ -1,13 +1,15 @@
 import { lazy } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
 
-const EmployeeTickets = lazy(() => import("./EmployeeTickets/EmployeeTickets"));
+const EmployeeOffering = lazy(
+  () => import("./EmployeeOfferings/EmployeeOffering"),
+);
 
 const RequestsRouter = () => {
   return useRoutes([
     {
-      path: "tickets/:ticketId",
-      element: <EmployeeTickets />,
+      path: "offerings/:offeringId",
+      element: <EmployeeOffering />,
     },
     {
       path: "*",

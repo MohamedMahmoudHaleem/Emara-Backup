@@ -238,8 +238,8 @@ export default function WorkFlowInputPanel({ isEdit }: Props) {
                           {
                             type: "select",
                             label: "إسناد إلى",
-                            name: `steps.${i}.assigned_to`,
-                            options: enums?.workflows?.steps?.assigned_to,
+                            name: `steps.${i}.audiences`,
+                            options: enums?.workflows?.steps?.audiences,
                             multiple: true,
                             required: true,
                           },

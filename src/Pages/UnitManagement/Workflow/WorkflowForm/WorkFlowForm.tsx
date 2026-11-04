@@ -44,7 +44,7 @@ const schema = yup.object({
             .required("اسم حالة الخطوة مطلوب"),
         }),
 
-        assigned_to: yup
+        audiences: yup
           .array()
           .of(yup.string().required("قيمة التعيين مطلوبة"))
           .min(1, "يجب اختيار جهة تعيين واحدة على الأقل")
@@ -81,7 +81,7 @@ export default function WorkFlowForm({ workflow, isEdit, isShow }: Props) {
               name: step.status?.name,
               color: step.status?.color?.value,
             },
-            assigned_to: step.assigned_to?.map((option) => option.value),
+            audiences: step.audiences?.map((option) => option.value),
             assigned_employee_id: step.assigned_employee?.id,
           }))
         : [{ title: "" }],

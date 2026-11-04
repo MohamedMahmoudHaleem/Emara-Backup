@@ -22,7 +22,7 @@ export type NavItem =
 
 export const navData = (
   abilities: TAbilities,
-  tickets: { id: number; title: string }[] = [],
+  offerings: { id: number; title: string }[] = [],
   staticPages: {
     id: number;
     title: string;
@@ -62,9 +62,9 @@ export const navData = (
         label: "الطلبات",
         path: "/requests",
         children: [
-          ...tickets.map((ticket) => ({
-            label: ticket?.title,
-            path: `/tickets/${ticket?.id}`,
+          ...offerings.map((offering) => ({
+            label: offering?.title,
+            path: `/offerings/${offering?.id}`,
           })),
         ],
       },
@@ -245,8 +245,8 @@ export const navData = (
       },
       {
         label: "إدارة الطلبات",
-        path: "/tickets",
-        canView: abilities?.manager?.tickets?.view_any,
+        path: "/offerings",
+        canView: abilities?.manager?.offerings?.view_any,
       },
     ],
   },
@@ -274,9 +274,9 @@ export const navData = (
 
   {
     label: "متابعة الطلبات",
-    path: "/review-requests",
+    path: "/review-offerings",
     icon: "file-settings.svg",
-    canView: abilities?.reviewer?.tickets?.view_any,
+    canView: abilities?.reviewer?.offerings?.view_any,
   },
 
   ...staticPages.map((page) => ({

@@ -51,16 +51,18 @@ export default function StepNode({ data }: NodeProps<Node<TGraphNode>>) {
       </Box>
 
       <Typography>
-        {data?.step?.assigned_to
-          ?.map(
-            (title) =>
-              ({
-                manager: "مدير",
-                general_manager: "مدير عام",
-                employees: "موظف",
-              })[title],
+        {data?.step?.audiences
+          ?.map((audience) =>
+            typeof audience === "string"
+              ? {
+                  manager: "مدير",
+                  general_manager: "مدير عام",
+                  employees: "موظف",
+                }[audience]
+              : audience?.label,
           )
-          ?.join(", ")}
+          .filter(Boolean)
+          .join(", ")}
       </Typography>
       <Handle type="source" position={Position.Bottom} style={hiddenHandle} />
     </Box>

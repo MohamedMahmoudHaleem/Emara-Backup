@@ -20,6 +20,20 @@ export const enumsEmptyValues = {
   tasks: {
     status: [],
   },
+  offerings: {
+    priority: [],
+    tickets: {
+      status: [],
+    },
+  },
+  workflows: {
+    steps: {
+      audiences: [],
+      status: {
+        color: [],
+      },
+    },
+  },
   business_cards: {
     type: [],
     status: [],

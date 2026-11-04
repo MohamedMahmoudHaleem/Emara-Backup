@@ -1,6 +1,6 @@
 import BreadCrumbs from "@/Components/BreadCrumbs";
 import { getEmployeeStaticPagesSidebarService } from "@/services/content/employeeStaticPages";
-import { getTicketsSidebarService } from "@/services/tickets/employeeTickets";
+import { getOfferingsSidebarService } from "@/services/offerings/employeeOfferings";
 import usePageVisit from "@/utils/hooks/usePageVisit";
 import { Box, Container, IconButton, styled, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
@@ -31,8 +31,8 @@ export default function Navbar({ handleDrawerToggle }: Props) {
   const location = useLocation();
 
   const { data } = useQuery({
-    queryFn: getTicketsSidebarService,
-    queryKey: ["get-tickets-sidebar"],
+    queryFn: getOfferingsSidebarService,
+    queryKey: ["get-offerings-sidebar"],
   });
 
   const { data: staticPages } = useQuery({

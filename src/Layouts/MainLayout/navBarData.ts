@@ -357,7 +357,7 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
-  tickets: {
+  offerings: {
     label: "إدارة الطلبات",
     crumbs: [
       { name: "الرئيسية", path: "/" },
@@ -470,7 +470,7 @@ const headerData: Record<string, NavBarItem> = {
     ],
   },
 
-  "review-requests": {
+  "review-offerings": {
     label: "متابعة الطلبات",
     crumbs: [{ name: "الرئيسية", path: "/" }, { name: "متابعة الطلبات" }],
   },
@@ -625,17 +625,17 @@ const withFoldersTrail = (location: Location): NavBarItem => {
   };
 };
 
-const getTicketsData = (
-  tickets: { id: number; title: string }[],
+const getOfferingsData = (
+  offerings: { id: number; title: string }[],
 ): Record<string, NavBarItem> => {
-  return tickets.reduce<Record<string, NavBarItem>>((data, ticket) => {
-    data[String(ticket?.id)] = {
-      label: ticket?.title,
+  return offerings.reduce<Record<string, NavBarItem>>((data, offering) => {
+    data[String(offering?.id)] = {
+      label: offering?.title,
       crumbs: [
         { name: "الرئيسية", path: "/" },
         { name: "الخدمات" },
         { name: "الطلبات" },
-        { name: ticket?.title },
+        { name: offering?.title },
       ],
     };
 
@@ -661,7 +661,7 @@ const getStaticPagesData = (
 
 export const getNavBarData = (
   location: Location,
-  tickets: { id: number; title: string }[] = [],
+  offerings: { id: number; title: string }[] = [],
   staticPages: { id: number; title: string }[] = [],
 ): NavBarItem | undefined => {
   const path = location?.pathname;
@@ -669,8 +669,8 @@ export const getNavBarData = (
   let key: string = path === "/" ? "/" : (path?.split("/")?.at(-1) ?? "");
   const parentKey: string = path?.split("/")?.at(-2) ?? "";
 
-  if (parentKey === "tickets") {
-    return getTicketsData(tickets)[key];
+  if (parentKey === "offerings") {
+    return getOfferingsData(offerings)[key];
   }
 
   if (parentKey === "pages") {

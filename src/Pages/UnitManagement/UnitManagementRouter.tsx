@@ -5,7 +5,7 @@ import { Navigate, useRoutes } from "react-router-dom";
 const DepartmentsRouter = lazy(() => import("./Departments/DepartmentsRouter"));
 const FormsRouter = lazy(() => import("./Forms/FormsRouter"));
 const WorkflowRouter = lazy(() => import("./Workflow/WorkflowRouter"));
-const TicketsRouter = lazy(() => import("./Tickets/TicketsRouter"));
+const OfferingsRouter = lazy(() => import("./Offerings/OfferingsRouter"));
 const FoldersRouter = lazy(() => import("./Folders/FoldersRouter"));
 
 const UnitManagementRouter = () => {
@@ -35,10 +35,10 @@ const UnitManagementRouter = () => {
       ),
     },
     {
-      path: "tickets/*",
+      path: "offerings/*",
       element: (
-        <AuthorizationBoundary permissions={"manager.tickets.view_any"}>
-          <TicketsRouter />
+        <AuthorizationBoundary permissions={"manager.offerings.view_any"}>
+          <OfferingsRouter />
         </AuthorizationBoundary>
       ),
     },

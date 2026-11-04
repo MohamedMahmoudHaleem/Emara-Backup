@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 // the page key from its path, e.g. "/report-management/reports" -> "reports",
-// a details page keeps its id, e.g. "/tickets/5" -> "tickets-5"
+// a details page keeps its id, e.g. "/offerings/5" -> "offerings-5"
 const getPageKey = (pathname: string) => {
   const segments = pathname.split("/").filter(Boolean);
   if (!segments.length) return "home";

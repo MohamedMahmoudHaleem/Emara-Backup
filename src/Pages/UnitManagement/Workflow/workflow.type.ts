@@ -4,7 +4,7 @@ export interface IWorkflowStep {
   id: number;
   title: string;
   order: number;
-  assigned_to: { value: string; label: string }[];
+  audiences: { value: string; label: string }[];
   assigned_employee: IUser | null;
   status: {
     name: string;
