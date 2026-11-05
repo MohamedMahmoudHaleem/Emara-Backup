@@ -1,6 +1,7 @@
 import SettingsButton from "@/Components/SettingsButton";
 import { SvgColor } from "@/Components/SvgColor";
 import { Box, IconButton, Typography } from "@mui/material";
+import { useMemo } from "react";
 import { INode } from "../folder.type";
 import { blueChipSx, cardIconSx, cardSx, greyChipSx } from "./cardStyles";
 
@@ -12,6 +13,19 @@ type Props = {
   onOpen?: () => void;
 };
 
+const countFiles = (folder: INode): number => {
+  return (
+    folder.children?.reduce((count, child) => {
+      if (child.type?.value === "file") {
+        return count + 1;
+      }
+
+      return count + countFiles(child);
+    }, 0) ?? 0
+  );
+};
+
+
 export default function FolderCard({
   folder,
   onEdit,
@@ -19,10 +33,8 @@ export default function FolderCard({
   onShare,
   onOpen,
 }: Props) {
-  // the children endpoint doesn't return nested children, so the count is hidden there
-  const filesCount = folder.children?.filter(
-    (child) => child.type?.value === "file",
-  ).length;
+const filesCount = useMemo(() => countFiles(folder), [folder]);
+
 
   const menuItems = [
     ...(folder?.abilities?.update && onEdit
