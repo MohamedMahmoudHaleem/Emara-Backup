@@ -37,7 +37,10 @@ export default function SubTasks({
           <Typography fontWeight={700} fontSize={20} sx={{ mx: 1 }}>
             المهام الفرعية
           </Typography>
-          <Typography color="#6C737F">0/{fields?.length ?? 0}</Typography>
+          <Typography color="#6C737F">
+            {fields?.filter((f) => f?.status !== "done")?.length ?? 0}/
+            {fields?.length ?? 0}
+          </Typography>
         </Box>
 
         {!disabled && (
