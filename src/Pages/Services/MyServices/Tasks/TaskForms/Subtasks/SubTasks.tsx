@@ -38,7 +38,7 @@ export default function SubTasks({
             المهام الفرعية
           </Typography>
           <Typography color="#6C737F">
-            {fields?.filter((f) => f?.status !== "done")?.length ?? 0}/
+            {fields?.filter((f) => f?.status === "done")?.length ?? 0}/
             {fields?.length ?? 0}
           </Typography>
         </Box>
