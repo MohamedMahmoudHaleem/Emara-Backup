@@ -6,7 +6,6 @@ import {
   readAllNotificationsService,
   toggleReadStatus,
 } from "@/services/notifications";
-import useNotificationSocket from "@/utils/hooks/useNotificationSocket";
 import {
   Box,
   Button,
@@ -28,7 +27,7 @@ interface INotification {
 }
 
 export default function NotificationsButton() {
-  useNotificationSocket();
+  // useNotificationSocket();
   const queryClient = useQueryClient();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
