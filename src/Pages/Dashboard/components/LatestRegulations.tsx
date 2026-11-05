@@ -93,7 +93,7 @@ const Regulation = ({
         isLoading={isLoading || isPending}
         style={{ height: "100%" }}
       >
-        <Box 
+        <Box
           sx={{
             display: "flex",
             flexDirection: "column",
@@ -105,7 +105,10 @@ const Regulation = ({
           <Typography variant="h6">{item?.label}</Typography>
 
           <Box sx={{ alignSelf: "end" }}>
-            <Button sx={{ width: "40px", height: "40px", minWidth: "40px" }}>
+            <Button
+              sx={{ width: "40px", height: "40px", minWidth: "40px" }}
+              component="div"
+            >
               <SvgColor
                 src="/assets/images/icons/open.svg"
                 width={12}

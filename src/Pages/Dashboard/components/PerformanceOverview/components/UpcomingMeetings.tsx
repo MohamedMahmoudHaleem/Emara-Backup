@@ -1,7 +1,7 @@
 import { SvgColor } from "@/Components/SvgColor";
 import { Meeting } from "@/Pages/Services/OtherServices/CalendarMeetings/components/types/meeting";
-import { Box, Stack, Typography } from "@mui/material";
 import { formatLocalDate, formatLocalTime } from "@/utils/helpers/formatLocalDate";
+import { Box, Stack, Typography } from "@mui/material";
 
 export default function UpcomingMeetings({
   upcomingMeetings,
@@ -25,6 +25,7 @@ export default function UpcomingMeetings({
         {upcomingMeetings?.length > 0 ? (
           upcomingMeetings?.map((meeting) => (
             <Box
+              key={meeting?.id}
               sx={{
                 backgroundColor: "#F9FAFB",
                 borderRadius: "16px",
