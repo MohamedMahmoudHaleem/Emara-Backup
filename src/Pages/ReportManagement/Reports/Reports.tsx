@@ -163,7 +163,7 @@ export default function Reports() {
     queryFn: () =>
       getReportsService({
         page: currentPage,
-        q: q?.trim() || undefined,
+        search: q?.trim() || undefined,
         filters: formatFilters(filters),
       }),
     queryKey: ["get-reports", currentPage, q, filters],

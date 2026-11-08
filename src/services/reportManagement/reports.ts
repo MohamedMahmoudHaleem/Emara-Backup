@@ -11,16 +11,16 @@ const reportsAPI = "manager/reports";
 
 export const getReportsService = async ({
   page,
-  q,
+  search,
   filters,
 }: {
   page?: number;
-  q?: string;
+  search?: string;
   filters?: Record<string, any>;
 }) => {
   return await getRequest({
     endPoint: reportsAPI,
-    query: { page, q, ...filters },
+    query: { page, search, ...filters },
   });
 };
 
