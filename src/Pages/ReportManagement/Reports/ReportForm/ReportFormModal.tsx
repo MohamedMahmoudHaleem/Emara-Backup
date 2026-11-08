@@ -4,13 +4,13 @@ import { IFormInput } from "@/Components/DynamicForm/formInput.type";
 import { SvgColor } from "@/Components/SvgColor";
 import { useEnums } from "@/Contexts/EnumsContext/EnumsContext";
 import { getDepartmentsOptionsService } from "@/services/department";
+import { getOfferingsService } from "@/services/offerings/managerOfferings";
 import {
   createReportService,
   editReportService,
   getReportColumnsService,
   showReportService,
 } from "@/services/reportManagement/reports";
-import { getOfferingsService } from "@/services/offerings/managerOfferings";
 import { TObject } from "@/utils/connection/network";
 import {
   DEFAULT_ERROR_MESSAGE,
@@ -304,6 +304,7 @@ export default function ReportFormModal({
           type: "custom",
           name: "schedule.recipients",
           label: "البريد الإلكتروني للمستلمين",
+          required: true,
           component: (
             <EmailsInput
               name="schedule.recipients"
