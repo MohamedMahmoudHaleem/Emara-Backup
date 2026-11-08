@@ -1,3 +1,4 @@
+import { AsyncAutoComplete } from "@/Components/AsyncAutoComplete";
 import CustomModal from "@/Components/CustomModal";
 import DynamicForm from "@/Components/DynamicForm/DynamicForm";
 import { IFormInput } from "@/Components/DynamicForm/formInput.type";
@@ -11,6 +12,7 @@ import {
   getReportColumnsService,
   showReportService,
 } from "@/services/reportManagement/reports";
+import { getUsersService } from "@/services/users";
 import { TObject } from "@/utils/connection/network";
 import {
   DEFAULT_ERROR_MESSAGE,
@@ -22,7 +24,13 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { Box, Button, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { FormProvider, Resolver, useForm, useWatch } from "react-hook-form";
+import {
+  Controller,
+  FormProvider,
+  Resolver,
+  useForm,
+  useWatch,
+} from "react-hook-form";
 import * as yup from "yup";
 import { IReport, IReportColumn } from "../report.type";
 import CheckboxGroupWithAll from "./CheckboxGroupWithAll";
@@ -156,8 +164,20 @@ export default function ReportFormModal({
     // must stay boolean, react-hook-form ignores undefined and keeps the form disabled
     disabled: !!isView,
   });
-  const { control, handleSubmit, reset, setError, setValue, getValues } =
-    methods;
+  const {
+    control,
+    handleSubmit,
+    reset,
+    setError,
+    setValue,
+    getValues,
+    formState: { errors },
+  } = methods;
+
+  const department_id = useWatch({ control, name: "department_id" });
+  console.log("====================================");
+  console.log(department_id);
+  console.log("====================================");
 
   const { data: report, isFetching } = useQuery<IReport>({
     queryKey: ["show-report", reportId],
@@ -340,12 +360,32 @@ export default function ReportFormModal({
       required: true,
     },
     {
-      type: "users",
+      type: "custom",
       name: "beneficiary_ids",
       label: "الموظفون المستفيدون",
-      placeholder: "حدّد الموظفون المستفيدون",
-      multiple: true,
-      required: true,
+      component: (
+        <Controller
+          name={"beneficiary_ids"}
+          control={control}
+          render={({ field }) => (
+            <AsyncAutoComplete
+              {...field}
+              required={true}
+              fetchItems={({ page, filters }) =>
+                getUsersService({ page, me: false, filters })
+              }
+              label={"الموظفون المستفيدون"}
+              getOptionLabel={(option) => option?.name}
+              getOptionKey={(option) => option?.id}
+              multiple
+              placeholder={"حدّد الموظفون المستفيدون"}
+              error={!!errors?.beneficiary_ids?.message}
+              helperText={errors?.beneficiary_ids?.message as any}
+              filters={{ department_id }}
+            />
+          )}
+        />
+      ),
     },
     {
       type: "custom",

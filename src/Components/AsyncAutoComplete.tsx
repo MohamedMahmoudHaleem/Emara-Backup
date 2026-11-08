@@ -39,9 +39,11 @@ export type AsyncAutocompleteProps<Multiple extends boolean | undefined = false>
   fetchItems: ({
     page,
     search,
+    filters,
   }: {
     page?: number;
     search?: string;
+    filters?: Record<string, any>;
   }) => Promise<FetchResponse>;
   isDisabled?: boolean;
   error?: boolean;
@@ -50,7 +52,7 @@ export type AsyncAutocompleteProps<Multiple extends boolean | undefined = false>
   enableSearch?: boolean;
   placeholder?: string;
   onChange?: (
-    value: Multiple extends true ? (string | number)[] : string | number | ""
+    value: Multiple extends true ? (string | number)[] : string | number | "",
   ) => void;
   getOptionLabel?: (option: Option) => string;
   isOptionEqualToValue?: (option: Option, value: Option) => boolean;
@@ -59,6 +61,7 @@ export type AsyncAutocompleteProps<Multiple extends boolean | undefined = false>
   allowAll?: boolean;
   /** Label for the special "select all" option. Only shown when `allowAll` and `multiple` are true. */
   allOptionLabel?: string;
+  filters?: Record<string, any>;
 } & Omit<
   React.ComponentProps<typeof Autocomplete<Option, Multiple, false, false>>,
   "renderInput" | "options" | "onChange" | "multiple" | "value"
@@ -83,14 +86,20 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
   disabled,
   allowAll = false,
   allOptionLabel = "الكل",
+  filters,
   ...props
 }: AsyncAutocompleteProps<Multiple>) {
   const [search, setSearch] = useState("");
   const observerRef = useRef<HTMLDivElement | null>(null);
 
   const queryKey = useMemo(
-    () => ["async-autocomplete", name, enableSearch ? search : undefined],
-    [name, enableSearch, search]
+    () => [
+      "async-autocomplete",
+      name,
+      enableSearch ? search : undefined,
+      filters,
+    ],
+    [name, enableSearch, search, filters],
   );
 
   const {
@@ -107,6 +116,7 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
       fetchItems({
         page: Number(pageParam),
         search: enableSearch ? search : "",
+        filters,
       }),
     getNextPageParam: (lastPage) => lastPage?.meta?.next_page ?? null,
     retry: 1,
@@ -120,7 +130,7 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
         fetchNextPage();
       }
     },
-    [fetchNextPage, hasNextPage, isFetchingNextPage]
+    [fetchNextPage, hasNextPage, isFetchingNextPage],
   );
 
   useEffect(() => {
@@ -134,7 +144,7 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
 
   const options = useMemo(
     () => data?.pages.flatMap((page) => page.data) ?? [],
-    [data]
+    [data],
   );
 
   // The "select all" pseudo-option (enabled via `allowAll`). It only lives
@@ -142,7 +152,7 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
   // ever emits real option ids).
   const allOption = useMemo<Option>(
     () => ({ id: ALL_OPTION_ID, label: allOptionLabel }),
-    [allOptionLabel]
+    [allOptionLabel],
   );
 
   const allSelected = useMemo(() => {
@@ -157,7 +167,7 @@ export function AsyncAutoComplete<Multiple extends boolean | undefined = false>(
       allowAll && multiple && options.length > 0
         ? [allOption, ...options]
         : options,
-    [allowAll, multiple, options, allOption]
+    [allowAll, multiple, options, allOption],
   );
 
   const selectedOption = useMemo(() => {
