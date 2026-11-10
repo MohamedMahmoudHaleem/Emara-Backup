@@ -10,7 +10,7 @@ type Props = { index: number; subTask: ISubTask; disabled?: boolean };
 export default function StatusSelect({ index, subTask, disabled }: Props) {
   const toast = useToaster();
   const queryClient = useQueryClient();
-  const { register, control } = useFormContext();
+  const { register, control, setValue } = useFormContext();
 
   const subTaskForm = useWatch({
     control,
@@ -30,6 +30,7 @@ export default function StatusSelect({ index, subTask, disabled }: Props) {
         queryClient.invalidateQueries({
           queryKey: ["show-task", subTask?.task_id],
         });
+        setValue(`subtasks.${index}.status`, data?.data?.status?.value);
         toast.success({
           title: "تم حفظ التغييرات بنجاح!",
           msg: "تم تعديل المهمة الخاصة بك",
