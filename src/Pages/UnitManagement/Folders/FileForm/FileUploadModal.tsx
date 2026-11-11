@@ -2,6 +2,7 @@ import CustomModal from "@/Components/CustomModal";
 import DynamicForm from "@/Components/DynamicForm/DynamicForm";
 import FileInput from "@/Components/FileInput/FileInput";
 import { SvgColor } from "@/Components/SvgColor";
+import { SUPPORTED_FORMATS } from "@/constants/fileFormats";
 import { uploadFolderFileService } from "@/services/folders";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import {
@@ -35,7 +36,13 @@ const schema = yup.object({
     .typeError("يجب اختيار الإدارة التابعة")
     .required("يجب اختيار الإدارة التابعة"),
   ...participantsSchema(FILE_PERMISSIONS),
-  file: yup.mixed<File>().required("الملف مطلوب"),
+  file: yup
+    .mixed<File>()
+    .test("file_format", "صيغة الملف غير مدعومة", (value: any) => {
+      if (value?.id) return true;
+      return value && SUPPORTED_FORMATS.includes(value.type);
+    })
+    .required("الملف مطلوب"),
 });
 
 type FileFormValues = yup.InferType<typeof schema>;
