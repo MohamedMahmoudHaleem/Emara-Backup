@@ -1,7 +1,6 @@
 import SettingsButton from "@/Components/SettingsButton";
 import { SvgColor } from "@/Components/SvgColor";
 import { Box, IconButton, Typography } from "@mui/material";
-import { useMemo } from "react";
 import { INode } from "../folder.type";
 import { blueChipSx, cardIconSx, cardSx, greyChipSx } from "./cardStyles";
 
@@ -13,19 +12,6 @@ type Props = {
   onOpen?: () => void;
 };
 
-const countFiles = (folder: INode): number => {
-  return (
-    folder.children?.reduce((count, child) => {
-      if (child.type?.value === "file") {
-        return count + 1;
-      }
-
-      return count + countFiles(child);
-    }, 0) ?? 0
-  );
-};
-
-
 export default function FolderCard({
   folder,
   onEdit,
@@ -33,8 +19,9 @@ export default function FolderCard({
   onShare,
   onOpen,
 }: Props) {
-const filesCount = useMemo(() => countFiles(folder), [folder]);
-
+  const filesCount = folder.children?.filter(
+    (child) => child?.type?.value === "file",
+  )?.length;
 
   const menuItems = [
     ...(folder?.abilities?.update && onEdit
@@ -90,7 +77,9 @@ const filesCount = useMemo(() => countFiles(folder), [folder]);
         {menuItems.length > 0 && <SettingsButton menuItems={menuItems} />}
       </Box>
 
-      <Typography sx={{ color: "#1F2A37", fontSize: "18px", fontWeight: "700" }}>
+      <Typography
+        sx={{ color: "#1F2A37", fontSize: "18px", fontWeight: "700" }}
+      >
         {folder.name}
       </Typography>
 
@@ -120,7 +109,12 @@ const filesCount = useMemo(() => countFiles(folder), [folder]);
 
       <IconButton
         disabled={!onOpen}
-        sx={{ width: "32px", height: "32px", mt: "auto", alignSelf: "flex-end" }}
+        sx={{
+          width: "32px",
+          height: "32px",
+          mt: "auto",
+          alignSelf: "flex-end",
+        }}
       >
         <img src="/assets/images/icons/arrow-nav.svg" alt="" width={20} />
       </IconButton>
