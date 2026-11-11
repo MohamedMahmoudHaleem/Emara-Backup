@@ -3,8 +3,8 @@ import { editDeputyGovernorMeetingRequestService } from "@/services/deputyGovern
 import { TObject } from "@/utils/connection/network";
 import { appendFormData } from "@/utils/helpers/appendFormData";
 import { handleFormErrors } from "@/utils/helpers/handleFormErrors";
-import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import { invalidateChartQueries } from "@/utils/helpers/invalidateChartQueries";
+import { parseTimeStringToDate } from "@/utils/helpers/parseTimeStringToDate";
 import useToaster from "@/utils/hooks/useSnackbar";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -17,14 +17,14 @@ import DeputyGovernorMeetingRequestForm from "../DeputyGovernorMeetingRequestFor
 const schema = yup.object({
   interview_started_at: yup
     .date()
-    .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .typeError("الوقت غير صالح")
+    .min(new Date(), "يجب ان يكون الوقت في المستقبل")
     .optional(),
 
   interview_ended_at: yup
     .date()
-    .typeError("التاريخ غير صالح")
-    .min(new Date(), "يجب ان يكون التاريخ في المستقبل")
+    .typeError("الوقت غير صالح")
+    .min(new Date(), "يجب ان يكون الوقت في المستقبل")
     .optional(),
 
   interview_topic: yup
